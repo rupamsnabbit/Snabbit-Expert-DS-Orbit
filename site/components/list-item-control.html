@@ -1,0 +1,598 @@
+<meta charset="utf-8">
+<title>Snabbit Expert List item: control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a class="on" href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/list-item-control.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>List item: control</h1>
+      <p class="lede">A list row with a trailing control (iOS or Android + web switch, check, radio, grabber or stepper) and optional leading artwork. Enabled and Disabled.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>202:8230</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-list-item-control"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-list-item-control{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-list-item-control .rows{width:375px;max-width:100%}
+#demo-list-item-control .li{position:relative;background:var(--color-bg-surface);cursor:pointer}
+#demo-list-item-control .li.dis,#demo-list-item-control .li.inert{cursor:default}
+#demo-list-item-control .cf{display:flex;align-items:center;gap:var(--space-400);padding:var(--space-0) var(--space-400)}
+#demo-list-item-control .art{color:var(--color-icon)}
+#demo-list-item-control .li.dis .art{color:var(--color-icon-disabled)}
+#demo-list-item-control .artf{padding:var(--space-400) var(--space-0)}
+#demo-list-item-control .li.dis .artf{opacity:.4}
+#demo-list-item-control .tf{flex:1;min-width:0;padding:var(--space-400) var(--space-0);display:flex;flex-direction:column;gap:var(--space-100)}
+#demo-list-item-control .lab{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-list-item-control .par{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary)}
+#demo-list-item-control .li.dis .lab,#demo-list-item-control .li.dis .par{color:var(--color-text-disabled)}
+#demo-list-item-control .ctl{display:flex;align-items:center}
+#demo-list-item-control .dv{position:absolute;left:var(--space-400);right:0;bottom:0;border-top:var(--border-width-025) solid var(--color-border)}
+#demo-list-item-control .ctl button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* Switch, iOS */
+#demo-list-item-control .sw{display:flex;align-items:center;width:52px;height:48px;padding:var(--space-200) var(--space-0);border-radius:var(--border-radius-full)}
+#demo-list-item-control .sw .track{position:relative;width:52px;height:32px;border-radius:var(--border-radius-full);padding:var(--space-050);background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .sw .knob{position:absolute;top:2px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--color-bg-surface);box-shadow:var(--shadow-lowest);transition:left var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-list-item-control .sw[aria-checked="false"] .track{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-list-item-control .sw[aria-checked="false"] .knob{left:3px}
+#demo-list-item-control .sw:disabled .track{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .sw[aria-checked="false"]:disabled .track{background:var(--color-bg-fill-disabled)}
+/* Switch, Android + web */
+#demo-list-item-control .sw.aw{width:36px;padding:var(--space-350) var(--space-0)}
+#demo-list-item-control .sw.aw .track{width:36px;height:20px;padding:0;background:none;box-shadow:none;border-radius:0}
+#demo-list-item-control .sw.aw .bar{position:absolute;left:1px;top:3px;width:34px;height:14px;border-radius:var(--border-radius-full);background:var(--color-bg-surface-brand);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .sw.aw .knob{top:0;left:16px;width:20px;height:20px;background:var(--color-bg-fill-brand)}
+#demo-list-item-control .sw.aw[aria-checked="false"] .bar{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-list-item-control .sw.aw[aria-checked="false"] .knob{left:0;background:var(--color-bg-surface)}
+#demo-list-item-control .sw.aw:disabled .bar{background:var(--color-bg-fill-disabled)}
+#demo-list-item-control .sw.aw:disabled .knob{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .sw.aw[aria-checked="false"]:disabled .knob{background:var(--color-bg-surface-disabled)}
+/* Check and Radio */
+#demo-list-item-control .ck,#demo-list-item-control .rd{width:24px;height:24px;padding:var(--space-050);display:block}
+#demo-list-item-control .ck .box,#demo-list-item-control .rd .outer{width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-list-item-control .ck .box{border-radius:var(--border-radius-100);color:var(--color-icon-inverse)}
+#demo-list-item-control .rd .outer{border-radius:var(--border-radius-full)}
+#demo-list-item-control .rd .dot{width:8px;height:8px;border-radius:50%;background:var(--color-icon-brand-on-bg-fill)}
+#demo-list-item-control .ck[aria-checked="false"] .box,#demo-list-item-control .rd[aria-checked="false"] .outer{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected)}
+#demo-list-item-control .ck[aria-checked="false"] svg,#demo-list-item-control .rd[aria-checked="false"] .dot{visibility:hidden}
+#demo-list-item-control .ck:disabled .box{background:var(--color-bg-fill-brand-disabled);color:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-list-item-control .rd:disabled .outer{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .rd:disabled .dot{background:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-list-item-control .ck[aria-checked="false"]:disabled .box,#demo-list-item-control .rd[aria-checked="false"]:disabled .outer{background:var(--color-bg-surface-disabled);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-disabled)}
+#demo-list-item-control .ck:focus-visible,#demo-list-item-control .rd:focus-visible{border-radius:var(--border-radius-100)}
+/* Grabber */
+#demo-list-item-control .grab{width:24px;height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-100);cursor:grab}
+#demo-list-item-control .grab i{display:block;width:16px;height:2px;border-radius:var(--border-radius-full);background:var(--color-icon)}
+#demo-list-item-control .grab:disabled i{background:var(--color-icon-disabled)}
+/* Stepper */
+#demo-list-item-control .stp{display:flex;align-items:center;gap:var(--space-100)}
+#demo-list-item-control .stp .slot{width:48px;height:48px;padding:var(--space-150)}
+#demo-list-item-control .stp .btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:var(--space-250);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .stp .btn:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-list-item-control .stp .btn:disabled{background:var(--color-bg-fill-disabled);color:var(--color-icon-disabled)}
+#demo-list-item-control .stp .val{width:24px;text-align:center;font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-list-item-control .li.dis .stp .val{color:var(--color-text-disabled)}
+@media (prefers-reduced-motion:reduce){#demo-list-item-control *{transition:none !important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-list-item-control').dataset.stage = 'bg';
+  const HEART = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.86981 2.0164C8.55249 2.14071 10.3057 2.97246 11.9866 4.65183C13.669 2.97736 15.4264 2.15064 17.1129 2.02953C19.0168 1.89283 20.6988 2.66607 21.9122 3.88569C24.2992 6.28489 25.0265 10.6209 22.0158 13.5935L21.9959 13.6125L12.5678 22.3418C12.2392 22.646 11.7318 22.646 11.4032 22.3418L1.97508 13.6125C1.96643 13.6045 1.95796 13.5963 1.94964 13.5879C-1.01735 10.6045 -0.293066 6.26852 2.08405 3.86927C3.2931 2.64896 4.96951 1.87602 6.86981 2.0164Z"/></svg>';
+  const BADGE = '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path style="fill:var(--color-bg-fill-brand)" d="M24.0001 38.0537C22.1182 38.0537 20.5924 36.1455 18.914 35.6298C17.1847 35.0624 14.7942 35.6298 13.3701 34.5467C11.8951 33.4637 11.7425 30.9881 10.6744 29.5441C9.60636 28.0484 7.36846 27.1717 6.80898 25.3666C6.24951 23.6647 7.52104 21.6017 7.52104 19.6935C7.52104 17.7853 6.24951 15.7224 6.80898 14.0204C7.36846 12.2669 9.60636 11.3386 10.6744 9.84296C11.7425 8.34732 11.8951 5.92336 13.3701 4.84031C14.8451 3.75727 17.1847 4.32459 18.914 3.75728C20.5924 3.18997 22.1691 1.33331 24.0001 1.33331C25.882 1.33331 27.4078 3.24154 29.0862 3.75728C30.8155 4.32459 33.206 3.75727 34.6301 4.84031C36.1051 5.92336 36.2576 8.3989 37.3257 9.84296C38.3938 11.3386 40.6317 12.2153 41.1912 14.0204C41.7507 15.7224 40.4791 17.7853 40.4791 19.6935C40.4791 21.6017 41.7507 23.6647 41.1912 25.3666C40.6317 27.1201 38.3938 28.0484 37.3257 29.5441C36.2576 31.0397 36.1051 33.4637 34.6301 34.5467C33.1551 35.6298 30.8155 35.0624 29.0862 35.6298C27.4587 36.1971 25.882 38.0537 24.0001 38.0537Z"/>'
+    + '<path style="fill:var(--color-bg-fill-inverse)" d="M31.3749 19.6937V46.6667L24.0001 42.025L16.676 46.6667V19.6937H31.3749Z"/>'
+    + '<path style="fill:var(--color-bg-fill-brand)" d="M31.3749 17.2698H16.676V19.6938H31.3749V17.2698Z"/>'
+    + '<path style="fill:var(--color-bg-surface-brand)" d="M24 30.8853C30.0955 30.8853 35.0369 25.8747 35.0369 19.6939C35.0369 13.513 30.0955 8.50238 24 8.50238C17.9045 8.50238 12.9631 13.513 12.9631 19.6939C12.9631 25.8747 17.9045 30.8853 24 30.8853Z"/>'
+    + '<path style="fill:var(--color-bg-fill)" d="M23.9991 27.171C28.0722 27.171 31.374 23.8229 31.374 19.6928C31.374 15.5628 28.0722 12.2147 23.9991 12.2147C19.9261 12.2147 16.6243 15.5628 16.6243 19.6928C16.6243 23.8229 19.9261 27.171 23.9991 27.171Z"/></svg>';
+  const CHECK = '<svg width="10" height="9" viewBox="0 0 10 9" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.73803 0.161482C10.0433 0.411281 10.0883 0.861301 9.83853 1.16661L4.23464 8.01576C3.7233 8.64076 2.79599 8.71805 2.18828 8.18626L0.243934 6.48499C-0.0529481 6.2252 -0.0830318 5.77395 0.17674 5.47706C0.436512 5.18018 0.887768 5.15009 1.18465 5.40987L3.12899 7.1112L8.73289 0.261996C8.98268 -0.0433243 9.43268 -0.0883249 9.73803 0.161482Z"/></svg>';
+  const MINUS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.67" y="7" width="10.67" height="2" rx="1"/></svg>';
+  const PLUS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.14284 1.71427C9.14284 1.08309 8.63116 0.571411 7.99998 0.571411C7.36881 0.571411 6.85713 1.08309 6.85713 1.71427V6.85713H1.71427C1.08309 6.85713 0.571411 7.36881 0.571411 7.99998C0.571411 8.63116 1.08309 9.14284 1.71427 9.14284H6.85713V14.2857C6.85713 14.9169 7.36881 15.4286 7.99998 15.4286C8.63116 15.4286 9.14284 14.9169 9.14284 14.2857V9.14284H14.2857C14.9169 9.14284 15.4286 8.63116 15.4286 7.99998C15.4286 7.36881 14.9169 6.85713 14.2857 6.85713H9.14284V1.71427Z"/></svg>';
+  // what the control holds is not a property of the row (Figma draws On, Checked and Selected only); it lives here
+  const st = { on: true, checked: true, radio: 0, value: 0 };
+  OrbitDemo.mount('demo-list-item-control', {
+    props: [
+      { name: 'Control', values: ['iOS switch', 'Android + web switch', 'Check', 'Radio', 'Grabber', 'Stepper'], default: 'iOS switch' },
+      { name: 'Artwork', values: ['None', 'Icon small', 'Icon medium', 'Icon large', 'Custom'], default: 'None' },
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Label', type: 'text', default: 'Job alerts' },
+      { name: 'Paragraph', type: 'text', default: 'New jobs near you', when: s => s['Line 2'] },
+      { name: 'Line 2', type: 'boolean', default: true },
+      { name: 'Divider', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const e = api.esc, dis = s.State === 'Disabled', d = dis ? ' disabled' : '';
+      const art = s.Artwork === 'Custom' ? `<div class="artf">${BADGE}</div>` : s.Artwork === 'None' ? '' : `<span class="art">${HEART}</span>`;
+      const control = (i, label) => {
+        const a = `aria-label="${e(label)}"`;
+        switch (s.Control) {
+          case 'iOS switch': return `<button type="button" class="sw" role="switch" ${a} aria-checked="${st.on}"${d}><span class="track"><span class="knob"></span></span></button>`;
+          case 'Android + web switch': return `<button type="button" class="sw aw" role="switch" ${a} aria-checked="${st.on}"${d}><span class="track"><span class="bar"></span><span class="knob"></span></span></button>`;
+          case 'Check': return `<button type="button" class="ck" role="checkbox" ${a} aria-checked="${st.checked}"${d}><span class="box">${CHECK}</span></button>`;
+          case 'Radio': return `<button type="button" class="rd" role="radio" ${a} aria-checked="${st.radio === i}" data-i="${i}"${d}><span class="outer"><span class="dot"></span></span></button>`;
+          case 'Grabber': return `<button type="button" class="grab" aria-label="Reorder ${e(label)}"${d}><i></i><i></i></button>`;
+          case 'Stepper': return `<div class="stp" role="group" ${a}><div class="slot"><button type="button" class="btn" data-d="-1" aria-label="Decrease"${d}>${MINUS}</button></div><span class="val" aria-live="polite">${st.value}</span><div class="slot"><button type="button" class="btn" data-d="1" aria-label="Increase"${d}>${PLUS}</button></div></div>`;
+        }
+      };
+      const inert = s.Control === 'Grabber' || s.Control === 'Stepper';
+      const row = (i, label, par) => `<div class="li${dis ? ' dis' : ''}${inert ? ' inert' : ''}"><div class="cf">${art}<div class="tf"><div class="lab">${e(label)}</div>${s['Line 2'] ? `<div class="par">${e(par)}</div>` : ''}</div><div class="ctl">${control(i, label)}</div></div>${s.Divider ? '<div class="dv"></div>' : ''}</div>`;
+      // a radio is one of a set, so Radio shows the row twice
+      const rows = s.Control === 'Radio' ? row(0, s.Label, s.Paragraph) + row(1, 'Only urgent jobs', 'Jobs that start within the hour') : row(0, s.Label, s.Paragraph);
+      return `<div class="rows"${s.Control === 'Radio' ? ' role="radiogroup"' : ''}>${rows}</div>`;
+    },
+    after: (stage, s) => {
+      if (s.State === 'Disabled') return;
+      stage.querySelectorAll('.li').forEach(row => {
+        const c = row.querySelector('.sw,.ck,.rd');
+        if (c) {
+          const act = () => {
+            if (c.classList.contains('rd')) { st.radio = Number(c.dataset.i); stage.querySelectorAll('.rd').forEach(r => r.setAttribute('aria-checked', r === c)); return; }
+            const key = c.classList.contains('ck') ? 'checked' : 'on';
+            st[key] = !st[key]; c.setAttribute('aria-checked', st[key]);
+          };
+          // the row's text is the control's label, so the whole row acts
+          row.addEventListener('click', act);
+        }
+        row.querySelectorAll('.stp .btn').forEach(b => b.addEventListener('click', () => {
+          st.value = Math.max(0, st.value + Number(b.dataset.d)); row.querySelector('.val').textContent = st.value;
+        }));
+      });
+    },
+  });
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/list-item-control.png" alt="list-item-control: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ List item: control (<code>2010:302</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>List item: control</code> (<code>202:8230</code>) · 60 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2014:3205</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>Variant</td>
+<td>iOS switch · Android + web switch · Check · Radio · Grabber · Stepper</td>
+<td>iOS switch</td>
+</tr>
+<tr>
+<td>Artwork</td>
+<td>Variant</td>
+<td>None · Icon small · Icon medium · Icon large · Custom</td>
+<td>None</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Variant</td>
+<td>Enabled · Disabled</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Text</td>
+<td>any text</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td>Text</td>
+<td>any text</td>
+<td>Paragraph</td>
+</tr>
+<tr>
+<td>Line 2</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Divider</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Leading artwork</td>
+<td>Instance swap</td>
+<td>any Orbit icon</td>
+<td>Heart (<code>20:34813</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use this row when the row sets a value.</strong> The trailing slot holds a switch, check, radio, grabber or stepper. A row that navigates or only shows content is <em>List item: core</em>.</li>
+<li><strong>One control per row, always trailing.</strong> The control sits at the trailing edge and the artwork at the leading edge. Do not place a control on the leading side.</li>
+<li><strong>The row's text is the control's label.</strong> Label names what the control changes and Paragraph explains it. A control in a row has no other label.</li>
+<li><strong>Pick the control by what it does.</strong> A switch acts at once. A check selects any number of options. A radio selects exactly one of a set. A stepper changes a count. A grabber reorders the row.</li>
+<li><strong>Pick the switch by platform.</strong> <code>Control=iOS switch</code> on iOS, <code>Control=Android + web switch</code> everywhere else.</li>
+<li><strong>The control is the nested Orbit component.</strong> Switch, Check, Radio, Grabber - List and Stepper are used as they are, with their own tokens. Do not redraw one inside the row.</li>
+<li><strong>Disabled dims the whole row.</strong> Label and Paragraph both take <code>Color/text/text-disabled</code>, the leading icon takes <code>Color/icon/icon-disabled</code>, and the control takes its own Disabled variant.</li>
+<li><strong>The row is always two lines tall.</strong> Every variant is 72 high, or 80 with Custom artwork. There is no Compact control row.</li>
+<li><strong>The divider is part of the row.</strong> It is the Cell divider, inset <code>Space/400</code> from the leading edge. Turn it off on the last row of a group.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Label <code>Color/text/text</code>, Paragraph <code>Color/text/text-secondary</code>, leading icon <code>Color/icon/icon</code>, control in its Enabled variant</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Label and Paragraph <code>Color/text/text-disabled</code>. Leading icon <code>Color/icon/icon-disabled</code>. Custom artwork at 40% opacity. Switch track <code>Color/bg/fill/fill-brand-disabled</code> (iOS) or bar <code>Color/bg/fill/fill-disabled</code> and knob <code>Color/bg/fill/fill-brand-disabled</code> (Android + web). Check box and Radio outer <code>Color/bg/fill/fill-brand-disabled</code> with the mark or dot in <code>Color/icon/icon-brand-on-bg-fill-disabled</code>. Grabber bars <code>Color/icon/icon-disabled</code>. Stepper buttons <code>Color/bg/fill/fill-disabled</code>, icons <code>Color/icon/icon-disabled</code>, value <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Control off, unchecked or unselected</td>
+<td>Not a variant of the row. The nested control changes as its own spec says (Switch, Check, Radio)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Artwork</th>
+<th>Box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None · Icon small · Icon medium · Icon large</td>
+<td>375 × 72</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>375 × 80</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row · fill</td>
+<td><code>Color/bg/surface/surface</code></td>
+</tr>
+<tr>
+<td>Content frame · side padding and gap</td>
+<td><code>Space/400</code></td>
+</tr>
+<tr>
+<td>Text frame · vertical padding</td>
+<td><code>Space/400</code></td>
+</tr>
+<tr>
+<td>Text frame · gap</td>
+<td><code>Space/100</code></td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>Heading/heading-md</code> · <code>Color/text/text</code> · Disabled <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td><code>Body/body-lg/default</code> · <code>Color/text/text-secondary</code> · Disabled <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Leading icon</td>
+<td><code>Color/icon/icon</code> · Disabled <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Custom artwork</td>
+<td><code>Color/bg/fill/fill</code> · <code>Color/bg/fill/fill-brand</code> · <code>Color/bg/fill/fill-inverse</code> · <code>Color/bg/surface/surface-brand</code></td>
+</tr>
+<tr>
+<td>Artwork frame · vertical padding</td>
+<td><code>Space/400</code></td>
+</tr>
+<tr>
+<td>Divider</td>
+<td><code>Color/border/border</code> · <code>Border/Width/025</code> · <code>Space/400</code> (left inset)</td>
+</tr>
+<tr>
+<td>iOS switch · track</td>
+<td><code>Color/bg/fill/fill-brand</code> · Disabled <code>Color/bg/fill/fill-brand-disabled</code> · <code>Border/Radius/full</code> · <code>Space/050</code></td>
+</tr>
+<tr>
+<td>iOS switch · knob</td>
+<td><code>Color/bg/surface/surface</code> · <code>Shadow/lowest</code></td>
+</tr>
+<tr>
+<td>iOS switch · slot padding</td>
+<td><code>Space/200</code></td>
+</tr>
+<tr>
+<td>Android + web switch · bar</td>
+<td><code>Color/bg/surface/surface-brand</code> · Disabled <code>Color/bg/fill/fill-disabled</code> · <code>Border/Radius/full</code></td>
+</tr>
+<tr>
+<td>Android + web switch · knob</td>
+<td><code>Color/bg/fill/fill-brand</code> · Disabled <code>Color/bg/fill/fill-brand-disabled</code> · <code>Shadow/lowest</code></td>
+</tr>
+<tr>
+<td>Android + web switch · slot padding</td>
+<td><code>Space/350</code></td>
+</tr>
+<tr>
+<td>Check · box</td>
+<td><code>Color/bg/fill/fill-brand</code> · Disabled <code>Color/bg/fill/fill-brand-disabled</code> · <code>Border/Radius/100</code> · <code>Space/050</code></td>
+</tr>
+<tr>
+<td>Check · mark</td>
+<td><code>Color/icon/icon-inverse</code> · Disabled <code>Color/icon/icon-brand-on-bg-fill-disabled</code></td>
+</tr>
+<tr>
+<td>Radio · outer</td>
+<td><code>Color/bg/fill/fill-brand</code> · Disabled <code>Color/bg/fill/fill-brand-disabled</code> · <code>Border/Radius/full</code> · <code>Space/050</code></td>
+</tr>
+<tr>
+<td>Radio · dot</td>
+<td><code>Color/icon/icon-brand-on-bg-fill</code> · Disabled <code>Color/icon/icon-brand-on-bg-fill-disabled</code></td>
+</tr>
+<tr>
+<td>Grabber · bars</td>
+<td><code>Color/icon/icon</code> · Disabled <code>Color/icon/icon-disabled</code> · <code>Space/100</code> (gap)</td>
+</tr>
+<tr>
+<td>Stepper · buttons</td>
+<td><code>Color/bg/fill/fill-secondary</code> · Disabled <code>Color/bg/fill/fill-disabled</code> · <code>Border/border-radius-button-full</code> · <code>Space/250</code> · <code>Space/150</code></td>
+</tr>
+<tr>
+<td>Stepper · icons</td>
+<td><code>Color/icon/icon</code> · Disabled <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Stepper · value</td>
+<td><code>Heading/heading-md</code> · <code>Color/text/text</code> · Disabled <code>Color/text/text-disabled</code> · <code>Space/100</code> (gap)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>Control: iOS switch, Android + web switch, Check, Radio, Grabber, Stepper. Each is a nested Orbit component (Switch, Check, Radio, Grabber - List, Stepper).</li>
+<li>Artwork: None, Icon small, Icon medium, Icon large, Custom.</li>
+<li>State: Enabled or Disabled.</li>
+<li>Other properties: Label, Paragraph, Line 2, Divider, Leading artwork.</li>
+<li>The row is drawn with the control On, Checked or Selected only. Off, Unchecked and Unselected come from the nested control.</li>
+<li>Icon small, Icon medium and Icon large all hold the same 24 × 24 Heart instance.</li>
+<li>Disabled Custom artwork is shown at 40% opacity, a plain number with no token.</li>
+<li>Control frames: iOS switch 52 × 48, Android + web switch 36 × 48, Check, Radio and Grabber 24 × 24, Stepper 128 × 48.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

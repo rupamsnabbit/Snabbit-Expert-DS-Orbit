@@ -1,120 +1,107 @@
-# Tabs · Segmented
+# Tabs
 
-Status: **Proposed** · Tier: Core · Package: `SnabbitTabs`, `SnabbitSegmented` (new) · Figma: no component. Shipped: *My Rate Card* (`6062:14426`) — a two-segment **Weekdays | Weekends** control (dark filled selection) above a five-item **4 hr · 5 hr · 6 hr · 7 hr · 8 hr** underline tab row with a *Your shift* tag on the current one. Leave history uses headings (*Upcoming leave / Past leave*), not tabs.
+Status: **Reconciled** · Source: Orbit · Figma `262:63283` · Theme: Snabbit Expert · Orbit status: Stable (18 Dec 2026)
 
-Two ways to switch what a screen shows without leaving it. **Segmented** for two or three *views of the same thing* (weekdays / weekends, today / week / month); **Tabs** for three to five *sections* of one screen (shift lengths, rate-card parts). Both change content in place, remember the choice, and never navigate — the tab bar at the bottom is the map; these are just pages of one book.
-
----
-
-## What changes from Figma
-
-| Today | Proposed | Why |
-| --- | --- | --- |
-| Segmented selection is a dark navy fill (`bgInverse`-like) | Selected segment is `bgPrimary` with a `borderDefault` edge on a `bgTertiary` track; text `textPrimary` SemiBold; unselected `textSecondary` | Dark fills are reserved for scrims and the inverse surface; a raised white segment reads as "the one that's up" in greyscale and outdoors. |
-| Tab row scrolls horizontally past the edge (8 hr half visible) | **Never scrolls.** ≤ 5 tabs, equal width; more becomes a `select` sheet or a Chip row | Hidden tabs are hidden features (research: what is not seen is not learned); a cut-off tab is a mis-tap. |
-| *Your shift* as a loose pink tag above one tab | Kept as a **marker** slot: one `Tag` `brand S` above at most one tab | The current context deserves a mark; a Tag is the component for it. |
-| No rules for what goes in which | Segmented = views of the same data (2–3); Tabs = sections of one screen (3–5); neither ever navigates | A control that sometimes changes the page and sometimes the screen cannot be learned. |
-| Selection colour only | Selected = fill/underline + weight + colour; announced | ≥ 2 channels (P1). |
+Switches between related views at the same level. Two to seven tabs, Fixed or Intrinsic width, with optional icons and badges, and any tab selected.
 
 ---
 
-## Segmented
+## Figma
 
-```
-┌──────────────────────────────────────────────┐  track 40 dp · bgTertiary · radius.full · padding 4
-│ ┌──────────────┐                              │
-│ │  Weekdays    │        Weekends              │  segment 32 dp · selected bgPrimary + borderDefault, textPrimary SemiBold · others textSecondary Medium
-│ └──────────────┘                              │
-└──────────────────────────────────────────────┘
-```
+| | |
+| --- | --- |
+| File | *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`) |
+| Page | ❖ Tabs (`2010:335`) |
+| Component set | `Tabs` (`262:63283`) · 14 variants |
+| Expert examples | `2016:2321` |
 
-- **2 or 3 segments**, equal width, full content width (328 dp) or hugging with 16 dp horizontal padding when inside a card header.
-- Label `BodyMd` Medium, ≤ 10 chars in the longest language, no icons (there is no room and the words are the point). Optional count in `Caption`: *Today · 3*.
-- Selected segment slides `motion.standard` (200 ms) `easing.move`; `light` haptic. Reduced motion: no slide.
-- Sizes: `M` 40 dp (default), `S` 32 dp inside cards and sheets (segment 24, `Caption` Medium).
-- One selection always; there is no "none".
+## Properties
 
-## Tabs
+| Property | Type | Values | Default |
+| --- | --- | --- | --- |
+| Style | Variant | Underline · Segmented | Underline |
+| Width | Variant | Fixed · Intrinsic | Fixed |
+| Selected index | Variant | Tab 1 · Tab 2 · Tab 3 · Tab 4 · Tab 5 · Tab 6 · Tab 7 | Tab 1 |
+| Tab 3 | Boolean | true · false | false |
+| Tab 4 | Boolean | true · false | false |
+| Tab 5 | Boolean | true · false | false |
+| Tab 6 | Boolean | true · false | false |
+| Tab 7 | Boolean | true · false | false |
+| Icon | Boolean | true · false | true |
+| Subtitle | Boolean | true · false | true |
+| Tab1 badge | Boolean | true · false | false |
+| Tab2 Badge | Boolean | true · false | false |
+| Tab3 badge | Boolean | true · false | false |
+| Tab4 badge | Boolean | true · false | false |
+| Tab5 badge | Boolean | true · false | false |
+| Tab6 badge | Boolean | true · false | false |
+| Tab7 badge | Boolean | true · false | false |
 
-```
-   4 hr        5 hr       [6 hr]       7 hr        8 hr        ← label BodyMd Medium · selected textBrand · others textSecondary
-                       ━━━━━━━━━━                              ← indicator 2 dp bgBrand, full tab width, radius 1 · 1 dp borderSubtle rule under the row
-                     ▲ Your shift                              ← optional marker: Tag brand S above ≤ 1 tab
-```
+The 14 variants are: Underline · Fixed with Tab 1 to Tab 4 selected, Underline · Intrinsic with Tab 1 to Tab 7 selected, and Segmented · Fixed with Tab 1 to Tab 3 selected.
 
-- **3 to 5 tabs**, equal width, 48 dp tall, full content width, never scrolling. Two is a Segmented; six is a `select` BottomSheet or Chip row.
-- Label only, or 20 dp Phosphor icon **with** label (icon above, label below, 56 dp tall). Never icon-only.
-- Indicator slides between tabs `motion.standard` (200 ms) `easing.move`; content may swipe between tabs (`tabs` only, not Segmented); `light` haptic on change.
-- Optional `Badge` (dot or count ≤ 9) top-right of a label; at most two badged tabs.
-- The row is sticky under the HeaderNav (and SafetyStrip) when the content scrolls.
+Tab 1 and Tab 2 are always shown. Underline · Fixed has four tab layers, so `Tab 5` to `Tab 7` act on Underline · Intrinsic only. Segmented has three segments, so only `Tab 3` acts on it. `Icon` and the badge booleans act on Underline only. `Subtitle` acts on Segmented only. Labels and subtitles are text layers, not properties.
 
----
+## Rules
+
+- **Tabs switch between views at the same level.** Use them for two to seven sibling views of one screen. One tab is always selected, named by `Selected index`.
+- **Underline is the tab bar, Segmented is the pill control.** `Style=Underline` marks the selected tab with a line. `Style=Segmented` is a grey track with a white selected segment, and holds two or three choices.
+- **Fixed shares the width, Intrinsic hugs the label.** In `Width=Fixed` the tabs split 375 equally, for up to four tabs. In `Width=Intrinsic` each tab is as wide as its content plus `Space/400` on each side, for up to seven tabs, and the line runs on to the edge after the last tab.
+- **Segmented is Fixed only.** It is drawn at 375 wide with Tab 1 to Tab 3 selected; there is no Intrinsic segmented control and no fourth segment.
+- **In Underline only the line shows selection.** The selected tab's 4 high line is `Color/bg/fill/fill-brand`; every other tab's line is `Color/border/border`. Label and icon keep `Color/text/text` and `Color/icon/icon` whether selected or not.
+- **In Segmented the segment shows selection.** The selected segment takes `Color/bg/surface/surface` and a `Border/Width/050` outline in `Color/border/border-inverse` on the `Color/bg/fill/fill-secondary` track. The other segments have no fill and no outline.
+- **Icons are all or none.** One `Icon` boolean switches the leading icon on every Underline tab. Segments have no icon.
+- **A badge belongs to one tab.** `Tab1 badge` to `Tab7 badge` each place a medium *Notification badge* after that tab's label. Segments have no badge.
+- **Subtitle is all or none, and Segmented only.** It adds a second line in `Body/body-sm/default`, `Color/text/text-secondary` under every segment label and takes the control from 40 to 56 high.
 
 ## States
 
-| State | Segmented | Tabs |
+| State | What changes |
+| --- | --- |
+| Underline · selected | Highlight line `Color/bg/fill/fill-brand` |
+| Underline · not selected | Highlight line `Color/border/border`. Tab background, label and icon do not change |
+| Segmented · selected | Segment `Color/bg/surface/surface` with a `Border/Width/050` outline in `Color/border/border-inverse`, radius `Border/Radius/200` |
+| Segmented · not selected | No fill, no outline. Label `Color/text/text` and subtitle `Color/text/text-secondary` do not change |
+
+## Sizes
+
+| Width | Box | Drawn for |
 | --- | --- | --- |
-| selected | `bgPrimary` segment, `borderDefault`, `textPrimary` SemiBold | `textBrand` Medium + 2 dp `bgBrand` indicator |
-| unselected | `textSecondary` Medium, no fill | `textSecondary` Medium |
-| pressed | `bgSecondary` wash 100 ms | `bgSecondary` wash on the tab |
-| disabled | not allowed — hide the segment instead | not allowed — hide the tab; a section with nothing shows its EmptyState `section` |
-| focused | 2 dp `borderFocus` ring around the segment / tab | same |
+| Fixed | 375 × 56 | Underline · Segmented |
+| Intrinsic | 830 × 56 | Underline |
 
----
+Segmented hugs its content: 56 high with `Subtitle` on, 40 high with it off.
 
-## Behaviour
+| Part | Box |
+| --- | --- |
+| Underline · content | 52 high |
+| Underline · highlight line | tab width × 4 |
+| Underline · icon | 20 × 20 |
+| Underline · badge | 20 × 20 |
+| Segmented · segment | 48 high with subtitle, 32 without |
 
-- Changing selection swaps the content below in one frame (or a `motion.standard` cross-fade when the content heights match); scroll position of each tab/segment is remembered while on the screen.
-- The last selection is remembered **per screen, per account**, and restored on return — except where a default is a safety of understanding (Earnings opens on *Today*).
-- Neither control ever navigates, opens a sheet, or triggers an action; if a tab would need to "do" something, it is a Button.
-- Content under a tab announces its heading on change: *"Weekends. Daily earnings."*
-- Segmented in a HeaderNav `search` slot is not allowed; it lives in content.
-- A Coachmark may target the row once (*Tap to see weekend rates*).
+## Tokens
 
----
+| Part | Token |
+| --- | --- |
+| Underline · tab background | `Color/bg/surface/surface` |
+| Underline · tab content spacing | gap `Space/200` · padding `Space/400` top and bottom · `Space/400` on the sides when Intrinsic, `Space/0` when Fixed |
+| Underline · label | `Color/text/text` · `Body/body-lg/medium` |
+| Underline · icon | `Color/icon/icon` · `Border/Width/040` |
+| Underline · highlight line, selected | `Color/bg/fill/fill-brand` |
+| Underline · highlight line, not selected | `Color/border/border` |
+| Underline · badge | *Notification badge*, `Layout=Label only, Style=Accent, Size=Medium` · `Color/bg/fill/fill-brand` · `Border/Radius/full` · `Space/100` · number `Body/body-sm/semibold`, `Color/text/text-inverse` |
+| Segmented · track | `Color/bg/fill/fill-secondary` · `Border/Radius/300` · `Space/100` |
+| Segmented · segment | `Border/Radius/200` · `Space/300` · `Space/200` |
+| Segmented · selected segment | `Color/bg/surface/surface` · `Color/border/border-inverse` · `Border/Width/050` (inside) |
+| Segmented · label | `Color/text/text` · `Body/body-lg/medium` |
+| Segmented · subtitle | `Color/text/text-secondary` · `Body/body-sm/default` |
 
-## Content
+## Notes from Figma
 
-- Labels are nouns or spans, ≤ 10 chars in the longest language: *Weekdays*, *Weekends*, *Today*, *Week*, *Month*, *4 hr*. Sentence case; no verbs; no *All* unless the others are real subsets and *All* is the default.
-- Numbers keep their unit: *4 hr*, not *4*.
-- Spoken on change: the label, then the content heading.
-
----
-
-## Accessibility
-
-Segmented: `radiogroup` of radios. Tabs: `tablist` / `tab` with `selected`, panel labelled by its tab. Full 40/48 dp targets; swipe is an alternative, never the only way. Contrast: `textBrand` 4.1:1 with weight and indicator; `textPrimary` on `bgPrimary`; `textSecondary` 4.8:1.
-
----
-
-## Token proposals
-
-None. Slide durations are `motion.standard`; content swap `motion.instant` (see `foundations/motion.md`).
-
----
-
-## Figma reconciliation
-
-1. **Create** Segmented: `Count` (2 / 3), `Size` (M / S), `Selected` (1–3), boolean `Counts`. Track `bgTertiary`, segment `bgPrimary` + `borderDefault`.
-2. **Create** Tabs: `Count` (3–5), `Selected`, booleans `Icons`, `Marker`, per-tab `Badge`. Indicator bound to `bgBrand`.
-3. Rebuild *My Rate Card*: Segmented M for Weekdays / Weekends; Tabs (5) for shift lengths with the *Your shift* marker; no horizontal scroll.
-4. Leave history stays as headings — do not convert to Tabs (two lists shown together beat two hidden behind tabs).
-
-Result: **~12 variants**, and the first tab controls drawn from one definition.
-
----
-
-## Acceptance checklist
-
-| # | Check | Result |
-| --- | --- | --- |
-| 1 | ⚙ Targets | ✅ 40 / 48 dp full width |
-| 2 | ⚙ Semantic tokens only | ✅ |
-| 3 | ⚙ Type scale | ✅ BodyMd / Caption |
-| 4 | ⚙ States by ≥ 2 channels | ✅ fill or indicator + weight + colour |
-| 5 | ⚙ One next action | ✅ never an action |
-| 7 | ⚙ Four languages | ⬜ labels ≤ 10 chars at 130 % — verify Kannada *Weekends* |
-| 8 | ⚙ Reduced motion | ✅ |
-| 9 | Meaning without text | ✅ raised segment / underline; spoken on change |
-| 10 | Greyscale | ✅ raised white segment; indicator weight |
-| 15–16 | Review | ⬜ pending |
+- Style=Segmented is a pill segmented control: a grey track, with the selected segment white with a 2px border.
+- The Subtitle boolean gives two-line segments.
+- The Tab 3 boolean shows the third segment.
+- Underline · Intrinsic ends with an Extension layer that carries the `Color/border/border` line on to the edge of the 830 wide frame.
+- In `Style=Underline, Width=Intrinsic, Selected index=Tab 7` the highlight under Tab 5 is bound to `Color/bg/fill/fill-secondary-selected` instead of `Color/border/border`. No other variant uses that token.
+- The Expert examples of Segmented use trip wording that belongs to the Consumer app. The component is the same in both themes.
+- No pressed, focused or disabled tab is drawn.

@@ -1,28 +1,39 @@
-"""tokens/tokens.json → CSS custom properties. Semantic names become --color-<name>; type roles --text-<role>
-and --leading-<role>; spacing --spacing-<n>; radius --radius-<name>; border --border-<name>; button sizes --button-<size>-*.
+"""tokens/tokens.json (Orbit, Snabbit Expert) → CSS custom properties.
+A Figma name becomes a variable by lower-casing it, joining its parts with "-", and dropping a part that the next
+part repeats: Color/bg/fill/fill-brand → --color-bg-fill-brand · Color/text/text → --color-text · Space/400 → --space-400.
+Text styles: --text-<style>-size / -line / -weight / -tracking. Shadows: --shadow-<level>.
 Usage: python3 tools/tokens_to_css.py <out.css>"""
 import json, re, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-t = json.load(open(os.path.join(ROOT, 'tokens', 'tokens.json')))
-kebab = lambda s: re.sub(r'(?<!^)(?=[A-Z])', '-', s).lower()
-lines = [':root {', '  /* generated from tokens/tokens.json — do not edit */']
-for fam, steps in t['color']['palette'].items():
-    if isinstance(steps, dict):
-        for k, v in steps.items(): lines.append(f'  --color-{fam}-{k}: {v};')
-    else: lines.append(f'  --color-{fam}: {steps};')
-for group, items in t['color']['semantic'].items():
-    for it in items: lines.append(f'  --color-{kebab(it["name"])}: {it["value"]};')
-lines.append(f'  --font-sans: "{t["typography"]["fontFamily"]["compose"]}", "Noto Sans Devanagari", system-ui, sans-serif;')
-for r in t['typography']['scale']:
-    n = kebab(r['name']); lines.append(f'  --text-{n}: {r["size"]}px; --leading-{n}: {r["lineHeight"]}px; --weight-{n}: {r["weight"]};')
-for s in t['spacing']['scale']: lines.append(f'  --spacing-{s["name"]}: {s["value"]}px;')
-for s in t['radius']['scale']: lines.append(f'  --radius-{s["name"]}: {s["value"]}px;')
-for s in t['borderWidth']['scale']: lines.append(f'  --border-{s["name"]}: {s["value"]}px;')
-for b in t['button']['sizes']:
-    n = {'XS':'xs','S':'sm','M':'md','L':'lg'}.get(b['name'], b['name'].lower()); lines.append(f'  --button-{n}-height: {b["height"]}px; --button-{n}-padding: {b["paddingX"]}px; --button-{n}-radius: {b["radius"]}px; --button-{n}-label: {b["labelSize"]}px; --button-{n}-weight: {b["labelWeight"]}; --button-{n}-icon: {b["icon"]}px;')
-g = t['grid']; lines.append(f'  --container-screen: {g["baselineViewport"]["width"]}px; --container-height: {g["baselineViewport"]["height"]}px; --screen-margin: {g["screenMargin"]}px;')
-for k, v in t['icon'].items():
-    if isinstance(v, int): lines.append(f'  --icon-{kebab(k)}: {v}px;')
-lines.append('}')
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'site', 'tokens.css')
-open(out, 'w').write('\n'.join(lines) + '\n'); print(out, len(lines), 'lines')
+t = json.load(open(os.path.join(ROOT, "tokens", "tokens.json")))
+def var(name):
+    parts = [re.sub(r"[^a-z0-9]+", "-", p.lower()).strip("-") for p in name.split("/")]
+    out = []
+    for i, p in enumerate(parts):
+        nxt = parts[i + 1] if i + 1 < len(parts) else None
+        if nxt and (nxt == p or nxt.startswith(p + "-")): continue
+        out.append(p)
+    return "--" + "-".join(out)
+px = lambda v: "9999px" if v == 99999 else f"{v:g}px"
+P = t["primitive"]; lines = [":root {", "  /* generated from tokens/tokens.json (Orbit · Snabbit Expert) — do not edit */"]
+for fam, steps in P["color"].items():
+    for k, v in steps.items(): lines.append(f"  {var(f'Color/{fam}/{k}')}: {v};")
+for grp, pre in (("space", "Space"), ("width", "Width"), ("height", "Height"), ("borderRadius", "Border/Radius"), ("borderWidth", "Border/Width"), ("shadowOffset", "Shadow/Offset"), ("shadowBlur", "Shadow/Blur")):
+    for k, v in P[grp].items(): lines.append(f"  {var(f'{pre}/{k}')}: {px(v)};")
+def walk(v):
+    if isinstance(v, list):
+        for x in v: lines.append(f"  {var(x['name'])}: {x['value'] if isinstance(x['value'], str) else px(x['value'])};")
+    else:
+        for x in v.values(): walk(x)
+walk(t["semantic"])
+lines.append(f'  --font-sans: "{t["typography"]["fontFamily"]}", "Noto Sans Devanagari", system-ui, sans-serif;')
+for s in t["typography"]["styles"]:
+    n = var(s["name"]).replace("--", "--text-")
+    lines.append(f"  {n}-size: {s['size']}px; {n}-line: {s['lineHeight']}px; {n}-weight: {s['weight']}; {n}-tracking: {s['letterSpacing']:g}px;")
+for s in t["elevation"]["styles"]:
+    lines.append(f"  {var(s['name'])}: " + ", ".join(f"{l['x']}px {l['y']}px {l['blur']}px {l['spread']}px {l['color']}" for l in s["layers"]) + ";")
+for g in t["gradient"]:
+    lines.append(f"  {var(g['name'])}: linear-gradient({'to right' if g['direction'] == 'left to right' else 'to bottom'}, " + ", ".join(x["value"] for x in g["stops"]) + ");")
+lines.append("}")
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site", "tokens.css")
+open(out, "w").write("\n".join(lines) + "\n"); print(out, len(lines), "lines")

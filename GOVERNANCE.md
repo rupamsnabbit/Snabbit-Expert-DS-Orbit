@@ -2,6 +2,8 @@
 
 The system has 49 core components, 2 compositions, 6 foundations and 10 patterns, all **Proposed**. This page is how a page stops being proposed: what evidence moves it to **Reconciled** and **Stable**, who reviews what, how a change is recorded, and how the lint keeps the rules honest. It is short on purpose; the process should cost less than the work.
 
+**From 2026-12-18 the components and tokens are Orbit's** (`DECISIONS.md`). An Orbit component spec starts at **Reconciled**, with its Figma id in the status line, because it is written from the Figma component; it moves to **Stable** when the package ships it. A spec changes when Orbit changes in Figma, not the other way round. The counts in the line above, and the *What changes* and *Figma reconciliation* steps below, describe the withdrawn system.
+
 ---
 
 ## 1. Status lifecycle

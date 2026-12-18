@@ -1,0 +1,38 @@
+<style>
+#demo-progress-circle{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-progress-circle .pc{display:flex;flex-direction:column;align-items:center;gap:var(--space-100)}
+#demo-progress-circle .ring{transform:rotate(-90deg)}
+#demo-progress-circle .ring .trk{stroke:var(--color-bg-fill-secondary)}
+#demo-progress-circle .ring .ind{stroke:var(--color-bg-fill-brand);transition:stroke-dashoffset var(--dur) var(--ease)}
+#demo-progress-circle .label{color:var(--color-text);white-space:nowrap;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-progress-circle .pc.sm .label{font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+#demo-progress-circle .pc.md .label{font-size:var(--text-body-md-medium-size);line-height:var(--text-body-md-medium-line);font-weight:var(--text-body-md-medium-weight);letter-spacing:var(--text-body-md-medium-tracking)}
+#demo-progress-circle .pc.xl .label{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+@media (prefers-reduced-motion:reduce){#demo-progress-circle .ring .ind{transition:none}}
+</style>
+<script>
+(function () {
+  // ring diameter and ring thickness per size, as drawn (thickness = diameter x (1 - inner radius) / 2)
+  const SIZES = { Small: ['sm', 24, 3], Medium: ['md', 36, 3], Large: ['lg', 48, 4], 'X large': ['xl', 64, 4] };
+  let prev = 25;
+  OrbitDemo.mount('demo-progress-circle', {
+    props: [
+      { name: 'Size', values: ['Large', 'X large', 'Medium', 'Small'], default: 'Large' },
+      { name: 'Layout', values: ['Label none', 'Label outside'], default: 'Label none' },
+      { name: 'Label', type: 'text', default: 'Uploading…', when: s => s.Layout === 'Label outside' },
+      // not a Figma property: Figma sets progress by editing the Indicator arc (drawn as a quarter turn)
+      { name: 'Progress', label: 'Progress (Indicator arc, %)', type: 'number', min: 0, max: 100, step: 1, default: 25 },
+    ],
+    render: (s, api) => {
+      const [cls, d, t] = SIZES[s.Size], r = (d - t) / 2, c = d / 2;
+      const circle = (k, extra) => `<circle class="${k}" cx="${c}" cy="${c}" r="${r}" fill="none" stroke-width="${t}"${extra}/>`;
+      const label = s.Layout === 'Label outside' ? `<span class="label">${api.esc(s.Label)}</span>` : '';
+      return `<div class="pc ${cls}"><svg class="ring" width="${d}" height="${d}" viewBox="0 0 ${d} ${d}" role="progressbar" aria-label="${api.esc(s.Label || 'Progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.Progress}">${circle('trk', '')}${circle('ind', ` pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - prev}"`)}</svg>${label}</div>`;
+    },
+    after: (stage, s) => {
+      const ind = stage.querySelector('.ind'); ind.getBoundingClientRect();
+      ind.setAttribute('stroke-dashoffset', 100 - s.Progress); prev = s.Progress;
+    },
+  });
+})();
+</script>

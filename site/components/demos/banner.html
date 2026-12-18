@@ -1,0 +1,82 @@
+<style>
+#demo-banner{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-banner .frame{width:375px;max-width:100%;padding:var(--space-400);background:var(--color-bg-surface);display:flex;flex-direction:column}
+#demo-banner .bn{display:flex;align-items:center;border-radius:var(--border-radius-300);padding-right:var(--space-400);background:var(--bn-bg);color:var(--bn-text);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+#demo-banner .bn.l-icon{padding-right:var(--space-0)}
+#demo-banner .bn.out{opacity:0;transform:scale(.98)}
+#demo-banner .art{display:flex;padding:var(--space-400);color:var(--bn-icon)}
+#demo-banner .art svg{width:40px;height:40px}
+#demo-banner .a-Icon .art svg{width:24px;height:24px}
+#demo-banner .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-100);padding:var(--space-400) var(--space-0)}
+#demo-banner .a-None .txt{padding-left:var(--space-400)}
+#demo-banner .l-icon .txt,#demo-banner .l-text .txt{padding-right:var(--space-200)}
+#demo-banner .hd{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking);overflow-wrap:anywhere}
+#demo-banner .pg{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);overflow-wrap:anywhere}
+/* Icon button: Button, Circle, Tertiary, Medium, Icon only */
+#demo-banner .ib{flex:none;width:48px;height:48px;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--bn-ctl);transition:background var(--dur) var(--ease)}
+#demo-banner .ib svg{width:20px;height:20px}
+#demo-banner .ib:active{background:var(--color-bg-fill-transparent-selected)}
+/* Text button: Button, Pill, Secondary, Small, inside its 48 high touch box */
+#demo-banner .tb{flex:none;display:flex;align-items:center;height:48px;padding:var(--space-150) var(--space-0)}
+#demo-banner .tb span{display:flex;align-items:center;height:36px;padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--bn-btn);color:var(--bn-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-banner .h-Low .tb:active span{background:var(--color-bg-fill-selected)}
+#demo-banner .ib:focus-visible,#demo-banner .tb:focus-visible span,#demo-banner .again:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-banner .again{align-self:flex-start;color:var(--color-text-link);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);padding:var(--space-400) var(--space-0);border-radius:var(--border-radius-100)}
+/* Low: a status surface with text/text. The artwork takes the status icon colour, the controls stay neutral */
+#demo-banner .h-Low{--bn-text:var(--color-text);--bn-ctl:var(--color-icon);--bn-btn:var(--color-bg-fill)}
+#demo-banner .h-Low.s-Accent{--bn-bg:var(--color-bg-surface-brand);--bn-icon:var(--color-icon-brand)}
+#demo-banner .h-Low.s-Positive{--bn-bg:var(--color-bg-surface-success);--bn-icon:var(--color-icon-success)}
+#demo-banner .h-Low.s-Warning{--bn-bg:var(--color-bg-surface-warning);--bn-icon:var(--color-icon)}
+#demo-banner .h-Low.s-Negative{--bn-bg:var(--color-bg-surface-critical);--bn-icon:var(--color-icon-critical)}
+/* High: a status fill with the matching on-bg-fill text and icons. Warning keeps text/text and icon/icon */
+#demo-banner .h-High{--bn-btn:var(--color-bg-fill-transparent-selected);--bn-ctl:var(--bn-icon)}
+#demo-banner .h-High.s-Accent{--bn-bg:var(--color-bg-fill-brand);--bn-text:var(--color-text-brand-on-bg-fill);--bn-icon:var(--color-icon-brand-on-bg-fill)}
+#demo-banner .h-High.s-Positive{--bn-bg:var(--color-bg-fill-success);--bn-text:var(--color-text-success-on-bg-fill);--bn-icon:var(--color-icon-success-on-bg-fill)}
+#demo-banner .h-High.s-Warning{--bn-bg:var(--color-bg-fill-warning);--bn-text:var(--color-text);--bn-icon:var(--color-icon)}
+#demo-banner .h-High.s-Negative{--bn-bg:var(--color-bg-fill-critical);--bn-text:var(--color-text-critical-on-bg-fill);--bn-icon:var(--color-icon-critical-on-bg-fill)}
+@media (prefers-reduced-motion:reduce){#demo-banner .bn,#demo-banner .ib,#demo-banner .tb span{transition:none}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-banner').dataset.stage = 'bg';
+  const ic = (box, d) => `<svg viewBox="${box}" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="${d}"/></svg>`;
+  const ART = {
+    Accent: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM29.8571 51.3929C29.364 51.3929 28.9643 51.7926 28.9643 52.2857C28.9643 52.7789 29.364 53.1786 29.8571 53.1786H34.1429C34.636 53.1786 35.0357 52.7789 35.0357 52.2857C35.0357 51.7926 34.636 51.3929 34.1429 51.3929H32.8929V47.2857C32.8929 46.7926 32.4931 46.3929 32 46.3929H30.5714C30.0783 46.3929 29.6786 46.7926 29.6786 47.2857C29.6786 47.7788 30.0783 48.1786 30.5714 48.1786H31.1071V51.3929H29.8571ZM33.4286 43.7143C33.4286 44.5033 32.789 45.1429 32 45.1429C31.211 45.1429 30.5714 44.5033 30.5714 43.7143C30.5714 42.9253 31.211 42.2857 32 42.2857C32.789 42.2857 33.4286 42.9253 33.4286 43.7143Z'),
+    Positive: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM37.004 45.455C37.3736 44.993 37.2987 44.3187 36.8366 43.9491C36.3746 43.5794 35.7003 43.6543 35.3307 44.1164L30.2651 50.4483L28.2387 48.9286C27.7653 48.5735 27.0938 48.6695 26.7387 49.1429C26.3837 49.6162 26.4796 50.2878 26.953 50.6429L29.8102 52.7857C30.2731 53.133 30.9282 53.0497 31.2897 52.5979L37.004 45.455Z'),
+    Warning: ic('22 38 20 20', 'M30.149 40.4697C30.9759 39.0522 33.024 39.0522 33.8509 40.4697L41.3637 53.3489C42.197 54.7774 41.1665 56.5714 39.5128 56.5714H24.4872C22.8333 56.5714 21.8029 54.7774 22.6362 53.3489L30.149 40.4697ZM32 43.8929C32.5917 43.8929 33.0714 44.3726 33.0714 44.9643V48.8929C33.0714 49.4846 32.5917 49.9643 32 49.9643C31.4082 49.9643 30.9285 49.4846 30.9285 48.8929V44.9643C30.9285 44.3726 31.4082 43.8929 32 43.8929ZM33.4285 52.8214C33.4285 53.6104 32.7889 54.25 32 54.25C31.211 54.25 30.5714 53.6104 30.5714 52.8214C30.5714 52.0325 31.211 51.3929 32 51.3929C32.7889 51.3929 33.4285 52.0325 33.4285 52.8214Z'),
+    Negative: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM32 42.4643C32.5917 42.4643 33.0714 42.944 33.0714 43.5357V48.1786C33.0714 48.7703 32.5917 49.25 32 49.25C31.4083 49.25 30.9286 48.7703 30.9286 48.1786V43.5357C30.9286 42.944 31.4083 42.4643 32 42.4643ZM33.4286 52.1071C33.4286 52.8961 32.789 53.5357 32 53.5357C31.211 53.5357 30.5714 52.8961 30.5714 52.1071C30.5714 51.3182 31.211 50.6786 32 50.6786C32.789 50.6786 33.4286 51.3182 33.4286 52.1071Z'),
+  };
+  const CROSS = ic('78 22 20 20', 'M92.756 28.4223C93.0813 28.097 93.0813 27.5694 92.756 27.244C92.4306 26.9187 91.9031 26.9187 91.5777 27.244L88 30.8217L84.4223 27.244C84.097 26.9187 83.5694 26.9187 83.244 27.244C82.9187 27.5694 82.9187 28.097 83.244 28.4223L86.8217 32L83.244 35.5777C82.9187 35.9031 82.9187 36.4306 83.244 36.756C83.5694 37.0813 84.097 37.0813 84.4223 36.756L88 33.1783L91.5777 36.756C91.9031 37.0813 92.4306 37.0813 92.756 36.756C93.0813 36.4306 93.0813 35.9031 92.756 35.5777L89.1783 32L92.756 28.4223Z');
+  OrbitDemo.mount('demo-banner', {
+    props: [
+      { name: 'Hierarchy', values: ['Low', 'High'], default: 'Low' },
+      { name: 'Layout', values: ['Simple', 'Icon button', 'Text button'], default: 'Simple' },
+      { name: 'Artwork', values: ['Badge', 'Icon', 'None'], default: 'Badge' },
+      { name: 'Style', values: ['Accent', 'Positive', 'Warning', 'Negative'], default: 'Accent' },
+      { name: 'Heading', type: 'boolean', default: true },
+      { name: 'Paragraph', type: 'boolean', default: true },
+      { name: 'Heading text', type: 'text', default: 'Bank account not added', when: s => s.Heading },
+      { name: 'Paragraph text', type: 'text', default: 'Add it to get paid on Monday', when: s => s.Paragraph },
+    ],
+    render: (s, api) => {
+      const lay = s.Layout === 'Icon button' ? ' l-icon' : s.Layout === 'Text button' ? ' l-text' : '';
+      const art = s.Artwork === 'None' ? '' : `<div class="art">${ART[s.Style]}</div>`;
+      const txt = `<div class="txt">${s.Heading ? `<div class="hd">${api.esc(s['Heading text'])}</div>` : ''}${s.Paragraph ? `<div class="pg">${api.esc(s['Paragraph text'])}</div>` : ''}</div>`;
+      const act = s.Layout === 'Icon button' ? `<button type="button" class="ib" aria-label="Dismiss">${CROSS}</button>`
+        : s.Layout === 'Text button' ? '<button type="button" class="tb"><span>Add</span></button>' : '';
+      return `<div class="frame"><div class="bn h-${s.Hierarchy} s-${s.Style} a-${s.Artwork}${lay}" role="status">${art}${txt}${act}</div></div>`;
+    },
+    after: (stage, s, api) => {
+      const ib = stage.querySelector('.ib'); if (!ib) return;
+      // the Cross dismisses the banner; a link in its place brings it back
+      ib.addEventListener('click', () => {
+        const frame = stage.querySelector('.frame'); frame.querySelector('.bn').classList.add('out');
+        setTimeout(() => {
+          frame.innerHTML = '<button type="button" class="again">Show the banner again</button>';
+          const again = frame.querySelector('.again'); again.addEventListener('click', () => api.set({})); again.focus();
+        }, 160);
+      });
+    },
+  });
+})();
+</script>

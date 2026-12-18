@@ -1,205 +1,187 @@
 # Button
 
-Status: **Proposed** (spec written; awaiting Figma reconciliation and package implementation)
-Tier: Core · Package: `SnabbitButton` · Figma: Components → Buttons (`2:8530`)
+Status: **Reconciled** · Source: Orbit · Figma `1:11939` · Theme: Snabbit Expert · Orbit status: Stable (18 Dec 2026)
 
-The button is the one thing on a screen the expert is meant to do next. It is big, it says what will happen, and it never lets a tap go unanswered.
-
----
-
-## What changes from the current Figma component
-
-| Today (Figma) | Proposed | Why |
-| --- | --- | --- |
-| 9 styles: Primary, Secondary, Tertiary, Text, Link, Neutral Filled, Neutral Stroke, Destructive, Success | **4 variants × 4 tones** (see below); Success removed; **`accept` added**; Link removed | Status colours are not button styles (P6: status colours only for status) — a green *Success* button makes the **action** look like a **result**. `accept` is not that: it is one action, filled green **only where a decline sits beside it**, so the two doors are told apart without reading (P6, P3). Link is not a button — it becomes its own small `Link` component. |
-| 2 states: Active, Disabled | **5 states**: default, pressed, focused, disabled, loading — plus a **hold-to-confirm** behaviour | P3 needs a second gesture for costly actions; P5 needs loading to block duplicate taps and keep the label. |
-| Content: Default, Icon Left, Icon Right, Icon Both | Label · Icon leading · Icon trailing. **Icon Both removed.** | P1: one icon, one meaning. Two icons on one button is two meanings. |
-| Variables: palette-level (`Pink/color-primary-600`, `Body-M/16-Semibold`) | Semantic (`interactiveDefault`, `ButtonLg`) | Drift between Figma and the package ends when both speak the same names. |
-| 294 variants | 4 variants × 3 tones × 4 sizes × 3 contents × 5 states = 720 possible, **~90 actually allowed** (see matrix) | Fewer, real combinations. |
+Triggers an action. Pill, Rect, Square, Circle, Timer and Sliding shapes in Primary, Secondary and Tertiary appearances, Medium and Small sizes, with label, icon-only, loading and disabled states. Button dock pins the main action or actions to the bottom of a screen.
 
 ---
 
-## Anatomy
+## Figma
 
-```
-┌────────────────────────────────────────────┐
-│  [icon]  Label                              │  ← container (fill / border / radius)
-└────────────────────────────────────────────┘
-   ▲        ▲
-   │        └ label: ButtonLg / ButtonMd, single line, sentence case, verb
-   └ icon slot: Phosphor, one icon max, leading or trailing; replaced by spinner when loading
-```
+| | |
+| --- | --- |
+| File | *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`) |
+| Page | ❖ Button (`2010:288`) |
+| Component set | `Button` (`1:11939`) · 146 variants |
+| Sub-components | `Button dock` (`2056:2514`) · 16 variants<br>`Button/Label` (`2:13206`) · component<br>`Loader` (`15:3656`) · 2 variants<br>`Placeholder 1` (`1:11893`) · 4 variants<br>`Placeholder 2` (`17:3703`) · 2 variants<br>Icons · 2 components: `chevron_down_small` (`1:11919`), `arrow_right` (`2:14092`) |
+| Expert examples | `2015:476` |
 
-Parts: **container**, **icon slot** (optional, leading *or* trailing), **label** (required except in IconButton, a separate component), **focus ring** (outside the container), **hold fill** (destructive hold variant only).
+## Properties
 
----
-
-## Variants and tones
-
-A **variant** is emphasis. A **tone** is meaning. Choose emphasis by how important the action is on this screen; choose tone by what kind of action it is.
-
-| Variant | Emphasis | Container | Label & icon |
+| Property | Type | Values | Default |
 | --- | --- | --- | --- |
-| `primary` | The one next action | filled | inverse |
-| `secondary` | Equal alternative to primary, or the main action on a busy surface | `borderDefault`-width `thick` (1.5 dp) outline, `bgPrimary` fill | tone colour |
-| `tertiary` | Supporting action inside a card or list | subtle tonal fill | tone colour |
-| `ghost` | Dismiss / "Not now" / low-stakes | no container | tone colour |
+| shape | Variant | Pill · Rect · Square · Circle · Timer · Sliding | Rect |
+| appearance | Variant | Primary · Secondary · Tertiary | Primary |
+| state | Variant | Default · Pressed · Disabled · Loading · Active · Complete · Drage · Enabled | Default |
+| size | Variant | Medium · Small | Medium |
+| Layout | Variant | Label · Icon only · Label only | Label |
+| behavior | Variant | Fixed width · Intrinsic width | Fixed width |
+| Label | Text | any | Label |
+| Icon leading | Boolean | true · false | false |
+| Icon ending | Boolean | true · false | false |
+| Label bottom | Boolean | true · false | false |
 
-| Tone | Meaning | Allowed variants |
-| --- | --- | --- |
-| `brand` | Move forward: accept, start, continue, save | primary · secondary · tertiary · ghost |
-| `neutral` | Neither forward nor destructive: back, view, filter, change | secondary · tertiary · ghost (never primary — nothing neutral is the one next action) |
-| `danger` | Lose something: decline, cancel, end shift, remove | primary (only inside a confirmation sheet) · secondary · ghost |
-| `accept` | **Take the job.** Nothing else. | primary — **and only when a `danger` action is adjacent in the same footer** |
+`Drage` is how Figma spells the drag state of the Sliding shape.
 
-> `accept` is a **build request** — a new tone in the package. It **supersedes the 2026-09-10 decision** (`DECISIONS.md`: *the shipped green Accept Job becomes brand, no success Button tone*), which was not consulted when this tone was added on 2026-09-16. The 2026-09-16 call stands; the record now says so.
+Not every combination is drawn. Each shape comes in both sizes with these values:
 
-### Colour by variant × tone × state
+| shape | appearance | state | Layout | behavior |
+| --- | --- | --- | --- | --- |
+| Rect | Primary · Secondary · Tertiary | Default · Pressed · Active · Disabled · Loading | Label | Fixed width |
+| Pill | Secondary · Tertiary | Default · Pressed · Active · Disabled · Loading | Label | Intrinsic width |
+| Square | Secondary · Tertiary | Default · Pressed · Active · Disabled · Loading | Icon only · Label only | Fixed width |
+| Circle | Secondary · Tertiary | Default · Pressed · Active · Disabled · Loading | Icon only · Label only | Fixed width |
+| Timer | Primary | Default · Pressed · Disabled · Loading | Label | Fixed width |
+| Sliding | Secondary | Enabled · Drage · Complete · Disabled · Loading | Label | Fixed width |
 
-Every value is a semantic token from `tokens/tokens.json`.
+### Button dock
 
-| | default | pressed | disabled |
+| Property | Type | Values | Default |
 | --- | --- | --- | --- |
-| **primary · brand** | fill `interactiveDefault` · label `textInverse` | fill `interactivePressed` | fill `bgTertiary` · label `textTertiary` |
-| **primary · danger** | fill `borderError` (#EF4444) · label `textInverse` | fill `textError` (#DC2626) | fill `bgTertiary` · label `textTertiary` |
-| **primary · accept** | fill `interactiveAccept` (green.700 #047857) · label `textInverse` | fill `interactiveAcceptPressed` (green.800 #065F46) | fill `bgTertiary` · label `textTertiary` |
-| **secondary · brand** | border `borderBrand` · fill `bgPrimary` · label `textBrand` | fill `bgBrandSubtle` | border `borderDefault` · label `textTertiary` |
-| **secondary · neutral** | border `borderStrong` · fill `bgPrimary` · label `textBody` | fill `bgSecondary` | border `borderDefault` · label `textTertiary` |
-| **secondary · danger** | border `borderError` · fill `bgPrimary` · label `textError` | fill `bgError` | border `borderDefault` · label `textTertiary` |
-| **tertiary · brand** | fill `bgBrandSubtle` · label `textBrand` | fill pink.100 (#FDE4EF)* | fill `bgTertiary` · label `textTertiary` |
-| **tertiary · neutral** | fill `bgTertiary` · label `textBody` | fill gray.200 (#E5E7EB)* | fill `bgTertiary` · label `textTertiary` |
-| **ghost · brand** | label `textBrand` | fill `bgBrandSubtle` | label `textTertiary` |
-| **ghost · neutral** | label `textBody` | fill `bgSecondary` | label `textTertiary` |
-| **ghost · danger** | label `textError` | fill `bgError` | label `textTertiary` |
+| Display | Variant | Narrow · Wide | Narrow |
+| Accessory view | Variant | False · True | False |
+| Overflow | Variant | False · True | False |
+| Home indicator | Variant | True · False | True |
+| Button 2 | Boolean | true · false | false |
+| Button 3 | Boolean | true · false | false |
+| Button 4 | Boolean | true · false | false |
 
-\* Two pressed fills have no semantic token yet. **Token proposal:** `bgBrandSubtlePressed` = pink.100, `bgTertiaryPressed` = gray.200. Until added they are component-owned values, not for use elsewhere.
+### Button/Label
 
-**Token proposal (contrast):** `textDisabled` is gray.300 (#D1D5DB), 1.3:1 on `bgTertiary` — invisible on a sunlit ₹10k screen. This spec uses `textTertiary` (gray.400) for disabled labels instead, and proposes `textDisabled` move to gray.400.
+| Property | Type | Values | Default |
+| --- | --- | --- | --- |
+| Label | Text | any | Label |
+| Spacer | Boolean | true · false | true |
 
-Focused (any variant): 2 dp `borderFocus` ring, 2 dp outside the container. Loading (any variant): colours of *default*, icon slot shows spinner in the label colour, label stays.
+### Loader, Placeholder 1, Placeholder 2
 
-### Why `accept` is green when *Success* was removed
+| Component | Property | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Loader | Size | Variant | Default · Small | Default |
+| Placeholder 1 | Style | Variant | Fill · Outline | Fill |
+| Placeholder 1 | Size | Variant | Default · Small | Default |
+| Placeholder 2 | Size | Variant | Default · Small | Default |
 
-They are not the same green, and the difference is the whole rule.
+## Rules
 
-*Success* was a **tone available to any button** — green as decoration, or as a report that something worked. That
-makes an action look like a result, and it spends the one colour the expert reads as *finished* on a thing that has
-not happened yet. It stays removed.
+- **One Primary per screen region.** Primary is the brand fill, `Color/bg/fill/fill-brand`, and marks the main action. Button dock draws exactly one Primary, with the other actions as Secondary and Tertiary.
+- **Pick the shape for the job.** Rect is the full width action, Pill is a compact intrinsic width action, Square and Circle hold one icon or a short label such as "01", Timer is a Rect whose label carries a countdown, Sliding is an action confirmed by dragging the handle across.
+- **Primary is drawn for Rect and Timer only.** Pill, Square and Circle come in Secondary and Tertiary. Sliding comes in Secondary only. Do not build a Primary Pill or icon button.
+- **Tertiary has no fill until it is touched.** A Tertiary Rect, Square or Circle is the label or icon alone and takes `fill-selected` when pressed. The Tertiary Pill is the exception: it keeps `fill-secondary` at rest.
+- **Active means selected, not pressed.** Active turns a Secondary or Tertiary button to `fill-brand` with inverse text and icon, and stays on. Pressed is the momentary look on pointer down. Primary has no Active state.
+- **Small is a shorter button in the same 48 box.** Every variant is 48 high. Small adds `Space/150` on the outer frame around a 36 high button, so the touch area does not shrink. Do not crop the frame to the 36 button.
+- **Loading replaces the content, not the button.** The Loader takes the place of the label and icons, and the button keeps its fill, shape and width.
+- **Disabled is one look for every appearance.** `fill-disabled` with `text-disabled` and `icon-disabled`. A disabled Tertiary Rect, Square or Circle has no fill, only the disabled label or icon.
+- **Use the tokens for shape.** Rect, Square, Timer and Sliding take `Border/border-radius-button`. Pill and Circle take `Border/border-radius-button-full`. Do not set a radius by hand.
+- **Pin the screen's main actions with Button dock.** Narrow stacks full width buttons for mobile, Wide splits them into a Leading and a Trailing group for tablet and web. The dock takes `Shadow/low` only when Overflow is True, which is when content scrolls underneath it.
 
-`accept` is **one action in one place**. It exists because of what sits next to it: on a job alert, *Accept Job* and
-*Deny* are two doors under a 1:23 countdown, and the expert decides before she has finished reading either label.
-Green against red is not *good against bad* here — it is **take against decline** (P6: for someone who reads slowly,
-colour is a language; P3: the decline is adjacent, never hidden). Green carries information only while the red is
-there to carry the other half.
+## States
 
-**So the constraint is the pairing, not the colour:** `primary · accept` is allowed **only when a `danger` action is
-adjacent in the same footer**. A green button standing alone is `primary · brand` — which is why *Check In*,
-*Complete Job* and *Save what I used* are pink even on the same flow. One green button per screen, or none.
-
-Contrast: `textInverse` on `interactiveAccept` is **5.48:1**, so the accept button passes AA at ButtonLg 16 sp
-SemiBold outright — better than `primary · brand`'s 3.96:1, which is still open in `foundations/accessibility.md`
-§ Open. Do not lighten it to green.600 (3.77:1) to match a screenshot.
-
----
+| State | What changes |
+| --- | --- |
+| Default | Primary `Color/bg/fill/fill-brand` with `Color/text/text-inverse` and `Color/icon/icon-inverse`. Secondary `Color/bg/fill/fill-secondary` with `Color/text/text` and `Color/icon/icon`. Tertiary no fill (Pill: `Color/bg/fill/fill-secondary`) with `Color/text/text` and `Color/icon/icon` |
+| Pressed | Fill only. Primary `Color/bg/fill/fill-brand-selected`, Secondary `Color/bg/fill/fill-secondary-selected`, Tertiary `Color/bg/fill/fill-selected` |
+| Active | Secondary and Tertiary only. Fill `Color/bg/fill/fill-brand`, label `Color/text/text-inverse`, icon `Color/icon/icon-inverse` |
+| Disabled | Fill `Color/bg/fill/fill-disabled`, label `Color/text/text-disabled`, icon `Color/icon/icon-disabled`. Tertiary Rect, Square and Circle keep no fill |
+| Loading | The label and icons are replaced by the Loader: track `Color/bg/surface/surface` (Tertiary: `Color/bg/fill/fill-secondary`), progress `Color/bg/fill/fill-inverse`. The fill stays as Default. A loading Pill is 72 wide |
+| Sliding · Enabled | Track `Color/bg/fill/fill-secondary`, label `Color/text/text`. Handle 48 wide (Small 36) at the leading edge, `Color/bg/fill/fill-brand`, `Border/Radius/300`, arrow `Color/icon/icon-inverse` |
+| Sliding · Drage | The handle stretches from the leading edge with the arrow at its trailing end. Drawn at 96 wide |
+| Sliding · Complete | The handle covers the whole track. The label is centred on it in `Color/text/text-inverse` |
+| Sliding · Disabled | The handle covers the whole track in `Color/bg/fill/fill-disabled` with the arrow at the leading end. Label `Color/text/text-disabled` |
+| Sliding · Loading | The track and handle are replaced by a `Color/bg/fill/fill-brand` button with the Loader |
 
 ## Sizes
 
-From `tokens.json → button.sizes`. Height, padding, radius, icon and label are owned by the size; they are never overridden inside the component.
+Every Button variant is 48 high in both sizes. Small variants add `Space/150` padding on the outer frame around a shorter button.
 
-| Size | Height | Padding X | Radius | Icon | Icon gap | Label | Use |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `L` | 56 dp | 24 | 12 | 24 | 8 | `ButtonLg` 16 sp SemiBold | Full-width bottom action. The default for anything the expert must do. |
-| `M` | 48 dp | 20 | 10 | 20 | 8 | `ButtonLg` 16 sp SemiBold | Standard in-content action, cards, sheets. |
-| `S` | 40 dp | 16 | 8 | 18 | 6 | `ButtonMd` 14 sp Medium | Inside list rows and dense cards. Needs a 48 dp parent hit area. |
-| `XS` | 32 dp | 12 | 6 | 16 | 4 | 12 sp Medium | Chips-adjacent, tags with action. Needs a 48 dp parent hit area. Never for a primary action. |
-
-Width: content width plus padding, with a minimum of 2 × height (so a one-word button is never a square). `fullWidth` stretches to the parent; L primary at the bottom of a screen is always `fullWidth`.
-
----
-
-## States and behaviour
-
-| State | What the expert sees | Rule |
+| shape | Medium | Small |
 | --- | --- | --- |
-| **default** | Resting colours | — |
-| **pressed** | Darker fill (see table), 100 ms ease-out; scale stays 1.0 | Fires on `onPress`, not on release, so the tap feels answered instantly. Haptic `light` on primary. |
-| **focused** | 2 dp focus ring outside the container | Keyboard / accessibility focus only; never shown on touch. |
-| **disabled** | Grey fill and label, no border colour | Still readable as a button (P5). Tap does nothing and gives no haptic. A disabled primary is a last resort — prefer explaining what is missing. |
-| **loading** | Spinner in the icon slot (or leading if there was no icon), label unchanged, colours of default | All taps ignored while loading (P5). Minimum visible time 400 ms so it never flickers. Never a bare spinner without the label. |
-| **hold** (danger only) | On press, a fill sweeps left→right over 600 ms; release early cancels; completing fires the action with a `medium` haptic and the label changes to the outcome ("Declined") | The P3 second gesture. Spoken hint on first use: *"Hold to decline"*. Never used for brand tone — accepting is one tap. |
+| Rect · Timer · Sliding | 256 × 48 | 256 × 48 |
+| Square · Circle | 48 × 48 | 48 × 48 |
+| Pill (intrinsic width) | 72 to 76 × 48 | 69 to 72 × 48 |
 
-Duplicate-tap guard: after `onClick`, the button ignores further taps for 300 ms or until `loading` clears, whichever is longer.
-
----
-
-## Content
-
-- **Label is a verb phrase in sentence case** that names the outcome: *Accept job*, *Start work*, *Mark done*, *Call customer*, *Not now*. Never *OK*, *Submit*, *Continue*, *Yes*.
-- **One line.** Two words is the target; four is the limit. If a translation does not fit at L width on a 320 dp screen, shorten the copy — do not shrink the type or wrap.
-- **Length budget:** ≤ 18 characters in the longest of Hindi, Kannada, Marathi, English at the largest system font size. Check all four.
-- **Icon** is optional and Phosphor `regular` (see `foundations/icons.md`). Leading icon = what the action is (`check` for accept, `phone` for call). Trailing icon only for direction (`caret-right`, `arrow-right`). Never both. The icon's meaning must already be in the register.
-- **Numerals** stay Latin (*Accept · ₹450*), so the amount renders in Outfit in every language.
-
----
-
-## Placement
-
-- One `primary` per screen, `L`, `fullWidth`, at the bottom, 16 dp side padding plus the safe-area inset (P2). Secondary or ghost actions sit *above* it, stacked, never beside it in a row (P3: adjacency is how mis-taps happen).
-- Two equal choices side by side are allowed only inside a confirmation sheet, with ≥ 12 dp between them and the safer choice on the left.
-- Inside cards and list rows use `M` or `S` tertiary/secondary; never a filled primary inside a card unless the card *is* the screen's one action (the job card's Accept).
-
----
-
-## Accessibility
-
-Hit area ≥ 48 × 48 dp (parent provides for S/XS). Contrast: primary brand label on `interactiveDefault` is 4.1:1 — passes AA for text ≥ 16 sp SemiBold (large text). Screen-reader: label plus state ("Accept job, button, loading"). Respects font scaling to 130 %; beyond that the button grows in height, never clips. Honours reduced motion (pressed fade only, no hold sweep animation — hold uses a countdown label instead).
-
----
-
-## Sound and voice (P4)
-
-Primary brand tap: the `confirm` sound family (short, rising) once the action *succeeds*, not on tap. Hold completing: `commit` sound (short, falling). No sound on secondary/tertiary/ghost. First-time coachmark on any hold button reads the label aloud with "hold to…".
-
----
-
-## Do / Don't
-
-**Do** — one primary at the bottom · verb labels · Phosphor icon that means the action · hold for anything that loses the expert money or a job · keep the label visible while loading.
-
-**Don't** — two primaries · green as decoration or as a result · a green accept with no decline beside it · icons on both sides · *OK* / *Submit* · a decline button next to accept in the same row · disable a button without telling the expert why · shrink text to fit a translation.
-
----
-
-## Figma reconciliation — what to change in the component
-
-1. Rename the variant property `Style` → **Variant** (`Primary / Secondary / Tertiary / Ghost`) and add **Tone** (`Brand / Neutral / Danger / Accept`). Delete *Success* (it is not `Accept` — see *Why `accept` is green*), *Link*, *Neutral Filled*, *Neutral Stroke*, *Text* (Text → Ghost; Neutral Stroke → Secondary·Neutral; Link → new Link component).
-2. `State`: add **Pressed**, **Focused**, **Loading**; keep Disabled. Add a **Hold** boolean on Danger.
-3. `Content`: delete **Icon Both**.
-4. Rebind every fill, stroke and text colour to semantic variables named as in this spec; rebind text styles to `ButtonLg` / `ButtonMd`.
-5. Disabled: replace the pink-200 wash with `bgTertiary` + `textTertiary`.
-6. Move Button Groups and Block/Unblock out of the Components page (compositions). ~~Progress Buttons~~ stay — reconciled as **ProgressButton** (`progress-button.md`, 2026-09-10): a system-moved band (clock / server), distinct from the hold fill (her finger) here.
-
-Expected result: ~90 variants instead of 294.
-
----
-
-## Acceptance checklist
-
-| # | Check | Result |
+| Button dock | Home indicator=True | Home indicator=False |
 | --- | --- | --- |
-| 1 | ⚙ Targets ≥ 48 dp; primary ≥ 56 dp | ✅ L 56, M 48; S/XS require parent hit area — documented |
-| 2 | ⚙ Semantic tokens only | ✅ except two pressed fills — token proposal filed above |
-| 3 | ⚙ Type scale only | ✅ ButtonLg / ButtonMd; XS uses Caption size with Medium weight — proposal to add `ButtonSm` |
-| 4 | ⚙ Every state by ≥ 2 of colour/icon/shape/motion | ✅ pressed: colour + motion; loading: icon + label; disabled: colour + (no) haptic; hold: motion + label |
-| 5 | ⚙ Loading/empty/error/offline | ✅ loading; others n/a for a control |
-| 6 | ⚙ Duplicate taps blocked, label visible | ✅ 300 ms guard + loading |
-| 7 | ⚙ Text fits all four languages at large font | ⬜ to verify with real copy — 18-char budget set |
-| 8 | ⚙ Reduced motion, ≤ 300 ms | ✅ pressed 100 ms; hold sweep 600 ms is the *gesture*, not decoration, and has a reduced-motion alternative |
-| 9 | Meaning survives without text | ✅ with leading icon; ⚠ label-only buttons rely on position + colour — prefer an icon on primaries |
-| 10 | Meaning survives in greyscale | ✅ variants differ by fill/outline/none, not only hue |
-| 11 | Costly actions protected, desired one tap | ✅ hold on danger; brand one tap |
-| 12 | Key moments have unique sound | ✅ confirm / commit |
-| 13 | Error copy names problem + recovery | n/a (control) |
-| 14 | Tier colours only for tier; status only for status | ✅ Success removed |
-| 15 | Copy reviewed aloud in each language | ⬜ pending |
-| 16 | Reviewed on baseline device | ⬜ pending implementation |
+| Narrow | 375 × 98 | 375 × 80 |
+| Narrow · Accessory view | 375 × 138 | 375 × 120 |
+| Wide | 1024 × 106 | 1024 × 96 |
+| Wide · Accessory view | 1024 × 138 | 1024 × 128 |
+
+Loader, Placeholder 1 and Placeholder 2 are 20 × 20 at Default and 16 × 16 at Small.
+
+## Tokens
+
+| Part | Token |
+| --- | --- |
+| Shape · Rect, Square, Timer, Sliding | `Border/border-radius-button` |
+| Shape · Pill, Circle | `Border/border-radius-button-full` |
+| Sliding · handle | `Border/Radius/300` |
+| Padding · Medium | `Space/350` · `Space/400` |
+| Padding · Small | `Space/250` · `Space/400` · outer frame `Space/150` · Square and Circle with Label only `Space/200` |
+| Label · Rect, Pill | Medium `Heading/heading-md` · Small `Heading/heading-sm` |
+| Label · Square, Circle (Label only) | Medium `Body/body-xl/semibold` · Small `Body/body-lg/semibold` |
+| Label · Timer | label Medium `Body/body-xl/semibold` · Small `Body/body-lg/semibold` · time Medium `Heading/heading-md` · Small `Heading/heading-sm` |
+| Label · Sliding | `Heading/heading-md` in both sizes |
+| Primary · Default | `Color/bg/fill/fill-brand` · `Color/text/text-inverse` · `Color/icon/icon-inverse` |
+| Primary · Pressed | `Color/bg/fill/fill-brand-selected` · `Color/text/text-inverse` |
+| Primary · Disabled | `Color/bg/fill/fill-disabled` · `Color/text/text-disabled` |
+| Primary · Loading | `Color/bg/fill/fill-brand` |
+| Secondary · Default | `Color/bg/fill/fill-secondary` · `Color/text/text` · `Color/icon/icon` |
+| Secondary · Pressed | `Color/bg/fill/fill-secondary-selected` · `Color/text/text` · `Color/icon/icon` |
+| Secondary · Active | `Color/bg/fill/fill-brand` · `Color/text/text-inverse` · `Color/icon/icon-inverse` |
+| Secondary · Disabled | `Color/bg/fill/fill-disabled` · `Color/text/text-disabled` · `Color/icon/icon-disabled` |
+| Secondary · Loading | `Color/bg/fill/fill-secondary` |
+| Tertiary · Default | no fill · Pill `Color/bg/fill/fill-secondary` · `Color/text/text` · `Color/icon/icon` |
+| Tertiary · Pressed | `Color/bg/fill/fill-selected` · `Color/text/text` · `Color/icon/icon` |
+| Tertiary · Active | `Color/bg/fill/fill-brand` · `Color/text/text-inverse` · `Color/icon/icon-inverse` |
+| Tertiary · Disabled | no fill · Pill `Color/bg/fill/fill-disabled` · `Color/text/text-disabled` · `Color/icon/icon-disabled` |
+| Tertiary · Loading | no fill · Pill `Color/bg/fill/fill-secondary` |
+| Sliding · track | `Color/bg/fill/fill-secondary` · label `Color/text/text` |
+| Sliding · handle | `Color/bg/fill/fill-brand` · `Color/icon/icon-inverse` · Disabled `Color/bg/fill/fill-disabled` |
+| Sliding · Loading | `Color/bg/fill/fill-brand` |
+| Sliding · Complete label | `Color/text/text-inverse` |
+| Loader | progress `Color/bg/fill/fill-inverse` · track `Color/bg/surface/surface` · track on Tertiary `Color/bg/fill/fill-secondary` |
+| Button/Label (Label bottom) | `Color/text/text` · `Body/body-xl/medium` · 96 wide, `Space/200` below the button |
+| Placeholder 1 · Placeholder 2 · icons | `Color/icon/icon-inverse` |
+
+### Button dock
+
+| Part | Token |
+| --- | --- |
+| Surface | `Color/bg/surface/surface` · `Shadow/low` |
+| Narrow · padding and gap | `Space/400` · buttons gap `Space/200` |
+| Wide · padding and gap | `Space/600` · Leading and Trailing group gap `Space/400` |
+| Home indicator | bar `Color/bg/fill/fill-inverse` · `Border/Radius/full` · padding `Space/200` |
+| Accessory view | `Color/bg/surface/surface` |
+
+`Shadow/low` resolves through the `Elevation/shadow-low/*` variables.
+
+## Notes from Figma
+
+- The `Button` set has no description in Figma. Every variant carries the same search keywords, "medium, secondary, button, action, bar, label, default", whatever its shape, appearance or state.
+- A Tertiary Rect, Square or Circle has no fill at Default, Disabled and Loading. The Tertiary Pill is filled with `Color/bg/fill/fill-secondary`, so at rest it looks the same as the Secondary Pill.
+- The Timer label is two text layers: the label, then the time as " (0:00)". The Timer variants draw no progress fill behind the label.
+- Icon leading shows Placeholder 1 before the label. Icon ending shows `chevron_down_small`: pinned to the trailing edge on Rect, after the label on Pill. Timer also holds a hidden 24 px `arrow_right` at its trailing end.
+- Label bottom shows `Button/Label` under a Square or Circle button.
+- Square and Circle with Layout=Label only hold a short fixed text, drawn as "01".
+- The Sliding label stays `Heading/heading-md` at size Small, where every other shape drops to `Heading/heading-sm`.
+- Sliding at state Loading is drawn with `Color/bg/fill/fill-brand`, although its appearance is Secondary.
+- Sliding at state Disabled keeps the arrow in `Color/icon/icon-inverse`, not `Color/icon/icon-disabled`.
+- The loading Pill is 72 wide in both sizes, so a Small Pill gets wider when it loads.
+- Button dock is a sticky footer that pins a screen's main action or actions to the bottom edge.
+- Narrow (mobile, 375): buttons stack full width, `Space/400` sides, `Space/200` gap, in the order Button 4, Button 3, Primary, Button 2.
+- Wide (tablet and web, 1024): a Leading group (Button 3, Button 4, Secondary) and a Trailing group (Button 2 Tertiary, then Primary), `Space/600` padding.
+- Accessory view adds a List item control row (Check) above the buttons.
+- Overflow means content scrolls underneath, so the dock takes `Shadow/low`. With Overflow=False the dock has no shadow.
+- Home indicator adds the iOS bar (34 px).
+- The Button 2 to Button 4 booleans show extra actions. All buttons and the accessory row are exposed instances.

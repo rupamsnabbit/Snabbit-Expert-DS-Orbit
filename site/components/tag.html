@@ -3,184 +3,618 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#FFFFFF;--bg-2:#F9FAFB;--bg-3:#F3F4F6;--text:#111827;--text-body:#374151;--text-2:#6B7280;--text-3:#9CA3AF;--border:#E5E7EB;--border-subtle:#F3F4F6;--brand:#F70F79;--brand-wash:#FEF1F7;--brand-ink:#97094A;--focus:#3B82F6;--ok:#059669;--ok-wash:#ECFDF5;--bad:#DC2626;--bad-wash:#FEF2F2;
---sans:"Outfit",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}}
-:root[data-theme="dark"]{--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:24px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .sbtn,.sbtn *{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
-button{font:inherit} :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
-.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}.brand small{color:var(--text-2);font-size:12px}
-.nav{display:flex;flex-direction:column;gap:2px}.nav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:12px 8px 4px;font-weight:500}
-.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px}.nav a:hover{background:var(--bg-2);color:var(--text)}.nav a.on{background:var(--brand-wash);color:var(--brand-ink);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
 .rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
-.main{padding:40px 56px 96px;max-width:1080px;width:100%}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
 .eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em}
-.lede{font-size:17px;color:var(--text-2);max-width:62ch;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-body)}
-.chip.status{background:#FEF3C7;color:#B45309;border-color:transparent;font-weight:600}
-section{padding-top:64px} section>header{margin-bottom:20px;max-width:68ch}
-h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:6px 0 8px;letter-spacing:-.01em} h3{font-size:16px;font-weight:600;color:var(--text);margin:32px 0 12px}
-section>header p,.sub{color:var(--text-2);margin:0;font-size:15px}
-.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:68ch}.rules li{padding-left:18px;position:relative;font-size:14px}.rules li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--brand)}
-
-/* stage */
-.stage{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:24px;color:#111827}
-.stage.dark{background:#F9FAFB}
-.matrix{display:grid;gap:14px 20px;align-items:center}
-.matrix .h{font-family:var(--mono);font-size:11.5px;color:#6B7280;text-transform:uppercase;letter-spacing:.06em}
-.matrix .r{font-family:var(--mono);font-size:12.5px;color:#111827;white-space:nowrap}
-.matrix .r small{display:block;color:#9CA3AF;font-size:11px;text-transform:none;letter-spacing:0}
-.na{width:24px;height:2px;background:#E5E7EB;border-radius:1px}
-.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
-.szd{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.szd .lbl{font-family:var(--mono);font-size:12px;color:var(--text-2)}.szd .lbl b{color:var(--text);font-weight:500}
-
-/* the button itself — everything from tokens via CSS vars set by JS */
-.sbtn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;white-space:nowrap;font-family:var(--sans);position:relative;overflow:hidden;
-  height:var(--h);padding:0 var(--px);border-radius:var(--r);font-size:var(--fs);font-weight:var(--fw);line-height:1;gap:var(--gap);
-  background:var(--fill,transparent);color:var(--ink);box-shadow:inset 0 0 0 var(--bw,0) var(--bc,transparent);transition:background .1s ease-out,box-shadow .1s}
-.sbtn.full{width:100%}
-.sbtn:active:not(.disabled):not(.loading){background:var(--fill-p)}
-.sbtn.pressed{background:var(--fill-p)}
-.sbtn.focused{outline:2px solid #3B82F6;outline-offset:2px}
-.sbtn.disabled{cursor:not-allowed}
-.sbtn svg{width:var(--ic);height:var(--ic);flex:none}
-.sbtn .spin{width:var(--ic);height:var(--ic);border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.sbtn .hf{position:absolute;inset:0;background:rgba(0,0,0,.18);transform-origin:left;transform:scaleX(0)}
-.sbtn.holding .hf{transform:scaleX(1);transition:transform .6s linear}
-.sbtn>*{position:relative}
-.demo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.demo .card{flex:1;min-width:260px;border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--bg)}
-.demo .card h4{margin:0 0 6px;font-size:14px;color:var(--text)}.demo .card p{margin:0 0 14px;font-size:13px;color:var(--text-2)}
-.demo .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;color:#111827}
-.logline{font-family:var(--mono);font-size:12px;color:var(--text-2);margin-top:10px;min-height:16px}
-
-/* phone mock */
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ph{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;color:#111827}
-.ph .bar{padding:10px 16px;border-bottom:1px solid #F3F4F6;font-size:12px;color:#6B7280;display:flex;justify-content:space-between}
-.ph .bar b{font-weight:600}
-.ph .body{padding:16px;min-height:220px;display:flex;flex-direction:column;gap:12px}
-.ph .body .hd{font-size:20px;font-weight:600;line-height:28px}.ph .body .tx{font-size:14px;color:#374151;line-height:20px}
-.ph .foot{padding:12px 16px 24px;border-top:1px solid #F3F4F6;display:flex;flex-direction:column;gap:12px}
-.ph .foot.row{flex-direction:row}
-.verdict{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:12px 0 6px}
-.verdict.ok{background:var(--ok-wash);color:var(--ok)}.verdict.bad{background:var(--bad-wash);color:var(--bad)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:9px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top}tr:last-child td{border-bottom:0}
-td.tk{font-family:var(--mono);font-size:12.5px;color:var(--text)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;font-family:var(--mono)}.toast.show{opacity:1;transform:translateX(-50%)}
-@media (max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}.nav{flex-direction:row;flex-wrap:wrap;gap:4px}.nav .grp,.rail-foot{display:none}.main{padding:32px 20px 80px}h1{font-size:32px}}
-
-.stag{display:inline-flex;align-items:center;gap:var(--g);height:var(--h);padding:0 var(--px);border-radius:4px;font-family:var(--sans);font-size:var(--fs);font-weight:500;line-height:1;white-space:nowrap;background:var(--fill,transparent);color:var(--ink);box-shadow:inset 0 0 0 var(--bw,0) var(--bc,transparent)}
-.stag svg{width:var(--ic);height:var(--ic);flex:none}
-.cardx{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:16px;width:328px;color:#111827;display:flex;flex-direction:column;gap:10px}
-.cardx .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cardx .t{font-size:18px;font-weight:500;line-height:24px}.cardx .m{font-size:14px;color:#374151;line-height:20px}
-.cardx .tags{display:flex;gap:6px;flex-wrap:wrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
 
 .sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
 .sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
 .sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
-@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:wrap;gap:4px;border-bottom:0;padding-bottom:0}.sitenav .grp{display:none}}
-</style>
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
 
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
 <div class="shell">
   <aside class="rail">
-    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Components · Tag</small></div></div>
-    <nav class="sitenav" aria-label="Site"><div class="grp">Foundations</div><a href="../index.html">Tokens</a><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../icons.html">Icons</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/accordion.html">Accordion</a><a href="../components/amount.html">Amount</a><a href="../components/avatar.html">Avatar</a><a href="../components/badge.html">Badge</a><a href="../components/benefit-tile.html">BenefitTile</a><a href="../components/feedback.html">Banner · Toast · Snackbar</a><a href="../components/bottom-sheet.html">BottomSheet</a><a href="../components/bottom-tab-bar.html">BottomTabBar</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/selection-controls.html">Checkbox · Radio · Switch</a><a href="../components/chip.html">Chip</a><a href="../components/coachmark.html">Coachmark</a><a href="../components/date-picker.html">DatePicker</a><a href="../components/empty-state.html">EmptyState</a><a href="../components/header-nav.html">HeaderNav</a><a href="../components/hero-card.html">HeroCard</a><a href="../components/how-to-clip.html">HowToClip</a><a href="../components/icon-button.html">IconButton</a><a href="../components/job-alert.html">JobAlert</a><a href="../components/list-item.html">ListItem</a><a href="../components/map-marker.html">MapMarker · MapSnippet</a><a href="../components/media-capture.html">MediaCapture</a><a href="../components/nudge.html">Nudge</a><a href="../components/numeric-keypad.html">NumericKeypad</a><a href="../components/page-indicator.html">PageIndicator</a><a href="../components/popover.html">Popover</a><a href="../components/progress-bar.html">ProgressBar</a><a href="../components/progress-button.html">ProgressButton</a><a href="../components/promo-card.html">PromoCard</a><a href="../components/rate-table.html">RateTable</a><a href="../components/selection-card.html">SelectionCard</a><a href="../components/shield-card.html">ShieldCard</a><a href="../components/skeleton.html">Skeleton · Spinner</a><a href="../components/sos-control.html">SOSControl</a><a href="../components/stat-rating-divider.html">Stat · Rating · Divider</a><a href="../components/statement.html">Statement</a><a href="../components/stepper.html">Stepper</a><a href="../components/tabs.html">Tabs · Segmented</a><a class="on" href="../components/tag.html">Tag</a><a href="../components/text-field.html">TextField</a><a href="../components/timer.html">Timer</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/voice-prompt.html">VoicePrompt</a><a href="../components/week-strip.html">WeekStrip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav>
-    <nav class="nav" id="nav"><div class="grp">On this page</div><a href="#overview">Overview</a><a href="#tones">Tones × styles</a><a href="#sizes">Sizes</a><a href="#usage">In context</a><a href="#tokens">Tokens used</a><a href="#figma">Figma changes</a></nav>
-    <div class="rail-foot">Rendered from tokens.json · spec in components/tag.md</div>
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a class="on" href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/tag.md</div>
   </aside>
   <main class="main">
-    <header id="overview">
-      <div class="eyebrow">Core component</div><h1>Tag</h1>
-      <p class="lede">Labels a thing with its status or category. Read, not tapped — anything tappable that looks like a tag is a Chip or an XS Button.</p>
-      <div class="meta"><span class="chip status">Proposed</span><span class="chip">Tier 1 · Core</span><span class="chip"><code>SnabbitTag</code></span><span class="chip">6 tones × 3 styles × 3 sizes</span><span class="chip">Not interactive</span></div>
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Tag</h1>
+      <p class="lede">Labels, categorises or filters content. Display or Selection behaviour, Primary, Secondary or Tertiary hierarchy, eight colour styles and four sizes, with optional leading and trailing icons.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>211:15135</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
     </header>
+    <div class="demo" id="demo-tag"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-tag{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-tag .tag{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background-color:var(--tag-bg);color:var(--tag-text);padding:0 var(--tag-pad);transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),padding var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-tag .tag svg{color:var(--tag-icon);transition:color var(--dur) var(--ease)}
+/* sizes */
+#demo-tag .tag.xsmall{height:20px;--tag-pad:var(--space-100);gap:var(--space-050);border-radius:var(--border-radius-100);font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+#demo-tag .tag.small{height:24px;--tag-pad:var(--space-150);gap:var(--space-050);border-radius:var(--border-radius-100);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-tag .tag.medium{height:32px;--tag-pad:var(--space-200);gap:var(--space-100);border-radius:var(--border-radius-200);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-tag .tag.large{height:40px;--tag-pad:var(--space-250);gap:var(--space-100);border-radius:var(--border-radius-200);font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-tag .tag.xsmall svg,#demo-tag .tag.small svg{width:12px;height:12px}
+#demo-tag .tag.medium svg{width:16px;height:16px}
+#demo-tag .tag.large svg{width:20px;height:20px}
+/* Hover: one fill-transparent-selected layer over the fill. Pressed: a second layer of the same strength. */
+#demo-tag .tag.hover,#demo-tag .tag.live:hover{background-image:linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected))}
+#demo-tag .tag.pressed,#demo-tag .tag.live:active{background-image:linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected)),linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected))}
+/* Selected: an inside ring that is part of the layout, so the tag grows by the ring on each side */
+#demo-tag .tag[aria-pressed="true"]{padding:0 calc(var(--tag-pad) + var(--border-width-050));box-shadow:inset 0 0 0 var(--border-width-050) var(--tag-ring)}
+#demo-tag .tag:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-tag .tag,#demo-tag .tag svg{transition:none}}
+</style>
+<script>
+(function () {
+  const HEART = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.57987 1.01092C5.70166 1.09367 6.87048 1.64738 7.99104 2.76537C9.11268 1.65064 10.2842 1.10028 11.4086 1.01966C12.6779 0.928653 13.7992 1.44341 14.6081 2.25533C16.1995 3.85252 16.6843 6.73904 14.6772 8.71795L14.6639 8.73061L8.37852 14.5419C8.15948 14.7444 7.8212 14.7444 7.60215 14.5419L1.31672 8.73061C1.31095 8.72528 1.30531 8.71984 1.29976 8.71428C-0.678234 6.72816 -0.195377 3.84162 1.38937 2.2444C2.1954 1.43202 3.31301 0.917462 4.57987 1.01092Z" fill="currentColor"/></svg>';
+  const ROLE = { Gray: null, Blue: 'info', Purple: 'emphasis', Magenta: 'brand', Green: 'success', Yellow: 'warning', Red: 'critical', Orange: 'caution' };
+  const v = n => `var(--color-${n})`;
+  // the tokens each drawn variant is bound to in Figma
+  function tokens(s) {
+    const r = ROLE[s['Color style']], h = s.Hierarchy, yellow = r === 'warning';
+    let bg, text, icon, ring;
+    if (h === 'Primary') {
+      bg = r ? `bg-fill-${r}` : 'bg-fill-inverse';
+      text = !r ? 'text-inverse' : yellow ? 'text' : `text-${r}-on-bg-fill`;
+      icon = !r ? 'icon-inverse' : yellow ? 'icon' : `icon-${r}-on-bg-fill`;
+      ring = 'border-selected';
+    } else if (h === 'Secondary') {
+      bg = r ? `bg-surface-${r}` : 'bg-fill-secondary';
+      text = !r || yellow ? 'text' : `text-${r}`;
+      icon = r ? `icon-${r}` : 'icon';
+      ring = r ? `border-${r}` : 'border-selected';
+    } else {
+      bg = null; text = 'text'; icon = r ? `icon-${r}` : 'icon'; ring = 'border-selected';
+    }
+    if (s.State === 'Disabled') { bg = h === 'Primary' ? 'bg-fill-disabled' : h === 'Secondary' ? 'bg-surface-disabled' : null; text = 'text-disabled'; icon = 'icon-disabled'; }
+    return `--tag-bg:${bg ? v(bg) : 'transparent'};--tag-text:${v(text)};--tag-icon:${v(icon)};--tag-ring:${v(ring)}`;
+  }
+  const selected = s => s.Behavior === 'Selection' && s.Selected === 'True';
+  OrbitDemo.mount('demo-tag', {
+    props: [
+      { name: 'Behavior', values: ['Display', 'Selection'], default: 'Display' },
+      { name: 'Hierarchy', values: ['Primary', 'Secondary', 'Tertiary'], default: 'Primary' },
+      { name: 'Color style', values: ['Gray', 'Blue', 'Purple', 'Magenta', 'Green', 'Yellow', 'Red', 'Orange'], default: 'Gray' },
+      { name: 'Size', values: ['XSmall', 'Small', 'Medium', 'Large'], default: 'XSmall' },
+      { name: 'State', values: ['Enabled', 'Disabled', 'Hover', 'Pressed'], default: 'Enabled' },
+      { name: 'Selected', values: ['False', 'True'], default: 'False', when: s => s.Behavior === 'Selection' },
+      { name: 'Text', type: 'text', default: 'Deep cleaning' },
+      { name: 'Icon leading', type: 'boolean', default: true },
+      { name: 'Icon trailing', type: 'boolean', default: false },
+    ],
+    variant: s => `Behavior=${s.Behavior}, Hierarchy=${s.Hierarchy}, Color style=${s['Color style']}, Size=${s.Size}, State=${s.State}, Selected=${selected(s) ? 'True' : 'False'}`,
+    // Tertiary is drawn for Display only; a selected tag is never drawn Disabled
+    drawn: s => !(s.Hierarchy === 'Tertiary' && s.Behavior === 'Selection') && !(selected(s) && s.State === 'Disabled'),
+    render: (s, api) => {
+      const cls = ['tag', s.Size.toLowerCase(), s.State === 'Hover' ? 'hover' : s.State === 'Pressed' ? 'pressed' : s.State === 'Enabled' ? 'live' : ''].join(' ');
+      const sel = s.Behavior === 'Selection' ? ` aria-pressed="${selected(s)}"` : '';
+      return `<button type="button" class="${cls}" style="${tokens(s)}"${sel}${s.State === 'Disabled' ? ' disabled' : ''}>${s['Icon leading'] ? HEART : ''}<span>${api.esc(s.Text)}</span>${s['Icon trailing'] ? HEART : ''}</button>`;
+    },
+    after: (stage, s, api) => {
+      if (s.Behavior !== 'Selection' || s.State === 'Disabled') return;
+      stage.querySelector('.tag').addEventListener('click', e => {
+        // flip in place so the ring animates, then sync the controls
+        const on = !selected(s); e.currentTarget.setAttribute('aria-pressed', on);
+        setTimeout(() => api.set({ Selected: on ? 'True' : 'False' }), 160);
+      });
+    },
+  });
+})();
+</script>
 
-    <section id="tones">
-      <header><div class="eyebrow">Meaning × emphasis</div><h2>Tones × styles</h2><p>Tone is meaning — success is done or paid, warning is waiting, error is failed or penalised, info is a fact to notice, brand is new, neutral is a category. <b>Soft</b> is the default; solid is for the one status that must dominate a card. Warning · solid fails contrast and is not allowed.</p></header>
-      <div class="stage" id="tm"></div>
-      <ul class="rules"><li><b>Purple is gone.</b> It isn't in the palette; if it meant tier, tier is <code>TierBadge</code>.</li><li><b>Status tags carry an icon.</b> Colour alone never carries meaning (P1).</li><li><b>At most two tags per card, one solid.</b></li></ul>
-    </section>
-
-    <section id="sizes">
-      <header><div class="eyebrow">Sizing</div><h2>Sizes</h2><p>True dp. S uses the 10 sp <code>Small</code> style, which the type rules forbid for anything essential — S is for dense secondary metadata only.</p></header>
-      <div class="stage"><div class="sizes" id="sz"></div></div>
-      <div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th>Size</th><th>Height</th><th>Pad X</th><th>Label</th><th>Icon</th><th>Gap</th><th>Use</th></tr></thead><tbody id="sztbl"></tbody></table></div>
-    </section>
-
-    <section id="usage">
-      <header><div class="eyebrow">On the screen</div><h2>In context</h2><p>Job cards at 328 dp (360 minus margins). Placement diagrams, not final cards.</p></header>
-      <div class="phones" id="ctx"></div>
-    </section>
-
-    <section id="tokens">
-      <header><div class="eyebrow">Traceability</div><h2>Tokens used</h2><p>Six values have no semantic token yet and are proposed (marked).</p></header>
-      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>Token</th><th>Value</th></tr></thead><tbody id="tk"></tbody></table></div>
-    </section>
-
-    <section id="figma">
-      <header><div class="eyebrow">Reconciliation</div><h2>What changes in Figma</h2></header>
-      <ol class="rules"><li>Delete the purple set. <code>Color</code> → <code>Tone</code> (Brand / Neutral / Success / Warning / Error / Info); <code>Style</code> → Solid / Soft / Outline.</li><li>Four sizes → L / M / S; delete the duplicate 12 sp row.</li><li>Remove Warning · Solid.</li><li>Rebind to semantic variables; soft text to the proposed <code>*Strong</code> tokens.</li><li>Icon becomes a boolean, leading only.</li></ol>
-      <p class="sub" style="margin-top:14px">Result: 51 variants instead of 84.</p>
-    </section>
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/tag.png" alt="tag: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Tag (<code>2010:336</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Tag</code> (<code>211:15135</code>) · 832 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2016:4224</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behavior</td>
+<td>Variant</td>
+<td>Display · Selection</td>
+<td>Display</td>
+</tr>
+<tr>
+<td>Hierarchy</td>
+<td>Variant</td>
+<td>Primary · Secondary · Tertiary</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>Color style</td>
+<td>Variant</td>
+<td>Gray · Blue · Purple · Magenta · Green · Yellow · Red · Orange</td>
+<td>Gray</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>XSmall · Small · Medium · Large</td>
+<td>XSmall</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Variant</td>
+<td>Enabled · Disabled · Hover · Pressed</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Selected</td>
+<td>Variant</td>
+<td>False · True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>Text</td>
+<td>any text</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Icon leading</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Icon trailing</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Leading icon</td>
+<td>Instance swap</td>
+<td>any Orbit icon</td>
+<td><code>21:44946</code></td>
+</tr>
+<tr>
+<td>Trailing icon</td>
+<td>Instance swap</td>
+<td>any Orbit icon</td>
+<td><code>21:44946</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every combination is drawn. Each drawn combination below has all 8 colour styles and all 4 sizes (32 variants).</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Behavior</th>
+<th>Hierarchy</th>
+<th>States</th>
+<th>Selected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Primary · Secondary · Tertiary</td>
+<td>Enabled · Disabled · Hover · Pressed</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Primary · Secondary</td>
+<td>Enabled · Disabled · Hover · Pressed</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Primary · Secondary</td>
+<td>Enabled · Hover · Pressed</td>
+<td>True</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Pick the behaviour first.</strong> <code>Behavior=Display</code> labels or categorises content and never holds a selection. <code>Behavior=Selection</code> filters content and can be turned on and off.</li>
+<li><strong>Hierarchy sets the weight, not the meaning.</strong> Primary is a solid fill, Secondary is a tinted surface, Tertiary has no fill at all. Use one hierarchy for one group of tags.</li>
+<li><strong>Tertiary is for Display only.</strong> Figma draws no Tertiary tag with <code>Behavior=Selection</code>, so a filter is always Primary or Secondary.</li>
+<li><strong>Colour style carries the semantic role.</strong> Gray is Neutral, Blue is Info, Purple is Emphasis, Magenta is Brand, Green is Success, Yellow is Warning, Red is Critical and Orange is Caution. Choose the style by what the tag means, not by how it looks.</li>
+<li><strong>Use the tokens of the hierarchy.</strong> Primary pairs a <code>fill-*</code> token with the matching <code>-on-bg-fill</code> text and icon tokens. Secondary pairs a <code>surface-*</code> token with the plain role text and icon tokens. Do not mix the two sets.</li>
+<li><strong>Selected is a ring, not a new fill.</strong> A selected tag keeps its fill and gains a <code>Border/Width/050</code> inside ring. The ring is <code>border-selected</code> on Primary and the role's own border token on Secondary.</li>
+<li><strong>Hover and Pressed are a state layer.</strong> Both lay <code>fill-transparent-selected</code> over the tag's own fill. Do not swap the fill for a darker colour.</li>
+<li><strong>Disabled drops the colour style.</strong> Every disabled tag uses the disabled fill, text and icon tokens, whatever its colour style. A disabled tag is never drawn selected.</li>
+<li><strong>Use one of the four sizes.</strong> XSmall 20, Small 24, Medium 32 and Large 40. Height, padding, gap, radius, icon size and text style change together, so do not resize a tag by hand.</li>
+<li><strong>Icons are optional and follow the text.</strong> The leading and trailing icons are 12 at XSmall and Small, 16 at Medium and 20 at Large, and take the tag's icon token.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Primary: the role's fill (<code>Color/bg/fill/fill-inverse</code> for Gray) with <code>-on-bg-fill</code> text and icon. Secondary: the role's surface (<code>Color/bg/fill/fill-secondary</code> for Gray) with the role's text and icon. Tertiary: no fill, <code>Color/text/text</code>, the role's icon</td>
+</tr>
+<tr>
+<td>Hover</td>
+<td>One layer of <code>Color/bg/fill/fill-transparent-selected</code> over the Enabled fill. On Tertiary it is the only fill</td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>The Hover layer plus a second layer of the same strength</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Fill <code>Color/bg/fill/fill-disabled</code> (Primary), <code>Color/bg/surface/surface-disabled</code> (Secondary), none (Tertiary). Text <code>Color/text/text-disabled</code>, icon <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Selected=True</td>
+<td>Adds a <code>Border/Width/050</code> inside ring: <code>Color/border/border-selected</code> on Primary and on Secondary Gray, the role's border token (<code>Color/border/border-info</code>, <code>border-emphasis</code>, <code>border-brand</code>, <code>border-success</code>, <code>border-warning</code>, <code>border-critical</code>, <code>border-caution</code>) on Secondary. The ring is part of the layout, so the tag is 4 wider. Fill, text and icon stay as they were</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Height</th>
+<th>Padding</th>
+<th>Gap</th>
+<th>Radius</th>
+<th>Icon</th>
+<th>Text style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSmall</td>
+<td>20</td>
+<td><code>Space/100</code></td>
+<td><code>Space/050</code></td>
+<td><code>Border/Radius/100</code></td>
+<td>12</td>
+<td><code>Body/body-sm/medium</code></td>
+</tr>
+<tr>
+<td>Small</td>
+<td>24</td>
+<td><code>Space/150</code></td>
+<td><code>Space/050</code></td>
+<td><code>Border/Radius/100</code></td>
+<td>12</td>
+<td><code>Body/body-lg/medium</code></td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>32</td>
+<td><code>Space/200</code></td>
+<td><code>Space/100</code></td>
+<td><code>Border/Radius/200</code></td>
+<td>16</td>
+<td><code>Body/body-xl/medium</code></td>
+</tr>
+<tr>
+<td>Large</td>
+<td>40</td>
+<td><code>Space/250</code></td>
+<td><code>Space/100</code></td>
+<td><code>Border/Radius/200</code></td>
+<td>20</td>
+<td><code>Body/body-xl/semibold</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Width hugs the content.</p>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary · Gray</td>
+<td><code>Color/bg/fill/fill-inverse</code> · <code>Color/icon/icon-inverse</code> · <code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Primary · Green</td>
+<td><code>Color/bg/fill/fill-success</code> · <code>Color/icon/icon-success-on-bg-fill</code> · <code>Color/text/text-success-on-bg-fill</code></td>
+</tr>
+<tr>
+<td>Primary · other colour fills</td>
+<td><code>Color/bg/fill/fill-info</code> · <code>Color/bg/fill/fill-emphasis</code> · <code>Color/bg/fill/fill-brand</code> · <code>Color/bg/fill/fill-warning</code> · <code>Color/bg/fill/fill-critical</code> · <code>Color/bg/fill/fill-caution</code></td>
+</tr>
+<tr>
+<td>Primary · other colour icons</td>
+<td><code>Color/icon/icon-info-on-bg-fill</code> · <code>Color/icon/icon-emphasis-on-bg-fill</code> · <code>Color/icon/icon-brand-on-bg-fill</code> · <code>Color/icon/icon-critical-on-bg-fill</code> · <code>Color/icon/icon-caution-on-bg-fill</code> · <code>Color/icon/icon</code> (Yellow)</td>
+</tr>
+<tr>
+<td>Primary · other colour text</td>
+<td><code>Color/text/text-info-on-bg-fill</code> · <code>Color/text/text-emphasis-on-bg-fill</code> · <code>Color/text/text-brand-on-bg-fill</code> · <code>Color/text/text-critical-on-bg-fill</code> · <code>Color/text/text-caution-on-bg-fill</code> · <code>Color/text/text</code> (Yellow)</td>
+</tr>
+<tr>
+<td>Secondary · Gray</td>
+<td><code>Color/bg/fill/fill-secondary</code> · <code>Color/icon/icon</code> · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Secondary · Green</td>
+<td><code>Color/bg/surface/surface-success</code> · <code>Color/icon/icon-success</code> · <code>Color/text/text-success</code></td>
+</tr>
+<tr>
+<td>Secondary · other colour surfaces</td>
+<td><code>Color/bg/surface/surface-info</code> · <code>Color/bg/surface/surface-emphasis</code> · <code>Color/bg/surface/surface-brand</code> · <code>Color/bg/surface/surface-warning</code> · <code>Color/bg/surface/surface-critical</code> · <code>Color/bg/surface/surface-caution</code></td>
+</tr>
+<tr>
+<td>Secondary · other colour icons</td>
+<td><code>Color/icon/icon-info</code> · <code>Color/icon/icon-emphasis</code> · <code>Color/icon/icon-brand</code> · <code>Color/icon/icon-warning</code> · <code>Color/icon/icon-critical</code> · <code>Color/icon/icon-caution</code></td>
+</tr>
+<tr>
+<td>Secondary · other colour text</td>
+<td><code>Color/text/text-info</code> · <code>Color/text/text-emphasis</code> · <code>Color/text/text-brand</code> · <code>Color/text/text-critical</code> · <code>Color/text/text-caution</code> · <code>Color/text/text</code> (Yellow)</td>
+</tr>
+<tr>
+<td>Tertiary (no fill) · Gray</td>
+<td><code>Color/icon/icon</code> · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Tertiary (no fill) · Green</td>
+<td><code>Color/icon/icon-success</code> · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Tertiary (no fill) · other colours</td>
+<td>The Secondary icon token of the role · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Disabled · Primary</td>
+<td><code>Color/bg/fill/fill-disabled</code> · <code>Color/icon/icon-disabled</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Disabled · Secondary</td>
+<td><code>Color/bg/surface/surface-disabled</code> · <code>Color/icon/icon-disabled</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Disabled · Tertiary</td>
+<td>no fill · <code>Color/icon/icon-disabled</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Hover · Pressed state layer</td>
+<td><code>Color/bg/fill/fill-transparent-selected</code></td>
+</tr>
+<tr>
+<td>Selected ring · Primary and Secondary Gray</td>
+<td><code>Color/border/border-selected</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Selected ring · Secondary, other colours</td>
+<td><code>Color/border/border-info</code> · <code>Color/border/border-emphasis</code> · <code>Color/border/border-brand</code> · <code>Color/border/border-success</code> · <code>Color/border/border-warning</code> · <code>Color/border/border-critical</code> · <code>Color/border/border-caution</code> · <code>Border/Width/050</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Size tokens are in the Sizes table.</p>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>Primary is solid and Secondary is tinted.</li>
+<li>The eight colour styles map to Snabbit semantic tokens: Gray to Neutral, Red to Critical, Orange to Caution, Yellow to Warning, Green to Success, Blue to Info, Purple to Emphasis, Magenta to Brand.</li>
+<li>Four sizes: XSmall 20, Small 24, Medium 32, Large 40.</li>
+<li>Hover and Pressed use the <code>fill-transparent-selected</code> state layer.</li>
+<li>In the Pressed variants the second state layer is a plain 8% black fill with no token bound. It has the same value as <code>fill-transparent-selected</code>.</li>
+<li>Display and Selection variants with <code>Selected=False</code> are bound to the same tokens in every state. They differ only in that Selection has the <code>Selected=True</code> variants.</li>
+<li>Yellow uses <code>Color/text/text</code> in every hierarchy, and <code>Color/icon/icon</code> on Primary. No <code>-on-bg-fill</code> warning token is bound.</li>
+<li>The default leading and trailing icon is Heart (Solid).</li>
+</ul>
   </main>
 </div>
-
-<script id="tokens-json" type="application/json">{"$schema":"https://design-tokens.github.io/community-group/format/","meta":{"name":"Snabbit Expert Design Tokens","package":"com.snabbit:design-system","version":"0.20.0","platform":"Compose Multiplatform (Android + iOS)","source":"tokens/DESIGN_TOKENS.md","themeApi":"SnabbitTheme","modes":["light"],"notes":["The installed package is canonical. If this file and the package disagree, the package wins and this file must be updated in the same change.","Dark mode is not defined in 0.19.0. Semantic names are mode-ready; a dark mapping is the next token task.","Palette names (pink600, gray700) are allowed only while building a semantic token the package does not yet expose.","Decisions: Outfit only (Indic falls back to system face). Phosphor Icons only \u2014 regular by default, fill for selected/active."]},"color":{"palette":{"pink":{"50":"#FEF1F7","100":"#FDE4EF","200":"#FBC9DF","300":"#F9AECF","400":"#F65CA1","500":"#F4368D","600":"#F70F79","700":"#C70C61","800":"#97094A","900":"#670632"},"gray":{"50":"#F9FAFB","100":"#F3F4F6","200":"#E5E7EB","300":"#D1D5DB","400":"#9CA3AF","500":"#6B7280","600":"#4B5563","700":"#374151","800":"#1F2937","900":"#111827"},"green":{"50":"#ECFDF5","100":"#D1FAE5","200":"#A7F3D0","300":"#6EE7B7","400":"#34D399","500":"#10B981","600":"#059669","700":"#047857","800":"#065F46"},"red":{"50":"#FEF2F2","100":"#FEE2E2","200":"#FECACA","300":"#FCA5A5","400":"#F87171","500":"#EF4444","600":"#DC2626","700":"#B91C1C"},"yellow":{"50":"#FFFBEB","100":"#FEF3C7","200":"#FDE68A","300":"#FCD34D","400":"#FBBF24","500":"#F59E0B","600":"#D97706","700":"#B45309"},"blue":{"50":"#EFF6FF","100":"#DBEAFE","200":"#BFDBFE","300":"#93C5FD","400":"#60A5FA","500":"#3B82F6","600":"#2563EB","700":"#1D4ED8"}},"semantic":{"text":[{"name":"textPrimary","ref":"gray.900","value":"#111827","use":"Titles and highest-emphasis content"},{"name":"textBody","ref":"gray.700","value":"#374151","use":"Default readable content"},{"name":"textSecondary","ref":"gray.500","value":"#6B7280","use":"Supporting content and metadata"},{"name":"textTertiary","ref":"gray.400","value":"#9CA3AF","use":"Low-emphasis, non-essential metadata"},{"name":"textDisabled","ref":"gray.300","value":"#D1D5DB","use":"Disabled labels only"},{"name":"textInverse","ref":"white","value":"#FFFFFF","use":"Text on dark or brand fills"},{"name":"textBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored text and links"},{"name":"textSuccess","ref":"green.600","value":"#059669","use":"Success text and strong positive amount"},{"name":"textWarning","ref":"yellow.600","value":"#D97706","use":"Attention or waiting text"},{"name":"textError","ref":"red.600","value":"#DC2626","use":"Error or destructive message"},{"name":"textInfo","ref":"blue.600","value":"#2563EB","use":"Informational message and link-like status"}],"background":[{"name":"bgPrimary","ref":"white","value":"#FFFFFF","use":"Screen and card surfaces"},{"name":"bgSecondary","ref":"gray.50","value":"#F9FAFB","use":"Subtle grouped surface"},{"name":"bgTertiary","ref":"gray.100","value":"#F3F4F6","use":"Muted/header surface"},{"name":"bgInverse","ref":"gray.900","value":"#111827","use":"Dark high-contrast surface, scrim base"},{"name":"bgBrand","ref":"pink.600","value":"#F70F79","use":"Primary brand fill"},{"name":"bgBrandSubtle","ref":"pink.50","value":"#FEF1F7","use":"Soft brand callout or selected wash"},{"name":"bgSuccess","ref":"green.50","value":"#ECFDF5","use":"Success callout"},{"name":"bgSuccessSubtle","ref":"green.100","value":"#D1FAE5","use":"Success emphasis"},{"name":"bgWarning","ref":"yellow.50","value":"#FFFBEB","use":"Warning callout"},{"name":"bgWarningSubtle","ref":"yellow.100","value":"#FEF3C7","use":"Warning emphasis"},{"name":"bgError","ref":"red.50","value":"#FEF2F2","use":"Error callout"},{"name":"bgErrorSubtle","ref":"red.100","value":"#FEE2E2","use":"Error emphasis"},{"name":"bgInfo","ref":"blue.50","value":"#EFF6FF","use":"Informational callout"}],"border":[{"name":"borderDefault","ref":"gray.200","value":"#E5E7EB","use":"Standard structural border"},{"name":"borderSubtle","ref":"gray.100","value":"#F3F4F6","use":"Low-emphasis card boundary"},{"name":"borderStrong","ref":"gray.500","value":"#6B7280","use":"Strong neutral separation"},{"name":"borderBrand","ref":"pink.600","value":"#F70F79","use":"Selected or brand emphasis boundary"},{"name":"borderFocus","ref":"blue.500","value":"#3B82F6","use":"Keyboard/input focus"},{"name":"borderSuccess","ref":"green.500","value":"#10B981","use":"Success boundary"},{"name":"borderWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning boundary"},{"name":"borderError","ref":"red.500","value":"#EF4444","use":"Error boundary"}],"icon":[{"name":"iconBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored icon"},{"name":"iconSuccess","ref":"green.500","value":"#10B981","use":"Success icon"},{"name":"iconWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning icon"},{"name":"iconError","ref":"red.500","value":"#EF4444","use":"Error icon"}],"interactive":[{"name":"interactiveDefault","ref":"pink.600","value":"#F70F79","use":"Primary brand action, resting"},{"name":"interactiveHover","ref":"pink.500","value":"#F4368D","use":"Hover / loading \u2014 package-controlled"},{"name":"interactivePressed","ref":"pink.700","value":"#C70C61","use":"Pressed \u2014 package-controlled"},{"name":"interactiveAccept","ref":"green.700","value":"#047857","use":"Accept a job \u2014 the only filled green action, used solely where an accept sits beside a decline"},{"name":"interactiveAcceptPressed","ref":"green.800","value":"#065F46","use":"Accept pressed \u2014 package-controlled"}]}},"typography":{"fontFamily":{"compose":"Outfit","legacyFlutter":"Metropolis","indicFallback":"system"},"rule":"Outfit is the only type family. It covers Latin and numerals; Devanagari and Kannada glyphs fall back to the platform system face. Do not add another family.","scale":[{"name":"Display","size":32,"lineHeight":40,"weight":600,"weightName":"SemiBold","use":"Rare hero result or safety state"},{"name":"Heading1","size":28,"lineHeight":37.3,"weight":600,"weightName":"SemiBold","use":"High-salience screen title"},{"name":"Heading2","size":24,"lineHeight":32,"weight":600,"weightName":"SemiBold","use":"Major section or result"},{"name":"Heading3","size":20,"lineHeight":28,"weight":600,"weightName":"SemiBold","use":"Card or section title"},{"name":"Title","size":18,"lineHeight":24,"weight":500,"weightName":"Medium","use":"Navigation title or prominent label"},{"name":"BodyLg","size":16,"lineHeight":24,"weight":400,"weightName":"Regular","use":"Primary explanation"},{"name":"BodyMd","size":14,"lineHeight":20,"weight":400,"weightName":"Regular","use":"Default supporting content"},{"name":"Caption","size":12,"lineHeight":16,"weight":400,"weightName":"Regular","use":"Metadata and helper content"},{"name":"Small","size":10,"lineHeight":14,"weight":400,"weightName":"Regular","use":"Compact, non-essential metadata only"},{"name":"ButtonLg","size":16,"lineHeight":16,"weight":600,"weightName":"SemiBold","use":"Large CTA"},{"name":"ButtonMd","size":14,"lineHeight":14,"weight":600,"weightName":"SemiBold","use":"Standard/compact CTA"}],"rules":["Use sentence case for UI text.","Use at most three hierarchy levels on one screen.","Do not use Small for actions, errors, payment status, safety guidance, or essential instructions.","Respect system font scaling and verify two-line labels and titles."],"indic":{"scripts":["Devanagari (Hindi, Marathi)","Kannada"],"fallbackFace":{"android":"Noto Sans Devanagari \u00b7 Noto Sans Kannada (system)","ios":"Devanagari Sangam MN \u00b7 Kannada Sangam MN (system)","rule":"Never bundle a second family; the platform face is the fallback and is not styled to imitate Outfit"},"lineHeightMultiplier":1.15,"weightMap":{"400":"Regular","500":"Medium where the face has it, else Regular","600":"SemiBold where the face has it, else Bold","rule":"Never synthesise bold or italic; the UI uses no italics"},"expansion":{"hi":1.2,"mr":1.25,"kn":1.35,"rule":"Approximate width of a translated string relative to English at the same size; character budgets in specs are English \u2014 the translation must fit the same box"},"maxFontScale":1.3,"truncationAllowed":["HeaderNav title","ListItem title that opens a detail","MapMarker label"],"note":"Indic ascenders/descenders exceed Outfit metrics. Multiply the scale's line height by 1.15 for text containers that may hold Hindi, Marathi or Kannada; text wraps, it is never truncated except in the three named places, and then it is read aloud in full. Numerals are Latin in every language."}},"spacing":{"unit":"dp","scale":[{"name":"0","value":0,"use":"Intentional flush alignment"},{"name":"1","value":2,"use":"Optical correction only"},{"name":"2","value":4,"use":"Tight icon/text or inline gap"},{"name":"3","value":8,"use":"Small internal gap"},{"name":"4","value":12,"use":"Standard internal gap"},{"name":"5","value":16,"use":"Default component padding and screen margin"},{"name":"6","value":20,"use":"Large component padding"},{"name":"7","value":24,"use":"Section gap or spacious screen margin"},{"name":"8","value":32,"use":"Large section separation"},{"name":"9","value":40,"use":"Major separation"},{"name":"10","value":48,"use":"Touch target or major separation"},{"name":"11","value":64,"use":"Rare hero separation"}],"aliases":{"componentPadding":[4,8,16,24,32],"componentGap":[4,8,12,16],"layoutPadding":[16,24,32],"layoutGap":[16,24,32]},"forbidden":[6,10,14,18,22],"rule":"Do not add arbitrary 6, 10, 14, 18, or 22 dp layout values. A value owned by a design-system component (6 dp tag gap, 10 dp medium-button radius) is valid only through that component."},"radius":{"unit":"dp","scale":[{"name":"none","value":0,"use":"Dividers and intentionally square joins"},{"name":"sm","value":4,"use":"Small controls and tags"},{"name":"md","value":8,"use":"Inputs and compact controls"},{"name":"lg","value":12,"use":"Default card and large control"},{"name":"xl","value":16,"use":"Selected card, sheet, prominent surface"},{"name":"xxl","value":24,"use":"Large hero surface only"},{"name":"full","value":9999,"use":"Pill, avatar, circle"}]},"borderWidth":{"unit":"dp","scale":[{"name":"thin","value":1,"use":"Default structural border"},{"name":"thick","value":1.5,"use":"Emphasised border"},{"name":"thicker","value":2,"use":"Selection or strong emphasis \u2014 not routine decoration"}]},"elevation":{"unit":"dp","rule":"The package exposes no global shadow scale in 0.19.0. Default is flat with border/background hierarchy.","scale":[{"name":"flat","value":0,"use":"Screens, cards, buttons, app bars"},{"name":"floating","value":4,"use":"Floating map/control surface already established in app code"},{"name":"modal","value":null,"use":"Component-owned \u2014 use SnabbitBottomSheet; do not recreate its scrim/elevation"}]},"motion":{"unit":"ms","rule":"Motion is information or acknowledgement, never decoration. Anything decorative finishes within 300 ms; gestures, timers and loops are exempt because they carry meaning. Animate transform and opacity only.","duration":[{"name":"instant","value":0,"use":"Content swaps: skeleton \u2192 content, tab content, list updates"},{"name":"xfast","value":80,"use":"Key press scale, OTP shake \u2014 feedback that must beat the finger"},{"name":"fast","value":100,"use":"Pressed washes, fade-outs, small things leaving"},{"name":"standard","value":200,"use":"Open / close, slide, expand, indicator moves \u2014 the default"},{"name":"slow","value":300,"use":"Sheet entering, progress fills, Stepper node completing, value changes"},{"name":"emphasis","value":400,"use":"One-shot emphasis: goal-reached bounce, pause / play glyph flash"},{"name":"gesture","value":600,"use":"Hold-to-confirm fill (danger Buttons, keypad clear); the gesture's own length"},{"name":"celebrate","value":800,"use":"Accept celebration, Spinner revolution"},{"name":"beat","value":1000,"use":"Pulses that mean live: record dot, urgent Timer digits"},{"name":"loop","value":1200,"use":"Skeleton shimmer, Coachmark spotlight pulse cycle"}],"easing":[{"name":"enter","value":"cubic-bezier(0, 0, 0.2, 1)","use":"Things arriving: sheets, keypad, toasts, expanding content (ease-out)"},{"name":"exit","value":"cubic-bezier(0.4, 0, 1, 1)","use":"Things leaving (ease-in)"},{"name":"move","value":"cubic-bezier(0.4, 0, 0.2, 1)","use":"Things moving while on screen: tab indicator, page pill, segment"},{"name":"linear","value":"linear","use":"Anything that measures time: hold fills, Timer ring, progress, shimmer, spin"}],"reducedMotion":"When the OS asks for reduced motion: decorative motion becomes a fade of the same duration or instant; motion that carries information (Timer ring draining, progress fill, level meter, the dashed-to-green camera guide) stays; hold gestures show a countdown label instead of a sweep; pulses stop and the state is carried by weight or words."},"timeout":{"unit":"ms","rule":"Timeouts are behaviour, not animation: how long the app waits before it acts or speaks. They are named so no spec hard-codes a wait.","scale":[{"name":"tapGuard","value":300,"use":"After a tap, further taps are ignored (Button, Card, ListItem)"},{"name":"loadingMin","value":400,"use":"A spinner or skeleton, once shown, stays at least this long so it never flickers"},{"name":"settle","value":300,"use":"After a component appears, before it speaks or plays (Coachmark voice, HowToClip autoplay); also the OTP auto-submit pause"},{"name":"screenSettle","value":500,"use":"After a screen appears, before its VoicePrompt bar autoplays"},{"name":"loading","value":3000,"use":"The three-second rule: after this, loading becomes an honest failure with a way out"},{"name":"toast","value":3000,"use":"Toast visible"},{"name":"snackbar","value":6000,"use":"Snackbar visible, or until acted on"},{"name":"autoAdvance","value":6000,"use":"Promotional carousel page dwell; pauses on touch, one loop only"},{"name":"autoContinue","value":800,"use":"MediaCapture success overlay before moving on"},{"name":"holdSOS","value":1500,"use":"SOS hold length \u2014 longer than the danger hold on purpose"},{"name":"sosCancel","value":5000,"use":"Window to cancel a triggered SOS before the call connects"},{"name":"expiredClose","value":2000,"use":"An expired job alert stays readable before it closes"},{"name":"safetyCheck","value":30000,"use":"No answer to Are you in danger? is treated as danger"},{"name":"jobAlert","value":null,"use":"Server-set window for a job alert (default 90 000); the Timer reads it"}]},"icon":{"library":"Phosphor Icons","rule":"Phosphor only. No other icon set, no custom glyphs. One Phosphor icon = one meaning in the app, recorded in foundations/icons.md.","weights":{"default":"regular","selected":"fill","emphasis":"bold","never":["thin","light","duotone"]},"unit":"dp","sizes":[16,20,24,32,40],"defaultAction":24,"mediumControl":20,"minTouchTarget":48,"buttonOwned":{"XS":16,"S":18,"M":20,"L":24}},"button":{"unit":"dp","sizes":[{"name":"XS","height":32,"paddingX":12,"radius":6,"icon":16,"labelSize":12,"labelWeight":500,"labelWeightName":"Medium"},{"name":"S","height":40,"paddingX":16,"radius":8,"icon":18,"labelSize":14,"labelWeight":500,"labelWeightName":"Medium"},{"name":"M","height":48,"paddingX":20,"radius":10,"icon":20,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"},{"name":"L","height":56,"paddingX":24,"radius":12,"icon":24,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"}],"rules":["Prefer M for standard actions and L for full-width bottom actions.","XS and S need a 48 dp parent hit area when interactive.","Loading keeps the label visible and adds a spinner.","Disabled and loading states must block duplicate taps."]},"grid":{"unit":"dp","baselineViewport":{"width":360,"height":800},"verifyWidths":[320,360,412],"screenMargin":16,"spaciousMargin":24,"nestedPadding":[12,16],"sectionGap":[24,32],"bottomActionPadding":16,"rules":["Use one horizontal margin consistently within a screen.","Cards align to the screen grid.","Bottom actions use 16 dp horizontal/top padding plus the system safe-area inset.","Keep scroll content clear of a persistent footer by the footer height plus safe area.","Do not center long form content in a fixed-width column on phone surfaces."]},"governance":{"addingAToken":["Confirm the package has no semantic token for the need.","Check this document and the closest existing pattern.","Record the proposed name, value, purpose, affected states, contrast, and migration plan in a component brief.","Prefer adding the token to the design-system package. If temporarily local, isolate it in the app design-system layer, not a feature file.","Update this file, the component library, and affected screenshots in the same change."]},"illustration":{"purple":null,"yellow":["yellow.300","yellow.400"],"note":"Accent hues used only inside illustration assets (foundations/assets.md). purple: hex to be read from the Snabbit Assets Figma file and locked; until then no new asset introduces a purple."}}</script>
 <script>
 (function(){
-const T=JSON.parse(document.getElementById("tokens-json").textContent); const $=s=>document.querySelector(s);
-const sem={}; Object.values(T.color.semantic).flat().forEach(t=>sem[t.name]=t.value); const P=T.color.palette;
-const prop={textSuccessStrong:P.green['700'],textWarningStrong:P.yellow['700'],textErrorStrong:P.red['700'],textInfoStrong:P.blue['700'],bgInfoSubtle:P.blue['100'],bgNeutralStrong:P.gray['800']};
-const ICO={'check-circle':'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
- clock:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z',
- 'warning-circle':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z',
- 'x-circle':'M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
- info:'M144,176a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Zm120,44A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
- sparkle:'M208,144a15.78,15.78,0,0,1-10.42,14.94l-51.65,19-19,51.61a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88l51.65-19,19-51.61a15.92,15.92,0,0,1,29.88,0l19,51.65,51.61,19A15.78,15.78,0,0,1,208,144Zm-16,0-51.65-19a15.9,15.9,0,0,1-9.37-9.37L112,64,93,115.63a15.9,15.9,0,0,1-9.37,9.37L32,144l51.63,19a15.9,15.9,0,0,1,9.37,9.37L112,224l19-51.63a15.9,15.9,0,0,1,9.37-9.37Z',
- broom:'M235.5,216.81c-22.56-11-35.5-34.58-35.5-64.8V134.73a15.94,15.94,0,0,0-10.09-14.87L165,110a8,8,0,0,1-4.48-10.34l21.32-53a28,28,0,0,0-16.1-37,28.14,28.14,0,0,0-35.82,16,.61.61,0,0,0,0,.12L108.9,79a8,8,0,0,1-10.37,4.49L73.11,73.14A15.89,15.89,0,0,0,55.74,76.8C34.68,98.45,24,123.75,24,152a111.45,111.45,0,0,0,31.18,77.53A8,8,0,0,0,61,232H232a8,8,0,0,0,3.5-15.19ZM67.14,88l25.41,10.3a24,24,0,0,0,31.23-13.45l21-53c2.56-6.11,9.47-9.27,15.43-7a12,12,0,0,1,6.88,15.92L145.69,93.76a24,24,0,0,0,13.43,31.14L184,134.73V152c0,.33,0,.66,0,1L55.77,101.71A108.84,108.84,0,0,1,67.14,88Zm48,128a87.53,87.53,0,0,1-24.34-42,8,8,0,0,0-15.49,4,105.16,105.16,0,0,0,18.36,38H64.44A95.54,95.54,0,0,1,40,152a85.9,85.9,0,0,1,7.73-36.29l137.8,55.12c3,18,10.56,33.48,21.89,45.16Z'};
-const svg=n=>`<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
-const TONES={brand:{solid:[sem.interactiveDefault,sem.textInverse],soft:[sem.bgBrandSubtle,sem.textBrand],outline:[sem.borderBrand,sem.textBrand]},
- neutral:{solid:[prop.bgNeutralStrong,sem.textInverse],soft:[sem.bgTertiary,sem.textBody],outline:[sem.borderStrong,sem.textBody]},
- success:{solid:[sem.textSuccess,sem.textInverse],soft:[sem.bgSuccessSubtle,prop.textSuccessStrong],outline:[sem.borderSuccess,sem.textSuccess]},
- warning:{solid:null,soft:[sem.bgWarningSubtle,prop.textWarningStrong],outline:[sem.borderWarning,sem.textWarning]},
- error:{solid:[sem.textError,sem.textInverse],soft:[sem.bgErrorSubtle,prop.textErrorStrong],outline:[sem.borderError,sem.textError]},
- info:{solid:[sem.textInfo,sem.textInverse],soft:[prop.bgInfoSubtle,prop.textInfoStrong],outline:[sem.borderFocus,sem.textInfo]}};
-const LBL={brand:'New',neutral:'Cleaning',success:'Paid',warning:'Pending',error:'Late',info:'Lunch break'};
-const IC={brand:'sparkle',neutral:'broom',success:'check-circle',warning:'warning-circle',error:'clock',info:'info'};
-const SZ={L:{h:28,px:8,fs:14,ic:16,g:4},M:{h:24,px:6,fs:12,ic:14,g:4},S:{h:20,px:4,fs:10,ic:12,g:2}};
-function tag(tone,style,size='M',label,icon=true){const c=TONES[tone][style]; if(!c) return '<span class="na" title="not allowed"></span>'; const s=SZ[size];
-  const st=style==='outline'?`--fill:#fff;--bw:1px;--bc:${c[0]};--ink:${c[1]}`:`--fill:${c[0]};--ink:${c[1]}`;
-  return `<span class="stag" style="--h:${s.h}px;--px:${s.px}px;--fs:${s.fs}px;--ic:${s.ic}px;--g:${s.g}px;${st}">${icon&&IC[tone]?svg(IC[tone]):''}${label||LBL[tone]}</span>`;}
-const STY=['soft','solid','outline'];
-let m=`<div class="matrix" style="grid-template-columns:110px repeat(3,1fr)"><div></div>${STY.map(s=>`<div class="h">${s}${s==='soft'?' · default':''}</div>`).join('')}`;
-Object.keys(TONES).forEach(t=>{m+=`<div class="r">${t}</div>`+STY.map(s=>`<div>${tag(t,s,'M')}${t==='warning'&&s==='solid'?'<div style="font-size:11px;color:#9CA3AF;margin-top:6px">3.2:1 — not allowed</div>':''}</div>`).join('');});
-$('#tm').innerHTML=m+'</div>';
-$('#sz').innerHTML=['L','M','S'].map(k=>`<div class="szd">${tag('success','soft',k)}<div class="lbl"><b>${k}</b> · ${SZ[k].h} dp</div></div>`).join('')+`<div class="szd">${tag('neutral','soft','M','Cleaning',false)}<div class="lbl">category · icon optional</div></div>`;
-const USE={L:'Card headers, job status — must not be missed',M:'Default in lists and cards',S:'Dense secondary metadata only · never payment, safety, errors'}; const TY={L:'BodyMd 14 Medium',M:'Caption 12 Medium',S:'Small 10 Medium'};
-$('#sztbl').innerHTML=['L','M','S'].map(k=>`<tr><td class="tk">${k}</td><td class="tk">${SZ[k].h}</td><td class="tk">${SZ[k].px}</td><td class="tk">${TY[k]}</td><td class="tk">${SZ[k].ic}</td><td class="tk">${SZ[k].g}</td><td>${USE[k]}</td></tr>`).join('');
-const card=(tags,t,mth)=>`<div class="cardx"><div class="row"><div class="t">${t}</div>${tags[0]||''}</div><div class="m">${mth}</div>${tags.length>1?`<div class="tags">${tags.slice(1).join('')}</div>`:''}</div>`;
-$('#ctx').innerHTML=[
- `<div>${card([tag('success','solid','L','Paid'),tag('neutral','soft','M','Cleaning')],'Job · 2 hr','Koramangala · ₹450 · Today 9:30 am')}<span class="verdict ok">Do</span><div class="sub" style="font-size:13.5px">One solid status the expert must see, one soft category. Icon on the status.</div></div>`,
- `<div>${card([tag('warning','soft','L','Pending'),tag('neutral','soft','M','Cleaning'),tag('info','soft','M','Lunch break')],'Job · 2 hr','Koramangala · ₹450 · Today 9:30 am')}<span class="verdict ok">Do</span><div class="sub" style="font-size:13.5px">Warning is soft or outline — never solid. Two soft tags is the limit.</div></div>`,
- `<div>${card([tag('error','solid','L','Late'),tag('success','solid','M','Paid'),tag('brand','solid','M','New'),tag('info','solid','S','Lunch')],'Job · 2 hr','Koramangala · ₹450 · Today 9:30 am')}<span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">Four tags, all solid, one at S for a status. Nothing is highlighted and the important one is illegible.</div></div>`,
- `<div>${card([`<span class="stag" style="--h:24px;--px:6px;--fs:12px;--ic:14px;--g:4px;--fill:#7C3AED;--ink:#fff">Gold</span>`,tag('neutral','soft','M','Cleaning')],'Job · 2 hr','Koramangala · ₹450 · Today 9:30 am')}<span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">A purple tag for tier. Purple isn't in the palette, and tier is <code>TierBadge</code>, not a tag.</div></div>`].join('');
-const rows=[['Brand solid fill','interactiveDefault'],['Brand soft fill','bgBrandSubtle'],['Brand text / outline','textBrand'],['Neutral soft fill','bgTertiary'],['Neutral text','textBody'],['Neutral outline','borderStrong'],['Success solid fill / text','textSuccess'],['Success soft fill','bgSuccessSubtle'],['Success outline','borderSuccess'],['Warning soft fill','bgWarningSubtle'],['Warning outline','borderWarning'],['Warning text','textWarning'],['Error solid fill / text','textError'],['Error soft fill','bgErrorSubtle'],['Error outline','borderError'],['Info solid fill / text','textInfo'],['Info outline','borderFocus'],['Inverse label','textInverse']];
-const pr=[['Neutral solid fill','bgNeutralStrong','gray.800'],['Success soft text','textSuccessStrong','green.700'],['Warning soft text','textWarningStrong','yellow.700'],['Error soft text','textErrorStrong','red.700'],['Info soft text','textInfoStrong','blue.700'],['Info soft fill','bgInfoSubtle','blue.100']];
-$('#tk').innerHTML=rows.map(([w,t])=>`<tr><td>${w}</td><td class="tk">${t}</td><td class="tk"><span class="sw" style="background:${sem[t]}"></span>${sem[t]}</td></tr>`).join('')+pr.map(([w,t,p])=>`<tr><td>${w}</td><td class="tk">${t} <span style="color:#B45309;font-family:var(--sans);font-size:11px;font-weight:600">proposed</span></td><td class="tk"><span class="sw" style="background:${prop[t]}"></span>${prop[t]} (${p})</td></tr>`).join('');
-const links=[...document.querySelectorAll('#nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});targets.forEach(t=>io.observe(t));}
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
 })();
 </script>

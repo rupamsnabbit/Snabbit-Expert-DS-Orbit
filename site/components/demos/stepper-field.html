@@ -1,0 +1,116 @@
+<style>
+#demo-stepper-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-stepper-field .sf{width:375px;max-width:100%;padding:var(--space-0) var(--space-400);display:flex;flex-direction:column;gap:var(--space-200)}
+/* sizes: field height, radius, slot width, chevron and status icon */
+#demo-stepper-field .sf.xs{--h:28px;--rad:var(--border-radius-200);--slot:28px;--ic:12px}
+#demo-stepper-field .sf.sm{--h:36px;--rad:var(--border-radius-card);--slot:32px;--ic:16px}
+#demo-stepper-field .sf.md{--h:48px;--rad:var(--border-radius-card);--slot:36px;--ic:20px}
+#demo-stepper-field .sf.lg{--h:56px;--rad:var(--border-radius-card);--slot:40px;--ic:24px}
+#demo-stepper-field .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-stepper-field .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-stepper-field .t-lg-sb{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-stepper-field .t-xl-md{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-stepper-field .t-xl-sb{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-stepper-field .t-h-md{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-stepper-field .lab{color:var(--color-text)}
+#demo-stepper-field .hint{color:var(--color-text-secondary)}
+/* the field: built inline, same surfaces and rings as Input / Field */
+#demo-stepper-field .fld{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-0) var(--space-200);border-radius:var(--rad);background:var(--color-bg-fill-secondary);cursor:text;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-stepper-field .fld .val{flex:1;min-width:0;height:100%;padding:var(--space-0) var(--space-200);color:var(--color-text);-moz-appearance:textfield}
+#demo-stepper-field .fld .val::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-stepper-field .fld .slot{flex:none;width:var(--slot);display:flex;align-items:center;justify-content:center}
+#demo-stepper-field .fld .slot svg{width:var(--ic);height:var(--ic)}
+#demo-stepper-field .fld .step{flex-direction:column;color:var(--color-icon)}
+#demo-stepper-field .fld .step button{display:flex;border-radius:var(--border-radius-100)}
+#demo-stepper-field .fld[data-state="Disabled"] .step{color:var(--color-icon-disabled)}
+#demo-stepper-field .fld .step button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus)}
+#demo-stepper-field .fld .ok{color:var(--color-icon-success)} #demo-stepper-field .fld .warn{color:var(--color-icon-caution)} #demo-stepper-field .fld .load{color:var(--color-icon-secondary)}
+#demo-stepper-field .fld .load svg{animation:demo-stepper-field-spin 900ms linear infinite}
+@keyframes demo-stepper-field-spin{to{transform:rotate(360deg)}}
+/* states */
+#demo-stepper-field .fld[data-state="Pressed"]{background:var(--color-bg-fill-selected)}
+#demo-stepper-field .fld[data-ring]{padding:var(--space-0) calc(var(--space-200) + var(--border-width-050));background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--ring)}
+#demo-stepper-field .fld[data-state="Focus"]{--ring:var(--color-bg-fill-brand);background:var(--color-bg-fill-secondary)}
+#demo-stepper-field .fld[data-state^="Active"]{--ring:var(--color-border-inverse)}
+#demo-stepper-field .fld[data-state="Error"]{--ring:var(--color-bg-fill-critical)}
+#demo-stepper-field .fld[data-state="Success"]{--ring:var(--color-bg-fill-success)}
+#demo-stepper-field .fld[data-state="Read only"]{--ring:var(--color-border-secondary);cursor:default}
+#demo-stepper-field .fld[data-state="Disabled"]{background:var(--color-bg-surface-disabled);cursor:not-allowed}
+#demo-stepper-field .fld[data-state="Disabled"] .val::placeholder,#demo-stepper-field .fld[data-state="Disabled"] .val{color:var(--color-text-disabled)}
+#demo-stepper-field .fld[data-state="Loading"]{cursor:progress}
+@media (prefers-reduced-motion:reduce){#demo-stepper-field .fld{transition:none}#demo-stepper-field .fld .load svg{animation:none}}
+</style>
+<script>
+(function () {
+  const SIZE = {
+    'XSmall [Web]': { c: 'xs', lab: 't-sm', val: 't-sm', hint: 't-sm' },
+    'Small': { c: 'sm', lab: 't-lg-sb', val: 't-lg', hint: 't-lg' },
+    'Medium': { c: 'md', lab: 't-xl-sb', val: 't-xl-md', hint: 't-lg' },
+    'Large': { c: 'lg', lab: 't-h-md', val: 't-xl-md', hint: 't-lg' },
+  };
+  const RING = ['Focus', 'Active', 'Active - Typing', 'Error', 'Success', 'Read only'];
+  const FILLED = ['Active - Typing', 'Error', 'Success', 'Incomplete', 'Complete', 'Read only'];   // Figma draws a value ("12") on these
+  const INERT = ['Disabled', 'Read only', 'Loading'];
+  const chev = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M5.20921 7.70921C4.93026 7.98816 4.93026 8.44042 5.20921 8.71937L9.24239 12.7526C9.66082 13.1709 10.3392 13.1709 10.7576 12.7526L14.7908 8.71937C15.0697 8.44042 15.0697 7.98816 14.7908 7.70921C14.5119 7.43026 14.0596 7.43026 13.7807 7.70921L10 11.4899L6.21937 7.70921C5.94042 7.43026 5.48816 7.43026 5.20921 7.70921Z"/></svg>';
+  const ICON = {
+    ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+    warn: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M8.14899 2.46975C8.97588 1.05224 11.024 1.05224 11.8509 2.46975L19.3637 15.3489C20.197 16.7774 19.1665 18.5714 17.5128 18.5714H2.48715C0.833311 18.5714 -0.197126 16.7774 0.636194 15.3489L8.14899 2.46975ZM9.99996 5.89288C10.5917 5.89288 11.0714 6.37257 11.0714 6.9643V10.8929C11.0714 11.4846 10.5917 11.9643 9.99996 11.9643C9.40824 11.9643 8.92854 11.4846 8.92854 10.8929V6.9643C8.92854 6.37257 9.40824 5.89288 9.99996 5.89288ZM11.4285 14.8214C11.4285 15.6104 10.7889 16.25 9.99996 16.25C9.21099 16.25 8.57139 15.6104 8.57139 14.8214C8.57139 14.0325 9.21099 13.3929 9.99996 13.3929C10.7889 13.3929 11.4285 14.0325 11.4285 14.8214Z"/></svg>',
+    load: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>',
+  };
+  const STATUS = { Success: 'ok', Complete: 'ok', Incomplete: 'warn', Loading: 'load' };
+  const up = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M5.20921 12.2908C4.93026 12.0119 4.93026 11.5596 5.20921 11.2806L9.24239 7.24747C9.66082 6.82905 10.3392 6.82905 10.7576 7.24747L14.7908 11.2806C15.0697 11.5596 15.0697 12.0119 14.7908 12.2908C14.5119 12.5697 14.0596 12.5697 13.7807 12.2908L10 8.51016L6.21937 12.2908C5.94042 12.5697 5.48816 12.5697 5.20921 12.2908Z"/></svg>';
+  let val = null;     // what the user typed or stepped to; null until they do
+  let last = '';      // the state of the previous render, to tell a control change from an interaction
+  let refocus = false, busy = false;
+
+  OrbitDemo.mount('demo-stepper-field', {
+    props: [
+      { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+      { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Active - Typing', 'Error', 'Success', 'Incomplete', 'Complete', 'Pressed', 'Read only', 'Disabled', 'Loading'], default: 'Enabled' },
+      { name: 'Label', type: 'boolean', default: true },
+      { name: 'Hint', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const z = SIZE[s.Size], st = STATUS[s.State], inert = INERT.includes(s.State);
+      // a state picked from the controls shows Figma's sample: a value on the filled states, the placeholder on the rest
+      if (s.State !== last && !busy) val = FILLED.includes(s.State) ? (val || '12') : (s.State === 'Enabled' ? val : null);
+      last = s.State;
+      const dis = s.State === 'Disabled' ? ' disabled' : '';
+      return `<div class="sf ${z.c}">
+        ${s.Label ? `<label class="lab ${z.lab}" for="demo-stepper-field-in">Jobs per day</label>` : ''}
+        <div class="fld" data-state="${s.State}"${RING.includes(s.State) ? ' data-ring' : ''}>
+          <input class="val ${z.val}" id="demo-stepper-field-in" type="text" inputmode="numeric" autocomplete="off" role="spinbutton" aria-label="Jobs per day" aria-valuenow="${api.esc(val || 0)}" placeholder="Enter a number" value="${api.esc(val || '')}"${dis}${s.State === 'Read only' || s.State === 'Loading' ? ' readonly' : ''}${s.State === 'Error' ? ' aria-invalid="true"' : ''}>
+          ${st ? `<span class="slot stat ${st}">${ICON[st]}</span>` : ''}
+          <span class="slot step">
+            <button type="button" data-d="1" aria-label="Increase"${inert ? ' disabled' : ''}>${up}</button>
+            <button type="button" data-d="-1" aria-label="Decrease"${inert ? ' disabled' : ''}>${chev}</button>
+          </span>
+        </div>
+        ${s.Hint ? `<span class="hint ${z.hint}">You can take up to 8 jobs a day</span>` : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      const fld = stage.querySelector('.fld'), input = stage.querySelector('.val');
+      const go = State => { if (State === api.state.State) return; busy = true; refocus = State.startsWith('Active'); api.set({ State }); busy = false; };
+      if (INERT.includes(s.State)) { refocus = false; return; }
+      fld.addEventListener('pointerdown', e => { if (e.target === fld) { e.preventDefault(); input.focus(); } });
+      input.addEventListener('focus', () => { if (!busy) go(input.value ? 'Active - Typing' : 'Active'); });
+      input.addEventListener('blur', () => { if (!busy) go('Enabled'); });
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9-]/g, '').replace(/(?!^)-/g, ''); val = input.value || null;
+        go(val ? 'Active - Typing' : 'Active');
+      });
+      input.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? 1 : -1); } });
+      const step = d => {
+        val = String((parseInt(val, 10) || 0) + d); input.value = val; input.setAttribute('aria-valuenow', val);
+        if (api.state.State === 'Active - Typing') input.focus(); else go('Active - Typing');
+      };
+      stage.querySelectorAll('.step button').forEach(b => {
+        b.addEventListener('pointerdown', e => e.preventDefault());   // keep the caret in the field
+        b.addEventListener('click', () => step(Number(b.dataset.d)));
+      });
+      if (refocus) { refocus = false; busy = true; input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); busy = false; }
+    },
+  });
+})();
+</script>

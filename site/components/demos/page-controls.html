@@ -1,0 +1,61 @@
+<style>
+#demo-page-controls{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-page-controls .pc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:375px;max-width:100%;height:72px;padding:var(--space-600) var(--space-0);background:var(--color-bg-surface)}
+#demo-page-controls .pc .row{display:flex;align-items:center;justify-content:center;gap:var(--space-200);height:24px;padding:var(--space-200) var(--space-300);border-radius:var(--border-radius-full);background:transparent;transition:background var(--dur) var(--ease)}
+#demo-page-controls .pc .row:not(:disabled):active,#demo-page-controls .pc .row.pressed{background:var(--color-bg-fill-secondary)}
+#demo-page-controls .pc .d{flex:none;width:8px;height:8px;border-radius:var(--border-radius-full);background:var(--color-border-selected);transition:width var(--dur) var(--ease),height var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-page-controls .pc .d[data-z="6"]{width:6px;height:6px}
+#demo-page-controls .pc .d[data-z="4"]{width:4px;height:4px}
+#demo-page-controls .pc .d[data-on="1"]{background:var(--color-bg-fill-brand)}
+#demo-page-controls .pc .row:disabled .d{background:var(--color-bg-surface-disabled)}
+#demo-page-controls .pc .row:disabled .d[data-on="1"]{background:var(--color-bg-fill-disabled)}
+#demo-page-controls .pc .row:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-page-controls .pc *{transition:none!important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-page-controls').dataset.stage = 'bg';
+  const PAGES = ['Page 1', 'Page 2', 'Page 3', 'Page 4', 'Page 5', 'Page 6', 'Page 7', 'Page 8', 'Page 9', 'Page 10 Active'];
+  let refocus = false;
+  const idx = s => PAGES.indexOf(s['Selected index']) + 1;
+  // Figma shows five dots at most: 8 8 8 6 4 at the start, 6 8 8 8 6 in the middle, 4 6 8 8 8 at the end
+  const slots = (n, i) => {
+    i = Math.min(i, n);
+    if (n <= 5) return { z: Array(n).fill(8), on: i - 1 };
+    if (i <= 3) return { z: [8, 8, 8, 6, 4], on: i - 1 };
+    if (i >= n - 2) return { z: [4, 6, 8, 8, 8], on: 4 - (n - i) };
+    return { z: [6, 8, 8, 8, 6], on: 2 };
+  };
+  OrbitDemo.mount('demo-page-controls', {
+    props: [
+      { name: 'Layout', values: ['2', '3', '4', '5', '6', '7', '8', '9', '10'], default: '7' },
+      { name: 'Selected index', values: PAGES, default: 'Page 1' },
+      { name: 'State', values: ['Enabled', 'Pressed', 'Disabled'], default: 'Enabled' },
+    ],
+    drawn: s => idx(s) <= Number(s.Layout),
+    render: s => {
+      const n = Number(s.Layout), i = Math.min(idx(s), n), m = slots(n, i);
+      return `<div class="pc"><button type="button" class="row${s.State === 'Pressed' ? ' pressed' : ''}" role="slider" aria-label="Page" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i}" aria-valuetext="Page ${i} of ${n}"${s.State === 'Disabled' ? ' disabled' : ''}>${m.z.map((z, k) => `<span class="d" data-z="${z}" data-on="${k === m.on ? 1 : 0}"></span>`).join('')}</button></div>`;
+    },
+    after: (stage, s, api) => {
+      const row = stage.querySelector('.row'), n = Number(s.Layout);
+      let i = Math.min(idx(s), n), t;
+      if (refocus) { refocus = false; row.focus(); }
+      const go = to => {
+        to = Math.max(1, Math.min(n, to)); if (to === i) return; i = to;
+        // restyle the dots in place so they resize and recolour, then sync the controls
+        const m = slots(n, i);
+        row.querySelectorAll('.d').forEach((d, k) => { d.dataset.z = m.z[k]; d.dataset.on = k === m.on ? 1 : 0; });
+        row.setAttribute('aria-valuenow', i);
+        clearTimeout(t); t = setTimeout(() => { refocus = document.activeElement === row; api.set({ 'Selected index': PAGES[i - 1] }); }, 400);
+      };
+      // press the leading half to go back a page, the trailing half to go forward
+      row.addEventListener('click', e => { const r = row.getBoundingClientRect(); go(i + (e.detail && e.clientX < r.left + r.width / 2 ? -1 : 1)); });
+      row.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(i + 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(i - 1); }
+      });
+    },
+  });
+})();
+</script>

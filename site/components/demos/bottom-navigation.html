@@ -1,0 +1,60 @@
+<style>
+#demo-bottom-navigation{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-bottom-navigation .bn{display:flex;flex-direction:column;align-items:center;width:375px;max-width:100%;padding:var(--space-100) var(--space-400) var(--space-200)}
+#demo-bottom-navigation .bn.wide{width:1024px}
+#demo-bottom-navigation .bn .tabs{display:flex;align-items:center;gap:var(--space-050);width:100%;padding:var(--space-100);background:var(--color-bg-surface);border:var(--border-width-025) solid var(--color-border);border-radius:var(--border-radius-full);box-shadow:var(--shadow-low)}
+#demo-bottom-navigation .bn.wide .tabs{width:auto;gap:var(--space-200)}
+#demo-bottom-navigation .bn .tab{flex:1 1 0;min-width:0;height:54px;display:flex;flex-direction:column;align-items:center;gap:var(--space-050);padding:var(--space-200) var(--space-100);border-radius:var(--border-radius-full);background:transparent;transition:background var(--dur) var(--ease)}
+#demo-bottom-navigation .bn.wide .tab{flex:none;flex-direction:row;justify-content:center;height:36px;gap:var(--space-300);padding:var(--space-200) var(--space-400)}
+#demo-bottom-navigation .bn .tab[aria-current="page"]{background:var(--color-bg-fill-secondary)}
+#demo-bottom-navigation .bn .ic{position:relative;width:20px;height:20px;flex:none;color:var(--color-icon)}
+#demo-bottom-navigation .bn .ic svg{position:absolute;left:0;top:0;transition:opacity var(--dur) var(--ease)}
+#demo-bottom-navigation .bn .ic .outline path{stroke-width:var(--border-width-040)}
+#demo-bottom-navigation .bn .ic .solid{opacity:0}
+#demo-bottom-navigation .bn .tab[aria-current="page"] .ic .solid{opacity:1}
+#demo-bottom-navigation .bn .tab[aria-current="page"] .ic .outline{opacity:0}
+#demo-bottom-navigation .bn .lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking);color:var(--color-text-secondary);transition:color var(--dur) var(--ease)}
+#demo-bottom-navigation .bn .tab[aria-current="page"] .lbl{color:var(--color-text)}
+#demo-bottom-navigation .bn .dot{position:absolute;left:16px;top:-4px;width:8px;height:8px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand)}
+#demo-bottom-navigation .bn .num{position:absolute;left:12px;top:-8px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 var(--space-050);border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);color:var(--color-text-inverse);font-size:var(--text-body-xs-semibold-size);line-height:var(--text-body-xs-semibold-line);font-weight:var(--text-body-xs-semibold-weight);letter-spacing:var(--text-body-xs-semibold-tracking)}
+#demo-bottom-navigation .bn .tab:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-bottom-navigation .bn *{transition:none!important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-bottom-navigation').dataset.stage = 'bg';
+  const SOLID = '<svg class="solid" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.72484 1.68029C7.12708 1.78389 8.58809 2.47701 9.9888 3.87649C11.3909 2.48109 12.8553 1.79216 14.2608 1.69124C15.8474 1.57731 17.249 2.22168 18.2602 3.23803C20.2493 5.23737 20.8554 8.85067 18.3465 11.3278L18.3299 11.3437L10.4732 18.6181C10.1993 18.8717 9.7765 18.8717 9.50268 18.6181L1.6459 11.3437C1.63869 11.337 1.63163 11.3302 1.6247 11.3232C-0.847792 8.83704 -0.244222 5.22373 1.73671 3.22435C2.74425 2.20743 4.14126 1.56331 5.72484 1.68029Z" fill="currentColor"/></svg>';
+  const OUTLINE = '<svg class="outline" width="20" height="20" viewBox="-0.4 0 21 20" fill="none" aria-hidden="true"><path d="M10.1246 18.2143L2.26721 10.9393C-2.01506 6.63334 4.23156 -1.70337 10.1246 5.04071C16.0177 -1.68372 22.3231 6.653 17.982 10.9393L10.1246 18.2143Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LABELS = ['Home', 'Jobs', 'Earnings', 'Training', 'Profile'];
+  const shown = s => [true, true, s['3rd tab'], s['4th tab'], s['5th tab']];
+  const sel = s => Number(s['Selected index'].slice(4)) - 1;
+  OrbitDemo.mount('demo-bottom-navigation', {
+    props: [
+      { name: 'Display', values: ['Narrow', 'Wide'], default: 'Narrow' },
+      { name: 'Selected index', values: ['Tab 1', 'Tab 2', 'Tab 3', 'Tab 4', 'Tab 5'], default: 'Tab 1' },
+      { name: '3rd tab', type: 'boolean', default: true },
+      { name: '4th tab', type: 'boolean', default: true },
+      { name: '5th tab', type: 'boolean', default: true },
+      { name: 'Badge', label: 'Tab element: Badge (on Jobs)', values: ['Circle', 'Dot', 'none'], default: 'none' },
+    ],
+    // the selected tab has to be one of the tabs that is switched on
+    drawn: s => shown(s)[sel(s)],
+    variant: s => `Display=${s.Display}, Selected index=${s['Selected index']}`,
+    render: (s, api) => {
+      const on = shown(s), cur = sel(s);
+      const badge = s.Badge === 'Dot' ? '<span class="dot"></span>' : s.Badge === 'Circle' ? '<span class="num">2</span>' : '';
+      const tabs = LABELS.map((l, i) => !on[i] ? '' :
+        `<button type="button" class="tab" data-i="${i}"${i === cur ? ' aria-current="page"' : ''}><span class="ic">${OUTLINE}${SOLID}${i === 1 ? badge : ''}</span><span class="lbl">${api.esc(l)}</span></button>`).join('');
+      return `<nav class="bn${s.Display === 'Wide' ? ' wide' : ''}" aria-label="Bottom navigation"><div class="tabs">${tabs}</div></nav>`;
+    },
+    after: (stage, s, api) => {
+      stage.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+        // move the selection in place so the fill fades, then sync the controls
+        stage.querySelectorAll('.tab').forEach(o => o.removeAttribute('aria-current'));
+        t.setAttribute('aria-current', 'page');
+        setTimeout(() => api.set({ 'Selected index': 'Tab ' + (Number(t.dataset.i) + 1) }), 160);
+      }));
+    },
+  });
+})();
+</script>

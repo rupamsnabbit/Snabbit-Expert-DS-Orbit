@@ -1,0 +1,177 @@
+<style>
+#demo-text-area{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-text-area .tf{width:375px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-text-area .part{width:375px;max-width:100%}
+#demo-text-area .lab{display:flex;align-items:flex-end;gap:var(--space-400);color:var(--color-text);cursor:default}
+#demo-text-area .lab .t{flex:1;min-width:0}
+#demo-text-area .lab.xs .t{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-text-area .lab.sm .t{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-text-area .lab.md .t{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-text-area .lab.lg .t{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-text-area .lab .cnt{display:flex;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking);font-variant-numeric:tabular-nums}
+#demo-text-area .hint{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-text-area .hint.xs{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-text-area .hint .ic{display:flex;padding:var(--space-050) var(--space-0);color:var(--color-icon)}
+#demo-text-area .hint .ic svg{width:16px;height:16px}
+#demo-text-area .hint.xs .ic svg{width:14px;height:14px}
+#demo-text-area .fld{position:relative;display:flex;align-items:center;gap:var(--space-0);width:100%;padding:var(--space-200);border:0 solid transparent;border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);cursor:text;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+#demo-text-area .fld.xs{height:28px;border-radius:var(--border-radius-200)}
+#demo-text-area .fld.sm{height:36px}
+#demo-text-area .fld.md{height:48px}
+#demo-text-area .fld.lg{height:56px}
+#demo-text-area .fld.st-focus{border:var(--border-width-050) solid var(--color-bg-fill-brand)}
+#demo-text-area .fld.st-active,#demo-text-area .fld.st-active-typing{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-inverse)}
+#demo-text-area .fld.st-error{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-critical)}
+#demo-text-area .fld.st-success{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-success)}
+#demo-text-area .fld.st-read-only{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary)}
+#demo-text-area .fld.st-pressed,#demo-text-area .fld.is-pressed{background:var(--color-bg-fill-selected)}
+#demo-text-area .fld.st-disabled{background:var(--color-bg-surface-disabled);cursor:not-allowed}
+#demo-text-area .slot{display:flex;align-items:center;align-self:stretch;flex:none;padding:var(--space-0) var(--space-200)}
+#demo-text-area .slot.val{flex:1;min-width:0}
+#demo-text-area .slot.art{justify-content:center;color:var(--color-icon)}
+#demo-text-area .xs .slot.art{width:28px} #demo-text-area .sm .slot.art{width:32px} #demo-text-area .md .slot.art{width:36px} #demo-text-area .lg .slot.art{width:40px}
+#demo-text-area .xs .slot.art svg{width:8px;height:8px} #demo-text-area .sm .slot.art svg{width:11px;height:11px} #demo-text-area .md .slot.art svg{width:14px;height:14px} #demo-text-area .lg .slot.art svg{width:17px;height:17px}
+#demo-text-area .act{color:var(--color-icon-secondary)}
+#demo-text-area .act.ok{color:var(--color-icon-success)}
+#demo-text-area .act.warn{color:var(--color-icon-caution)}
+#demo-text-area .xs .act svg{width:12px;height:12px} #demo-text-area .sm .act svg{width:16px;height:16px} #demo-text-area .md .act svg{width:20px;height:20px} #demo-text-area .lg .act svg{width:24px;height:24px}
+#demo-text-area .slot.lbl{color:var(--color-text);white-space:nowrap}
+#demo-text-area .xs .slot.lbl{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-text-area .sm .slot.lbl{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)} #demo-text-area .md .slot.lbl{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)} #demo-text-area .lg .slot.lbl{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-text-area .st-disabled .slot.lbl{color:var(--color-text-disabled)}
+#demo-text-area [data-tail]{display:contents}
+#demo-text-area .fld input,#demo-text-area .fld textarea{display:block;width:100%;color:var(--color-text);caret-color:var(--color-text)}
+#demo-text-area .fld input::placeholder,#demo-text-area .fld textarea::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-text-area .st-loading input,#demo-text-area .st-loading textarea{color:var(--color-text-secondary)}
+#demo-text-area .st-disabled input,#demo-text-area .st-disabled textarea,#demo-text-area .st-disabled input::placeholder,#demo-text-area .st-disabled textarea::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
+#demo-text-area .xs input{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-text-area .sm input,#demo-text-area .sm textarea{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)} #demo-text-area .md input,#demo-text-area .lg input,#demo-text-area .md textarea,#demo-text-area .lg textarea{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-text-area .fld button{border-radius:var(--border-radius-200)}
+#demo-text-area .fld button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-text-area .spin svg{animation:orbit-fld-spin 900ms linear infinite}
+@keyframes orbit-fld-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#demo-text-area .spin svg{animation:none} #demo-text-area .fld{transition:none}}
+
+#demo-text-area .fld.area{flex-direction:column;align-items:stretch;gap:var(--space-200)}
+#demo-text-area .fld.area.sm{height:76px} #demo-text-area .fld.area.md{height:88px} #demo-text-area .fld.area.lg{height:100px}
+#demo-text-area .area .slot.val{align-items:stretch;min-height:0}
+#demo-text-area .area textarea{flex:1;height:auto;resize:none}
+#demo-text-area .area .foot{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);flex:none}
+#demo-text-area .area .foot .act{padding:var(--space-0);align-self:auto}
+#demo-text-area .area .grip{color:var(--color-icon-secondary);cursor:ns-resize;touch-action:none}
+#demo-text-area .area.st-disabled .grip{color:var(--color-icon-disabled);cursor:not-allowed}
+</style>
+<script>
+(function () {
+const IC = {
+  cross: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>',
+  check: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+  warn: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M8.14924 2.46975C8.97612 1.05224 11.0243 1.05224 11.8512 2.46975L19.3639 15.3489C20.1972 16.7774 19.1668 18.5714 17.5131 18.5714H2.4874C0.833555 18.5714 -0.196882 16.7774 0.636438 15.3489L8.14924 2.46975ZM10.0002 5.89288C10.5919 5.89288 11.0716 6.37257 11.0716 6.9643V10.8929C11.0716 11.4846 10.5919 11.9643 10.0002 11.9643C9.40848 11.9643 8.92878 11.4846 8.92878 10.8929V6.9643C8.92878 6.37257 9.40848 5.89288 10.0002 5.89288ZM11.4288 14.8214C11.4288 15.6104 10.7892 16.25 10.0002 16.25C9.21124 16.25 8.57164 15.6104 8.57164 14.8214C8.57164 14.0325 9.21124 13.3929 10.0002 13.3929C10.7892 13.3929 11.4288 14.0325 11.4288 14.8214Z"/></svg>',
+  loader: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>',
+  grip: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9 19L19 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 19L19 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const SZ = { 'XSmall [Web]': 'xs', Small: 'sm', Medium: 'md', Large: 'lg' };
+const FILLED = ['Active - Typing', 'Error', 'Error - Char', 'Success', 'Success - Char', 'Incomplete', 'Complete', 'Read only'];
+const esc = OrbitDemo.esc;
+const cls = st => st.replace(' - Char', '').toLowerCase().replace(/[^a-z]+/g, '-');
+let val = '', live = null, ptr = false, kb = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') kb = true; }, true);
+document.addEventListener('pointerdown', () => { kb = false; }, true);
+// The clear, status and loader slots Input / Field shows by state.
+const tail = (st, f) => {
+  f = f || {};
+  if ((st === 'Active - Typing' || st === 'Error' || st === 'Error - Char') && f.clear !== false) return `<button type="button" class="slot act" data-clear aria-label="Clear">${IC.cross}</button>`;
+  if ((st === 'Success' || st === 'Success - Char' || st === 'Complete') && f.status !== false) return `<span class="slot act ok">${IC.check}</span>`;
+  if (st === 'Incomplete' && f.status !== false) return `<span class="slot act warn">${IC.warn}</span>`;
+  if (st === 'Loading' && f.loader !== false) return `<span class="slot act spin" role="status" aria-label="Loading">${IC.loader}</span>`;
+  return '';
+};
+const label = (size, text, id, count) => `<label class="lab ${SZ[size]}"${id ? ` for="${id}"` : ''}><span class="t">${esc(text)}</span>${count == null ? '' : `<span class="cnt"><span data-count>${esc(count)}</span></span>`}</label>`;
+const hint = (size, text, icon) => `<div class="hint${size === 'XSmall [Web]' ? ' xs' : ''}">${icon ? `<span class="ic">${icon}</span>` : ''}<span>${esc(text)}</span></div>`;
+const attrs = (st, o) => `id="${o.id}" placeholder="${esc(o.placeholder)}"${st === 'Disabled' ? ' disabled' : ''}${st === 'Read only' || st === 'Loading' ? ' readonly' : ''}${st === 'Error' || st === 'Error - Char' ? ' aria-invalid="true"' : ''} autocomplete="off" spellcheck="false"`;
+// Input / Field: leading artwork, leading label, value, trailing label, trailing artwork, then clear / status / loader.
+const field = o => {
+  const st = o.state;
+  return `<div class="fld ${SZ[o.size]} st-${cls(st)}" data-fld>${o.lead ? `<span class="slot art">${o.lead}</span>` : ''}${o.leadLabel ? `<span class="slot lbl">${esc(o.leadLabel)}</span>` : ''}`
+    + `<span class="slot val"><input type="${o.type || 'text'}" value="${esc(o.value)}" ${attrs(st, o)}></span>`
+    + `${o.trailLabel ? `<span class="slot lbl">${esc(o.trailLabel)}</span>` : ''}${o.trail || ''}<span data-tail>${tail(st, o)}</span></div>`;
+};
+// What the field holds in a state: a value where Figma draws one, the placeholder elsewhere.
+const shown = (st, sample, keep) => {
+  if (FILLED.includes(st)) { if (!val) val = sample; return val; }
+  if (!(keep && keep.includes(st))) val = '';
+  return val;
+};
+// Focus, typing, press and clear. o.prop names the State property; o.follow lists extra states that go back to Active once typed in.
+function wire(stage, s, api, o) {
+  const fld = stage.querySelector('[data-fld]'), inp = fld.querySelector('input,textarea'), P = o.prop || 'State';
+  if (live) { const l = live; live = null; inp.focus({ preventScroll: true }); try { inp.setSelectionRange(l.a, l.b); } catch (e) {} }
+  const follow = ['Enabled', 'Focus', 'Active', 'Pressed', 'Active - Typing'].concat(o.follow || []);
+  const active = () => inp.value ? 'Active - Typing' : 'Active';
+  const go = (st, patch) => { if (s[P] === st && !patch) return; live = { a: inp.selectionStart, b: inp.selectionEnd }; api.set(Object.assign({ [P]: st }, patch || {})); };
+  inp.addEventListener('focus', () => { if (ptr) return; if (s[P] === 'Enabled' || s[P] === 'Pressed') go(kb ? 'Focus' : active()); });
+  inp.addEventListener('input', () => {
+    val = inp.value; if (o.onInput) o.onInput(inp);
+    const next = o.next && o.next(s[P], inp);
+    if (next) go(next); else if (follow.includes(s[P])) go(active()); else if (!inp.value) go('Active');
+  });
+  inp.addEventListener('blur', () => setTimeout(() => {
+    if (!inp.isConnected || stage.contains(document.activeElement)) return;
+    if (s[P] === 'Focus' || s[P] === 'Active') api.set({ [P]: 'Enabled' });
+  }, 0));
+  fld.addEventListener('mousedown', e => { if (e.target !== inp) e.preventDefault(); });
+  fld.addEventListener('pointerdown', e => {
+    if (inp.disabled || e.target.closest('button,.grip')) return;
+    ptr = true; if (s[P] === 'Enabled' || s[P] === 'Focus') fld.classList.add('is-pressed');
+    const up = () => {
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      fld.classList.remove('is-pressed'); if (!fld.isConnected) { ptr = false; return; }
+      if (document.activeElement !== inp) inp.focus({ preventScroll: true }); ptr = false;
+      if (['Enabled', 'Focus', 'Pressed'].includes(s[P])) go(active());
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+  const c = fld.querySelector('[data-clear]');
+  if (c) c.addEventListener('click', () => { val = ''; live = { a: 0, b: 0 }; api.set({ [P]: 'Active' }); });
+  return { fld, inp, go };
+}
+const MAX = 100, MIN = { Small: 76, Medium: 88, Large: 100 };
+const SAMPLE = 'The customer was not at home when I reached. I waited 20 minutes.';
+const LONG = 'The customer was not at home when I reached. I waited 20 minutes at the gate and called twice before I left.';
+let h = 0, hFor = '';
+OrbitDemo.mount('demo-text-area', {
+  props: [
+    { name: 'Size', values: ['Small', 'Medium', 'Large'], default: 'Small' },
+    { name: 'Platform Device', values: ['Mobile', 'Web'], default: 'Mobile' },
+    { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Active - Typing', 'Error', 'Error - Char', 'Success', 'Success - Char', 'Incomplete', 'Complete', 'Pressed', 'Read only', 'Disabled', 'Loading'], default: 'Enabled' },
+    { name: 'Label', type: 'boolean', default: true },
+    { name: 'Hint', type: 'boolean', default: true },
+  ],
+  render: s => {
+    const st = s.State, web = s['Platform Device'] === 'Web', char = / - Char$/.test(st);
+    if (st === 'Error - Char' && val.length <= MAX) val = LONG;
+    if (st === 'Success - Char' && val.length > MAX) val = SAMPLE;
+    const v = shown(st, SAMPLE), t = tail(st).replace('class="slot act', 'class="act');
+    if (hFor !== s.Size + web) { h = 0; hFor = s.Size + web; }
+    // Mobile hides the footer when it has no icon; Web always keeps it for the resize grip.
+    const foot = t || web ? `<div class="foot"><span data-tail>${t}</span>${web ? `<span class="act grip" data-grip title="Drag to resize">${IC.grip}</span>` : ''}</div>` : '';
+    return `<div class="tf">${s.Label ? label(s.Size, 'What went wrong?', 'ta-in', char ? v.length + '/' + MAX : null) : ''}`
+      + `<div class="fld area ${SZ[s.Size]} st-${cls(st)}" data-fld${web && h ? ` style="height:${h}px"` : ''}><span class="slot val"><textarea ${attrs(st, { id: 'ta-in', placeholder: 'Tell us about this job' })}>${esc(v)}</textarea></span>${foot}</div>`
+      + `${s.Hint ? hint('Default', 'The more detail, the faster we can help') : ''}</div>`;
+  },
+  after: (stage, s, api) => {
+    const count = stage.querySelector('[data-count]');
+    const w = wire(stage, s, api, {
+      onInput: inp => { if (count) count.textContent = inp.value.length + '/' + MAX; },
+      // The two Char states follow the count: over the limit is Error - Char, within it Success - Char.
+      next: (st, inp) => / - Char$/.test(st) && inp.value ? (inp.value.length > MAX ? 'Error - Char' : 'Success - Char') : null,
+    });
+    const grip = stage.querySelector('[data-grip]');
+    if (grip && s.State !== 'Disabled') grip.addEventListener('pointerdown', e => {
+      e.preventDefault(); const y = e.clientY, h0 = w.fld.offsetHeight;
+      const move = ev => { h = Math.max(MIN[s.Size], Math.min(320, h0 + ev.clientY - y)); w.fld.style.height = h + 'px'; };
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    });
+  },
+});
+})();
+</script>

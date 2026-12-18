@@ -1,0 +1,84 @@
+<style>
+#demo-tabs{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* Underline */
+#demo-tabs .tb{display:flex;align-items:stretch;width:375px;max-width:100%;height:56px}
+#demo-tabs .tb.intrinsic{width:830px;overflow-x:auto;scrollbar-width:none}
+#demo-tabs .tb.intrinsic::-webkit-scrollbar{display:none}
+#demo-tabs .tb .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:var(--color-bg-surface)}
+#demo-tabs .tb.intrinsic .tab{flex:none}
+#demo-tabs .tb .cf{display:flex;align-items:center;justify-content:center;gap:var(--space-200);max-width:100%;height:52px;padding:var(--space-400) var(--space-0)}
+#demo-tabs .tb.intrinsic .cf{padding:var(--space-400)}
+#demo-tabs .tb .cf svg{color:var(--color-icon)}
+#demo-tabs .tb .cf svg path{stroke-width:var(--border-width-040)}
+#demo-tabs .tb .lbl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking);color:var(--color-text)}
+#demo-tabs .tb .badge{flex:none;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 var(--space-100);border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);color:var(--color-text-inverse);font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking)}
+#demo-tabs .tb .hl{flex:none;align-self:stretch;height:4px;background:var(--color-border);transition:background var(--dur) var(--ease)}
+#demo-tabs .tb .tab[aria-selected="true"] .hl{background:var(--color-bg-fill-brand)}
+#demo-tabs .tb .ext{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;background:var(--color-bg-surface)}
+/* Segmented */
+#demo-tabs .sg{display:flex;align-items:center;width:375px;max-width:100%;padding:var(--space-100);border-radius:var(--border-radius-300);background:var(--color-bg-fill-secondary)}
+#demo-tabs .sg .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--space-200) var(--space-300);border-radius:var(--border-radius-200);background:transparent;box-shadow:inset 0 0 0 var(--border-width-050) transparent;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-tabs .sg .tab[aria-selected="true"]{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-inverse)}
+#demo-tabs .sg .lbl{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking);color:var(--color-text)}
+#demo-tabs .sg .sub{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking);color:var(--color-text-secondary)}
+#demo-tabs .tab:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){#demo-tabs .tab,#demo-tabs .hl{transition:none!important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-tabs').dataset.stage = 'bg';
+  const HEART = '<svg width="20" height="20" viewBox="-0.4 0 21 20" fill="none" aria-hidden="true"><path d="M10.1246 18.2143L2.26721 10.9393C-2.01506 6.63334 4.23156 -1.70337 10.1246 5.04071C16.0177 -1.68372 22.3231 6.653 17.982 10.9393L10.1246 18.2143Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LABELS = ['New', 'Active', 'Done', 'Paid', 'Missed', 'Rated', 'All'];
+  const SEG = [['Today', '3 jobs'], ['This week', '14 jobs'], ['This month', '52 jobs']];
+  const BADGE = ['Tab1 badge', 'Tab2 Badge', 'Tab3 badge', 'Tab4 badge', 'Tab5 badge', 'Tab6 badge', 'Tab7 badge'];
+  const under = s => s.Style === 'Underline', intr = s => under(s) && s.Width === 'Intrinsic';
+  // how many tab layers the variant has: Segmented 3, Underline Fixed 4, Underline Intrinsic 7
+  const cap = s => !under(s) ? 3 : intr(s) ? 7 : 4;
+  const shown = (s, i) => i < cap(s) && (i < 2 || s['Tab ' + (i + 1)]);
+  const sel = s => Number(s['Selected index'].slice(4)) - 1;
+  let refocus = -1;
+  OrbitDemo.mount('demo-tabs', {
+    props: [
+      { name: 'Style', values: ['Underline', 'Segmented'], default: 'Underline' },
+      { name: 'Width', values: ['Fixed', 'Intrinsic'], default: 'Fixed' },
+      { name: 'Selected index', values: ['Tab 1', 'Tab 2', 'Tab 3', 'Tab 4', 'Tab 5', 'Tab 6', 'Tab 7'], default: 'Tab 1' },
+      { name: 'Tab 3', type: 'boolean', default: false },
+      { name: 'Tab 4', type: 'boolean', default: false, when: under },
+      { name: 'Tab 5', type: 'boolean', default: false, when: intr },
+      { name: 'Tab 6', type: 'boolean', default: false, when: intr },
+      { name: 'Tab 7', type: 'boolean', default: false, when: intr },
+      { name: 'Icon', type: 'boolean', default: true, when: under },
+      { name: 'Subtitle', type: 'boolean', default: true, when: s => !under(s) },
+      ...BADGE.map((b, i) => ({ name: b, type: 'boolean', default: false, when: s => under(s) && shown(s, i) })),
+    ],
+    // drawn: Underline Fixed with Tab 1 to 4 selected, Underline Intrinsic with Tab 1 to 7, Segmented Fixed with Tab 1 to 3
+    drawn: s => !(s.Style === 'Segmented' && s.Width === 'Intrinsic') && shown(s, sel(s)),
+    variant: s => `Style=${s.Style}, Width=${s.Width}, Selected index=${s['Selected index']}`,
+    render: (s, api) => {
+      const cur = sel(s), ids = [0, 1, 2, 3, 4, 5, 6].filter(i => shown(s, i));
+      const attrs = i => `type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i === cur}" tabindex="${i === cur || (!ids.includes(cur) && i === ids[0]) ? 0 : -1}"`;
+      if (!under(s)) return `<div class="sg" role="tablist" aria-label="Period">${ids.map(i =>
+        `<button ${attrs(i)}><span class="lbl">${SEG[i][0]}</span>${s.Subtitle ? `<span class="sub">${SEG[i][1]}</span>` : ''}</button>`).join('')}</div>`;
+      return `<div class="tb${intr(s) ? ' intrinsic' : ''}" role="tablist" aria-label="Jobs">${ids.map(i =>
+        `<button ${attrs(i)}><span class="cf">${s.Icon ? HEART : ''}<span class="lbl">${LABELS[i]}</span>${s[BADGE[i]] ? '<span class="badge">2</span>' : ''}</span><span class="hl"></span></button>`).join('')}${intr(s) ? '<span class="ext"><span class="hl"></span></span>' : ''}</div>`;
+    },
+    after: (stage, s, api) => {
+      const tabs = [...stage.querySelectorAll('.tab')];
+      if (refocus >= 0) { const f = tabs.find(t => Number(t.dataset.i) === refocus); refocus = -1; if (f) f.focus(); }
+      const pick = (t, focus) => {
+        // move the selection in place so the highlight fades, then sync the controls
+        tabs.forEach(o => { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; });
+        if (focus) t.focus();
+        setTimeout(() => { refocus = stage.contains(document.activeElement) ? Number(t.dataset.i) : -1; api.set({ 'Selected index': 'Tab ' + (Number(t.dataset.i) + 1) }); }, 160);
+      };
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => pick(t, false));
+        t.addEventListener('keydown', e => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+          e.preventDefault(); pick(tabs[(k + d + tabs.length) % tabs.length], true);
+        });
+      });
+    },
+  });
+})();
+</script>

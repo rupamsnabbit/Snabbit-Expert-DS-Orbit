@@ -1,0 +1,131 @@
+<style>
+#demo-select{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-select .sel{width:375px;max-width:100%;padding:var(--space-0) var(--space-400);display:flex;flex-direction:column;gap:var(--space-200)}
+/* sizes: field height, radius, trailing slot, chevron and status icon */
+#demo-select .sel.xs{--h:28px;--rad:var(--border-radius-200);--slot:28px;--chev:8px;--stat:12px}
+#demo-select .sel.sm{--h:36px;--rad:var(--border-radius-card);--slot:32px;--chev:11px;--stat:16px}
+#demo-select .sel.md{--h:48px;--rad:var(--border-radius-card);--slot:36px;--chev:14px;--stat:20px}
+#demo-select .sel.lg{--h:56px;--rad:var(--border-radius-card);--slot:40px;--chev:17px;--stat:24px}
+#demo-select .sel.open.xs{min-height:180px} #demo-select .sel.open.sm{min-height:220px}
+#demo-select .sel.open.md{min-height:282px} #demo-select .sel.open.lg{min-height:324px}
+/* text styles */
+#demo-select .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-select .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-select .t-lg-sb{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-select .t-xl-md{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-select .t-xl-sb{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-select .t-h-md{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-select .lab{color:var(--color-text)}
+#demo-select .hint{color:var(--color-text-secondary)}
+#demo-select .box{position:relative}
+/* the field shell (Input / Field) */
+#demo-select .sel .fld{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-200);border-radius:var(--rad);background:var(--color-bg-fill-secondary);text-align:left;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-select .fld .val{flex:1;min-width:0;padding:var(--space-0) var(--space-200);color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo-select .fld .val.set{color:var(--color-text)}
+#demo-select .fld .slot{flex:none;width:var(--slot);display:flex;align-items:center;justify-content:center}
+#demo-select .fld .chev{color:var(--color-icon)} #demo-select .fld .chev svg{width:var(--chev);height:var(--chev)}
+#demo-select .fld .stat svg{width:var(--stat);height:var(--stat)}
+#demo-select .fld .ok{color:var(--color-icon-success)} #demo-select .fld .warn{color:var(--color-icon-caution)} #demo-select .fld .load{color:var(--color-icon-secondary)}
+#demo-select .fld .load svg{animation:demo-select-spin 900ms linear infinite}
+@keyframes demo-select-spin{to{transform:rotate(360deg)}}
+/* states */
+#demo-select .sel .fld[data-state="Enabled"]:active,#demo-select .sel .fld[data-state="Pressed"]{background:var(--color-bg-fill-selected)}
+#demo-select .sel .fld[data-ring]{padding:calc(var(--space-200) + var(--border-width-050));background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--ring)}
+#demo-select .sel .fld[data-state="Focus"]{--ring:var(--color-bg-fill-brand);background:var(--color-bg-fill-secondary)}
+#demo-select .fld[data-state="Active"]{--ring:var(--color-border-inverse)}
+#demo-select .fld[data-state="Error"]{--ring:var(--color-bg-fill-critical)}
+#demo-select .fld[data-state="Success"]{--ring:var(--color-bg-fill-success)}
+#demo-select .fld[data-state="Read only"]{--ring:var(--color-border-secondary);cursor:default}
+#demo-select .sel .fld[data-state="Disabled"]{background:var(--color-bg-surface-disabled)}
+#demo-select .fld[data-state="Disabled"] .val{color:var(--color-text-disabled)}
+#demo-select .fld[data-state="Loading"]{cursor:progress}
+#demo-select .fld:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* the menu: floats over the hint */
+#demo-select .menu{position:absolute;left:0;right:0;top:100%;z-index:2;border-radius:var(--border-radius-card);background:var(--color-bg-surface);box-shadow:var(--shadow-mid);overflow:hidden;animation:demo-select-in var(--dur) var(--ease)}
+@keyframes demo-select-in{from{opacity:0;transform:translateY(-4px)}}
+#demo-select .menu .list{max-height:calc(var(--h) * 4);overflow-y:auto;scrollbar-width:none}
+#demo-select .menu .list::-webkit-scrollbar{display:none}
+#demo-select .menu .opt{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-0) var(--space-400);color:var(--color-text);text-align:left}
+#demo-select .menu .opt:active{background:var(--color-bg-fill-selected)}
+#demo-select .menu .opt:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:calc(var(--border-width-focus) * -1);border-radius:var(--border-radius-card)}
+#demo-select .menu .bar{position:absolute;right:var(--space-100);top:var(--space-100);width:4px;height:17%;border-radius:var(--border-radius-100);background:var(--color-border-selected);pointer-events:none}
+@media (prefers-reduced-motion:reduce){#demo-select .fld{transition:none}#demo-select .menu{animation:none}#demo-select .fld .load svg{animation:none}}
+</style>
+<script>
+(function () {
+  const OPTIONS = ['Bengaluru', 'Mumbai', 'Pune', 'Hyderabad', 'Chennai', 'Delhi NCR'];
+  const SIZE = {
+    'XSmall [Web]': { c: 'xs', lab: 't-sm', val: 't-sm', hint: 't-sm' },
+    'Small': { c: 'sm', lab: 't-lg-sb', val: 't-lg', hint: 't-lg' },
+    'Medium': { c: 'md', lab: 't-xl-sb', val: 't-xl-md', hint: 't-lg' },
+    'Large': { c: 'lg', lab: 't-h-md', val: 't-xl-md', hint: 't-lg' },
+  };
+  const RING = ['Focus', 'Active', 'Error', 'Success', 'Read only'];
+  const FILLED = ['Error', 'Success', 'Incomplete', 'Complete', 'Read only'];   // Figma draws the value in Color/text/text on these
+  const INERT = ['Disabled', 'Read only', 'Loading'];
+  const chev = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M5.20921 7.70921C4.93026 7.98816 4.93026 8.44042 5.20921 8.71937L9.24239 12.7526C9.66082 13.1709 10.3392 13.1709 10.7576 12.7526L14.7908 8.71937C15.0697 8.44042 15.0697 7.98816 14.7908 7.70921C14.5119 7.43026 14.0596 7.43026 13.7807 7.70921L10 11.4899L6.21937 7.70921C5.94042 7.43026 5.48816 7.43026 5.20921 7.70921Z"/></svg>';
+  const ICON = {
+    ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+    warn: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M8.14899 2.46975C8.97588 1.05224 11.024 1.05224 11.8509 2.46975L19.3637 15.3489C20.197 16.7774 19.1665 18.5714 17.5128 18.5714H2.48715C0.833311 18.5714 -0.197126 16.7774 0.636194 15.3489L8.14899 2.46975ZM9.99996 5.89288C10.5917 5.89288 11.0714 6.37257 11.0714 6.9643V10.8929C11.0714 11.4846 10.5917 11.9643 9.99996 11.9643C9.40824 11.9643 8.92854 11.4846 8.92854 10.8929V6.9643C8.92854 6.37257 9.40824 5.89288 9.99996 5.89288ZM11.4285 14.8214C11.4285 15.6104 10.7889 16.25 9.99996 16.25C9.21099 16.25 8.57139 15.6104 8.57139 14.8214C8.57139 14.0325 9.21099 13.3929 9.99996 13.3929C10.7889 13.3929 11.4285 14.0325 11.4285 14.8214Z"/></svg>',
+    load: '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>',
+  };
+  const STATUS = { Success: 'ok', Complete: 'ok', Incomplete: 'warn', Loading: 'load' };
+  let picked = '';        // the option the user chose
+  let before = 'Enabled'; // the state to return to when the menu closes without a choice
+  let focus = null;       // what to focus after the next render: 'field' or an option index
+
+  OrbitDemo.mount('demo-select', {
+    props: [
+      { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+      { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Error', 'Success', 'Incomplete', 'Complete', 'Pressed', 'Read only', 'Disabled', 'Loading'], default: 'Enabled' },
+      { name: 'Label', type: 'boolean', default: true },
+      { name: 'Hint', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const z = SIZE[s.Size], open = s.State === 'Active', st = STATUS[s.State];
+      const value = picked || (FILLED.includes(s.State) ? OPTIONS[0] : '');
+      const menu = open ? `<div class="menu"><div class="list" role="listbox" id="demo-select-list" aria-label="City">${OPTIONS.map((o, i) => `<button type="button" class="opt ${z.val}" role="option" aria-selected="${o === picked}" data-i="${i}">${api.esc(o)}</button>`).join('')}</div><span class="bar"></span></div>` : '';
+      return `<div class="sel ${z.c}${open ? ' open' : ''}">
+        ${s.Label ? `<span class="lab ${z.lab}" id="demo-select-lab">City</span>` : ''}
+        <div class="box">
+          <button type="button" class="fld" role="combobox" aria-haspopup="listbox" aria-controls="demo-select-list" aria-expanded="${open}" aria-labelledby="demo-select-lab demo-select-val" data-state="${s.State}"${RING.includes(s.State) ? ' data-ring' : ''}${s.State === 'Disabled' ? ' disabled' : ''}${s.State === 'Error' ? ' aria-invalid="true"' : ''}${s.State === 'Loading' ? ' aria-busy="true"' : ''}>
+            <span class="val ${z.val}${value ? ' set' : ''}" id="demo-select-val">${api.esc(value || 'Select option')}</span>
+            <span class="slot chev">${chev}</span>
+            ${st ? `<span class="slot stat ${st}">${ICON[st]}</span>` : ''}
+          </button>${menu}
+        </div>
+        ${s.Hint ? `<span class="hint ${z.hint}">You will get jobs in this city</span>` : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      const fld = stage.querySelector('.fld'), list = stage.querySelector('.list'), bar = stage.querySelector('.bar');
+      const close = to => { focus = 'field'; api.set({ State: to }); };
+      fld.addEventListener('click', e => {
+        e.stopPropagation();
+        if (INERT.includes(s.State)) return;
+        if (s.State === 'Active') return close(picked ? 'Complete' : before);
+        before = s.State === 'Pressed' || s.State === 'Focus' ? 'Enabled' : s.State; focus = Math.max(0, OPTIONS.indexOf(picked));
+        api.set({ State: 'Active' });
+      });
+      if (list) {
+        const opts = [...list.querySelectorAll('.opt')];
+        const thumb = () => { const room = list.scrollHeight - list.clientHeight, travel = list.clientHeight - bar.offsetHeight - 8; bar.style.transform = `translateY(${room > 0 ? list.scrollTop / room * travel : 0}px)`; };
+        list.addEventListener('scroll', thumb); thumb();
+        opts.forEach((o, i) => {
+          o.addEventListener('click', e => { e.stopPropagation(); picked = OPTIONS[i]; close('Complete'); });
+          o.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus(); }
+            if (e.key === 'Escape') close(picked ? 'Complete' : before);
+          });
+        });
+        // a press anywhere else in the stage closes the menu
+        stage.onclick = () => { if (api.state.State === 'Active') { focus = null; api.set({ State: picked ? 'Complete' : before }); } };
+        fld.addEventListener('keydown', e => { if (e.key === 'Escape') close(picked ? 'Complete' : before); if (e.key === 'ArrowDown') { e.preventDefault(); opts[0].focus(); } });
+      } else stage.onclick = null;
+      if (focus === 'field') fld.focus({ preventScroll: true });
+      else if (focus !== null && list) list.querySelectorAll('.opt')[focus].focus({ preventScroll: true });
+      focus = null;
+    },
+  });
+})();
+</script>

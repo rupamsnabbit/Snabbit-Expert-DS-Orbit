@@ -1,0 +1,63 @@
+<style>
+#demo-grabber-list{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-grabber-list .list{width:375px;max-width:100%;background:var(--color-bg-surface);position:relative}
+#demo-grabber-list .row{position:relative;display:flex;align-items:center;gap:var(--space-400);padding:var(--space-400);background:var(--color-bg-surface);transition:transform var(--dur) var(--ease)}
+#demo-grabber-list .row.drag{transition:none;z-index:1}
+#demo-grabber-list .row + .row::before{content:"";position:absolute;left:var(--space-400);right:0;top:0;border-top:var(--border-width-025) solid var(--color-border)}
+#demo-grabber-list .row.drag::before,#demo-grabber-list .row.drag + .row::before{display:none}
+#demo-grabber-list .lab{flex:1;min-width:0;font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-grabber-list .row.dis .lab{color:var(--color-text-disabled)}
+#demo-grabber-list .grab{width:24px;height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-100);cursor:grab;touch-action:none}
+#demo-grabber-list .grab:active{cursor:grabbing}
+#demo-grabber-list .grab:disabled{cursor:not-allowed}
+#demo-grabber-list .grab i{display:block;width:16px;height:2px;border-radius:var(--border-radius-full);background:var(--color-icon)}
+#demo-grabber-list .grab:disabled i{background:var(--color-icon-disabled)}
+#demo-grabber-list .grab:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px;border-radius:var(--border-radius-100)}
+@media (prefers-reduced-motion:reduce){#demo-grabber-list .row{transition:none}}
+</style>
+<script>
+(function () {
+  let order = ['Deep cleaning', 'Kitchen cleaning', 'Bathroom cleaning', 'Sofa cleaning'];
+  let refocus = -1;
+  OrbitDemo.mount('demo-grabber-list', {
+    props: [
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+    ],
+    render: (s, api) => {
+      const dis = s.State === 'Disabled';
+      return `<div class="list" role="list">${order.map((t, i) => `<div class="row${dis ? ' dis' : ''}" role="listitem" data-i="${i}"><span class="lab">${api.esc(t)}</span><button type="button" class="grab" aria-label="Reorder ${api.esc(t)}"${dis ? ' disabled' : ''}><i></i><i></i></button></div>`).join('')}</div>`;
+    },
+    after: (stage, s, api) => {
+      const rows = [...stage.querySelectorAll('.row')];
+      const move = (from, to) => {
+        if (to < 0 || to >= order.length || to === from) return false;
+        const [t] = order.splice(from, 1); order.splice(to, 0, t); return true;
+      };
+      if (refocus >= 0 && rows[refocus]) { rows[refocus].querySelector('.grab').focus(); refocus = -1; }
+      rows.forEach((row, i) => {
+        const g = row.querySelector('.grab'); if (g.disabled) return;
+        g.addEventListener('keydown', e => {
+          const d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!d) return;
+          e.preventDefault(); if (move(i, i + d)) { refocus = i + d; api.set({}, { keepControls: true }); }
+        });
+        g.addEventListener('pointerdown', e => {
+          e.preventDefault(); g.setPointerCapture(e.pointerId);
+          const y0 = e.clientY, h = row.offsetHeight; let to = i;
+          row.classList.add('drag');
+          const onMove = ev => {
+            const dy = Math.max(-i * h, Math.min((order.length - 1 - i) * h, ev.clientY - y0));
+            row.style.transform = `translateY(${dy}px)`;
+            to = i + Math.round(dy / h);
+            rows.forEach((r, j) => { if (r === row) return; r.style.transform = j > i && j <= to ? `translateY(${-h}px)` : j < i && j >= to ? `translateY(${h}px)` : ''; });
+          };
+          const onUp = () => {
+            g.removeEventListener('pointermove', onMove); g.removeEventListener('pointerup', onUp); g.removeEventListener('pointercancel', onUp);
+            move(i, to); refocus = to; api.set({}, { keepControls: true });
+          };
+          g.addEventListener('pointermove', onMove); g.addEventListener('pointerup', onUp); g.addEventListener('pointercancel', onUp);
+        });
+      });
+    },
+  });
+})();
+</script>

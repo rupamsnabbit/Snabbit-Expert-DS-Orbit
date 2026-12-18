@@ -1,0 +1,108 @@
+<style>
+#demo-pin-code{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-pin-code .pc{width:375px;max-width:100%;padding:var(--space-0) var(--space-400);display:flex;flex-direction:column;gap:var(--space-200)}
+#demo-pin-code .pc.xs{--h:28px;--rad:var(--border-radius-200)}
+#demo-pin-code .pc.sm{--h:36px;--rad:var(--border-radius-card)}
+#demo-pin-code .pc.md{--h:48px;--rad:var(--border-radius-card)}
+#demo-pin-code .pc.lg{--h:56px;--rad:var(--border-radius-card)}
+#demo-pin-code .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-pin-code .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-pin-code .t-lg-sb{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-pin-code .t-xl-md{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-pin-code .t-xl-sb{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-pin-code .t-h-md{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-pin-code .lab{color:var(--color-text)}
+#demo-pin-code .hint{color:var(--color-text-secondary)}
+/* the slots row is centred; eight slots at Medium or Large overrun the 343 row, as in Figma */
+#demo-pin-code .row{display:flex;align-items:center;justify-content:center;gap:var(--space-200)}
+#demo-pin-code .row .dg{flex:none;width:var(--h);height:var(--h);border-radius:var(--rad);background:var(--color-bg-fill-secondary);color:var(--color-text);text-align:center;caret-color:var(--color-text);transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-pin-code .row .dg:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-pin-code .row .load{flex:none;color:var(--color-icon-secondary);animation:demo-pin-code-spin 900ms linear infinite}
+@keyframes demo-pin-code-spin{to{transform:rotate(360deg)}}
+/* states */
+#demo-pin-code .row[data-state="Focus"] .dg.at{box-shadow:inset 0 0 0 var(--border-width-050) var(--color-bg-fill-brand)}
+#demo-pin-code .row[data-ring] .dg{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--ring)}
+#demo-pin-code .row[data-state="Active - Typing"]{--ring:var(--color-border-inverse)}
+#demo-pin-code .row[data-state="Error"]{--ring:var(--color-bg-fill-critical)}
+#demo-pin-code .row[data-state="Success"]{--ring:var(--color-bg-fill-success)}
+#demo-pin-code .row[data-state="Read only"]{--ring:var(--color-border-secondary)}
+#demo-pin-code .row[data-state="Read only"] .dg{cursor:default}
+#demo-pin-code .row[data-state="Pressed"] .dg,#demo-pin-code .row[data-state="Enabled"] .dg:active{background:var(--color-bg-fill-selected)}
+#demo-pin-code .row[data-state="Disabled"] .dg{background:var(--color-bg-surface-disabled);color:var(--color-text-disabled);cursor:not-allowed}
+#demo-pin-code .row[data-state="Loading"] .dg{cursor:progress}
+@media (prefers-reduced-motion:reduce){#demo-pin-code .row .dg{transition:none}#demo-pin-code .row .load{animation:none}}
+</style>
+<script>
+(function () {
+  const SIZE = {
+    'XSmall [Web]': { c: 'xs', lab: 't-sm', dg: 't-sm', hint: 't-sm' },
+    'Small': { c: 'sm', lab: 't-lg-sb', dg: 't-lg-sb', hint: 't-lg' },
+    'Medium': { c: 'md', lab: 't-xl-sb', dg: 't-xl-sb', hint: 't-lg' },
+    'Large': { c: 'lg', lab: 't-h-md', dg: 't-xl-sb', hint: 't-lg' },
+  };
+  const RING = ['Active - Typing', 'Error', 'Success', 'Read only'];
+  const INERT = ['Disabled', 'Read only', 'Loading'];
+  const loader = '<svg class="load" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>';
+  // what Figma draws in the slots for each state: two digits for a partial entry, every slot for a finished one
+  const sample = (State, n) => State === 'Active - Typing' || State === 'Incomplete' ? ['1', '2']
+    : ['Error', 'Success', 'Complete', 'Read only'].includes(State) ? Array.from({ length: n }, (_, i) => String(i + 1)) : [];
+  let digits = [];           // the digits entered so far, left to right
+  let last = '', lastN = 0;  // the previous render, to tell a control change from typing
+  let refocus = null, busy = false;
+
+  OrbitDemo.mount('demo-pin-code', {
+    props: [
+      { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+      { name: 'State', values: ['Enabled', 'Focus', 'Active - Typing', 'Error', 'Success', 'Incomplete', 'Complete', 'Pressed', 'Read only', 'Disabled', 'Loading'], default: 'Enabled' },
+      { name: 'Secure', values: ['Off', 'On'], default: 'Off' },
+      { name: 'Label', type: 'boolean', default: true },
+      { name: 'Hint', type: 'boolean', default: true },
+      { name: 'Slot 5', type: 'boolean', default: false },
+      { name: 'Slot 6', type: 'boolean', default: false },
+      { name: 'Slot 7', type: 'boolean', default: false },
+      { name: 'Slot 8', type: 'boolean', default: false },
+    ],
+    render: (s, api) => {
+      const z = SIZE[s.Size], n = 4 + ['Slot 5', 'Slot 6', 'Slot 7', 'Slot 8'].filter(k => s[k]).length;
+      if (!busy && (s.State !== last || n !== lastN)) digits = sample(s.State, n);
+      last = s.State; lastN = n;
+      const at = Math.min(digits.length, n - 1);
+      const attrs = s.State === 'Disabled' ? ' disabled' : INERT.includes(s.State) ? ' readonly' : '';
+      const slots = Array.from({ length: n }, (_, i) => `<input class="dg ${z.dg}${i === at ? ' at' : ''}" type="text" inputmode="numeric" maxlength="1" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="Digit ${i + 1} of ${n}" value="${digits[i] ? (s.Secure === 'On' ? '•' : digits[i]) : ''}"${attrs}${s.State === 'Error' ? ' aria-invalid="true"' : ''}>`).join('');
+      return `<div class="pc ${z.c}">
+        ${s.Label ? `<span class="lab ${z.lab}">Job start code</span>` : ''}
+        <div class="row" role="group" aria-label="Job start code" data-state="${s.State}"${RING.includes(s.State) ? ' data-ring' : ''}${s.State === 'Loading' ? ' aria-busy="true"' : ''}>${slots}${s.State === 'Loading' ? loader : ''}</div>
+        ${s.Hint ? `<span class="hint ${z.hint}">Ask the customer for the code</span>` : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      const row = stage.querySelector('.row'), inputs = [...row.querySelectorAll('.dg')], n = inputs.length;
+      if (INERT.includes(s.State)) { refocus = null; return; }
+      const paint = () => inputs.forEach((inp, i) => inp.value = digits[i] ? (s.Secure === 'On' ? '•' : digits[i]) : '');
+      const land = i => { busy = true; inputs[i].focus({ preventScroll: true }); busy = false; };
+      // move to a state and put the caret in a slot; a re-render replaces the inputs, so the focus is restored after it
+      const go = (State, i) => {
+        if (State === api.state.State) { paint(); if (i != null) land(i); return; }
+        busy = true; refocus = i; api.set({ State }); busy = false;
+      };
+      const settle = () => go(digits.length === n ? 'Complete' : digits.length ? 'Active - Typing' : 'Focus', Math.min(digits.length, n - 1));
+      const add = text => { for (const ch of String(text).replace(/\D/g, '')) if (digits.length < n) digits.push(ch); settle(); };
+      inputs.forEach(inp => {
+        // digits fill left to right: focus always lands on the first empty slot
+        inp.addEventListener('focus', () => { if (!busy) go(digits.length ? 'Active - Typing' : 'Focus', Math.min(digits.length, n - 1)); });
+        inp.addEventListener('input', e => add(e.data || inp.value));
+        inp.addEventListener('paste', e => { e.preventDefault(); add(e.clipboardData.getData('text')); });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); digits.pop(); settle(); }
+          else if (/^\d$/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); add(e.key); }
+        });
+      });
+      row.addEventListener('focusout', e => {
+        if (busy || row.contains(e.relatedTarget)) return;
+        go(digits.length === n ? 'Complete' : digits.length ? 'Incomplete' : 'Enabled', null);
+      });
+      if (refocus != null) { const i = refocus; refocus = null; land(i); }
+    },
+  });
+})();
+</script>

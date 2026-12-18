@@ -1,0 +1,578 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a class="on" href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/menu.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Menu</h1>
+      <p class="lede">A popover list of options shown as a List, Grouped list, Profile list or No results, with an optional search field. Four sizes.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>261:68428</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-menu"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-menu{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-menu .demo-phone{min-height:560px;padding:var(--space-600) var(--space-400)}
+#demo-menu .fl{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary);margin-bottom:var(--space-200)}
+#demo-menu .trg{width:100%;height:var(--size-control-lg);display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);padding:var(--space-0) var(--space-400);border-radius:var(--border-radius-input);background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);color:var(--color-text);text-align:left}
+#demo-menu .trg svg{color:var(--color-icon);transition:transform var(--dur) var(--ease)}
+#demo-menu .trg svg path{stroke-width:var(--border-width-035)}
+#demo-menu .trg[aria-expanded="true"] svg{transform:rotate(180deg)}
+#demo-menu .trg:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-menu .anchor{position:relative}
+#demo-menu .menu{position:absolute;left:0;right:0;top:calc(100% + var(--space-200));z-index:2;display:flex;flex-direction:column;padding:var(--space-0);gap:var(--space-0);background:var(--color-bg-surface);border-radius:var(--border-radius-popover);box-shadow:var(--shadow-mid);overflow:hidden;transform-origin:top;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+#demo-menu .menu[hidden]{display:flex;opacity:0;transform:translateY(-4px);pointer-events:none;visibility:hidden}
+#demo-menu .t-xl{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking)}
+#demo-menu .t-xlm{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-menu .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-menu .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-menu .t-smm{font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+/* Menu item, Class=Search */
+#demo-menu .sr{padding:var(--space-400)}
+#demo-menu .sfw{padding:var(--space-0) var(--space-400)}
+#demo-menu .sf{display:flex;align-items:center;height:var(--sf);padding:var(--space-200);border-radius:var(--sr);background:var(--color-bg-fill-secondary)}
+#demo-menu .sf:focus-within{box-shadow:0 0 0 var(--border-width-focus) var(--color-border-focus)}
+#demo-menu .sf .la{flex:none;width:var(--la);display:flex;align-items:center;justify-content:center;padding:var(--space-0) var(--space-200);color:var(--color-icon)}
+#demo-menu .sf .la svg{width:var(--si);height:var(--si)}
+#demo-menu .sf input{flex:1;padding:var(--space-0) var(--space-200);color:var(--color-text)}
+#demo-menu .sf input::placeholder{color:var(--color-text-secondary);opacity:1}
+/* the list and its scroll bar */
+#demo-menu .lw{position:relative}
+#demo-menu .list{height:var(--mh);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+#demo-menu .list::-webkit-scrollbar{display:none}
+#demo-menu .sb{position:absolute;right:4px;top:4px;width:4px;height:32px;border-radius:var(--border-radius-full);background:var(--color-border-selected);pointer-events:none}
+/* Menu item, Class=Option and Class=Header */
+#demo-menu .opt{width:100%;display:flex;align-items:center;gap:var(--space-400);padding:var(--space-0) var(--space-400);min-height:var(--h);background:var(--color-bg-surface);color:var(--color-text);text-align:left;outline:0;transition:background var(--dur) var(--ease)}
+#demo-menu .opt:hover{background:var(--color-bg-fill-secondary)}
+#demo-menu .opt:focus-visible{background:transparent;box-shadow:inset 0 0 0 var(--border-width-focus) var(--color-border-focus)}
+#demo-menu .opt:active{background:transparent;box-shadow:inset 0 0 0 var(--border-width-focus) var(--color-border-inverse)}
+#demo-menu .opt .tf{flex:1;min-width:0;padding:var(--pad) var(--space-0)}
+#demo-menu .hd{display:flex;align-items:center;padding:var(--hpad) var(--space-400);min-height:var(--hh);color:var(--color-text-secondary)}
+#demo-menu .av{flex:none;width:var(--ic);height:var(--ic);border-radius:var(--border-radius-full);overflow:hidden;background:var(--color-bg-surface-success);color:var(--color-icon-success)}
+#demo-menu .av svg{width:100%;height:100%}
+/* No results: the nested Empty state */
+#demo-menu .empty{padding:var(--space-800);text-align:center}
+#demo-menu .empty .hl{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);padding-bottom:var(--space-300)}
+#demo-menu .empty .pp{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);color:var(--color-text-secondary);padding-bottom:var(--space-300)}
+@media (prefers-reduced-motion:reduce){#demo-menu *{transition:none !important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-menu').dataset.stage = 'bg';
+  const SEARCH = '<svg viewBox="35.5 19.5 17 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M37.9286 26.7857C37.9286 24.1032 40.1032 21.9286 42.7857 21.9286C45.4682 21.9286 47.6429 24.1032 47.6429 26.7857C47.6429 29.4682 45.4682 31.6429 42.7857 31.6429C40.1032 31.6429 37.9286 29.4682 37.9286 26.7857ZM42.7857 19.5C38.7619 19.5 35.5 22.7619 35.5 26.7857C35.5 30.8095 38.7619 34.0714 42.7857 34.0714C44.3592 34.0714 45.8161 33.5726 47.0071 32.7245L50.4271 36.1446C50.9013 36.6188 51.6702 36.6188 52.1443 36.1446C52.6185 35.6704 52.6185 34.9015 52.1443 34.4273L48.7244 31.0074C49.5726 29.8163 50.0714 28.3593 50.0714 26.7857C50.0714 22.7619 46.8095 19.5 42.7857 19.5Z"/></svg>';
+  const PROFILE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.75007 5.78577C4.75007 1.7817 7.99602 -1.46423 12.0001 -1.46423C16.0041 -1.46423 19.2501 1.7817 19.2501 5.78577C19.2501 9.78984 16.0041 13.0358 12.0001 13.0358C7.99602 13.0358 4.75007 9.78984 4.75007 5.78577ZM11.9998 15.1072C5.96631 15.1072 0.795858 18.7921 -1.38847 24.0301C-1.52177 24.3497 -1.48647 24.7149 -1.2944 25.003C-1.10232 25.2912 -0.778892 25.4643 -0.432543 25.4643H24.4322C24.7785 25.4643 25.1021 25.2912 25.2941 25.003C25.4861 24.7149 25.5215 24.3497 25.3881 24.0301C23.2038 18.7921 18.0334 15.1072 11.9998 15.1072Z"/></svg>';
+  const DOWN = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.69238L9.72804 12.4204C9.87824 12.5706 10.1218 12.5706 10.272 12.4204L15 7.69238"/></svg>';
+  // Figma's numbers per size: option height (List), option height with an avatar (Profile list), header height, avatar, search field
+  const SZ = {
+    XSmall: { h: 24, ph: 24, hh: 32, ic: 0, sf: 28, la: 28, si: 8, pad: 'var(--space-100)', hpad: 'var(--space-200)', t: 't-sm', ht: 't-smm', sr: 'var(--border-radius-200)' },
+    Small:  { h: 32, ph: 36, hh: 34, ic: 16, sf: 36, la: 32, si: 11, pad: 'var(--space-200)', hpad: 'var(--space-200)', t: 't-lg', ht: 't-xlm', sr: 'var(--border-radius-card)' },
+    Medium: { h: 42, ph: 48, hh: 42, ic: 20, sf: 48, la: 36, si: 14, pad: 'var(--space-300)', hpad: 'var(--space-300)', t: 't-xl', ht: 't-xlm', sr: 'var(--border-radius-card)' },
+    Large:  { h: 46, ph: 56, hh: 46, ic: 24, sf: 56, la: 40, si: 17, pad: 'var(--space-350)', hpad: 'var(--space-350)', t: 't-xl', ht: 't-xlm', sr: 'var(--border-radius-card)' },
+  };
+  // the height Figma draws for each class and size
+  const MH = {
+    'List': { XSmall: 96, Small: 128, Medium: 168, Large: 184 },
+    'Grouped list': { XSmall: 160, Small: 196, Medium: 252, Large: 276 },
+    'Profile list': { XSmall: 96, Small: 144, Medium: 192, Large: 224 },
+    'No results': { XSmall: 148, Small: 148, Medium: 148, Large: 148 },
+  };
+  const DATA = {
+    'List': [['', ['Deep cleaning', 'Kitchen cleaning', 'Bathroom cleaning', 'Sofa cleaning', 'Carpet cleaning', 'Balcony cleaning', 'Fridge cleaning']]],
+    'Grouped list': [['Cleaning', ['Deep cleaning', 'Kitchen cleaning', 'Bathroom cleaning']], ['Repairs', ['Tap repair', 'Fan repair', 'Switchboard repair']]],
+    'Profile list': [['', ['Asha Kumari', 'Ravi Shankar', 'Meena Devi', 'Imran Khan', 'Sunita Rao', 'Deepak Verma']]],
+    'No results': [],
+  };
+  const FIELD = { 'List': 'Service', 'Grouped list': 'Service', 'Profile list': 'Expert', 'No results': 'Service' };
+  let open = true, picked = '', query = '';
+  OrbitDemo.mount('demo-menu', {
+    props: [
+      { name: 'Class', values: ['List', 'Grouped list', 'Profile list', 'No results'], default: 'List' },
+      { name: 'Size', values: ['XSmall', 'Small', 'Medium', 'Large'], default: 'XSmall' },
+      { name: 'Search', type: 'boolean', default: false },
+    ],
+    render: (s, api) => {
+      const e = api.esc, z = SZ[s.Size], profile = s.Class === 'Profile list';
+      const all = DATA[s.Class].reduce((a, g) => a.concat(g[1]), []);
+      if (!all.includes(picked)) picked = '';
+      if (!s.Search) query = '';
+      const q = query.trim().toLowerCase();
+      let rows = '';
+      DATA[s.Class].forEach(g => {
+        const hit = g[1].filter(o => !q || o.toLowerCase().includes(q)); if (!hit.length) return;
+        if (g[0]) rows += `<div class="hd ${z.ht}" role="presentation">${e(g[0])}</div>`;
+        rows += hit.map(o => `<button type="button" class="opt" role="option" aria-selected="${o === picked}" data-v="${e(o)}"${profile ? ` style="--h:${z.ph}px"` : ''}>${profile && z.ic ? `<span class="av">${PROFILE}</span>` : ''}<span class="tf ${z.t}">${e(o)}</span></button>`).join('');
+      });
+      // a search with no match is the No results class: the nested Empty state
+      const none = !rows;
+      const body = none
+        ? `<div class="empty" role="status"><div class="hl">No results found</div><div class="pp">Check the spelling or try another word.</div></div>`
+        : `<div class="lw"><div class="list" role="listbox" aria-label="${FIELD[s.Class]}">${rows}</div><div class="sb"></div></div>`;
+      const search = s.Search ? `<div class="sr" role="search"><div class="sfw"><label class="sf"><span class="la">${SEARCH}</span><input type="text" class="${z.t === 't-xl' ? 't-xlm' : z.t}" placeholder="Search" aria-label="Search" value="${e(query)}"></label></div></div>` : '';
+      const vars = `--h:${z.h}px;--hh:${z.hh}px;--ic:${z.ic}px;--sf:${z.sf}px;--la:${z.la}px;--si:${z.si}px;--pad:${z.pad};--hpad:${z.hpad};--sr:${z.sr};--mh:${MH[s.Class][s.Size]}px`;
+      return `<div class="demo-phone"><div class="fl">${FIELD[s.Class]}</div><div class="anchor"><button type="button" class="trg" aria-haspopup="listbox" aria-expanded="${open}"><span>${e(picked || 'Choose')}</span>${DOWN}</button><div class="menu" style="${vars}"${open ? '' : ' hidden'}>${search}${body}</div></div></div>`;
+    },
+    after: (stage, s, api) => {
+      const phone = stage.querySelector('.demo-phone'), trg = stage.querySelector('.trg'), menu = stage.querySelector('.menu');
+      const list = stage.querySelector('.list'), sb = stage.querySelector('.sb'), input = stage.querySelector('.sf input');
+      const setOpen = v => { open = v; menu.hidden = !v; trg.setAttribute('aria-expanded', v); if (v) thumb(); };
+      // Figma draws the scroll bar as a 4 wide bar inside the trailing edge; here it follows the scroll position
+      const thumb = () => {
+        if (!list) return;
+        const max = list.scrollHeight - list.clientHeight;
+        sb.style.display = max > 0 ? '' : 'none';
+        sb.style.transform = `translateY(${max > 0 ? (list.scrollTop / max) * (list.clientHeight - 32 - 8) : 0}px)`;
+      };
+      thumb(); if (list) list.addEventListener('scroll', thumb);
+      trg.addEventListener('click', e => { e.stopPropagation(); setOpen(!open); });
+      // a menu does not block the screen: there is no scrim, and a tap anywhere outside closes it
+      phone.addEventListener('click', e => { if (open && !e.target.closest('.menu')) setOpen(false); });
+      menu.addEventListener('click', e => {
+        const o = e.target.closest('.opt'); if (!o) return;
+        picked = o.dataset.v; open = false; query = ''; api.set({}, { keepControls: true });
+        stage.querySelector('.trg').focus();
+      });
+      const opts = () => [...menu.querySelectorAll('.opt')];
+      phone.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && open) { setOpen(false); trg.focus(); return; }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        const o = opts(); if (!o.length) return;
+        e.preventDefault(); if (!open) setOpen(true);
+        const i = o.indexOf(document.activeElement);
+        o[e.key === 'ArrowDown' ? Math.min(o.length - 1, i + 1) : Math.max(0, i - 1)].focus();
+      });
+      if (input) {
+        input.addEventListener('input', () => {
+          query = input.value; api.set({}, { keepControls: true });
+          const n = stage.querySelector('.sf input'); n.focus(); n.setSelectionRange(n.value.length, n.value.length);
+        });
+      }
+    },
+  });
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/menu.png" alt="menu: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Menu (<code>2010:304</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Menu</code> (<code>261:68428</code>) · 16 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2014:4410</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class</td>
+<td>Variant</td>
+<td>List · Grouped list · Profile list · No results</td>
+<td>List</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>XSmall · Small · Medium · Large</td>
+<td>XSmall</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>A menu is a non-blocking surface.</strong> It takes <code>Shadow/mid</code>, the level Orbit gives to menus, popovers and dropdowns, and has no <code>Color/bg/overlay</code> scrim behind it. A choice that must block the screen is a Modal sheet or a Dialog.</li>
+<li><strong>The container is fixed.</strong> Fill <code>Color/bg/surface/surface</code>, radius <code>Border/border-radius-popover</code>, no padding and no gap. The rows supply all the spacing.</li>
+<li><strong>Every row is a Menu item.</strong> Options, headers and the search row are <em>Menu item</em> instances. Do not build a menu row from a List item.</li>
+<li><strong>Pick the class by the content.</strong> List for plain options, Grouped list when options fall under headers, Profile list when each option is a person, No results when a search finds nothing.</li>
+<li><strong>One size for the whole menu.</strong> Every row in a menu uses the menu's Size. Do not mix sizes in one menu.</li>
+<li><strong>Search goes first.</strong> <code>Search=true</code> shows a Menu item of <code>Class=Search</code> as the first row, above the options.</li>
+<li><strong>No results is the Empty state.</strong> It is the nested Empty state with a headline and a paragraph, 148 high at every size. Do not write a one line message in an option row instead.</li>
+<li><strong>Profile rows carry an avatar from Small up.</strong> Small, Medium and Large show a 16, 20 or 24 Avatar before the label. XSmall is drawn without one.</li>
+<li><strong>A longer list scrolls inside the menu.</strong> Figma draws four rows of a List or Profile list and six rows of a Grouped list, with a 4 wide scroll bar in <code>Color/border/border-selected</code> inside the trailing edge.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List</td>
+<td>Option rows (<code>Class=Option</code>, <code>Layout=Standard</code>) in <code>Color/text/text</code>, and the scroll bar</td>
+</tr>
+<tr>
+<td>Grouped list</td>
+<td>Header rows in <code>Color/text/text-secondary</code> with the medium weight style, each followed by its option rows, and the scroll bar</td>
+</tr>
+<tr>
+<td>Profile list</td>
+<td>Option rows with a leading Avatar (<code>Color/bg/surface/surface-success</code>, <code>Color/icon/icon-success</code>, <code>Border/Radius/full</code>) from Small up, and the scroll bar</td>
+</tr>
+<tr>
+<td>No results</td>
+<td>The Empty state only: headline <code>Heading/heading-lg</code> in <code>Color/text/text</code>, paragraph <code>Body/body-xl/default</code> in <code>Color/text/text-secondary</code>, <code>Space/800</code> padding. No scroll bar</td>
+</tr>
+<tr>
+<td>Search on</td>
+<td>A <code>Class=Search</code> Menu item is added as the first row</td>
+</tr>
+</tbody>
+</table></div>
+<p>A row's own Hover, Focus, Active and Disabled looks are the Menu item's states.</p>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>List</th>
+<th>Grouped list</th>
+<th>Profile list</th>
+<th>No results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSmall</td>
+<td>375 × 96</td>
+<td>375 × 160</td>
+<td>375 × 96</td>
+<td>375 × 148</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>375 × 128</td>
+<td>375 × 196</td>
+<td>375 × 144</td>
+<td>375 × 148</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>375 × 168</td>
+<td>375 × 252</td>
+<td>375 × 192</td>
+<td>375 × 148</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>375 × 184</td>
+<td>375 × 276</td>
+<td>375 × 224</td>
+<td>375 × 148</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container · fill</td>
+<td><code>Color/bg/surface/surface</code></td>
+</tr>
+<tr>
+<td>Container · radius</td>
+<td><code>Border/border-radius-popover</code></td>
+</tr>
+<tr>
+<td>Container · shadow</td>
+<td><code>Shadow/mid</code></td>
+</tr>
+<tr>
+<td>Container · padding and gap</td>
+<td><code>Space/0</code></td>
+</tr>
+<tr>
+<td>Menu item · fill</td>
+<td><code>Color/bg/surface/surface</code></td>
+</tr>
+<tr>
+<td>Menu item · padding and gap</td>
+<td><code>Space/400</code> · <code>Space/250</code></td>
+</tr>
+<tr>
+<td>Menu item · text vertical padding, by size</td>
+<td><code>Space/100</code> · <code>Space/200</code> · <code>Space/300</code> · <code>Space/350</code></td>
+</tr>
+<tr>
+<td>Menu item · label colour</td>
+<td><code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Menu item · secondary text colour (Grouped list, Profile list)</td>
+<td><code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Menu item · text, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/default</code> · <code>Body/body-xl/default</code> · <code>Body/body-xl/default</code></td>
+</tr>
+<tr>
+<td>Grouped list · medium-weight text</td>
+<td><code>Body/body-sm/medium</code> (XSmall) · <code>Body/body-xl/medium</code> (Small to Large)</td>
+</tr>
+<tr>
+<td>Profile list · leading artwork (Small to Large)</td>
+<td><code>Color/bg/surface/surface-success</code> · <code>Color/icon/icon-success</code> · <code>Border/Radius/full</code></td>
+</tr>
+<tr>
+<td>Scroll bar (all classes but No results)</td>
+<td><code>Color/border/border-selected</code> · <code>Border/Radius/full</code></td>
+</tr>
+<tr>
+<td>No results · Empty state padding</td>
+<td><code>Space/800</code></td>
+</tr>
+<tr>
+<td>No results · headline</td>
+<td><code>Heading/heading-lg</code> · <code>Color/text/text</code> · <code>Space/300</code></td>
+</tr>
+<tr>
+<td>No results · paragraph</td>
+<td><code>Body/body-xl/default</code> · <code>Color/text/text-secondary</code> · <code>Space/300</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>The set uses Snabbit tokens and keeps the same variants and properties as its source component.</li>
+<li>No results is drawn with a nested Empty state (<code>Class=Failure</code>).</li>
+<li>The search row is a hidden Menu item in every variant. Its Size does not always match the menu: Profile list XSmall and No results XSmall hold the Small search row.</li>
+<li>Option rows inside one menu differ in whether they carry their own <code>Color/bg/surface/surface</code> fill. The container has the same fill, so nothing shows.</li>
+<li>The scroll bar is 4 × 32 (4 × 28 in List XSmall), 4 from the trailing edge. These are plain numbers with no token.</li>
+<li>Profile list rows are taller than List rows from Small up (36, 48, 56) because the avatar slot sets the height.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

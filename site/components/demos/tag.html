@@ -1,0 +1,77 @@
+<style>
+#demo-tag{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-tag .tag{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background-color:var(--tag-bg);color:var(--tag-text);padding:0 var(--tag-pad);transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),padding var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-tag .tag svg{color:var(--tag-icon);transition:color var(--dur) var(--ease)}
+/* sizes */
+#demo-tag .tag.xsmall{height:20px;--tag-pad:var(--space-100);gap:var(--space-050);border-radius:var(--border-radius-100);font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+#demo-tag .tag.small{height:24px;--tag-pad:var(--space-150);gap:var(--space-050);border-radius:var(--border-radius-100);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-tag .tag.medium{height:32px;--tag-pad:var(--space-200);gap:var(--space-100);border-radius:var(--border-radius-200);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-tag .tag.large{height:40px;--tag-pad:var(--space-250);gap:var(--space-100);border-radius:var(--border-radius-200);font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-tag .tag.xsmall svg,#demo-tag .tag.small svg{width:12px;height:12px}
+#demo-tag .tag.medium svg{width:16px;height:16px}
+#demo-tag .tag.large svg{width:20px;height:20px}
+/* Hover: one fill-transparent-selected layer over the fill. Pressed: a second layer of the same strength. */
+#demo-tag .tag.hover,#demo-tag .tag.live:hover{background-image:linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected))}
+#demo-tag .tag.pressed,#demo-tag .tag.live:active{background-image:linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected)),linear-gradient(var(--color-bg-fill-transparent-selected),var(--color-bg-fill-transparent-selected))}
+/* Selected: an inside ring that is part of the layout, so the tag grows by the ring on each side */
+#demo-tag .tag[aria-pressed="true"]{padding:0 calc(var(--tag-pad) + var(--border-width-050));box-shadow:inset 0 0 0 var(--border-width-050) var(--tag-ring)}
+#demo-tag .tag:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-tag .tag,#demo-tag .tag svg{transition:none}}
+</style>
+<script>
+(function () {
+  const HEART = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.57987 1.01092C5.70166 1.09367 6.87048 1.64738 7.99104 2.76537C9.11268 1.65064 10.2842 1.10028 11.4086 1.01966C12.6779 0.928653 13.7992 1.44341 14.6081 2.25533C16.1995 3.85252 16.6843 6.73904 14.6772 8.71795L14.6639 8.73061L8.37852 14.5419C8.15948 14.7444 7.8212 14.7444 7.60215 14.5419L1.31672 8.73061C1.31095 8.72528 1.30531 8.71984 1.29976 8.71428C-0.678234 6.72816 -0.195377 3.84162 1.38937 2.2444C2.1954 1.43202 3.31301 0.917462 4.57987 1.01092Z" fill="currentColor"/></svg>';
+  const ROLE = { Gray: null, Blue: 'info', Purple: 'emphasis', Magenta: 'brand', Green: 'success', Yellow: 'warning', Red: 'critical', Orange: 'caution' };
+  const v = n => `var(--color-${n})`;
+  // the tokens each drawn variant is bound to in Figma
+  function tokens(s) {
+    const r = ROLE[s['Color style']], h = s.Hierarchy, yellow = r === 'warning';
+    let bg, text, icon, ring;
+    if (h === 'Primary') {
+      bg = r ? `bg-fill-${r}` : 'bg-fill-inverse';
+      text = !r ? 'text-inverse' : yellow ? 'text' : `text-${r}-on-bg-fill`;
+      icon = !r ? 'icon-inverse' : yellow ? 'icon' : `icon-${r}-on-bg-fill`;
+      ring = 'border-selected';
+    } else if (h === 'Secondary') {
+      bg = r ? `bg-surface-${r}` : 'bg-fill-secondary';
+      text = !r || yellow ? 'text' : `text-${r}`;
+      icon = r ? `icon-${r}` : 'icon';
+      ring = r ? `border-${r}` : 'border-selected';
+    } else {
+      bg = null; text = 'text'; icon = r ? `icon-${r}` : 'icon'; ring = 'border-selected';
+    }
+    if (s.State === 'Disabled') { bg = h === 'Primary' ? 'bg-fill-disabled' : h === 'Secondary' ? 'bg-surface-disabled' : null; text = 'text-disabled'; icon = 'icon-disabled'; }
+    return `--tag-bg:${bg ? v(bg) : 'transparent'};--tag-text:${v(text)};--tag-icon:${v(icon)};--tag-ring:${v(ring)}`;
+  }
+  const selected = s => s.Behavior === 'Selection' && s.Selected === 'True';
+  OrbitDemo.mount('demo-tag', {
+    props: [
+      { name: 'Behavior', values: ['Display', 'Selection'], default: 'Display' },
+      { name: 'Hierarchy', values: ['Primary', 'Secondary', 'Tertiary'], default: 'Primary' },
+      { name: 'Color style', values: ['Gray', 'Blue', 'Purple', 'Magenta', 'Green', 'Yellow', 'Red', 'Orange'], default: 'Gray' },
+      { name: 'Size', values: ['XSmall', 'Small', 'Medium', 'Large'], default: 'XSmall' },
+      { name: 'State', values: ['Enabled', 'Disabled', 'Hover', 'Pressed'], default: 'Enabled' },
+      { name: 'Selected', values: ['False', 'True'], default: 'False', when: s => s.Behavior === 'Selection' },
+      { name: 'Text', type: 'text', default: 'Deep cleaning' },
+      { name: 'Icon leading', type: 'boolean', default: true },
+      { name: 'Icon trailing', type: 'boolean', default: false },
+    ],
+    variant: s => `Behavior=${s.Behavior}, Hierarchy=${s.Hierarchy}, Color style=${s['Color style']}, Size=${s.Size}, State=${s.State}, Selected=${selected(s) ? 'True' : 'False'}`,
+    // Tertiary is drawn for Display only; a selected tag is never drawn Disabled
+    drawn: s => !(s.Hierarchy === 'Tertiary' && s.Behavior === 'Selection') && !(selected(s) && s.State === 'Disabled'),
+    render: (s, api) => {
+      const cls = ['tag', s.Size.toLowerCase(), s.State === 'Hover' ? 'hover' : s.State === 'Pressed' ? 'pressed' : s.State === 'Enabled' ? 'live' : ''].join(' ');
+      const sel = s.Behavior === 'Selection' ? ` aria-pressed="${selected(s)}"` : '';
+      return `<button type="button" class="${cls}" style="${tokens(s)}"${sel}${s.State === 'Disabled' ? ' disabled' : ''}>${s['Icon leading'] ? HEART : ''}<span>${api.esc(s.Text)}</span>${s['Icon trailing'] ? HEART : ''}</button>`;
+    },
+    after: (stage, s, api) => {
+      if (s.Behavior !== 'Selection' || s.State === 'Disabled') return;
+      stage.querySelector('.tag').addEventListener('click', e => {
+        // flip in place so the ring animates, then sync the controls
+        const on = !selected(s); e.currentTarget.setAttribute('aria-pressed', on);
+        setTimeout(() => api.set({ Selected: on ? 'True' : 'False' }), 160);
+      });
+    },
+  });
+})();
+</script>

@@ -1,0 +1,64 @@
+<style>
+#demo-star-rating{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-star-rating .sr{display:inline-flex;align-items:center;gap:var(--space-050)}
+#demo-star-rating .sr.medium{gap:var(--space-100)}
+#demo-star-rating .sr.large{gap:var(--space-200)}
+#demo-star-rating .sr svg{width:16px;height:16px}
+#demo-star-rating .sr.medium svg{width:24px;height:24px}
+#demo-star-rating .sr.large svg{width:48px;height:48px}
+#demo-star-rating .star{display:block;border-radius:var(--border-radius-100)}
+/* a filled star is solid icon-rating; an empty star is the outline star in icon */
+#demo-star-rating .star .solid{color:var(--color-icon-rating)}
+#demo-star-rating .star .outline{color:var(--color-icon)}
+#demo-star-rating .star[aria-checked="true"] .outline,#demo-star-rating .star[aria-checked="false"] .solid{display:none}
+#demo-star-rating .star svg{transition:transform var(--dur) var(--ease)}
+#demo-star-rating .star:active svg{transform:scale(.9)}
+#demo-star-rating .star:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-star-rating .rating{color:var(--color-text);font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking)}
+#demo-star-rating .count{color:var(--color-text-secondary);font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-star-rating .sr .solid-only{color:var(--color-icon-rating)}
+@media (prefers-reduced-motion:reduce){#demo-star-rating .star svg{transition:none}}
+</style>
+<script>
+(function () {
+  const SOLID_D = 'M12 0.474609C11.6598 0.474609 11.3267 0.571926 11.0401 0.755072C10.7571 0.935877 10.531 1.19288 10.3877 1.4964L7.66617 6.99084C7.66082 7.00164 7.65571 7.01254 7.65082 7.02357C7.64961 7.02629 7.64769 7.02868 7.64527 7.03044C7.64285 7.03221 7.64001 7.03332 7.63704 7.03365C7.6266 7.0348 7.61618 7.03615 7.60579 7.03769L1.61336 7.92545C1.28216 7.95766 0.966316 8.08195 0.701776 8.28458C0.428052 8.49425 0.220999 8.77879 0.105695 9.10373C-0.00960805 9.42867 -0.0282134 9.78009 0.0521336 10.1154C0.13217 10.4494 0.306972 10.7531 0.555487 10.9901L4.94196 15.2224L4.95195 15.2319C4.95821 15.2378 4.96293 15.2451 4.96563 15.2532C4.96834 15.2613 4.96898 15.27 4.96747 15.2785L4.96651 15.2841L3.92124 21.4013L3.92098 21.4029C3.86355 21.7344 3.90017 22.0754 4.0267 22.387C4.15341 22.6994 4.36522 22.9697 4.63802 23.1675C4.91083 23.3652 5.23366 23.4825 5.5698 23.5058C5.90527 23.5291 6.24055 23.4579 6.53763 23.3006L6.53943 23.2995L11.9385 20.4461C11.9579 20.4377 11.9788 20.4333 12 20.4333C12.0212 20.4333 12.0421 20.4377 12.0615 20.4461L17.4605 23.2995L17.4616 23.3001C17.7588 23.4579 18.0943 23.5293 18.4301 23.5058C18.7663 23.4825 19.0891 23.3652 19.3618 23.1675C19.6348 22.9697 19.8465 22.6994 19.9732 22.387C20.0997 22.0754 20.1364 21.7346 20.0789 21.4032L20.0788 21.4013L19.0334 15.2841L19.0325 15.2785C19.031 15.27 19.0317 15.2613 19.0342 15.2532C19.037 15.2451 19.0418 15.2378 19.048 15.2319L19.0579 15.2224L23.4446 10.9901C23.693 10.7531 23.8678 10.4494 23.9477 10.1154C24.0281 9.78009 24.0096 9.42867 23.8942 9.10373C23.7789 8.77879 23.572 8.49425 23.2982 8.28458C23.0337 8.08195 22.7177 7.95766 22.3865 7.92545L16.3942 7.03769C16.3838 7.03615 16.3734 7.0348 16.3629 7.03365C16.3599 7.03332 16.3571 7.03221 16.3547 7.03044C16.3522 7.02868 16.3503 7.02629 16.3491 7.02357C16.3442 7.01254 16.3391 7.00164 16.3338 6.99084L13.6122 1.49638C13.4689 1.19287 13.2428 0.935872 12.9599 0.755072C12.6732 0.571926 12.3401 0.474609 12 0.474609Z';
+  const OUTLINE_D = 'M12.84 1.86859L15.5657 7.37144C15.6277 7.51112 15.7252 7.6321 15.8486 7.72234C15.9719 7.81258 16.1167 7.86891 16.2686 7.88573L22.2858 8.77716C22.4599 8.79956 22.6242 8.87107 22.7593 8.98332C22.8943 9.09557 22.9948 9.24396 23.0488 9.41113C23.1026 9.57829 23.1079 9.75737 23.0639 9.92741C23.0198 10.0975 22.9283 10.2515 22.8001 10.3714L18.4629 14.6743C18.3522 14.7777 18.269 14.9072 18.2212 15.0509C18.1734 15.1946 18.1621 15.348 18.1886 15.4972L19.2343 21.5486C19.2645 21.7224 19.2455 21.9014 19.1791 22.0649C19.1126 22.2285 19.0017 22.3701 18.8589 22.4736C18.7159 22.5773 18.5469 22.6387 18.3707 22.6509C18.1946 22.6632 18.0187 22.6257 17.8629 22.5429L12.4457 19.68C12.307 19.612 12.1545 19.5765 12 19.5765C11.8455 19.5765 11.693 19.612 11.5543 19.68L6.13714 22.5429C5.9813 22.6257 5.80533 22.6632 5.62925 22.6509C5.45318 22.6387 5.28406 22.5773 5.14118 22.4736C4.99828 22.3701 4.88733 22.2285 4.82095 22.0649C4.75457 21.9014 4.73544 21.7224 4.76572 21.5486L5.81143 15.4286C5.83793 15.2794 5.82672 15.126 5.77882 14.9823C5.73091 14.8386 5.64784 14.7092 5.53714 14.6057L1.14858 10.3714C1.01874 10.2482 0.927433 10.0899 0.885714 9.91582C0.843995 9.74172 0.853657 9.55925 0.913525 9.39053C0.973395 9.22181 1.0809 9.07407 1.22303 8.9652C1.36516 8.85634 1.5358 8.79102 1.71429 8.77716L7.73143 7.88573C7.88332 7.86891 8.02814 7.81258 8.15146 7.72234C8.27477 7.6321 8.3723 7.51112 8.43429 7.37144L11.16 1.86859C11.2342 1.70832 11.3528 1.57263 11.5016 1.47753C11.6504 1.38244 11.8234 1.33191 12 1.33191C12.1766 1.33191 12.3496 1.38244 12.4984 1.47753C12.6472 1.57263 12.7658 1.70832 12.84 1.86859Z';
+  const solid = cls => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${SOLID_D}" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>`;
+  // the outline is 1.5 on the 24 grid, so it draws 1 at Small, 1.5 at Medium and 3 at Large, as Figma does
+  const outline = '<svg class="outline" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="' + OUTLINE_D + '" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LAYOUTS = ['Label leading + trailing', 'Label leading', '5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star', '0 Stars'];
+  const starsOf = l => /^\d/.test(l) ? Number(l[0]) : null;
+  const layoutOf = n => n === 1 ? '1 Star' : n + ' Stars';
+  let refocus = null;
+  OrbitDemo.mount('demo-star-rating', {
+    props: [
+      { name: 'Size', values: ['Small', 'Medium', 'Large'], default: 'Small' },
+      { name: 'Layout', values: LAYOUTS, default: 'Label leading + trailing' },
+      { name: 'Rating', type: 'text', default: '4.8', when: s => starsOf(s.Layout) === null },
+      { name: 'Count', type: 'text', default: '(2,345)', when: s => s.Layout === 'Label leading + trailing' },
+    ],
+    variant: s => `Size=${s.Size}, Layout=${s.Layout}`,
+    // the label layouts are drawn at Small only, and 0 Stars at Large only
+    drawn: s => starsOf(s.Layout) === null ? s.Size === 'Small' : s.Layout === '0 Stars' ? s.Size === 'Large' : true,
+    render: (s, api) => {
+      const n = starsOf(s.Layout), size = s.Size.toLowerCase();
+      if (n === null) return `<span class="sr ${size}" role="img" aria-label="Rated ${api.esc(s.Rating)}"><span class="rating">${api.esc(s.Rating)}</span>${solid('solid-only')}${s.Layout === 'Label leading + trailing' ? `<span class="count">${api.esc(s.Count)}</span>` : ''}</span>`;
+      return `<span class="sr ${size}" role="radiogroup" aria-label="Star rating">` + [1, 2, 3, 4, 5].map(i =>
+        `<button type="button" class="star" role="radio" data-i="${i}" aria-checked="${i <= n}" aria-label="${i} star${i > 1 ? 's' : ''}" tabindex="${i === Math.max(n, 1) ? 0 : -1}">${solid('solid')}${outline}</button>`).join('') + '</span>';
+    },
+    after: (stage, s, api) => {
+      const n = starsOf(s.Layout); if (n === null) return;
+      const set = v => { refocus = Math.max(v, 1); api.set({ Layout: layoutOf(Math.max(0, Math.min(5, v))) }); };
+      stage.querySelectorAll('.star').forEach(b => {
+        // pressing the star that is already the rating clears it
+        b.addEventListener('click', () => { const i = Number(b.dataset.i); set(i === n ? 0 : i); });
+        b.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(n + 1); }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(n - 1); }
+        });
+      });
+      if (refocus) { const b = stage.querySelector(`.star[data-i="${refocus}"]`); refocus = null; if (b) b.focus(); }
+    },
+  });
+})();
+</script>

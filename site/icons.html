@@ -79,720 +79,636 @@ td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align
 tr:last-child td{border-bottom:0}
 td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
 hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
 
 .sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
 .sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
 .sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
-@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:wrap;gap:4px;border-bottom:0;padding-bottom:0}.sitenav .grp{display:none}}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
 
 @media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
   .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
   .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
 }
 </style>
+
 <div class="shell">
   <aside class="rail">
     <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Icons</small></div></div>
-    <nav class="sitenav" aria-label="Site"><div class="grp">Foundations</div><a href="index.html">Tokens</a><a href="principles.html">Principles</a><a href="extending.html">Extending</a><a class="on" href="icons.html">Icons</a><a href="assets.html">Assets</a><a href="motion.html">Motion</a><a href="type.html">Type · four scripts</a><a href="accessibility.html">Accessibility</a><a href="content.html">Content</a><div class="grp">Components</div><a href="components/accordion.html">Accordion</a><a href="components/amount.html">Amount</a><a href="components/avatar.html">Avatar</a><a href="components/badge.html">Badge</a><a href="components/benefit-tile.html">BenefitTile</a><a href="components/feedback.html">Banner · Toast · Snackbar</a><a href="components/bottom-sheet.html">BottomSheet</a><a href="components/bottom-tab-bar.html">BottomTabBar</a><a href="components/button.html">Button</a><a href="components/card.html">Card</a><a href="components/selection-controls.html">Checkbox · Radio · Switch</a><a href="components/chip.html">Chip</a><a href="components/coachmark.html">Coachmark</a><a href="components/date-picker.html">DatePicker</a><a href="components/empty-state.html">EmptyState</a><a href="components/header-nav.html">HeaderNav</a><a href="components/hero-card.html">HeroCard</a><a href="components/how-to-clip.html">HowToClip</a><a href="components/icon-button.html">IconButton</a><a href="components/job-alert.html">JobAlert</a><a href="components/list-item.html">ListItem</a><a href="components/map-marker.html">MapMarker · MapSnippet</a><a href="components/media-capture.html">MediaCapture</a><a href="components/nudge.html">Nudge</a><a href="components/numeric-keypad.html">NumericKeypad</a><a href="components/page-indicator.html">PageIndicator</a><a href="components/popover.html">Popover</a><a href="components/progress-bar.html">ProgressBar</a><a href="components/progress-button.html">ProgressButton</a><a href="components/promo-card.html">PromoCard</a><a href="components/rate-table.html">RateTable</a><a href="components/selection-card.html">SelectionCard</a><a href="components/shield-card.html">ShieldCard</a><a href="components/skeleton.html">Skeleton · Spinner</a><a href="components/sos-control.html">SOSControl</a><a href="components/stat-rating-divider.html">Stat · Rating · Divider</a><a href="components/statement.html">Statement</a><a href="components/stepper.html">Stepper</a><a href="components/tabs.html">Tabs · Segmented</a><a href="components/tag.html">Tag</a><a href="components/text-field.html">TextField</a><a href="components/timer.html">Timer</a><a href="components/tooltip.html">Tooltip</a><a href="components/voice-prompt.html">VoicePrompt</a><a href="components/week-strip.html">WeekStrip</a><div class="grp">Patterns</div><a href="pattern-new-job-alert.html">New job arrives</a><a href="pattern-check-in-out.html">Check in · work · check out</a><a href="pattern-payout.html">Payout</a><a href="pattern-onboarding.html">Onboarding · go-live</a><a href="pattern-error-recovery.html">When something goes wrong</a><a href="pattern-permissions.html">Asking for permission</a><a href="pattern-first-run.html">First run</a><a href="pattern-earnings.html">Earnings</a><a href="pattern-after-sos.html">After SOS</a><a href="pattern-offline.html">Offline</a><a href="pattern-notification-centre.html">Notifications · stories</a><a href="pattern-referral.html">Referral</a><div class="grp">Research</div><a href="benchmark.html">Benchmark</a><a href="audit.html">Figma audit</a><a href="roadmap.html">Roadmap</a><a href="governance.html">Governance</a><a href="changelog.html">Changelog</a></nav><nav class="nav" id="nav"></nav>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="orbit.html">Orbit · getting started</a><a href="color.html">Colour</a><a href="typography.html">Typography</a><a href="spacing.html">Spacing</a><a href="sizing.html">Sizing</a><a href="border-radius.html">Border and radius</a><a href="elevation.html">Elevation</a><a href="grid-layout.html">Grid and layout</a><a href="index.html">Tokens</a><a class="on" href="icons.html">Icons</a><div class="grp">Expert app</div><a href="principles.html">Principles</a><a href="extending.html">Extending</a><a href="assets.html">Assets</a><a href="motion.html">Motion</a><a href="type.html">Type · four scripts</a><a href="accessibility.html">Accessibility</a><a href="content.html">Content</a><div class="grp">Components</div><a href="components/artwork.html">Artwork</a><a href="components/avatar.html">Avatar</a><a href="components/banner.html">Banner</a><a href="components/bottom-navigation.html">Bottom navigation</a><a href="components/button-group.html">Button group</a><a href="components/button.html">Button</a><a href="components/card.html">Card</a><a href="components/check.html">Check</a><a href="components/country-field.html">Country field</a><a href="components/dialog.html">Dialog</a><a href="components/divider.html">Divider</a><a href="components/empty-state.html">Empty state</a><a href="components/field-group.html">Field group</a><a href="components/file-drop.html">File drop</a><a href="components/grabber-list.html">Grabber - List</a><a href="components/hint-badge.html">Hint badge</a><a href="components/list-heading.html">List heading</a><a href="components/list-item-control.html">List item: control</a><a href="components/list-item-core.html">List item: core</a><a href="components/menu-item.html">Menu item</a><a href="components/menu.html">Menu</a><a href="components/message-card-carousel.html">Message card - Carousel</a><a href="components/message-card.html">Message card</a><a href="components/modal-full-screen.html">Modal full screen</a><a href="components/modal-overlay.html">Modal overlay</a><a href="components/modal-sheet.html">Modal sheet</a><a href="components/navigation-header.html">Navigation header</a><a href="components/notification-badge.html">Notification badge</a><a href="components/page-controls.html">Page controls</a><a href="components/password-field.html">Password field</a><a href="components/pin-code.html">PIN code</a><a href="components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="components/progress-circle.html">Progress circle</a><a href="components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="components/progress-steps.html">Progress steps</a><a href="components/radio.html">Radio</a><a href="components/search-field.html">Search field</a><a href="components/segmented-slider.html">Segmented slider (Beta)</a><a href="components/select.html">Select</a><a href="components/shared-parts.html">Shared parts</a><a href="components/sheet-header.html">Sheet header</a><a href="components/side-navigation-item.html">Side navigation item</a><a href="components/slider.html">Slider (Beta)</a><a href="components/snackbar.html">Snackbar</a><a href="components/star-rating.html">Star rating</a><a href="components/stepper-field.html">Stepper field</a><a href="components/stepper.html">Stepper</a><a href="components/switch.html">Switch</a><a href="components/system-banner.html">System banner</a><a href="components/tabs.html">Tabs</a><a href="components/tag.html">Tag</a><a href="components/text-area.html">Text area</a><a href="components/text-field.html">Text field</a><a href="components/tile.html">Tile</a><a href="components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="pattern-new-job-alert.html">New job arrives</a><a href="pattern-check-in-out.html">Check in · work · check out</a><a href="pattern-payout.html">Payout</a><a href="pattern-onboarding.html">Onboarding · go-live</a><a href="pattern-error-recovery.html">When something goes wrong</a><a href="pattern-permissions.html">Asking for permission</a><a href="pattern-first-run.html">First run</a><a href="pattern-earnings.html">Earnings</a><a href="pattern-after-sos.html">After SOS</a><a href="pattern-offline.html">Offline</a><a href="pattern-notification-centre.html">Notifications · stories</a><a href="pattern-referral.html">Referral</a><div class="grp">Research</div><a href="benchmark.html">Benchmark</a><a href="audit.html">Figma audit</a><a href="roadmap.html">Roadmap</a><a href="governance.html">Governance</a><a href="changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#variants-and-sizes">Variants and sizes</a><a href="#tokens">Tokens</a><a href="#the-set">The set</a><a href="#rules">Rules</a></nav>
     <div class="rail-foot">Snabbit Expert Design System · generated from foundations/icons.md</div>
   </aside>
   <main class="main">
     <header>
       <div class="eyebrow">Snabbit Expert · Mobile</div>
-      <h1>Icons — Phosphor meaning register</h1>
-      <p class="lede">Phosphor Icons only (see <code>DECISIONS.md</code>). Weight <code>regular</code> by default, <code>fill</code> for selected/active, <code>bold</code> for emphasis. Sizes 16 / 20 / 24 / 32 / 40 dp; 24 for actions, 20 in medium controls; hit area ≥ 48 dp.</p>
+      <h1>Icons</h1>
+      <p class="lede">The Expert app uses the Orbit icon set from Figma <em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>), page ❖ Icons (<code>20:3795</code>). Each icon is a component set with three variants in three sizes.</p>
+      
     </header>
-    <h1>Icons — Phosphor meaning register</h1>
-<p>Phosphor Icons only (see <code>DECISIONS.md</code>). Weight <code>regular</code> by default, <code>fill</code> for selected/active, <code>bold</code> for emphasis. Sizes 16 / 20 / 24 / 32 / 40 dp; 24 for actions, 20 in medium controls; hit area ≥ 48 dp.</p>
-<p><strong>One icon, one meaning.</strong> Before using an icon, find its meaning here. If the meaning is missing, add a row — the Phosphor name, the Snabbit meaning, where it appears — in the same change. Never reuse a registered icon for a second meaning; never add a second icon for a registered meaning.</p>
-<p>Status: <strong>seed</strong>. Populated fully during the Button, Tab bar and Job-alert specs. Rows below are the ones the principles and the reference case already need.</p>
+    
+    
+    <h2 id="variants-and-sizes">Variants and sizes</h2>
 <div class="tbl-wrap"><table>
 <thead>
 <tr>
-<th>Phosphor icon</th>
-<th>Meaning in the Expert app</th>
-<th>Weight</th>
-<th>Appears in</th>
+<th>Property</th>
+<th>Values</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>check</code></td>
-<td>Confirm / accept / done</td>
-<td>regular</td>
-<td>Accept job, Mark done</td>
+<td>Variant</td>
+<td>Outline · Solid · Duo</td>
 </tr>
 <tr>
-<td><code>x</code></td>
-<td>Close / dismiss; <strong>remove this value</strong> — takes one picked value back out of a selection (the same <em>take it away</em> gesture, applied to a pick instead of a layer). Also <strong>deny this job</strong> on a job offer: a plain white ✕ (no disc, no fill) on the dark scrim just above the New Job sheet's top-right corner, 44 dp target — quiet but where a <em>no</em> is looked for (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed</strong>; replaces the round neutral button beside <em>Accept Job</em> tried 2026-11-25). Tapping it never denies at once; it opens the <em>You will lose ₹…</em> warning, and <em>Deny Job</em> there is the real step. Never <em>delete</em> her data or <em>wrong</em> (that is <code>x-circle</code>)</td>
-<td>regular</td>
-<td>Sheets, banners; trailing ✕ on Chip <code>removable</code>, the picked-areas strip (<code>projects/hood-shift-change</code>, 2026-10-07); deny button beside Accept Job (2026-11-25)</td>
-</tr>
-<tr>
-<td><code>map-pin</code></td>
-<td>Job location / distance; <strong>show this place on a map</strong></td>
-<td>regular</td>
-<td>Job alert, job card, the <em>Show map</em> text button on the SelectionCard <code>rich</code> shift option (<code>projects/hood-shift-change</code>, 2026-10-01; it replaced the pin after the area · km line). Never as a map marker — markers carry <code>house</code> / <code>graduation-cap</code></td>
-</tr>
-<tr>
-<td><code>house</code></td>
-<td>Customer's home (map marker)</td>
-<td>fill</td>
-<td>MapMarker <code>job</code></td>
-</tr>
-<tr>
-<td><code>navigation-arrow</code></td>
-<td>Her heading</td>
-<td>fill</td>
-<td>MapMarker <code>me</code></td>
-</tr>
-<tr>
-<td><code>arrow-square-out</code></td>
-<td>Opens another app (maps)</td>
-<td>regular</td>
-<td>MapSnippet <em>Show directions</em></td>
-</tr>
-<tr>
-<td><code>clock</code></td>
-<td>Duration / time; <strong>waiting until a time</strong> — money on its way, a payout on hold</td>
-<td>regular</td>
-<td>Job alert, shift; payout status line <code>sent</code> / <code>held</code>, Tag <em>On its way</em> (<code>patterns/payout.md</code> § 2, 2026-10-23)</td>
-</tr>
-<tr>
-<td><code>clock-counter-clockwise</code></td>
-<td><strong>Past money movements</strong> — opens her history (recent withdrawals)</td>
-<td>regular</td>
-<td>Early payout header, dial-first variant (<code>projects/payouts-revamp</code>, 2026-11-17)</td>
-</tr>
-<tr>
-<td><code>hand-pointing</code></td>
-<td><strong>Do this here</strong> — a hand that demonstrates a tap or a drag inside a Coachmark tour. It always moves; it is never a static "tap here" mark on a screen</td>
-<td>fill</td>
-<td>Coachmark demo, early payout guide (<code>projects/payouts-revamp</code>, 2026-11-18)</td>
-</tr>
-<tr>
-<td><code>currency-inr</code></td>
-<td>Earnings tab / amount</td>
-<td>regular / fill when selected</td>
-<td>Bottom tab bar, job alert, earnings, payout</td>
-</tr>
-<tr>
-<td><code>spray-bottle</code></td>
-<td>Home tab — her tool; already learned in the shipped app. Also <strong>this job</strong> — the job icon in the <em>New Job</em> title, reused as the line for this job's pay on a deny warning (2026-11-26, <strong>proposed</strong>; a second meaning, for review)</td>
-<td>regular / fill when selected</td>
-<td>Bottom tab bar; Job States title; deny warning breakdown</td>
-</tr>
-<tr>
-<td><code>scissors</code></td>
-<td>The <strong>Waxing &amp; Threading</strong> pouch. Never <em>cut</em>, <em>trim</em> or <em>delete</em> — in this app the shears mean one pouch</td>
-<td>regular</td>
-<td>Inventory: pouch tile, pouch row</td>
-</tr>
-<tr>
-<td><code>paint-brush</code></td>
-<td>The <strong>Hair &amp; Bleach</strong> pouch. Never a generic <em>edit</em> or <em>customise</em></td>
-<td>regular</td>
-<td>Inventory: pouch tile, pouch row</td>
-</tr>
-<tr>
-<td><code>hand-soap</code></td>
-<td>The <strong>Pedicure &amp; Manicure</strong> pouch. Never <em>wash your hands</em> as an instruction</td>
-<td>regular</td>
-<td>Inventory: pouch tile, pouch row</td>
-</tr>
-<tr>
-<td><code>bandaids</code></td>
-<td>The <strong>Hygiene &amp; Disposables</strong> pouch. Never injury, first aid or SOS — <code>siren</code> is SOS and <code>shield-check</code> is Kavach</td>
-<td>regular</td>
-<td>Inventory: pouch tile, pouch row</td>
-</tr>
-<tr>
-<td><code>users</code></td>
-<td>Refer tab</td>
-<td>regular / fill when selected</td>
-<td>Bottom tab bar</td>
-</tr>
-<tr>
-<td><code>user-circle</code></td>
-<td>Profile tab</td>
-<td>regular / fill when selected</td>
-<td>Bottom tab bar</td>
-</tr>
-<tr>
-<td><code>siren</code></td>
-<td>SOS</td>
-<td>fill</td>
-<td>SOS control — this icon is used for nothing else</td>
-</tr>
-<tr>
-<td><code>shield-check</code></td>
-<td>Shield / Kavach active</td>
-<td>fill</td>
-<td>In-job header</td>
-</tr>
-<tr>
-<td><code>speaker-high</code></td>
-<td><strong>Listen</strong> — this can be heard; tap to hear it (the <code>inline</code> voice control). Never the replay of a finished voice (that is <code>arrow-counter-clockwise</code>)</td>
-<td>regular · fill while playing</td>
-<td>Voice prompt <code>inline</code>, Coachmark, HeaderNav trailing</td>
-</tr>
-<tr>
-<td><code>speaker-slash</code></td>
-<td>Sound / autoplay off; also <em>no noise around you</em> — the quiet place she trains in</td>
-<td>regular · fill inside a pictogram</td>
-<td>VoicePrompt bar toggle, Coachmark muted state; TC-less training intro beat 1 (<code>projects/tc-less-revamp</code>, 2026-11-25)</td>
-</tr>
-<tr>
-<td><code>play</code></td>
-<td>Play / <strong>resume</strong> (voice or clip) — it has not played yet, or it stopped midway. Never <em>play again</em> after it finished</td>
-<td>fill</td>
-<td>VoicePrompt bar disc (idle, paused), Saathi ring control, HowToClip card</td>
-</tr>
-<tr>
-<td><code>arrow-counter-clockwise</code></td>
-<td><strong>Replay from the start</strong> — a voice or clip that has finished; tap to hear it again</td>
-<td>regular · bold on the 12 dp Saathi badge (emphasis)</td>
-<td>HowToClip player; VoicePrompt <code>finished</code> disc and the Saathi ring control with the glow (<code>projects/hood-shift-change</code>, 2026-11-13)</td>
-</tr>
-<tr>
-<td><code>pause</code></td>
-<td>Pause spoken guidance</td>
-<td>fill</td>
-<td>VoicePrompt bar disc while playing</td>
-</tr>
-<tr>
-<td><code>wifi-slash</code></td>
-<td>Offline</td>
-<td>regular</td>
-<td>Offline banner</td>
-</tr>
-<tr>
-<td><code>warning-circle</code></td>
-<td>Warning / attention</td>
-<td>regular</td>
-<td>Banner, Toast, ShieldRow blocked / stopped reason</td>
-</tr>
-<tr>
-<td><code>shield-warning</code></td>
-<td><strong>A Trust and Safety case against her</strong> — a penalty taken from her payout, or a payout held for a check. Never Shield / Kavach (that is <code>shield-check</code>), never <em>attention</em> in general (that is <code>warning-circle</code>)</td>
-<td>regular</td>
-<td>Statement <em>Deductions</em> line <em>Trust and Safety Penalty</em>, its sheet (<code>projects/payouts-revamp</code> workstream 4, 2026-10-26 — <strong>proposed</strong>)</td>
-</tr>
-<tr>
-<td><code>x-circle</code></td>
-<td>Error</td>
-<td>regular</td>
-<td>Banner, Toast, TextField</td>
-</tr>
-<tr>
-<td><code>check-circle</code></td>
-<td>Success</td>
-<td>fill</td>
-<td>Banner, Toast, celebration</td>
-</tr>
-<tr>
-<td><code>info</code></td>
-<td>Information</td>
-<td>regular</td>
-<td>Banner <code>info</code> tone only — never as an (i) tooltip trigger</td>
-</tr>
-<tr>
-<td><code>caret-right</code></td>
-<td>Navigate into</td>
-<td>regular</td>
-<td>ListItem trailing</td>
-</tr>
-<tr>
-<td><code>calendar-blank</code></td>
-<td>A date / choose a day</td>
-<td>regular</td>
-<td>Leave, shift date rows; payout status line <code>approaching</code> / <code>next-batch</code> (<em>Coming on 2 Nov</em>)</td>
-</tr>
-<tr>
-<td><code>arrow-up</code> / <code>arrow-down</code></td>
-<td>Change versus a period (Stat delta)</td>
-<td>regular</td>
-<td>Stat</td>
-</tr>
-<tr>
-<td><code>arrow-right</code></td>
-<td>Do this → get that (gain nudge); <strong>what she has now → what she'll have</strong> on a change confirm, between the old (grey) and the new (brand) picture. Never <em>next</em> or <em>go</em> (that is <code>caret-right</code> on a row, or the Button)</td>
-<td>regular</td>
-<td>Nudge leading icon · BottomSheet confirm for a hood or shift-time change (<code>projects/hood-shift-change</code>, 2026-10-06)</td>
-</tr>
-<tr>
-<td><code>backspace</code></td>
-<td>Delete a digit (hold to clear)</td>
-<td>regular</td>
-<td>NumericKeypad</td>
-</tr>
-<tr>
-<td><code>caret-down</code></td>
-<td>Expand / collapse</td>
-<td>regular · rotates 180° when open</td>
-<td>Accordion header</td>
-</tr>
-<tr>
-<td><code>sun</code></td>
-<td>Summer / daytime bonus</td>
-<td>regular</td>
-<td>Breakdown rows (replaces the 🌞 emoji)</td>
-</tr>
-<tr>
-<td><code>caret-left</code></td>
-<td>Back</td>
-<td>regular</td>
-<td>HeaderNav</td>
-</tr>
-<tr>
-<td><code>arrow-clockwise</code></td>
-<td>Retry / refresh — including <strong>the system retrying on its own</strong> (<em>trying again in 3 hours</em>)</td>
-<td>regular</td>
-<td>Error states; payout status line <code>retrying</code> (<code>patterns/payout.md</code> § 2, 2026-10-23)</td>
-</tr>
-<tr>
-<td><code>camera</code></td>
-<td>Take photo / selfie</td>
-<td>regular</td>
-<td>MediaCapture tile and shutter, check-in, documents</td>
-</tr>
-<tr>
-<td><code>image</code></td>
-<td>Choose from gallery</td>
-<td>regular</td>
-<td>MediaCapture document preview only</td>
-</tr>
-<tr>
-<td><code>user-plus</code></td>
-<td>Register / add expert</td>
-<td>regular</td>
-<td>Stepper (onboarding), Refer</td>
-</tr>
-<tr>
-<td><code>identification-card</code></td>
-<td>ID proof / documents</td>
-<td>regular</td>
-<td>Stepper, Profile documents</td>
-</tr>
-<tr>
-<td><code>bank</code></td>
-<td>Bank account</td>
-<td>regular</td>
-<td>Stepper, Earnings payout; payout status line <code>blocked</code> / <code>details-wrong</code></td>
-</tr>
-<tr>
-<td><code>graduation-cap</code></td>
-<td>Training</td>
-<td>regular</td>
-<td>Stepper, Hub</td>
-</tr>
-<tr>
-<td><code>lock-simple</code></td>
-<td>Locked / not yet available</td>
-<td>fill</td>
-<td>Stepper node badge, ProgressBar goal, tier rail</td>
-</tr>
-<tr>
-<td><code>phone</code></td>
-<td>Call</td>
-<td>regular</td>
-<td>Job card, contact, SOS status row</td>
-</tr>
-<tr>
-<td><code>phone-call</code></td>
-<td>Place an emergency call</td>
-<td>regular</td>
-<td>SOS active screen (Call police 112)</td>
-</tr>
-<tr>
-<td><code>siren</code></td>
-<td>SOS</td>
-<td>fill</td>
-<td>SOSControl only — no other use</td>
-</tr>
-<tr>
-<td><code>microphone</code></td>
-<td>Audio recording</td>
-<td>regular</td>
-<td>SOS / Shield status rows</td>
-</tr>
-<tr>
-<td><code>record</code></td>
-<td>Something is live (recording, sharing)</td>
-<td>fill</td>
-<td>SafetyStrip dot, status rows</td>
-</tr>
-<tr>
-<td><code>trophy</code></td>
-<td>Tier / contest</td>
-<td>regular / fill when earned</td>
-<td>Tier badge, contest</td>
-</tr>
-<tr>
-<td><code>fire</code></td>
-<td>Streak</td>
-<td>fill</td>
-<td>Streak chip</td>
-</tr>
-<tr>
-<td><code>coin</code></td>
-<td>Snabbit coins</td>
-<td>fill</td>
-<td>CoinChip</td>
-</tr>
-<tr>
-<td><code>translate</code></td>
-<td>Change language</td>
-<td>regular</td>
-<td>Settings</td>
-</tr>
-<tr>
-<td><code>bell</code></td>
-<td>Notifications</td>
-<td>regular</td>
-<td>Home header left (IconButton with Badge), root header trailing</td>
-</tr>
-<tr>
-<td><code>chats-circle</code></td>
-<td>Saathi — chat with support</td>
-<td>regular</td>
-<td>Home header <code>HeaderAction</code></td>
-</tr>
-<tr>
-<td><code>headset</code></td>
-<td>Help — call the trainer / support line</td>
-<td>regular</td>
-<td>In-job and state headers <code>HeaderAction</code></td>
-</tr>
-<tr>
-<td><code>magnifying-glass</code></td>
-<td>Search</td>
-<td>regular</td>
-<td>TextField search, HeaderNav search</td>
-</tr>
-<tr>
-<td><code>copy</code></td>
-<td>Copy a reference number (UTR, job ID)</td>
-<td>regular</td>
-<td>Payout rows, payout detail, Job screen</td>
-</tr>
-<tr>
-<td><code>hash</code></td>
-<td>A reference number itself (job ID, UTR) — the row's leading icon; <code>copy</code> is the action beside it</td>
-<td>regular</td>
-<td>Job screen <em>Job ID</em> row (<code>projects/earnings-page-revamp</code>, 2026-10-05)</td>
-</tr>
-<tr>
-<td><code>gift</code></td>
-<td>A bonus or extra she earned (joining bonus, winback, tips) — the Bonuses line on Earnings</td>
-<td>regular</td>
-<td>Earnings statement row (<code>projects/earnings-page-revamp</code>, 2026-10-06)</td>
-</tr>
-<tr>
-<td><code>lock-simple</code> / <code>lock</code></td>
-<td>Locked — a bonus, a step, a badge not yet earned (<code>lock-simple</code> in Stepper nodes; <code>lock</code> beside amounts and assets)</td>
-<td>regular</td>
-<td>Amount locked, Badge locked, ProgressBar neutral, Stepper locked</td>
-</tr>
-<tr>
-<td><code>lock-open</code></td>
-<td>Just unlocked</td>
-<td>regular</td>
-<td>Amount unlock moment</td>
-</tr>
-<tr>
-<td><code>eye</code> / <code>eye-slash</code></td>
-<td>Show / hide an amount</td>
-<td>regular</td>
-<td>Amount, ListItem trailing (privacy in public)</td>
-</tr>
-<tr>
-<td><code>user</code></td>
-<td>A person (placeholder avatar, name field)</td>
-<td>regular</td>
-<td>Avatar placeholder, TextField leading</td>
-</tr>
-<tr>
-<td><code>envelope</code></td>
-<td>Email / message field</td>
-<td>regular</td>
-<td>TextField leading</td>
-</tr>
-<tr>
-<td><code>seal-check</code></td>
-<td>Verified (KYC, selfie)</td>
-<td>fill</td>
-<td>Avatar verified mark</td>
-</tr>
-<tr>
-<td><code>caret-up</code></td>
-<td>Collapse</td>
-<td>regular</td>
-<td>Card / Accordion expanded header (rotates from <code>caret-down</code>)</td>
-</tr>
-<tr>
-<td><code>plus-circle</code></td>
-<td>Add one more</td>
-<td>regular</td>
-<td>Card add action, referral</td>
-</tr>
-<tr>
-<td><code>paper-plane-right</code></td>
-<td>Send a message</td>
-<td>fill</td>
-<td>Chat send</td>
-</tr>
-<tr>
-<td><code>broom</code></td>
-<td>Cleaning (service category)</td>
-<td>regular</td>
-<td>Chip filter</td>
-</tr>
-<tr>
-<td><code>cooking-pot</code></td>
-<td>Cooking (service category)</td>
-<td>regular</td>
-<td>Chip filter</td>
-</tr>
-<tr>
-<td><code>t-shirt</code></td>
-<td>Laundry (service category)</td>
-<td>regular</td>
-<td>Chip filter</td>
-</tr>
-<tr>
-<td><code>calendar</code></td>
-<td>This week / a date range</td>
-<td>regular</td>
-<td>Chip filter, Earnings pager (a single day is <code>calendar-blank</code>)</td>
-</tr>
-<tr>
-<td><code>cell-signal-low</code> / <code>wifi-slash</code></td>
-<td>Weak signal / offline</td>
-<td>regular</td>
-<td>Banner offline, EmptyState offline</td>
-</tr>
-<tr>
-<td><code>crosshair</code></td>
-<td>Recentre map</td>
-<td>regular</td>
-<td>The one floating map control (IconButton)</td>
-</tr>
-<tr>
-<td><code>minus</code></td>
-<td>Indeterminate (parent "select all")</td>
-<td>bold</td>
-<td>Checkbox</td>
-</tr>
-<tr>
-<td><code>receipt</code></td>
-<td>Payout history; the pay breakup of one job</td>
-<td>regular</td>
-<td>Earnings statement row; See Breakup / Hide Breakup toggle on the New Job sheet (Paper, 2026-11-27, proposed)</td>
-</tr>
-<tr>
-<td><code>hand-coins</code></td>
-<td>Early payout</td>
-<td>regular</td>
-<td>Earnings statement row</td>
-</tr>
-<tr>
-<td><code>arrows-left-right</code></td>
-<td>Switch to the other payout: the badge on the small circle that swaps Early Payout between job earnings and referral</td>
-<td>bold, white on a pink-600 disc</td>
-<td>Early Payout hero switcher (<em>Payout switcher</em> section, 2026-12-02, <strong>proposed</strong>)</td>
-</tr>
-<tr>
-<td><code>moped</code></td>
-<td>Vehicle EMI — the instalment cut for her two-wheeler</td>
-<td>duotone</td>
-<td>Pay Summary deduction row</td>
-</tr>
-<tr>
-<td><code>glass-broken</code> <em>(Snabbit custom)</em></td>
-<td>Damage recovery: money cut for something she broke on a job. A wine glass broken into two pieces, the <em>fragile</em> sign</td>
-<td>duotone</td>
-<td>Pay Summary deduction row. Drawn on Phosphor's grid: <code>projects/payouts-revamp/assets/icons/glass-broken-duotone.svg</code></td>
-</tr>
-<tr>
-<td><code>bed</code></td>
-<td>Paying Guest deposit recovery — her PG stay</td>
-<td>duotone</td>
-<td>Pay Summary deduction row</td>
-</tr>
-<tr>
-<td><code>thief-face</code> <em>(Snabbit custom)</em></td>
-<td>Loss recovery: money cut for something taken from a customer. A face with a robber's eye mask</td>
-<td>duotone</td>
-<td>Pay Summary deduction row. Drawn on Phosphor's grid: <code>projects/payouts-revamp/assets/icons/thief-face-duotone.svg</code></td>
-</tr>
-<tr>
-<td><code>clock-clockwise</code></td>
-<td>Time added (job extended)</td>
-<td>regular</td>
-<td>Tooltip <code>status</code> success on the Timer</td>
-</tr>
-<tr>
-<td><code>tote</code></td>
-<td>A pouch in her kit bag — one of the five service pouches</td>
-<td>regular</td>
-<td>Bag check pouch rows, live inventory</td>
-</tr>
-<tr>
-<td><code>package</code></td>
-<td>A product she carries or is being sent; the <em>Packed</em> stage of a refill order</td>
-<td>regular</td>
-<td>Bag check refill rows, refill tracker, ledger</td>
-</tr>
-<tr>
-<td><code>truck</code></td>
-<td>Out for delivery — a refill order on its way to her</td>
-<td>regular</td>
-<td>Refill tracker, Home refill card</td>
-</tr>
-<tr>
-<td><code>polygon</code></td>
-<td>Her work area — the boundary she must be inside to start a shift (never a pin; a pin is a point, this is an area)</td>
-<td>regular</td>
-<td>Home shift card work-area row, boundary screen</td>
-</tr>
-<tr>
-<td><code>armchair</code></td>
-<td>A rest hub — somewhere she can sit down between jobs. Rest, not work: never the <code>graduation-cap</code> used for a training <code>hub</code></td>
-<td>fill</td>
-<td>LiveMap <code>rest-hub</code> marker, rest-hub sheet</td>
-</tr>
-<tr>
-<td><code>hand-heart</code></td>
-<td>A Seva point — where she goes for help in person. Care offered, not a transaction</td>
-<td>fill</td>
-<td>LiveMap <code>seva</code> marker, Seva sheet</td>
-</tr>
-<tr>
-<td><code>hourglass</code></td>
-<td>Time still to run before something starts, or a job's duration — <em>Setting up</em> state header, <em>Duration</em> row. Never for a running countdown (that is the Timer's ring)</td>
-<td>regular</td>
-<td><em>Duration</em> row on the Job in progress card (the buffer screen that used it as a header was dropped 2026-09-24)</td>
-</tr>
-<tr>
-<td><code>bag</code></td>
-<td>Her kit bag — the products she carries to a job (<em>9 products from your bag</em>). The bag holds pouches (<code>tote</code>) and products (<code>package</code>)</td>
-<td>regular</td>
-<td>Job alert, Check in, Job completed rows</td>
-</tr>
-<tr>
-<td><code>prohibit</code></td>
-<td>Block a customer — <em>Don't send me to Radhika again</em>. Never <em>disabled</em> or <em>unavailable</em></td>
-<td>regular</td>
-<td>Rating screen ListItem, Block sheet</td>
-</tr>
-<tr>
-<td><code>chat-circle</code></td>
-<td>Chat with the customer — one person. Saathi (support) is <code>chats-circle</code>, never this</td>
-<td>regular</td>
-<td>IconButton on the job card, Check in action tile</td>
-</tr>
-<tr>
-<td><code>list-plus</code></td>
-<td>A service was added to the job while it is running — the customer's add-on (<em>Radhika added eyebrow threading</em>). Never <em>add one more</em> (that is <code>plus-circle</code>, an action she takes) and never <em>time added</em> alone (that is <code>clock-clockwise</code>)</td>
-<td>regular</td>
-<td>Add-on sheet pictogram (<code>beauty-job-cycle</code> 2.07)</td>
-</tr>
-<tr>
-<td><code>file-text</code></td>
-<td>A document she can read in full — <em>Read the full terms ›</em>, a statement PDF. Never for <em>notes</em> or <em>edit</em></td>
-<td>regular</td>
-<td>Go-live agreement row, Profile documents</td>
-</tr>
-<tr>
-<td><code>moon</code></td>
-<td>Rest — her weekly off, a leave day, <strong>a shift she will not work</strong> (<em>Can't come</em>). Never <em>night shift</em> (that is a time, said in words)</td>
-<td>regular</td>
-<td>Go-live <em>Your week</em> card, shift calendar, Chip <code>answer</code> and the weekly-off row in the attendance sheet and Home record (<code>projects/advance-attendance</code>, 2026-10-01)</td>
-</tr>
-<tr>
-<td><code>credit-card</code></td>
-<td>A repayment that comes off her payout — the kit EMI. Not a card she owns; Snabbit has no cards</td>
-<td>regular</td>
-<td>Go-live <em>Paying it back</em> Statement band</td>
-</tr>
-<tr>
-<td><code>pencil-simple</code></td>
-<td>Edit this — change a saved detail (location, time). Never <em>write</em> or <em>notes</em></td>
-<td>regular</td>
-<td>Go-live location row, Profile</td>
-</tr>
-<tr>
-<td><code>heart</code></td>
-<td>Reaction — <em>I love this</em> on a post or story. Never <em>favourite</em> or <em>save</em> (that is <code>bookmark-simple</code>)</td>
-<td>regular · fill when hers</td>
-<td>Chip <code>reaction</code> (notifications)</td>
-</tr>
-<tr>
-<td><code>thumbs-up</code></td>
-<td>Reaction — <em>I like this</em>. Never <em>yes</em> / <em>confirm</em> (a Button says the verb)</td>
-<td>regular · fill when hers</td>
-<td>Chip <code>reaction</code></td>
-</tr>
-<tr>
-<td><code>hands-clapping</code></td>
-<td>Reaction — <em>well done</em> to another expert's story</td>
-<td>regular · fill when hers</td>
-<td>Chip <code>reaction</code></td>
-</tr>
-<tr>
-<td><code>hands-praying</code></td>
-<td>Reaction — <em>thank you</em> (namaste). Never <em>Seva</em> (that is <code>hand-heart</code>) and never <em>pray</em></td>
-<td>regular · fill when hers</td>
-<td>Chip <code>reaction</code></td>
-</tr>
-<tr>
-<td><code>bookmark-simple</code></td>
-<td>Save for later / the Saved list. Never <em>favourite</em></td>
-<td>regular · fill when saved</td>
-<td>Notifications header trailing, Post and story footer (IconButton S)</td>
-</tr>
-<tr>
-<td><code>whatsapp-logo</code></td>
-<td>WhatsApp — invite a friend, share, or message a friend she referred; opens WhatsApp. The one third-party mark allowed as an icon, because it is the app she already uses; never a generic <em>share</em></td>
-<td>regular</td>
-<td>PromoCard <code>referral</code> Button leading, the friend's screen <em>Message on WhatsApp</em> row</td>
-</tr>
-<tr>
-<td><code>corners-out</code></td>
-<td>Watch full screen — opens the HowToClip <code>player</code> from an inline <code>guide</code>. Never <em>expand a card</em> (that is <code>caret-down</code>)</td>
-<td>regular</td>
-<td>HowToClip <code>guide</code> bar</td>
-</tr>
-<tr>
-<td><code>coffee</code></td>
-<td>Break — the gap in a split day (<em>Break · 4 hrs</em>). Never a day off or leave (that is <code>moon</code>), and never food or a meal</td>
-<td>regular</td>
-<td>SelectionCard <code>rich</code> shift option day rail, between two <code>clock</code> blocks (<code>projects/hood-shift-change</code>, 2026-10-01)</td>
-</tr>
-<tr>
-<td><code>users-three</code></td>
-<td>Work with a friend — find a hood by a friend's expert ID. Never Refer (that is <code>users</code>) or a team</td>
-<td>regular</td>
-<td>Button secondary neutral on the change-hood screens and search (<code>projects/hood-shift-change</code>, 2026-10-01)</td>
+<td>Size</td>
+<td>Default (24) · Small (20) · X Small (16)</td>
 </tr>
 </tbody>
 </table></div>
-<p>| <code>briefcase</code> | <strong>Earned</strong> — what her jobs paid, before anything was added or taken. The first of the three money buckets on every Statement (<code>patterns/earnings.md</code>). Never <em>work</em> as a tab or <em>job</em> (a job row carries the customer's Avatar) | regular | Statement bucket row, month · day · job |
-| <code>arrow-circle-up</code> | <strong>Added</strong> — what the company put in on top of her work: the guaranteed top-up, overtime, bonuses, tips. Never a Stat delta (that is <code>arrow-up</code>) and never <em>add one more</em> (that is <code>plus-circle</code>) | regular | Statement bucket row |
-| <code>arrow-circle-down</code> | <strong>Taken</strong> — what came out of her pay: products from her kit, the daily pass, red cards, EMIs, tax, cash she already collected. A fact, not a penalty — the row is <code>textPrimary</code>. Never a Stat delta (that is <code>arrow-down</code>) | regular | Statement bucket row |
-| <code>backpack</code> | <strong>Work pay</strong> on a job offer — what this job pays for her hours (<em>1 hr ₹100</em>). Never her kit bag (that is <code>bag</code>), a pouch (that is <code>tote</code>) or <em>Earned</em> on a Statement (that is <code>briefcase</code>) | regular (fill is the drawn alternative) | Earnings rows on the New Job sheet, Denial Screens long-distance tries (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>; not yet in the DS icon library, local components wait beside the section) |
-| <code>footprints</code> | <strong>How far she walks</strong> to a job on a job offer (<em>1.0 km</em>) and the <strong>Travel Pay</strong> it earns — a trial in place of <code>road-horizon</code>, which read as a road sign. Never steps counted, a walking route on a map (that is the drawn route) or <em>check in</em> | fill | Distance tile and Travel Pay row on the New Job sheet (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed, on trial</strong>) |
-| <code>barbell</code> | <strong>Work</strong> on a job offer — the hours of effort the job takes (<em>1 hr</em>) and the <strong>Work Pay</strong> for it — a trial in place of <code>backpack</code>. Never fitness, strength or a gym | fill | Work tile and Work Pay row on the New Job sheet (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed, on trial</strong>) |
-| <code>road-horizon</code> | <strong>Travel pay and the job's distance</strong> — what the trip to this job pays (<em>1.1 km ₹30</em>) and the distance tag on the earnings card (<em>1.6 km</em>). Never the job's place (that is <code>map-pin</code>) or directions (that is <code>arrow-square-out</code>) | regular | Earnings rows and the distance tag on the New Job sheet (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
-| <code>timer</code> | <strong>Check in by a time</strong> for a bonus (<em>Check In by 7:45 PM ₹5</em>). Never a running countdown (that is the Timer's ring), a duration (that is <code>hourglass</code>) or <em>waiting until a time</em> (that is <code>clock</code>) | regular | Earnings rows on the New Job sheet (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
-| <code>snowflake</code> | <strong>Winter bonus</strong> — extra pay for working in the cold season (<em>Winter Bonus (1 hour)</em>). Never <em>cold</em> as a warning or <em>frozen</em> | regular | Earnings rows on the New Job sheet, Season bonus section (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
-| <code>cloud-rain</code> | <strong>Monsoon bonus</strong> — extra pay for working in the rains (<em>Monsoon Bonus (1 hour)</em>). Never a weather warning | regular | Earnings rows on the New Job sheet, Season bonus section (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>; not yet in the DS icon library) |
-| <code>wallet</code> | <strong>Earned today</strong> — the money she has already made today, on a deny warning (<em>₹650</em>). Never a payout or her bank (that is <code>bank</code>) | regular | Deny warning breakdown, Denial Screens (Figma <em>Expert App (Rupam)</em>, 2026-11-26 — <strong>proposed</strong>) |</p>
-<p>Not icons: smileys for Rating and the mascot are illustrations, not Phosphor glyphs — they live in the illustration library.</p>
+<h2 id="tokens">Tokens</h2>
+<p>Icons take their colour from the <code>Color/icon/*</code> semantic tokens.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-inverse-secondary</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-brand</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-brand-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-brand-on-bg-fill-disabled</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-success</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-critical</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-warning</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-caution</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-info</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-emphasis</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-bonus</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-rating</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-success-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-critical-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-info-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-caution-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-emphasis-on-bg-fill</code></td>
+</tr>
+<tr>
+<td><code>Color/icon/icon-bonus-on-bg-fill</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-set">The set</h2>
+<p>320 icons. Names are exactly as Figma has them, in alphabetical order, reading across.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 dots (more menu)</td>
+<td>Add Bell Notification</td>
+<td>Add Square</td>
+<td>Ai Chat Spark</td>
+</tr>
+<tr>
+<td>Ai Prompt Spark</td>
+<td>Ai Sparkles</td>
+<td>Allergens Gluten</td>
+<td>Ambulance</td>
+</tr>
+<tr>
+<td>Arcade Stick</td>
+<td>Archive Box</td>
+<td>Arrow Expand</td>
+<td>Arrow Round Left</td>
+</tr>
+<tr>
+<td>Arrow Round Right</td>
+<td>Arrow Shrink</td>
+<td>Arrows Expand</td>
+<td>Attachment</td>
+</tr>
+<tr>
+<td>Avoid calling</td>
+<td>Back arrow</td>
+<td>Bag Rupee</td>
+<td>Balloon</td>
+</tr>
+<tr>
+<td>Bandage</td>
+<td>Bank</td>
+<td>Bell</td>
+<td>Bell Notification</td>
+</tr>
+<tr>
+<td>Bicycle Bike</td>
+<td>Bill Cashless</td>
+<td>Block Spam List</td>
+<td>Block – Spam</td>
+</tr>
+<tr>
+<td>Bolt – Instant</td>
+<td>Bone</td>
+<td>Bonus gift</td>
+<td>Booking confirmed check</td>
+</tr>
+<tr>
+<td>Bookmark</td>
+<td>Building</td>
+<td>Bullet List</td>
+<td>Burger</td>
+</tr>
+<tr>
+<td>Business Handshake</td>
+<td>Button Play</td>
+<td>Cake Slice</td>
+<td>Calendar Add</td>
+</tr>
+<tr>
+<td>Calendar Jump To Date</td>
+<td>Calendar Star</td>
+<td>Calendar blank</td>
+<td>Calendar check</td>
+</tr>
+<tr>
+<td>Calendar edit</td>
+<td>Calendar list</td>
+<td>Call</td>
+<td>Call Center Support Service</td>
+</tr>
+<tr>
+<td>Call Hang Up</td>
+<td>Camera</td>
+<td>Cancellation – Calendar</td>
+<td>Carbs</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>Cash Money Currency</td>
+<td>Cat</td>
+<td>Chair</td>
+</tr>
+<tr>
+<td>Chat Bubble Oval Notification</td>
+<td>Chat Bubble Square Block</td>
+<td>Chat Bubble Square Delete</td>
+<td>Chat Bubble Square Question</td>
+</tr>
+<tr>
+<td>Chat Bubble Square Warning</td>
+<td>Chat Bubble Square Write</td>
+<td>Chat Bubble Text Oval</td>
+<td>Chat Bubble Text Square</td>
+</tr>
+<tr>
+<td>Chat Bubble Typing Oval</td>
+<td>Chat Two Bubbles Oval</td>
+<td>Chat – Chat with us</td>
+<td>Check (green)</td>
+</tr>
+<tr>
+<td>Check Double Read Done All</td>
+<td>Checkbox</td>
+<td>Checkbox filled – Active</td>
+<td>Cheese</td>
+</tr>
+<tr>
+<td>Chef Toque Hat</td>
+<td>Chevron down</td>
+<td>Chevron left</td>
+<td>Chevron right</td>
+</tr>
+<tr>
+<td>Chevron up</td>
+<td>Chicken Grilled Stream</td>
+<td>Clean Broom Wipe</td>
+<td>Clipboard Add</td>
+</tr>
+<tr>
+<td>Clipboard Check</td>
+<td>Clipboard Remove</td>
+<td>Cloud</td>
+<td>Cloud Check</td>
+</tr>
+<tr>
+<td>Cocktail</td>
+<td>Coffee Mug</td>
+<td>Cog</td>
+<td>Coin</td>
+</tr>
+<tr>
+<td>Coins Stack</td>
+<td>Compass Navigator</td>
+<td>Copy Paste</td>
+<td>Cross</td>
+</tr>
+<tr>
+<td>Cross (big)</td>
+<td>Current location</td>
+<td>Dark Dislay Mode</td>
+<td>Delete</td>
+</tr>
+<tr>
+<td>Delete Circle</td>
+<td>Discount Percent Circle</td>
+<td>Discount Percent Coupon</td>
+<td>Discount Percent Cutout</td>
+</tr>
+<tr>
+<td>Discount Percent Fire</td>
+<td>Discussion Converstion Reply</td>
+<td>Dish</td>
+<td>Document Certificate</td>
+</tr>
+<tr>
+<td>Dog</td>
+<td>Don’t arrive before time</td>
+<td>Don’t ring bell</td>
+<td>Down arrow</td>
+</tr>
+<tr>
+<td>Download Circle</td>
+<td>Download File</td>
+<td>Edit</td>
+<td>Ends in timer</td>
+</tr>
+<tr>
+<td>Expand</td>
+<td>Favourite location</td>
+<td>Figure Walking</td>
+<td>Filter menu</td>
+</tr>
+<tr>
+<td>Filter menu (hamburger)</td>
+<td>Flag</td>
+<td>Flashlight</td>
+<td>Fork Knife</td>
+</tr>
+<tr>
+<td>Fork Spoon</td>
+<td>Forward arrow</td>
+<td>Gallery view</td>
+<td>Gift – Referral</td>
+</tr>
+<tr>
+<td>Give Gift</td>
+<td>Grid view</td>
+<td>Hair Dryer</td>
+<td>Hamburger Menu Circle</td>
+</tr>
+<tr>
+<td>Happy Face</td>
+<td>Heart</td>
+<td>Help – Support</td>
+<td>High protein</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>Home preference</td>
+<td>Horizontal Menu Circle</td>
+<td>Hotel Air Conditioner</td>
+</tr>
+<tr>
+<td>Hotel Laundry</td>
+<td>Hotel Shower Head</td>
+<td>Incoming Call</td>
+<td>Induction Pot</td>
+</tr>
+<tr>
+<td>Info</td>
+<td>Instant</td>
+<td>Insurance Hand</td>
+<td>Iron</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>Keyhole Lock Circle</td>
+<td>Leaf</td>
+<td>Lemon Fruit Seasoning</td>
+</tr>
+<tr>
+<td>Lightbulb</td>
+<td>Line Arrow Right Square</td>
+<td>Link Chain</td>
+<td>Lipstick</td>
+</tr>
+<tr>
+<td>List Check</td>
+<td>Loader</td>
+<td>Location</td>
+<td>Location Home</td>
+</tr>
+<tr>
+<td>Location pin</td>
+<td>Location pin (pin 2)</td>
+<td>Location pin edit</td>
+<td>Location unavailable</td>
+</tr>
+<tr>
+<td>Lock</td>
+<td>Lost And Found</td>
+<td>Low calories</td>
+<td>Magnifying Glass Circle</td>
+</tr>
+<tr>
+<td>Mail Incoming</td>
+<td>Mail Send Envelope</td>
+<td>Make Up Brush</td>
+<td>Man Symbol</td>
+</tr>
+<tr>
+<td>Manage experts</td>
+<td>Map Fold</td>
+<td>Medal Badge Star</td>
+<td>Medical Bag</td>
+</tr>
+<tr>
+<td>Medical Cross Symbol</td>
+<td>Membership Card</td>
+<td>Microphone</td>
+<td>Microwave</td>
+</tr>
+<tr>
+<td>Minus with circle</td>
+<td>Missed Call</td>
+<td>Modify – Calendar</td>
+<td>Moon – Instant</td>
+</tr>
+<tr>
+<td>My Bookings – Calendar</td>
+<td>Navigation Arrow Off</td>
+<td>Navigation Arrow On</td>
+<td>No Pets Allowed</td>
+</tr>
+<tr>
+<td>Notification Badge Circle</td>
+<td>Notification Message Alert</td>
+<td>Offer (%)</td>
+<td>Offer (%) (badge)</td>
+</tr>
+<tr>
+<td>Ok Hand</td>
+<td>One Finger Tap</td>
+<td>Others doc</td>
+<td>Outgoing Call</td>
+</tr>
+<tr>
+<td>Packs</td>
+<td>Paint Bucket</td>
+<td>Party Popper</td>
+<td>Payment failed – Exclamation</td>
+</tr>
+<tr>
+<td>Pen Draw</td>
+<td>Pencil Line</td>
+<td>Pencil Square</td>
+<td>Pet Paw</td>
+</tr>
+<tr>
+<td>Pet at home</td>
+<td>Pets Allowed</td>
+<td>Phone Mobile Phone</td>
+<td>Phone Otp</td>
+</tr>
+<tr>
+<td>Piggy Bank</td>
+<td>Plus</td>
+<td>Plus with circle</td>
+<td>Popular choice – Star</td>
+</tr>
+<tr>
+<td>Potted Flower Tulip</td>
+<td>Praying Hand</td>
+<td>Processing</td>
+<td>Profile</td>
+</tr>
+<tr>
+<td>Qr Code</td>
+<td>Question</td>
+<td>Rain Cloud</td>
+<td>Ramen Dining</td>
+</tr>
+<tr>
+<td>Receipt Add</td>
+<td>Receipt Check</td>
+<td>Received arrow</td>
+<td>Refresh</td>
+</tr>
+<tr>
+<td>Refrigerator</td>
+<td>Refund</td>
+<td>Refund details</td>
+<td>Reject Call</td>
+</tr>
+<tr>
+<td>Reschedule</td>
+<td>Ringing Bell Notification</td>
+<td>Rupee Circle</td>
+<td>Rupees</td>
+</tr>
+<tr>
+<td>Sad Face</td>
+<td>Safe Vault</td>
+<td>Schedule</td>
+<td>Schedule – Time</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Send Email</td>
+<td>Sent arrow</td>
+<td>Serving Dome</td>
+</tr>
+<tr>
+<td>Settings – Manage account</td>
+<td>Share</td>
+<td>Shield Cross</td>
+<td>Shield check</td>
+</tr>
+<tr>
+<td>Shipping Truck</td>
+<td>Shirt</td>
+<td>Shopping Cart Add</td>
+<td>Shopping Cart Check</td>
+</tr>
+<tr>
+<td>Signal Full</td>
+<td>Simple check</td>
+<td>Skin Care</td>
+<td>Sleep</td>
+</tr>
+<tr>
+<td>Smiley Happy</td>
+<td>Smiley In Love</td>
+<td>Sort Descending</td>
+<td>Sos Help Emergency Sign</td>
+</tr>
+<tr>
+<td>Spray Paint</td>
+<td>Sprout</td>
+<td>Square Clock</td>
+<td>Star Badge</td>
+</tr>
+<tr>
+<td>Starred location</td>
+<td>Stethoscope</td>
+<td>Stopwatch</td>
+<td>Strawberry</td>
+</tr>
+<tr>
+<td>Street Road</td>
+<td>Strenght Skills</td>
+<td>Subscription Cashflow</td>
+<td>Synchronize Warning</td>
+</tr>
+<tr>
+<td>Tablet Capsule</td>
+<td>Tag</td>
+<td>Tailless Line Arrow Right Circle</td>
+<td>Task List</td>
+</tr>
+<tr>
+<td>Tea Cup</td>
+<td>Thermometer</td>
+<td>Thumbs down</td>
+<td>Thumbs up</td>
+</tr>
+<tr>
+<td>Timer Stopwatch Quick Fast Express</td>
+<td>Toast</td>
+<td>Today calendar</td>
+<td>Tooth</td>
+</tr>
+<tr>
+<td>Transfer Motorcycle</td>
+<td>Translate Text</td>
+<td>Trending Content</td>
+<td>Trophy</td>
+</tr>
+<tr>
+<td>Upload Circle</td>
+<td>Upload File</td>
+<td>User Add Plus</td>
+<td>User Check Validate</td>
+</tr>
+<tr>
+<td>User Circle Single</td>
+<td>User Friendship Group</td>
+<td>User Identifier Card</td>
+<td>User Multiple Circle</td>
+</tr>
+<tr>
+<td>User Multiple Group</td>
+<td>User Profile Focus</td>
+<td>User Remove Subtract</td>
+<td>User Single Neutral Female</td>
+</tr>
+<tr>
+<td>User Single Neutral Male</td>
+<td>User Sync Online In Person</td>
+<td>Users</td>
+<td>Validity</td>
+</tr>
+<tr>
+<td>Vertical Slider Square</td>
+<td>Video Call</td>
+<td>Video call</td>
+<td>Visible</td>
+</tr>
+<tr>
+<td>Visible off</td>
+<td>Voice Mail Bubble Oval</td>
+<td>Voice Mail Mic Solo</td>
+<td>Volume Level High</td>
+</tr>
+<tr>
+<td>Volume Mute</td>
+<td>Waiting Appointments Calendar</td>
+<td>Wallet</td>
+<td>Wallet Card Holder</td>
+</tr>
+<tr>
+<td>Warning Octagon</td>
+<td>Warning Triangle</td>
+<td>Warranty Badge Highlight</td>
+<td>Watch Circle Time</td>
+</tr>
+<tr>
+<td>Water Glass</td>
+<td>Waving Hand</td>
+<td>WhatsApp</td>
+<td>Whatsapp</td>
+</tr>
+<tr>
+<td>Wifi</td>
+<td>Wifi Disabled</td>
+<td>Woman Symbol</td>
+<td>Wrench</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Use an icon from this set and nothing else.</li>
+<li>A meaning the set lacks is asked for in the Orbit Figma file, not drawn locally.</li>
+<li>No emoji as icons.</li>
+</ul>
   </main>
 </div>
 <script>

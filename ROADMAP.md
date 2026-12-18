@@ -4,7 +4,27 @@ What is done and what is left, against the 49-component core set in `audit/BENCH
 
 ---
 
-## Catching up with the current Figma (from 2026-11-13) — first
+## Orbit (from 2026-12-18) — first
+
+Orbit replaced the system this file tracked (`DECISIONS.md` 2026-12-18). Everything below this section describes the withdrawn system and is kept as a record of what the patterns and projects were written against.
+
+| # | Work | State |
+| --- | --- | --- |
+| 1 | Tokens replaced by Orbit, Snabbit Expert theme (`tokens/`) | **Done** 2026-12-18 |
+| 2 | One spec per Orbit component page, with an Expert render (`components/`, `site/components/`) | **Done** 2026-12-18 |
+| 3 | Icons replaced by the Orbit set (`foundations/icons.md`) | **Done** 2026-12-18 |
+| 4 | Site build, nav, lint and CSS export read the Orbit shape | **Done** 2026-12-18 |
+| 4a | Live demo, *Rules* and *States* for all 57 components; Orbit's eight foundation rule pages (`foundations/orbit.md` and the rest) | **Done** 2026-12-18 |
+| 4b | Every live demo reviewed against its Figma render by the design lead; interactions not yet click-tested on every page | To do |
+| 5 | Patterns, briefs and principles brought across: each withdrawn token and component named in them mapped to Orbit, or raised as a gap | To do |
+| 6 | Expert-only pieces Orbit does not have (Amount, Timer, SOS control, voice prompt, map marker, media capture, job alert, Kavach card and others): ask for them in Orbit, or decide they are local | To do — needs the design lead |
+| 7 | `foundations/type.md`, `accessibility.md`, `content.md`, `assets.md`, `motion.md` re-checked against Orbit names and values (contrast pairs re-measured) | To do |
+| 8 | Orbit tokens exported to the Paper file; the Paper library re-bound | To do |
+| 9 | Motion and timeout tokens: defined in Orbit, or kept here as local | To do — needs the design lead |
+
+---
+
+## Catching up with the current Figma (from 2026-11-13)
 
 The visual law (`DECISIONS.md` 2026-11-13, `CLAUDE.md` § The visual law) makes the current Figma screens the source of how the app looks. Until the items below are done, the specs and tokens describe the September proposal, not the app.
 

@@ -2,7 +2,17 @@
 
 > Identical to `CLAUDE.md`. Cursor, Codex and other tools read this file; Claude reads `CLAUDE.md`. Edit both together.
 
-This repository is the **mobile design system** for the Snabbit Expert app (Compose Multiplatform, Android + iOS). It is not the app; it holds tokens, principles, component specs and the documentation site that is generated from them. Anything you produce here — a spec, a component, a screen mockup, a translation of a reference — must follow the files below. They are binding, in this order of precedence: the user's explicit instruction → **the current Figma screens** (how it looks) → `principles/` (how it behaves) → `tokens/` → this file.
+This repository is the **mobile design system** for the Snabbit Expert app (Compose Multiplatform, Android + iOS). It is not the app; it holds tokens, principles, component specs and the documentation site that is generated from them. **The design system is Orbit, in its Snabbit Expert theme** (see *The design system — Orbit*, below). Anything you produce here — a spec, a component, a screen mockup, a translation of a reference — must follow the files below. They are binding, in this order of precedence: the user's explicit instruction → **the current Figma screens** (how it looks) → `principles/` (how it behaves) → `tokens/` → this file.
+
+## The design system — Orbit
+
+Decided by the design lead on 2026-12-18 (`DECISIONS.md`). **The design system is Orbit**, drawn in two Figma files: *Snabbit ODS Foundation* (`HqlaXmjuvpwWgwDczq7QnB`: colour, type, space, sizing, border and radius, elevation, grid) and *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`: 57 component pages, shared parts and the icon set). Orbit has two themes, Snabbit Consumer and Snabbit Expert. **This repository holds the Expert theme only**; never read, cite or draw a Consumer value.
+
+- `tokens/tokens.json` and `tokens/DESIGN_TOKENS.md` are the Orbit variables and styles in the Expert mode. `components/*.md` is one spec per Orbit component page. `foundations/icons.md` is the Orbit icon set. Names are Figma's names, unchanged (`Color/bg/fill/fill-brand`, `Space/400`, `Body/body-lg/semibold`, `Shadow/mid`).
+- **The system this repository held before that date is withdrawn**: its tokens (`textPrimary`, `bgBrand`, `spacing.5`, `radius.lg`, `BodyLg`, `ButtonLg`), its component specs (Amount, Timer, HeaderNav, BottomSheet, Statement, HeroCard, SOSControl and the rest) and the Phosphor icon register. Nothing new is drawn or specified with them. `git log` has them.
+- `patterns/`, `briefs/`, `principles/`, the other `foundations/` files and the project folders were written against the withdrawn system and still use its names. Read them for behaviour and flow. Where one names an old token or component, use the nearest Orbit component and say which; where Orbit has none, say so in one line and ask. Never recreate a withdrawn component from an old pattern's description.
+- Orbit has no motion tokens yet. `motion.*` and `timeout.*` in `tokens.json` are carried over and stay in use.
+- Orbit changes in Figma first. When it does, re-read the page, update the spec and the tokens, and rebuild the site in the same change.
 
 ## The visual law — current Figma wins
 
@@ -15,36 +25,36 @@ Decided by the design lead on 2026-11-13 (`DECISIONS.md`). **How a screen looks 
 - **Every first drawing is an import.** Find the nearest current frame, bring it into Paper as it is, check it against the Figma screenshot, then make only the project's change on it. A screen with no current frame borrows a sibling frame's card, row or sheet. Drawing a screen from the specs alone is the failure this section exists to stop.
 - **Craft rules learned in review** are in `principles/CRAFT.md`. Read it before showing anything.
 
-Known differences, and the ruling for each:
+The table of known differences that stood here compared the current screens with the withdrawn specs and tokens; it went with them. A current screen that differs from Orbit is drawn as the frame has it, and the difference is said in one line.
 
-| | Specs and tokens say | Current Figma has | When drawing |
-| --- | --- | --- | --- |
-| Frame | 360 × 800, margin 16 | 393 × 852, margin 20 on full screens | Draw at 393 × 852 with the source frame's margins. 360 × 800 stays the device check (P8) |
-| Case | Sentence case, no caps | Title Case actions (*Turn On Data*, *Complete Job*), caps labels (*TIME LEFT*, *MOBILE DATA OFF*) | As the frame has it |
-| Type | 400 / 500 / 600, smallest 12 | `H3/20-Bold`, `Small/10-Medium` exist | The library's text styles, by their names |
-| Surfaces | Flat, border hierarchy | Gradient heroes, soft card shadows, tinted bands | As the frame has it |
-| Icons | Phosphor `regular` outline | Filled glyphs in discs, library icon set | The frame's icon. Phosphor only for a meaning no current frame has, in the weight of its neighbours |
-| Words | Shield, sentence-case labels | *Snabbit Kavach*, *Login*, *Your Hotspot* | The word on the screen |
-| Misses | "No red shouting" (P6) | The red card moment is loud on purpose | As the frame has it; dignity lives in the copy |
+## Reuse first: components where they fit, tokens where they don't
 
-A row in this table is closed by updating the spec or token to match, never by restyling the screen.
+Stated in one place by the design lead on 2026-12-18; each step is already a rule elsewhere in this file or in `foundations/orbit.md` and `principles/EXTENDING.md`. Every new design, from a single region to a whole flow, works down this ladder and stops at the first step that holds:
+
+1. **The current screen.** Start from the nearest current Figma frame and change only what the task changes (*The visual law*, above).
+2. **An Orbit component.** Anything new on the screen is an Orbit component wherever one does the job, used with its own properties and variants, not restyled. Search `components/README.md` by what the region *does* before deciding nothing fits.
+3. **The nearest component's anatomy.** Where no whole component fits, the new region still takes the closest component's row height, text styles, spacing and divider rule, and `BUILD.md` names it in *Inherits*.
+4. **Tokens, for the creative part.** What is genuinely new is drawn freely, but only with Orbit tokens, chosen in Orbit's order: a semantic token for the purpose → a text, shadow or grid style → a published primitive (`Space/*`, `Width/*`, `Height/*`, `Border/Radius/*`, `Border/Width/*`). Never a raw value.
+5. **Raise it.** If no token fits, do not invent one or create it locally: name it as an *ask of core* in the project's `SCOPE.md` and raise it for review.
+
+Whatever the step, the piece gets a tier (Core, Composition or Local, `principles/EXTENDING.md`), and a thing that appears a third time is proposed as a component (the rule of three). Creative freedom is in the arrangement, the picture and the composition, never in new colours, sizes, radii or shadows.
 
 ## Read before doing anything
 
 0. **The nearest current frame.** `references/master/README.md` (the Master board: every current screen, by stage, with node ids), then `references/current/README.md` (frames already imported into the Paper library) and `references/SCREENS.md` § *Current working files* → look at the frame closest to what you are about to draw. This comes before any spec.
 1. `principles/PRINCIPLES.md` — who the expert is, the ten principles, the new-job reference case, the 16-row component acceptance checklist, the vocabulary. **Read in full on every task that touches UI.**
 2. `principles/EXTENDING.md` — the three tiers, the rule of three, and the **reference read** procedure for screenshots and inspiration. **Read whenever the user shares a screenshot, a Mobbin/Pinterest/Dribbble link, says "something like this", or asks not to stick strictly to the system.**
-3. `tokens/tokens.json` — the machine-readable source of truth for colour, type, spacing, radius, border, elevation, icon, button and grid values. `tokens/DESIGN_TOKENS.md` is the human-readable contract of the same values.
-4. `components/*.md` — one spec per core component (anatomy, states, tokens, behaviour, checks). Read the spec of a component **you are changing or adding**; for a component you are only reusing, the current frame is the reference. Do not read all 45 before every task.
+3. `foundations/orbit.md` and the Orbit foundation page for what you are touching (`color.md`, `typography.md`, `spacing.md`, `sizing.md`, `border-radius.md`, `elevation.md`, `grid-layout.md`): Orbit's rules for choosing a token. Then `tokens/tokens.json` — the Orbit tokens in the Snabbit Expert theme: primitive and semantic colour, text styles, space, size, radius, border, elevation, gradient and grid. `tokens/DESIGN_TOKENS.md` is the human-readable contract of the same values.
+4. `components/*.md` — one spec per Orbit component (its Figma ids, properties, sizes, tokens, notes). `components/README.md` lists them. Read the spec of a component **you are using, changing or adding**; do not read all of them before every task.
 5. `principles/CRAFT.md` — what review has rejected and what passed. Short; read before showing a screen.
 
 ## Hard rules
 
 - **Build from the current app, and prove it before you draw.** No screen is drawn — in Paper, Figma or code — until its **build plan** exists: every screen mapped to the current frame it starts from and what changes on it, and every new region mapped to what it is built from, in this order of sources and no other: current Figma frame → shipped app → `patterns/` → `components/` → Mobbin → invention. See *Before you draw a screen* below. A screen without a plan is Tier 0.
-- **Tokens only — with the library's values.** No raw hex, dp, sp, radius or shadow that you made up. Every value is a token from `tokens/tokens.json` (`textPrimary`, `spacing.5`, `radius.lg`, `ButtonLg`) or, when a current frame uses something the token set does not have yet (a gradient, a shadow, 10 px, Bold), the Figma library's own variable or style, copied exactly and listed in the project's `SCOPE.md` → *Asks of core* as a token to add. Copying the frame's value is not a violation; inventing a value is.
+- **Tokens only — with the library's values.** No raw hex, dp, sp, radius or shadow that you made up. Every value is an Orbit token from `tokens/tokens.json` (`Color/text/text`, `Space/400`, `Border/Radius/300`, `Size/control-lg`), semantic before primitive, or, when a current frame uses something the token set does not have yet (a gradient, a shadow, 10 px, Bold), the Figma library's own variable or style, copied exactly and listed in the project's `SCOPE.md` → *Asks of core* as a token to add. Copying the frame's value is not a violation; inventing a value is.
 - **Light mode only** for now. Do not invent dark-mode values.
 - **Outfit** is the only type family. Sizes and line heights come from the type scale and the Figma library's text styles; nothing else. Indic scripts fall back to the system face — never add a second family; use line height × 1.15 where Hindi/Marathi/Kannada may appear.
-- **Icons as the current frame has them; Phosphor for anything new.** An icon that exists in a current frame is used as drawn — its glyph, weight, disc and colour. A meaning no current frame has takes a Phosphor icon in the weight of the icons around it (never `thin`, `light`), registered in `foundations/icons.md`. No emoji as icons.
+- **Icons as the current frame has them; the Orbit set for anything new.** An icon that exists in a current frame is used as drawn — its glyph, variant, disc and colour. A meaning no current frame has takes an icon from the Orbit set (`foundations/icons.md`: Outline, Solid or Duo, at 24, 20 or 16), in the variant of the icons around it. A meaning the set lacks is asked for in the Orbit file, not drawn locally. No emoji as icons.
 - **Assets are two layers and registered.** Illustration (flat vector, soft shading, pink stage) for scenes, pictograms, characters, faces; metallic 3D only for rewards (badges, tiers, coins, red cards). Check `foundations/assets.md` before creating or placing one; one asset, one meaning; use the class's style prompt and the reference sheet; never make an informational asset glossy or a reward flat. Source archive: Figma *Snabbit Assets* (`QhbyjXwWU3rukCUuDcLuRD`).
 - **Tier every piece of UI** as Core / Composition / Local per `EXTENDING.md`, and say which. Never produce Tier 0 (a detached, hand-styled, unnamed thing).
 - **One project, one boundary.** Project work lives in `projects/<slug>/` — the PRD verbatim, its reference reads, its tier table, its scope contract. While building a project, read **that project's folder and the system** (`tokens/`, `components/`, `foundations/`, `principles/`, `patterns/`); **never another project's folder**. Another project's ask is a different ask from a different stakeholder, not context. Every decision traces to this project's ask, the principles or the tokens. Work travels between projects only as a capability landed in the shared system — never as content copied from another project. **Read `projects/ACTIVE` before any project work** — it names the one project in play, and is how a new session knows where it is; if it says `none`, ask. A project may start without a PRD: capture the ask into `prd.md` and get it confirmed before designing. See `projects/README.md`; run it with the `prd` skill.
@@ -83,14 +93,14 @@ Two projects at once: land the shared core changes from both tier passes first, 
 ## Repository layout
 
 ```
-tokens/         DESIGN_TOKENS.md (contract) · tokens.json (source of truth)
+tokens/         DESIGN_TOKENS.md (contract) · tokens.json (Orbit, Snabbit Expert theme — read from Figma)
 principles/     PRINCIPLES.md · EXTENDING.md · CRAFT.md (what review rejects and what passes)
-components/     one spec per core component (button.md, …); each has a live page site/components/<name>.template.html
+components/     one spec per Orbit component page (button.md, …); each is built to site/components/<name>.html with its Figma render site/components/img/<name>.png
 projects/       one folder per project — prd.md (the ask: a PRD verbatim, or captured in conversation) · SCOPE.md (contract, asks of core, log) · TIERS.md · reads/; ACTIVE names the project in play; `_template/` to copy; walkthrough/<page>/ — flow.json (the taps) and the built walkthrough of a Paper page
 briefs/         Tier 3 / change-to-core briefs (template in EXTENDING.md)
 patterns/       one flow per file (new-job-alert.md, …); each has a page site/pattern-<name>.html built by build_doc.py
 references/     SCREENS.md (the screen files: current working files, which pages are read, shipped vs proposed) · master/ (README.md — index of the Master board: every current screen by stage, with node ids; rows/ — one picture per row, local only) · current/ (README.md — the Paper library of imported current frames · IMPORT.md — how to import one) · reference screenshots + their reads
-foundations/    icons.md (Phosphor meaning register) · assets.md (illustration style lock + register) · motion.md (durations, easing, timeouts, reduced motion) · type.md (four scripts: fallback faces, ×1.15, budgets, wrapping, font scale) · accessibility.md (measured contrast, targets, focus, screen reader, test pass) · content.md (voice, grammar, actions, states, formats, spoken copy, four-language process, vocabulary, banned words)
+foundations/    orbit.md · color.md · typography.md · spacing.md · sizing.md · border-radius.md · elevation.md · grid-layout.md (Orbit's own foundation rules, one per Figma Foundation page: rules, which token for which purpose, examples, review notes) · icons.md (the Orbit icon set) · assets.md (illustration style lock + register) · motion.md (durations, easing, timeouts, reduced motion) · type.md (four scripts: fallback faces, ×1.15, budgets, wrapping, font scale) · accessibility.md (measured contrast, targets, focus, screen reader, test pass) · content.md (voice, grammar, actions, states, formats, spoken copy, four-language process, vocabulary, banned words)
 DECISIONS.md    dated design decisions and their consequences
 GOVERNANCE.md   status lifecycle (Proposed → Reconciled → Stable), review step, how changes are recorded, releases
 CHANGELOG.md    one section per release, Unreleased on top — a line for anything that changes what a designer or engineer must do
@@ -99,10 +109,10 @@ audit/          FIGMA_AUDIT.md — tier classification of every Figma frame · B
 tools/screen_lint/  screen_lint.py — the repeat rejections checked from Paper's own code before a screen is shown (selftest/ is a bad screen on which every check fires); run with the `screen-check` skill, which adds a fresh reviewer
 tools/walkthrough/  a Paper page → a tap-through walkthrough on the Android emulator (walkthrough.py · shell.html · serve.py · open.sh); run with the `walkthrough` skill
 site/           generated documentation site
-  build.py               tokens.json + template.html → index.html
+  build.py               tokens.json + template.html → index.html · components/*.md → components/*.html
   build_doc.py           any markdown → page in site chrome (principles.html, benchmark.html)
   build_audit.py         audit/frames.json + classification → audit.html + FIGMA_AUDIT.md
-  lint.py                spec lint (tokens, motion, icons, sections, pairing, nav, staleness)
+  lint.py                spec lint (raw hex, motion, Orbit names, sections, pages, nav, staleness)
   index.html · principles.html · benchmark.html · audit.html · template.html
 ```
 
@@ -114,9 +124,9 @@ python3 site/lint.py     # spec lint alone; exit 1 on errors (raw hex, off-scale
 python3 tools/screen_lint/screen_lint.py page "<Paper page>"   # screen lint: fonts, dots, labels, frame, CTAs, words (Paper open); run through the screen-check skill
 ```
 
-`build_all.sh` runs `site/build.py` (tokens.json → index.html + site/components/*.html), `site/build_doc.py` for each markdown doc, and `site/build_audit.py`. Add new docs/components to `build_all.sh` **and** to the site nav in `site/nav.py`.
+`build_all.sh` runs `site/build.py` (tokens.json → index.html; every `components/*.md` → `site/components/*.html`, picked up by itself), `site/build_doc.py` for each markdown doc, and `site/build_audit.py`. Add new docs to `build_all.sh` **and** to the site nav in `site/nav.py`; a new component spec needs neither.
 
-Status changes, reviews and releases follow `GOVERNANCE.md`; behaviour changes get a line in `CHANGELOG.md` § Unreleased. Regenerate the site in the same change as the source you edited. Never hand-edit a generated `site/*.html`. **Run `python3 site/lint.py` before committing** and fix every ERROR: E1 raw hex · E2 millisecond not on the motion/timeout scale · E3 Phosphor icon not registered in `foundations/icons.md` · E4 spec missing *What changes* / *Accessibility* / *Figma reconciliation* / checklist · E5 spec without a template (or the reverse) · E6 nav ↔ build mismatch · E7 generated page older than its source. Warnings (banned copy such as *OK / Submit / Continue / Oops*) are to be fixed too unless the line is quoting what *not* to write.
+Status changes, reviews and releases follow `GOVERNANCE.md`; behaviour changes get a line in `CHANGELOG.md` § Unreleased. Regenerate the site in the same change as the source you edited. Never hand-edit a generated `site/*.html`. **Run `python3 site/lint.py` before committing** and fix every ERROR: E1 raw hex · E2 millisecond not on the motion/timeout scale · E3 a token or style named in a component spec that Orbit does not have · E4 spec missing *Figma* / *Properties* / *Tokens* · E5 built component page without a spec · E6 nav ↔ build mismatch · E7 generated page older than its source · E8 status line · E9 a live demo with a raw hex or a variable Orbit does not have. W4 and W5 flag a spec without a live demo or without *Rules*. Warnings (banned copy such as *OK / Submit / Continue / Oops*) are to be fixed too unless the line is quoting what *not* to write.
 
 ## Before you draw a screen — the build plan
 
@@ -126,8 +136,7 @@ and write down what each part is built from before the first artboard.** This is
 **1. Find the frame, then read what the change touches.** For each screen, find the nearest current frame
 (`references/master/README.md` first, then `references/SCREENS.md` § *Current working files*) and screenshot it; that frame is how the screen looks. Then read
 `references/shipped-app-*/` and the `patterns/` and `components/` files **for the regions you are changing or adding**
-— not all of them. Most of what a new region needs already exists under a name you have not searched for: a ledger is
-a `Statement`, a tracker header is a `HeroCard`, a week is a `WeekStrip`, a money row is a `ListItem` with `Amount S`
+— not all of them. Most of what a new region needs already exists in Orbit under a name you have not searched for
 — search `components/README.md` by what the region *does* before concluding nothing fits.
 
 **2. Write `projects/<slug>/BUILD.md` before drawing.** First a **From** map — one line per screen: *screen → the
@@ -136,14 +145,14 @@ words* needs no region rows. Then one row per region that is **changed or new**:
 
 | Screen · region | Built from | Source | Inherits | Tried first |
 | --- | --- | --- | --- | --- |
-| D1 · order line | `Statement` row | `components/statement.md` § Anatomy | 48 dp row · label BodyLg · description BodyMd secondary · signed Amount M trailing · space between rows, one Divider before the total | — |
-| A2 · pouch row | `ListItem` `selection` + `current` | `components/list-item.md` | — | — |
-| C1 · split bar | *none — Mobbin* | `references/mobbin-…` | `ProgressBar S` track and radius | `ProgressBar` (one segment only) · `Statement` band (no split) |
+| D1 · order line | `List item: core` | `components/list-item-core.md` § Properties | its row height, text styles and trailing slot, as the spec's *Sizes* and *Tokens* tables give them | — |
+| A2 · pouch row | `List item: control` with a `Radio` | `components/list-item-control.md` | — | — |
+| C1 · split bar | *none — Mobbin* | `references/mobbin-…` | the track and radius of `Progress bar - Determinate` | `Progress bar - Determinate` (one segment only) · `Progress bar - Stepped` (equal steps only) |
 
-- **Built from** names a component and its kind, or the shipped screen. *Composition* is allowed only when every part inside it is named.
+- **Built from** names an Orbit component and its variant, or the shipped screen. *Composition* is allowed only when every part inside it is named.
 - **Source** is a file in this repository. Mobbin appears in this column only when the three system sources are exhausted **and** *Tried first* says which components were tried and why each failed.
-- **Inherits** is the partial-reuse column, and it is the one this rule exists for. **When no whole component fits, the region still takes the nearest component's anatomy** — row height, type roles, spacing, the amount format, the divider rule — and names it here. A new row that ignores `Statement`'s 48 dp and `BodyLg`/`BodyMd` pairing because it "isn't a statement" is the failure this column prevents.
-- **Tried first** is empty only when *Built from* is a system component.
+- **Inherits** is the partial-reuse column, and it is the one this rule exists for. **When no whole component fits, the region still takes the nearest Orbit component's anatomy** — row height, text styles, spacing, the divider rule — and names it here. A new row that ignores the list item's height and text styles because it "isn't a list item" is the failure this column prevents.
+- **Tried first** is empty only when *Built from* is an Orbit component.
 
 **3. Only then draw — import, check, change.** Bring each source frame into Paper as it is, put its Figma screenshot
 beside your import and fix every difference, and only then make the change the *From* line names. The plan is the
@@ -177,12 +186,12 @@ have taken thirty seconds and saved a sprint.
 
 ## Designing on Paper
 
-The design lead draws in **Paper** (the desktop app), not in a prototype. The Paper file *Snabbit* (team *Rupam's Team*) carries the full token set exported from `tokens/tokens.json` on 2026-09-10 — 153 tokens named `--color-text-primary`, `--text-body-lg`, `--leading-body-lg`, `--spacing-5`, `--radius-lg`, `--spacing-border-thin`, `--spacing-elevation-floating`, `--container-content`, and so on, each with its DS description. When drawing or editing in Paper:
+The design lead draws in **Paper** (the desktop app), not in a prototype. The Paper file *Snabbit* (team *Rupam's Team*) still carries the **withdrawn** token set, exported on 2026-09-10 (`--color-text-primary`, `--text-body-lg`, `--spacing-5`, `--radius-lg`, and so on). Until the Orbit tokens are exported to it (`python3 tools/tokens_to_css.py` gives the names: `--color-text`, `--color-bg-fill-brand`, `--space-400`, `--border-radius-300`), a value in Paper is taken from the source frame or from `tokens/tokens.json`, and a Paper variable is used only where its value equals the Orbit token's. When drawing or editing in Paper:
 
 - **The app's look, not Paper's.** Paper's own guide asks for minimalism, editorial type, a mood palette and few gradients or shadows. None of that applies here: the look is the current Figma screens (*The visual law*, above). Skip Paper's design brief; the brief is the source frame.
 - **Start from the library.** The Paper file *Snabbit · Current library* holds the current frames imported exactly (`references/current/README.md` lists them). A project file is a **clone of that file** (`create_file { cloneFileId }`), so it starts with the tokens and the real screens. An artboard begins as a duplicate of the nearest library artboard (`duplicate_nodes`, then `set_text_content`), or — when the library has no such frame — as a fresh import of its source frame at **393 × 852** following `references/current/IMPORT.md`, which is then added to the library. New markup is written only for a region no imported screen has.
 - **Tokens by variable, always.** Every colour, size, line height, spacing and radius is `var(--…)` from the file's token set. A value the source frame has and the token set lacks (a gradient, a shadow, 10 px) is copied exactly from the frame and noted as an ask of core; a value you made up is the same violation as in a spec. Illustration accents (`--color-illustration-yellow`) only inside illustration assets.
-- **Components as the app draws them.** Draw a control as the current frame draws it; use the spec (`components/<name>.md`) for the states and behaviour the frame does not show. Anything that is neither in a current frame nor a core component is Tier 3 and gets a brief in `briefs/` (`principles/EXTENDING.md`).
+- **Components as the app draws them.** Draw a control as the current frame draws it; use the Orbit spec (`components/<name>.md`) and its Figma page for the variants and states the frame does not show. Anything that is neither in a current frame nor an Orbit component is Tier 3 and gets a brief in `briefs/` (`principles/EXTENDING.md`).
 - **Flows, not loose screens.** Lay a journey out on a flow board — lanes per case, tap labels on arrows — and put alternatives side by side on their own page (`principles/CRAFT.md` § Showing work).
 - **Mobbin, Pinterest, Dribbble, screenshots:** Mobbin first (shipped flows, states); run the six-step reference read in `EXTENDING.md` first and translate — structure, order and interaction may be borrowed; colours, faces, radii, shadows and copy may not. Off-palette colour is not a style choice here: for a low-literacy user colour is a language (P6). A campaign or celebration surface that needs more than the palette proposes a token, it does not paste a hex.
 - **Type in Paper** is size + line height + weight, taken from the source frame's text style; the Indic rule (line height × 1.15) is applied by picking the next leading up when a container holds Hindi, Marathi or Kannada. No letter-spacing. Case and weight are the frame's.
@@ -198,15 +207,17 @@ The site deploys to GitHub Pages from `main` via `.github/workflows/pages.yml` (
 
 ## Figma
 
+**Orbit, the design system** (from 2026-12-18): *Snabbit ODS Foundation* (`HqlaXmjuvpwWgwDczq7QnB`) and *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`), Snabbit Expert theme only. Each component page has a *Theme: Snabbit Expert* examples frame; the component masters render in the Consumer theme by default, so read values from the Expert mode, never from a default render.
+
 **The Master** (from 2026-12-11): *Expert App (Master)* (`crIpLr3EAN0l6U9s7HerTj`), page *All flows* (`24:2`) — every current screen on one board; indexed in `references/master/README.md`. Look there first.
 
 **Current working files** (the visual law, from 2026-11-13): *Expert (Sahil)* (`KiQaNqLFaH1orma4Uf7hzU`) and *Expert App (Rupam)* (`cIAH24e13VZJu31OmiMWrj`) — where new work is drawn; pages and what has been read are in `references/SCREENS.md` § *Current working files*. Look there for a screen the Master does not have, or a version newer than the Master's.
 
-Design file: *Expert App — Design System 2.O* (`QjXqQZVAqLoRmH1j7foH1I`), Components page `1:3886`. **Screen files** (what actually ships): *Expert App 2.0* (`Q0YzzdKk21ayyKHjvCGPzM`), *Shift – Job Lifecycle DS* (`WEUPV9q19eAqRbkZSBj6OY`) and, for onboarding, *Self-Serve ER/AR* (`HqmnjmxhZvyvZxmIaVMCrB`, supersedes FINAL ONBOARDING) — read only the pages listed in `references/SCREENS.md`, and treat only "Final Designs DS Compatible" sections and numbered FINAL ONBOARDING frames as shipped. Screen files change often; when a new one arrives, register it in `references/SCREENS.md` first and follow its *When the screens change* procedure. Before specifying a component, screenshot its shipped form and record it in the spec's *What changes* table; a departure from the shipped screen must cite a principle. Figma is the visual source; this repository is the spec and reference implementation. Read from Figma freely; do not write to it unless the user asks. Figma variables are currently palette-level (`Pink/color-primary-600`) — map them to the semantic tokens in `tokens.json`, and flag drift when Figma and tokens disagree.
+The earlier design file *Expert App — Design System 2.O* (`QjXqQZVAqLoRmH1j7foH1I`) is superseded by Orbit. **Screen files** (what actually ships): *Expert App 2.0* (`Q0YzzdKk21ayyKHjvCGPzM`), *Shift – Job Lifecycle DS* (`WEUPV9q19eAqRbkZSBj6OY`) and, for onboarding, *Self-Serve ER/AR* (`HqmnjmxhZvyvZxmIaVMCrB`, supersedes FINAL ONBOARDING) — read only the pages listed in `references/SCREENS.md`, and treat only "Final Designs DS Compatible" sections and numbered FINAL ONBOARDING frames as shipped. Screen files change often; when a new one arrives, register it in `references/SCREENS.md` first and follow its *When the screens change* procedure. Figma is the visual source; this repository is the spec. Read from Figma freely; do not write to it unless the user asks. Flag drift when Orbit in Figma and `tokens.json` disagree, and close it by re-reading Figma.
 
 ## Working style
 
 - Prefer prose and tables in specs; keep bullets for rules and checklists.
-- Every new component gets: spec in `components/<name>.md` (follow `button.md` as the template: what changes from Figma, anatomy, variants, sizes, states, content, placement, accessibility, sound, do/don't, Figma reconciliation, ticked checklist), a live page `site/components/<name>.template.html` rendered from tokens with Phosphor icons inlined, and a status: Proposed → Reconciled (Figma matches) → Stable (package ships it).
+- A component enters this repository when it exists in Orbit. Its spec in `components/<name>.md` follows `switch.md`: status line with the Figma id, the page's description, then *Figma*, *Properties*, *Rules*, *States*, *Sizes*, *Tokens*, *Notes from Figma*. Facts come from Figma only; a rule is written only from what the Figma page says, draws or binds, in Orbit's own voice (a short instruction, then one plain sentence), and a place where Figma's description disagrees with what is bound goes under *Notes*, not *Rules*. Its page has a **live demo**, `site/components/demos/<name>.html`: the component built in HTML from the Orbit CSS variables (`site/tokens.css`), with one control per Figma property and its real interactions, mounted by `site/components/_demo.js`. The Figma render of the *Theme: Snabbit Expert* examples frame, `site/components/img/<name>.png`, sits under it as the reference the demo must match. Status: Reconciled (matches Orbit in Figma) → Stable (package ships it).
 - Do not claim a check passed unless you ran it. Say when you didn't.
 - When a rule here conflicts with the app repo's own `CLAUDE.md`, this file governs design decisions and that file governs code conventions.

@@ -1,216 +1,356 @@
-# Snabbit design tokens
+# Snabbit Expert — Design tokens (Orbit)
 
-## Contract and ownership
+The Orbit design system in its **Snabbit Expert** theme: every colour, type style, space, radius, border, shadow and grid value the Expert app is drawn with. Names are the Figma variable and style names, unchanged.
 
-The canonical Compose/KMP source is `com.snabbit:design-system:0.19.0`, declared in `shared/build.gradle.kts`. This document records the package contract used by the app; if code and this page disagree, the installed package wins and this page must be updated in the same change.
+---
 
-For new Compose work, use `SnabbitTheme` semantic values and design-system components. For legacy Flutter work, use `AppTheme`, `AppColors`, and `AppTextTheme` from `lib/utils/`; choose the closest semantic equivalent below. Do not paste a hex value or raw dimension into feature code when an equivalent token exists.
+## Source
 
-## Colors
+| | |
+| --- | --- |
+| Foundations | Figma *Snabbit ODS Foundation* (`HqlaXmjuvpwWgwDczq7QnB`) |
+| Components | Figma *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`) |
+| Theme | Snabbit Expert. Orbit also has a Snabbit Consumer theme; it is not in this repository |
+| Read on | 2026-12-18 |
+| Machine-readable copy | `tokens/tokens.json` |
 
-### Semantic light-theme colors
+Figma is the source. A value changes in Figma first, then in `tokens.json`, then this file and the site are rebuilt. Three collections in Figma: *Private primitives* (raw numbers), *Primitive tokens* (ramps and scales) and *Semantic tokens* (what a value is for). Draw with semantic tokens; reach for a primitive only where no semantic token exists.
 
-| Role | Compose token | Value | Use |
+## Semantic colour
+
+### Text
+
+| Token | Points at | Value | Use |
 | --- | --- | --- | --- |
-| Primary text | `textPrimary` | `#111827` | Titles and highest-emphasis content |
-| Body text | `textBody` | `#374151` | Default readable content |
-| Secondary text | `textSecondary` | `#6B7280` | Supporting content and metadata |
-| Tertiary text | `textTertiary` | `#9CA3AF` | Low-emphasis, non-essential metadata |
-| Disabled text | `textDisabled` | `#D1D5DB` | Disabled labels only |
-| Inverse text | `textInverse` | `#FFFFFF` | Text on dark or brand fills |
-| Brand text/action | `textBrand`, `bgBrand`, `borderBrand`, `iconBrand`, `interactiveDefault` | `#F70F79` | Primary brand action and selected emphasis |
-| Brand hover/loading | `interactiveHover` | `#F4368D` | Package-controlled interaction state |
-| Brand pressed | `interactivePressed` | `#C70C61` | Package-controlled pressed state |
-| **Accept action** | `interactiveAccept` | `#047857` | **The only filled green action.** A job accept that sits beside a decline — nowhere else |
-| Accept pressed | `interactiveAcceptPressed` | `#065F46` | Package-controlled pressed state |
-| Primary canvas | `bgPrimary` | `#FFFFFF` | Screen and card surfaces |
-| Secondary canvas | `bgSecondary` | `#F9FAFB` | Subtle grouped surface |
-| Tertiary canvas | `bgTertiary` | `#F3F4F6` | Muted/header surface |
-| Inverse canvas | `bgInverse` | `#111827` | Dark high-contrast surface/scrim base |
-| Brand subtle | `bgBrandSubtle` | `#FEF1F7` | Soft brand callout or selected wash |
-| Default border | `borderDefault` | `#E5E7EB` | Standard structural border |
-| Subtle border | `borderSubtle` | `#F3F4F6` | Low-emphasis card boundary |
-| Strong border | `borderStrong` | `#6B7280` | Strong neutral separation |
-| Focus border | `borderFocus` | `#3B82F6` | Keyboard/input focus |
-| Success | `textSuccess` | `#059669` | Success text and strong positive amount |
-| Success surface | `bgSuccess` / `bgSuccessSubtle` | `#ECFDF5` / `#D1FAE5` | Success callout and emphasis |
-| Success border/icon | `borderSuccess` / `iconSuccess` | `#10B981` | Success boundary and icon |
-| Warning | `textWarning` | `#D97706` | Attention or waiting text |
-| Warning surface | `bgWarning` / `bgWarningSubtle` | `#FFFBEB` / `#FEF3C7` | Warning callout and emphasis |
-| Warning border/icon | `borderWarning` / `iconWarning` | `#F59E0B` | Warning boundary and icon |
-| Error | `textError` | `#DC2626` | Error or destructive message |
-| Error surface | `bgError` / `bgErrorSubtle` | `#FEF2F2` / `#FEE2E2` | Error callout and emphasis |
-| Error border/icon | `borderError` / `iconError` | `#EF4444` | Error boundary and icon |
-| Information | `textInfo` | `#2563EB` | Informational message and link-like status |
-| Information surface | `bgInfo` | `#EFF6FF` | Informational callout |
+| `Color/text/text` | `Color/Neutral/14` | #1F2937 |  |
+| `Color/text/text-secondary` | `Color/Neutral/12` | #374151 |  |
+| `Color/text/text-disabled` | `Color/Neutral/7` | #838A97 |  |
+| `Color/text/text-inverse` | `Color/White/16-white` | #FFFFFF |  |
+| `Color/text/text-inverse-secondary` | `Color/Neutral/5` | #B6BCC5 |  |
+| `Color/text/text-brand` | `Color/Primary/11` | #DF0E6D |  |
+| `Color/text/text-brand-on-bg-fill` | `Color/Primary/2` | #FDE4EF |  |
+| `Color/text/text-brand-on-bg-fill-disabled` | `Color/Primary/14` | #97094A |  |
+| `Color/text/text-success` | `Color/Status/Success/14` | #048760 |  |
+| `Color/text/text-success-on-bg-fill` | `Color/Status/Success/2` | #DEFCED |  |
+| `Color/text/text-critical` | `Color/Status/Critical/12` | #E63636 |  |
+| `Color/text/text-critical-on-bg-fill` | `Color/Status/Critical/2` | #FEEAEA |  |
+| `Color/text/text-warning` | `Color/Status/Warning/12` | #E78A05 |  |
+| `Color/text/text-warning-on-bg-fill` | `Color/Status/Warning/2` | #FFF7D9 |  |
+| `Color/text/text-caution` | `Color/Status/Caution/14` | #D64C0D |  |
+| `Color/text/text-caution-on-bg-fill` | `Color/Status/Caution/2` | #FFF2E1 |  |
+| `Color/text/text-info` | `Color/Status/Info/14` | #2159E1 |  |
+| `Color/text/text-info-on-bg-fill` | `Color/Status/Info/2` | #E5F0FF |  |
+| `Color/text/text-emphasis` | `Color/Status/Emphasis/13` | #7C3AED |  |
+| `Color/text/text-emphasis-on-bg-fill` | `Color/Status/Emphasis/2` | #F1EEFF |  |
+| `Color/text/text-bonus` | `Color/Status/Bonus/14` | #0C82A1 |  |
+| `Color/text/text-bonus-on-bg-fill` | `Color/Status/Bonus/2` | #DEFCFE |  |
+| `Color/text/link/link` | `Color/Primary/13` | #AF0B55 |  |
+| `Color/text/link/link-inverse` | `Color/Primary/4` | #FBC9DF |  |
 
-Use semantic names in specifications. Palette names such as `pink600` or `gray700` are allowed only while building a semantic component token that the package does not yet expose.
+### Icon
 
-### Core palette references
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/icon/icon` | `Color/Neutral/16` | #111827 |  |
+| `Color/icon/icon-secondary` | `Color/Neutral/14` | #1F2937 |  |
+| `Color/icon/icon-disabled` | `Color/Neutral/7` | #838A97 |  |
+| `Color/icon/icon-inverse` | `Color/White/16-white` | #FFFFFF |  |
+| `Color/icon/icon-inverse-secondary` | `Color/Neutral/2` | #F3F4F6 |  |
+| `Color/icon/icon-brand` | `Color/Primary/10` | #F70F79 |  |
+| `Color/icon/icon-brand-on-bg-fill` | `Color/Primary/2` | #FDE4EF | Icon colour on fill-brand surfaces (Primary button, brand banners). |
+| `Color/icon/icon-brand-on-bg-fill-disabled` | `Color/Primary/14` | #97094A | Icon colour on fill-brand-disabled. |
+| `Color/icon/icon-success` | `Color/Status/Success/13` | #059669 |  |
+| `Color/icon/icon-success-on-bg-fill` | `Color/Status/Success/2` | #DEFCED | Icon colour on fill-success surfaces. |
+| `Color/icon/icon-critical` | `Color/Status/Critical/13` | #DC2626 |  |
+| `Color/icon/icon-critical-on-bg-fill` | `Color/Status/Critical/2` | #FEEAEA | Icon colour on fill-critical surfaces (high-emphasis banners, badges, tags). |
+| `Color/icon/icon-warning` | `Color/Status/Warning/9` | #FBBF24 |  |
+| `Color/icon/icon-caution` | `Color/Status/Caution/13` | #EA580C |  |
+| `Color/icon/icon-caution-on-bg-fill` | `Color/Status/Caution/2` | #FFF2E1 | Icon colour on fill-caution surfaces. |
+| `Color/icon/icon-info` | `Color/Status/Info/13` | #2563EB |  |
+| `Color/icon/icon-info-on-bg-fill` | `Color/Status/Info/2` | #E5F0FF | Icon colour on fill-info surfaces. |
+| `Color/icon/icon-emphasis` | `Color/Status/Emphasis/13` | #7C3AED |  |
+| `Color/icon/icon-emphasis-on-bg-fill` | `Color/Status/Emphasis/2` | #F1EEFF | Icon colour on fill-emphasis surfaces. |
+| `Color/icon/icon-bonus` | `Color/Status/Bonus/13` | #0891B2 |  |
+| `Color/icon/icon-bonus-on-bg-fill` | `Color/Status/Bonus/2` | #DEFCFE | Icon colour on fill-bonus surfaces. |
+| `Color/icon/icon-rating` | `Color/Status/Warning/9` | #FBBF24 | Filled star colour for ratings. |
 
-| Family | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pink | `#FEF1F7` | `#FDE4EF` | `#FBC9DF` | `#F9AECF` | `#F65CA1` | `#F4368D` | `#F70F79` | `#C70C61` | `#97094A` | `#670632` |
-| Gray | `#F9FAFB` | `#F3F4F6` | `#E5E7EB` | `#D1D5DB` | `#9CA3AF` | `#6B7280` | `#4B5563` | `#374151` | `#1F2937` | `#111827` |
-| Green | `#ECFDF5` | `#D1FAE5` | `#A7F3D0` | `#6EE7B7` | `#34D399` | `#10B981` | `#059669` | `#047857` | `#065F46` | — |
-| Red | `#FEF2F2` | `#FEE2E2` | `#FECACA` | `#FCA5A5` | `#F87171` | `#EF4444` | `#DC2626` | `#B91C1C` | — | — |
-| Yellow | `#FFFBEB` | `#FEF3C7` | `#FDE68A` | `#FCD34D` | `#FBBF24` | `#F59E0B` | `#D97706` | `#B45309` | — | — |
-| Blue | `#EFF6FF` | `#DBEAFE` | `#BFDBFE` | `#93C5FD` | `#60A5FA` | `#3B82F6` | `#2563EB` | `#1D4ED8` | — | — |
+### Border
 
-### Legacy Flutter bridge
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/border/border` | `Color/Neutral/2` | #F3F4F6 |  |
+| `Color/border/border-secondary` | `Color/Neutral/3` | #E5E7EB |  |
+| `Color/border/border-selected` | `Color/Neutral/4` | #D1D5DB |  |
+| `Color/border/border-disabled` | `Color/Black/8` | rgba(0,0,0,0.11) |  |
+| `Color/border/border-inverse` | `Color/Neutral/12` | #374151 |  |
+| `Color/border/border-brand` | `Color/Primary/2` | #FDE4EF |  |
+| `Color/border/border-focus` | `Color/Primary/10` | #F70F79 | Keyboard focus ring colour. |
+| `Color/border/border-success` | `Color/Status/Success/2` | #DEFCED |  |
+| `Color/border/border-success-strong` | `Color/Status/Success/13` | #059669 | Visible outline for success/valid inputs. |
+| `Color/border/border-critical` | `Color/Status/Critical/2` | #FEEAEA |  |
+| `Color/border/border-critical-strong` | `Color/Status/Critical/13` | #DC2626 | Visible outline for error/invalid inputs. |
+| `Color/border/border-warning` | `Color/Status/Warning/2` | #FFF7D9 |  |
+| `Color/border/border-caution` | `Color/Status/Caution/2` | #FFF2E1 |  |
+| `Color/border/border-info` | `Color/Status/Info/2` | #E5F0FF |  |
+| `Color/border/border-emphasis` | `Color/Status/Emphasis/2` | #F1EEFF |  |
+| `Color/border/border-bonus` | `Color/Status/Bonus/2` | #DEFCFE |  |
 
-`lib/utils/colors.dart` is the current Flutter source. Its neutral scale (`n0`–`n90`) and older success/warning/error scales do not map one-to-one to the package palette. Use semantic intent first:
+### Background
 
-| Intent | Preferred Flutter token | Migration note |
-| --- | --- | --- |
-| Brand action | `AppColors.brand` / `p50` (`#F70F79`) | Direct match |
-| White surface | `AppColors.n0` | Direct match |
-| Primary legacy text | `AppColors.n90` (`#101840`) | Legacy value; do not copy into Compose |
-| Secondary legacy text | `AppColors.n70` or `n80` | Select by established screen hierarchy |
-| Legacy success | `g50`–`g10` | Use package success semantics for migrated work |
-| Legacy warning | `y60`–`y0` | Use package warning semantics for migrated work |
-| Legacy error | `r60`–`r0` | Use package error semantics for migrated work |
-| Information wash | `AppColors.bgInfo` (`#EFF6FF`) | Direct semantic match |
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/bg/bg` | `Color/Neutral/1` | #F9FAFB |  |
+| `Color/bg/bg-inverse` | `Color/Neutral/16` | #111827 |  |
+| `Color/bg/overlay` | `Color/Black/12` | rgba(0,0,0,0.46) | Scrim behind bottom sheets, modals and action sheets. |
 
-Feature-specific colors in `AppColors` (tier, Kavach, AWOL, auto-OT, and campaign colors) are approved only in their named domain. They are not general palette tokens.
+### Surface
+
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/bg/surface/surface` | `Color/White/16-white` | #FFFFFF |  |
+| `Color/bg/surface/surface-selected` | `Color/Neutral/2` | #F3F4F6 |  |
+| `Color/bg/surface/surface-disabled` | `Color/Black/5` | rgba(0,0,0,0.05) |  |
+| `Color/bg/surface/surface-transparent` | `Color/Black/2` | rgba(0,0,0,0.01) |  |
+| `Color/bg/surface/surface-inverse` | `Color/Neutral/16` | #111827 |  |
+| `Color/bg/surface/surface-brand` | `Color/Primary/1` | #FEF1F7 |  |
+| `Color/bg/surface/surface-brand-selected` | `Color/Primary/2` | #FDE4EF |  |
+| `Color/bg/surface/surface-success` | `Color/Status/Success/2` | #DEFCED |  |
+| `Color/bg/surface/surface-critical` | `Color/Status/Critical/2` | #FEEAEA |  |
+| `Color/bg/surface/surface-warning` | `Color/Status/Warning/2` | #FFF7D9 |  |
+| `Color/bg/surface/surface-caution` | `Color/Status/Caution/2` | #FFF2E1 |  |
+| `Color/bg/surface/surface-info` | `Color/Status/Info/2` | #E5F0FF |  |
+| `Color/bg/surface/surface-emphasis` | `Color/Status/Emphasis/1` | #F5F3FF |  |
+| `Color/bg/surface/surface-bonus` | `Color/Status/Bonus/2` | #DEFCFE |  |
+
+### Fill
+
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/bg/fill/fill` | `Color/Neutral/1` | #F9FAFB |  |
+| `Color/bg/fill/fill-selected` | `Color/Neutral/3` | #E5E7EB |  |
+| `Color/bg/fill/fill-secondary` | `Color/Neutral/2` | #F3F4F6 |  |
+| `Color/bg/fill/fill-secondary-selected` | `Color/Neutral/4` | #D1D5DB |  |
+| `Color/bg/fill/fill-disabled` | `Color/Black/9` | rgba(0,0,0,0.17) |  |
+| `Color/bg/fill/fill-transparent` | `Color/Black/3` | rgba(0,0,0,0.02) |  |
+| `Color/bg/fill/fill-transparent-selected` | `Color/Black/7` | rgba(0,0,0,0.08) |  |
+| `Color/bg/fill/fill-inverse` | `Color/Neutral/16` | #111827 |  |
+| `Color/bg/fill/fill-brand` | `Color/Primary/10` | #F70F79 |  |
+| `Color/bg/fill/fill-brand-selected` | `Color/Primary/12` | #C70C61 |  |
+| `Color/bg/fill/fill-brand-disabled` | `Color/Primary/5` | #FABCD7 |  |
+| `Color/bg/fill/fill-success` | `Color/Status/Success/13` | #059669 |  |
+| `Color/bg/fill/fill-critical` | `Color/Status/Critical/14` | #CA2121 |  |
+| `Color/bg/fill/fill-critical-selected` | `Color/Status/Critical/15` | #B91C1C | Pressed fill for destructive buttons. |
+| `Color/bg/fill/fill-warning` | `Color/Status/Warning/6` | #FCDD6E |  |
+| `Color/bg/fill/fill-caution` | `Color/Status/Caution/13` | #EA580C |  |
+| `Color/bg/fill/fill-info` | `Color/Status/Info/13` | #2563EB |  |
+| `Color/bg/fill/fill-emphasis` | `Color/Status/Emphasis/13` | #7C3AED |  |
+| `Color/bg/fill/fill-bonus` | `Color/Status/Bonus/13` | #0891B2 |  |
+
+### Gradient steps
+
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Color/gradient/brand-horizontal/step-1` | `Color/Primary/6` | #F9AECF |  |
+| `Color/gradient/brand-horizontal/step-2` | `Color/Primary/10` | #F70F79 |  |
+| `Color/gradient/brand-vertical/step-1` | `Color/Primary/6` | #F9AECF |  |
+| `Color/gradient/brand-vertical/step-2` | `Color/Primary/10` | #F70F79 |  |
+
+## Primitive colour
+
+Sixteen steps per ramp, 1 lightest to 16 darkest. Black and White are alpha ramps.
+
+| Ramp | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Color/Primary` | #FEF1F7 | #FDE4EF | #FCD7E7 | #FBC9DF | #FABCD7 | #F9AECF | #F988B9 | #F65CA1 | #F4368D | #F70F79 | #DF0E6D | #C70C61 | #AF0B55 | #97094A | #7F083E | #670632 |
+| `Color/Neutral` | #F9FAFB | #F3F4F6 | #E5E7EB | #D1D5DB | #B6BCC5 | #9CA3AF | #838A97 | #6B7280 | #5B6371 | #4B5563 | #414B5A | #374151 | #2B3544 | #1F2937 | #18202F | #111827 |
+| `Color/Status/Info` | #EFF6FF | #E5F0FF | #DBEAFE | #CDE2FE | #BFDBFE | #A9D0FE | #93C5FD | #79B5FC | #60A5FA | #4C94F8 | #3B82F6 | #2F73F1 | #2563EB | #2159E1 | #1D4ED8 | #1E40AF |
+| `Color/Status/Success` | #ECFDF5 | #DEFCED | #D1FAE5 | #BDF7DA | #A7F3D0 | #8CEDC3 | #6EE7B7 | #54DDA8 | #34D399 | #25C68D | #10B981 | #0AA775 | #059669 | #048760 | #047857 | #065F46 |
+| `Color/Status/Warning` | #FFFBEB | #FFF7D9 | #FEF3C7 | #FEEDAA | #FDE68A | #FCDD6E | #FCD34D | #FCC93B | #FBBF24 | #F9AE14 | #F59E0B | #E78A05 | #D97706 | #C76507 | #B45309 | #92400E |
+| `Color/Status/Critical` | #FEF2F2 | #FEEAEA | #FEE2E2 | #FED6D6 | #FECACA | #FDB8B8 | #FCA5A5 | #FB8C8B | #F87171 | #F45C5C | #EF4444 | #E63636 | #DC2626 | #CA2121 | #B91C1C | #991B1B |
+| `Color/Status/Caution` | #FFF7ED | #FFF2E1 | #FFEDD5 | #FEE2BF | #FED7AA | #FDC98F | #FDBA74 | #FCA758 | #FB923C | #FA832A | #F97316 | #F26610 | #EA580C | #D64C0D | #C2410C | #9A3412 |
+| `Color/Status/Emphasis` | #F5F3FF | #F1EEFF | #EDE9FE | #E5DFFE | #DDD6FE | #D0C6FE | #C4B5FD | #B5A0FC | #A78BFA | #9975F8 | #8B5CF6 | #834CF2 | #7C3AED | #7431E3 | #6D28D9 | #5B21B6 |
+| `Color/Status/Bonus` | #ECFEFF | #DEFCFE | #CFFAFE | #BBF7FD | #A5F3FC | #89EEFA | #67E8F9 | #4BDEF3 | #22D3EE | #16C4E1 | #06B6D4 | #07A3C3 | #0891B2 | #0C82A1 | #0E7490 | #155E75 |
+| `Color/Black` | 0 | 0.01 | 0.02 | 0.03 | 0.05 | 0.06 | 0.08 | 0.11 | 0.17 | 0.2 | 0.28 | 0.46 | 0.62 | 0.71 | 0.81 | #000000 |
+| `Color/White` | 0 | 0.01 | 0.02 | 0.03 | 0.05 | 0.06 | 0.08 | 0.11 | 0.17 | 0.2 | 0.28 | 0.46 | 0.62 | 0.71 | 0.81 | #FFFFFF |
+
+Black and White cells are the alpha of black or white; the last step of each is named `16-black` and `16-white`.
 
 ## Typography
 
-Compose/KMP uses Outfit through `SnabbitTheme`. Do not create another font family. Outfit covers Latin and numerals; Devanagari and Kannada glyphs fall back to the platform system face. Containers that may hold Hindi, Marathi or Kannada use the scale's line height × 1.15 and never truncate.
+One family, **Outfit**. Sizes and line heights in px. 31 text styles. Each style's family, weight, size, line height and letter spacing are Figma variables under Typography/<group>/<size>/…; the variable for line height is spelled line-hight in Figma.
 
-| Variant | Size / line height | Weight | Use |
-| --- | --- | --- | --- |
-| `Display` | 32 / 40 sp | SemiBold | Rare hero result or safety state |
-| `Heading1` | 28 / 37.3 sp | SemiBold | High-salience screen title |
-| `Heading2` | 24 / 32 sp | SemiBold | Major section or result |
-| `Heading3` | 20 / 28 sp | SemiBold | Card or section title |
-| `Title` | 18 / 24 sp | Medium | Navigation title or prominent label |
-| `BodyLg` | 16 / 24 sp | Regular | Primary explanation |
-| `BodyMd` | 14 / 20 sp | Regular | Default supporting content |
-| `Caption` | 12 / 16 sp | Regular | Metadata and helper content |
-| `Small` | 10 / 14 sp | Regular | Compact, non-essential metadata only |
-| `ButtonLg` | 16 / 16 sp | SemiBold | Large CTA |
-| `ButtonMd` | 14 / 14 sp | SemiBold | Standard/compact CTA |
-
-Legacy Flutter uses `AppTextTheme` and the configured `AppStrings.fontFamily` (Metropolis on existing surfaces). Do not normalize an existing Flutter screen by introducing ad hoc Outfit `TextStyle`s. When migrating a screen, map roles to the Compose scale and preserve hierarchy.
-
-Rules:
-
-- Use sentence case for UI text.
-- Use at most three hierarchy levels on one screen.
-- Do not use `Small` for actions, errors, payment status, safety guidance, or essential instructions.
-- Respect system font scaling and verify two-line labels and titles.
-
-Indic scripts (Hindi, Marathi in Devanagari; Kannada): the platform face is the fallback (Noto Sans on Android, Sangam MN on iOS) — never a second bundled family, never synthesised bold or italic. Line height × 1.15; expansion budgets relative to English ≈ ×1.2 Hindi, ×1.25 Marathi, ×1.35 Kannada; layouts are verified at font scale 1.3; truncation is allowed only in the HeaderNav title, a ListItem title that opens a detail, and a MapMarker label, always read aloud in full. Numerals are Latin everywhere. Full rules: `foundations/type.md`.
-
-## Spacing
-
-| Token | Value | Typical use |
-| --- | --- | --- |
-| `0` | 0 dp | Intentional flush alignment |
-| `1` | 2 dp | Optical correction only |
-| `2` | 4 dp | Tight icon/text or inline gap |
-| `3` | 8 dp | Small internal gap |
-| `4` | 12 dp | Standard internal gap |
-| `5` | 16 dp | Default component padding and screen margin |
-| `6` | 20 dp | Large component padding |
-| `7` | 24 dp | Section gap or spacious screen margin |
-| `8` | 32 dp | Large section separation |
-| `9` | 40 dp | Major separation |
-| `10` | 48 dp | Touch target or major separation |
-| `11` | 64 dp | Rare hero separation |
-
-Named aliases: component padding is 4/8/16/24/32 dp; component gaps are 4/8/12/16 dp; layout padding is 16/24/32 dp; layout gaps are 16/24/32 dp.
-
-Do not add arbitrary 6, 10, 14, 18, or 22 dp layout values. An internal value owned by a design-system component, such as the 6 dp tag gap or 10 dp medium-button radius, is valid through that component and should not become a new global token.
-
-## Corner radius and borders
-
-| Radius token | Value | Use |
-| --- | --- | --- |
-| `none` | 0 dp | Dividers and intentionally square joins |
-| `sm` | 4 dp | Small controls and tags |
-| `md` | 8 dp | Inputs and compact controls |
-| `lg` | 12 dp | Default card and large control |
-| `xl` | 16 dp | Selected card, sheet, prominent surface |
-| `xxl` | 24 dp | Large hero surface only |
-| `full` | 9999 dp | Pill/avatar/circle |
-
-Border widths are `thin` 1 dp, `thick` 1.5 dp, and `thicker` 2 dp. Use 2 dp for selection or strong emphasis, not as routine decoration.
-
-## Shadows and elevation
-
-The package does not expose a global shadow scale in 0.19.0. The default is flat (`0 dp`) with border/background hierarchy. Use elevation only when the surface must appear above another surface:
-
-| Role | Value | Use |
-| --- | --- | --- |
-| `flat` | 0 dp | Screens, cards, buttons, app bars |
-| `floating` | 4 dp | Floating map/control surface already established in app code |
-| `modal` | Component-owned | Use `SnabbitBottomSheet`; do not recreate its scrim/elevation |
-
-Any new shadow value is a local decision that must be documented in the component brief and proposed for the design-system package. Legacy Flutter elevations from 2–10 dp are existing inconsistencies, not reusable tokens.
-
-## Motion and timeouts
-
-Motion is information or acknowledgement, never decoration. Anything decorative finishes within 300 ms; gestures, timers and loops are exempt because they carry meaning. Animate `transform` and `opacity` only — never colour, shadow or blur on a ₹10k phone. Full rules and the per-component map: `foundations/motion.md`.
-
-| Duration | ms | Use |
-| --- | --- | --- |
-| `motion.instant` | 0 | Content swaps (skeleton → content, tab content) |
-| `motion.xfast` | 80 | Key press scale, OTP shake |
-| `motion.fast` | 100 | Pressed washes, fade-outs, small things leaving |
-| `motion.standard` | 200 | Open / close, slide, expand, indicator moves — the default |
-| `motion.slow` | 300 | Sheet entering, progress fills, Stepper node completing |
-| `motion.emphasis` | 400 | One-shot emphasis: goal bounce, glyph flash |
-| `motion.gesture` | 600 | Hold-to-confirm fill |
-| `motion.celebrate` | 800 | Accept celebration; Spinner revolution |
-| `motion.beat` | 1000 | Pulses that mean *live*: record dot, urgent digits |
-| `motion.loop` | 1200 | Shimmer, spotlight pulse cycle |
-
-| Easing | Curve | Use |
-| --- | --- | --- |
-| `easing.enter` | `cubic-bezier(0, 0, 0.2, 1)` | Arriving |
-| `easing.exit` | `cubic-bezier(0.4, 0, 1, 1)` | Leaving |
-| `easing.move` | `cubic-bezier(0.4, 0, 0.2, 1)` | Moving while on screen |
-| `easing.linear` | `linear` | Anything that measures time |
-
-Timeouts are behaviour, not animation — how long the app waits before it acts or speaks: `timeout.tapGuard` 300 · `timeout.loadingMin` 400 · `timeout.settle` 300 · `timeout.screenSettle` 500 · `timeout.loading` 3000 (the three-second rule) · `timeout.toast` 3000 · `timeout.snackbar` 6000 · `timeout.autoAdvance` 6000 · `timeout.autoContinue` 800 · `timeout.holdSOS` 1500 · `timeout.sosCancel` 5000 · `timeout.expiredClose` 2000 · `timeout.safetyCheck` 30 000 · `timeout.jobAlert` server-set.
-
-**Reduced motion.** Decorative motion becomes a fade of the same duration or instant; motion that carries information (Timer ring, progress fill, level meter, the camera guide turning green) stays; hold gestures show a countdown label instead of a sweep; pulses stop and the state is carried by weight or words.
-
-## Icon sizes and touch targets
-
-Icons are **Phosphor Icons only** — no other set, no custom glyphs. Weight `regular` by default, `fill` for selected/active state, `bold` only for emphasis; never `thin`, `light` or `duotone`. One Phosphor icon carries one meaning in the app; the register lives in `foundations/icons.md`. Use the design-system icon component and its semantic icon names. Standard visual sizes are 16, 20, 24, 32, and 40 dp. Use 24 dp for normal navigation/action icons and 20 dp in medium controls. A visual icon may be smaller than its hit area, but the interactive target must be at least 48 × 48 dp.
-
-Button-owned icon sizes are 16/18/20/24 dp for XS/S/M/L respectively. Do not override those sizes inside `SnabbitButton`.
-
-## Button sizes
-
-| Package size | Height | Horizontal padding | Radius | Icon | Label |
+| Style | Size | Line height | Weight | Letter spacing | |
 | --- | --- | --- | --- | --- | --- |
-| `XS` | 32 dp | 12 dp | 6 dp | 16 dp | 12 sp Medium |
-| `S` | 40 dp | 16 dp | 8 dp | 18 dp | 14 sp Medium |
-| `M` | 48 dp | 20 dp | 10 dp | 20 dp | 16 sp SemiBold |
-| `L` | 56 dp | 24 dp | 12 dp | 24 dp | 16 sp SemiBold |
+| `Display/display-lg` | 64 | 80 | Bold (700) | 0.4 |  |
+| `Display/display-md` | 48 | 64 | Bold (700) | 0.4 |  |
+| `Display/display-sm` | 34 | 40 | Bold (700) | 0.4 |  |
+| `Display/display-xs` | 28 | 32 | Bold (700) | 0.4 | The Figma text style binds its line height to Typography/display/sm/line-hight (40), not to its own variable (32). Recorded here from its own variable. |
+| `Display/display-xxs` | 24 | 28 | Bold (700) | 0.4 |  |
+| `Heading/heading-3xl` | 36 | 48 | Bold (700) | 0.4 |  |
+| `Heading/heading-2xl` | 30 | 40 | Bold (700) | 0.4 |  |
+| `Heading/heading-xl` | 24 | 32 | Bold (700) | 0.4 |  |
+| `Heading/heading-lg` | 20 | 24 | Bold (700) | 0.4 |  |
+| `Heading/heading-md` | 16 | 20 | Bold (700) | 0.4 |  |
+| `Heading/heading-sm` | 14 | 16 | Bold (700) | 0 |  |
+| `Body/body-xl/default` | 16 | 18 | Regular (400) | 0 |  |
+| `Body/body-xl/underline` | 16 | 18 | Regular (400) | 0 | Underlined.  |
+| `Body/body-xl/medium` | 16 | 18 | Medium (500) | 0 |  |
+| `Body/body-xl/semibold` | 16 | 18 | SemiBold (600) | 0 |  |
+| `Body/body-lg/default` | 14 | 16 | Regular (400) | 0 |  |
+| `Body/body-lg/underline` | 14 | 16 | Regular (400) | 0 | Underlined.  |
+| `Body/body-lg/medium` | 14 | 16 | Medium (500) | 0 |  |
+| `Body/body-lg/semibold` | 14 | 16 | SemiBold (600) | 0 |  |
+| `Body/body-md/default` | 13 | 16 | Regular (400) | 0 |  |
+| `Body/body-md/underline` | 13 | 16 | Regular (400) | 0 | Underlined.  |
+| `Body/body-md/medium` | 13 | 16 | Medium (500) | 0 |  |
+| `Body/body-md/semibold` | 13 | 16 | SemiBold (600) | 0 |  |
+| `Body/body-sm/default` | 12 | 16 | Regular (400) | 0 |  |
+| `Body/body-sm/underline` | 12 | 16 | Regular (400) | 0 | Underlined.  |
+| `Body/body-sm/medium` | 12 | 16 | Medium (500) | 0 |  |
+| `Body/body-sm/semibold` | 12 | 16 | SemiBold (600) | 0 |  |
+| `Body/body-xs/default` | 11 | 12 | Regular (400) | 0 |  |
+| `Body/body-xs/semibold` | 11 | 12 | SemiBold (600) | 0 |  |
+| `Body/body-xxs/default` | 10 | 11 | Regular (400) | 0 |  |
+| `Body/body-xxs/semibold` | 10 | 11 | SemiBold (600) | 0 |  |
 
-Prefer M for standard actions and L for full-width bottom actions. XS and S need a 48 dp parent hit area when interactive. Loading keeps the label visible and adds a spinner. Disabled and loading states must block duplicate taps.
+## Space
 
-## Grid, screen margins, and safe areas
+| Token | Value |
+| --- | --- |
+| `Space/0` | 0 |
+| `Space/025` | 1 |
+| `Space/050` | 2 |
+| `Space/100` | 4 |
+| `Space/150` | 6 |
+| `Space/200` | 8 |
+| `Space/250` | 10 |
+| `Space/300` | 12 |
+| `Space/350` | 14 |
+| `Space/400` | 16 |
+| `Space/500` | 20 |
+| `Space/600` | 24 |
+| `Space/800` | 32 |
+| `Space/1000` | 40 |
+| `Space/1200` | 48 |
+| `Space/1600` | 64 |
+| `Space/2000` | 80 |
+| `Space/2400` | 96 |
+| `Space/3200` | 128 |
 
-- Baseline Android review viewport: 360 × 800 dp; also verify 320 dp and 412 dp widths.
-- Default horizontal screen margin: 16 dp.
-- Use 24 dp only for a deliberately spacious task layout; use one margin consistently within the screen.
-- Cards align to the screen grid. Nested content uses 12 or 16 dp internal padding.
-- Section gaps use 24 or 32 dp.
-- Bottom actions use 16 dp horizontal/top padding plus the system safe-area inset.
-- Keep scroll content clear of a persistent footer by the footer height plus safe area.
-- Do not center long form content in a fixed-width column on phone surfaces.
+### Semantic space and size
 
-## Adding or changing a token
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Space/card-padding` | `Space/400` | 16 |  |
+| `Space/card-gap` | `Space/400` | 16 |  |
+| `Space/button-group-gap` | `Space/200` | 8 |  |
+| `Space/table-cell-padding` | `Space/150` | 6 |  |
+| `Size/control-lg` | `Height/1200` | 48 | Height of large controls (48): buttons, inputs, search. |
+| `Size/control-md` | `Height/1000` | 40 | Height of medium controls (40). |
+| `Size/control-sm` | `Height/800` | 32 | Height of small controls (32): small buttons, chips. |
+| `Size/control-xs` | `Height/600` | 24 | Height of extra-small controls (24): small chips. |
 
-1. Confirm the package has no semantic token for the need.
-2. Check this document and the closest existing pattern.
-3. Record the proposed name, value, purpose, affected states, contrast, and migration plan in [NEW_COMPONENT_BRIEF_TEMPLATE.md](./NEW_COMPONENT_BRIEF_TEMPLATE.md).
-4. Prefer adding the token to the design-system package. If temporarily local, isolate it in the app design-system layer, not a feature file.
-5. Update this page, the component library, and affected screenshots in the same change.
+### Width and Height
+
+`Width/<step>` and `Height/<step>` share one scale.
+
+| Step | Value |
+| --- | --- |
+| `0` | 0 |
+| `025` | 1 |
+| `050` | 2 |
+| `100` | 4 |
+| `150` | 6 |
+| `200` | 8 |
+| `300` | 12 |
+| `400` | 16 |
+| `500` | 20 |
+| `600` | 24 |
+| `800` | 32 |
+| `1000` | 40 |
+| `1200` | 48 |
+| `1600` | 64 |
+| `2000` | 80 |
+| `2400` | 96 |
+| `2800` | 112 |
+| `3200` | 128 |
+
+## Radius and border
+
+| Token | Value |
+| --- | --- |
+| `Border/Radius/0` | 0 |
+| `Border/Radius/050` | 2 |
+| `Border/Radius/100` | 4 |
+| `Border/Radius/150` | 6 |
+| `Border/Radius/200` | 8 |
+| `Border/Radius/300` | 12 |
+| `Border/Radius/400` | 16 |
+| `Border/Radius/500` | 20 |
+| `Border/Radius/750` | 30 |
+| `Border/Radius/full` | full (99999) |
+| `Border/Width/025` | 1 |
+| `Border/Width/030` | 1 |
+| `Border/Width/035` | 1.4 |
+| `Border/Width/040` | 1.7 |
+| `Border/Width/050` | 2 |
+| `Border/Width/100` | 4 |
+
+`Border/Width/030` and `Border/Width/040` are recorded as Figma has them: 030 points at the 1 px step and 040 at the 1.7 px step.
+
+### Semantic radius and border
+
+| Token | Points at | Value | Use |
+| --- | --- | --- | --- |
+| `Border/border-radius-card` | `Border/Radius/300` | 12 |  |
+| `Border/border-radius-button` | `Border/Radius/300` | 12 |  |
+| `Border/border-radius-button-full` | `Border/Radius/full` | full (99999) |  |
+| `Border/border-radius-input` | `Border/Radius/300` | 12 | Corner radius for text inputs, text areas, dropdowns and pickers. |
+| `Border/border-radius-popover` | `Border/Radius/300` | 12 |  |
+| `Border/border-width-focus` | `Border/Width/050` | 2 | Stroke width for keyboard focus rings and focused input outlines. |
+
+## Elevation
+
+Two layers per level: a key shadow cast from above and an even ambient shadow. Offset x and spread are 0 on every level.
+
+| Style | Key layer | Ambient layer | Use |
+| --- | --- | --- | --- |
+| `Shadow/lowest` | y 1 · blur 2 · `Color/Black/7` | y 0 · blur 2 · `Color/Black/5` | Visual distinction inside a layer (a raised chip, a selected tile). Use sparingly. |
+| `Shadow/low` | y 2 · blur 6 · `Color/Black/8` | y 0 · blur 4 · `Color/Black/6` | Navigation that stays above scrolling content (navigation header, bottom navigation, button dock, map controls). |
+| `Shadow/mid` | y 4 · blur 12 · `Color/Black/8` | y 0 · blur 8 · `Color/Black/6` | Layer 1, non-blocking surface. Floats above content that stays interactive (menu, popover, tooltip, snackbar, dropdown). |
+| `Shadow/high` | y 8 · blur 24 · `Color/Black/9` | y 0 · blur 12 · `Color/Black/7` | Layer 2, blocking surface on mobile. Always paired with the bg/overlay scrim (modal sheet, dialog, action sheet). |
+| `Shadow/highest` | y 16 · blur 40 · `Color/Black/9` | y 0 · blur 16 · `Color/Black/7` | Layer 2, blocking surface on desktop and web only (desktop dialog, modal). Always paired with the bg/overlay scrim. |
+
+Each layer value is also a semantic variable: `Elevation/shadow-<level>/key-color`, `key-y`, `key-blur`, `ambient-color`, `ambient-blur`, with `Elevation/shadow-offset-x`, `Elevation/shadow-ambient-y` and `Elevation/shadow-spread` shared by every level (all 0). Shadow offsets and blurs come from `Shadow/Offset/<step>` and `Shadow/Blur/<step>`.
+
+## Gradient
+
+| Style | Direction | From | To |
+| --- | --- | --- | --- |
+| `Gradient/brand-horizontal` | left to right | `Color/Primary/6` | `Color/Primary/10` |
+| `Gradient/brand-vertical` | top to bottom | `Color/Primary/6` | `Color/Primary/10` |
+
+## Grid and layout
+
+The Expert app is drawn on the mobile grid. The wider grids are Orbit's and are listed for completeness.
+
+| Grid | Columns | Margin | Gutter |
+| --- | --- | --- | --- |
+| Mobile (below 599px) | 4 | 16 | 12 |
+| ↔ 375 grid (Pixel perfect) | 4 | 16 | 13 |
+| Tablet (↔ from 600px to 899px) | 8 | 24 | 16 |
+| Small desktop (↔ from 900px to 1199px) | 8 | 40 | 16 |
+| Medium desktop (↔ from 1200px to 1799px) | 12 | 80 | 24 |
+| ↔ 1440 grid (Pixel perfect) | 12 | 78 | 24 |
+| Large desktop (↔ above 1800px) | 12 | 160 | 32 |
+
+Base grids: 4 px and 8 px.
+
+## Not from Orbit
+
+Orbit has no motion or timeout tokens yet. `motion.*` and `timeout.*` in `tokens.json` are carried over unchanged from the earlier token set, with the two `illustration.*` accents, because `foundations/motion.md`, `foundations/assets.md` and the patterns use them. They stay until Orbit defines its own.
+
+## What Orbit replaced
+
+The token set this repository held until 2026-12-18 (semantic names such as `textPrimary`, `bgBrand`, `spacing.5`, `radius.lg`, type roles such as `BodyLg`, the `SnabbitButton` sizes, the Phosphor icon sizes) is withdrawn. Nothing new is drawn or specified with those names. Files outside the design system that still cite them (patterns, briefs, project folders) are read against this file until each is brought across.
 

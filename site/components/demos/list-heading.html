@@ -1,0 +1,57 @@
+<style>
+#demo-list-heading{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-list-heading .lh{width:375px;max-width:100%;display:flex;align-items:center;gap:var(--space-400);background:var(--color-bg-surface);padding:var(--space-600) var(--space-400) var(--space-200)}
+#demo-list-heading .lh.act{padding:var(--space-400) var(--space-400) var(--space-0)}
+#demo-list-heading .lead{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-0)}
+#demo-list-heading .h{font-size:var(--text-heading-xl-size);line-height:var(--text-heading-xl-line);font-weight:var(--text-heading-xl-weight);letter-spacing:var(--text-heading-xl-tracking);color:var(--color-text)}
+#demo-list-heading .sub{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);color:var(--color-text-secondary)}
+#demo-list-heading .trail{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-0);text-align:right}
+#demo-list-heading .tl{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-list-heading .tp{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary)}
+#demo-list-heading .slot{display:flex;align-items:center;justify-content:center;height:48px;padding:var(--space-150) var(--space-0)}
+#demo-list-heading .slot.ic{width:48px;padding:var(--space-150)}
+#demo-list-heading .btn{height:36px;display:flex;align-items:center;justify-content:center;padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);color:var(--color-text);transition:background var(--dur) var(--ease)}
+#demo-list-heading .slot.ic .btn{width:36px;padding:var(--space-250);color:var(--color-icon)}
+#demo-list-heading .btn:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-list-heading .btn:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-list-heading .lh.load .lead,#demo-list-heading .lh.load .trail{gap:var(--space-100)}
+#demo-list-heading .sk{background:var(--color-bg-fill-secondary);border-radius:var(--border-radius-100)}
+@media (prefers-reduced-motion:reduce){#demo-list-heading .btn{transition:none}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-list-heading').dataset.stage = 'bg';
+  const HEART = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.86981 2.0164C8.55249 2.14071 10.3057 2.97246 11.9866 4.65183C13.669 2.97736 15.4264 2.15064 17.1129 2.02953C19.0168 1.89283 20.6988 2.66607 21.9122 3.88569C24.2992 6.28489 25.0265 10.6209 22.0158 13.5935L21.9959 13.6125L12.5678 22.3418C12.2392 22.646 11.7318 22.646 11.4032 22.3418L1.97508 13.6125C1.96643 13.6045 1.95796 13.5963 1.94964 13.5879C-1.01735 10.6045 -0.293066 6.26852 2.08405 3.86927C3.2931 2.64896 4.96951 1.87602 6.86981 2.0164Z"/></svg>';
+  const sk = (w, h) => `<div class="sk" style="width:${w}px;height:${h}px"></div>`;
+  OrbitDemo.mount('demo-list-heading', {
+    props: [
+      { name: 'Lines', values: ['1 line', '2 lines'], default: '1 line' },
+      { name: 'Layout', values: ['Simple', 'Button', 'Label trailing', 'Icon button'], default: 'Simple' },
+      { name: 'State', values: ['Enabled', 'Loading'], default: 'Enabled' },
+      { name: 'Heading', type: 'text', default: 'Upcoming jobs', when: s => s.State === 'Enabled' },
+      { name: 'Sub heading', type: 'text', default: '3 jobs this week', when: s => s.State === 'Enabled' && s.Lines === '2 lines' },
+      { name: 'Label trailing', type: 'text', default: '₹1,240', when: s => s.State === 'Enabled' && s.Layout === 'Label trailing' },
+      { name: 'Paragraph trailing', type: 'text', default: 'Earned', when: s => s.State === 'Enabled' && s.Layout === 'Label trailing' && s.Lines === '2 lines' },
+    ],
+    drawn: s => s.State === 'Enabled' || s.Layout === 'Simple' || s.Layout === 'Label trailing',
+    render: (s, api) => {
+      const two = s.Lines === '2 lines', load = s.State === 'Loading', act = s.Layout === 'Button' || s.Layout === 'Icon button';
+      const e = api.esc;
+      let lead, trail = '';
+      if (load) {
+        lead = sk(150, 24) + (two ? sk(210, 16) : '');
+        if (s.Layout === 'Label trailing') trail = `<div class="trail">${sk(60, 16)}${two ? sk(40, 12) : ''}</div>`;
+        // Loading is not drawn for the two button layouts: the button slot keeps its box, as a skeleton block
+        if (s.Layout === 'Button') trail = `<div class="slot">${sk(69, 36)}</div>`;
+        if (s.Layout === 'Icon button') trail = `<div class="slot ic">${sk(36, 36)}</div>`;
+      } else {
+        lead = `<div class="h">${e(s.Heading)}</div>` + (two ? `<div class="sub">${e(s['Sub heading'])}</div>` : '');
+        if (s.Layout === 'Label trailing') trail = `<div class="trail"><div class="tl">${e(s['Label trailing'])}</div>${two ? `<div class="tp">${e(s['Paragraph trailing'])}</div>` : ''}</div>`;
+        if (s.Layout === 'Button') trail = `<div class="slot"><button type="button" class="btn">See all</button></div>`;
+        if (s.Layout === 'Icon button') trail = `<div class="slot ic"><button type="button" class="btn" aria-label="Save">${HEART}</button></div>`;
+      }
+      return `<div class="lh${act ? ' act' : ''}${load ? ' load' : ''}"${load ? ' aria-busy="true"' : ''}><div class="lead">${lead}</div>${trail}</div>`;
+    },
+  });
+})();
+</script>

@@ -1,0 +1,93 @@
+<style>
+#demo-dialog{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* Dialog is a web component: the frame is a web page, not a phone */
+#demo-dialog .demo-phone{width:100%;min-height:620px;border:0}
+/* the page behind */
+#demo-dialog .scr{flex:1;display:flex;flex-direction:column;gap:var(--space-600);padding:var(--space-1000)}
+#demo-dialog .scr-t{font-size:var(--text-heading-2xl-size);line-height:var(--text-heading-2xl-line);font-weight:var(--text-heading-2xl-weight);letter-spacing:var(--text-heading-2xl-tracking);color:var(--color-text)}
+#demo-dialog .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-400)}
+#demo-dialog .card{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-600);background:var(--color-bg-surface);border:var(--border-width-025) solid var(--color-border);border-radius:var(--border-radius-300);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);color:var(--color-text-secondary)}
+#demo-dialog .card b{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);color:var(--color-text)}
+/* Button · Rect · Medium (96 wide in the dialog) and Circle · Tertiary · Small */
+#demo-dialog .btn{flex:none;display:flex;align-items:center;justify-content:center;width:96px;height:var(--size-control-lg);padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);white-space:nowrap;transition:background var(--dur) var(--ease)}
+#demo-dialog .btn.pri{background:var(--color-bg-fill-brand);color:var(--color-text-inverse)}
+#demo-dialog .btn.pri:active{background:var(--color-bg-fill-brand-selected)}
+#demo-dialog .btn.sec{background:var(--color-bg-fill-secondary);color:var(--color-text)}
+#demo-dialog .btn.sec:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-dialog .btn.ter{color:var(--color-text)}
+#demo-dialog .btn.ter:active{background:var(--color-bg-fill-selected)}
+#demo-dialog .scr .btn{width:auto;align-self:flex-start}
+#demo-dialog .x{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:var(--space-150)}
+#demo-dialog .x span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:var(--space-250);border-radius:var(--border-radius-button-full);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-dialog .x:active span{background:var(--color-bg-fill-selected)}
+#demo-dialog button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-dialog .x:focus-visible{outline:0}
+#demo-dialog .x:focus-visible span{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* Modal overlay · Platform=Web · Scrim=Dark, and the centred layer */
+#demo-dialog .scrim{position:absolute;inset:0;background:var(--color-bg-overlay);opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
+#demo-dialog .is-open .scrim{opacity:1;visibility:visible;transition:opacity var(--dur) var(--ease)}
+#demo-dialog .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-400);pointer-events:none;opacity:0;transform:scale(.96);visibility:hidden;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility 0s linear var(--dur)}
+#demo-dialog .is-open .ov{opacity:1;transform:none;visibility:visible;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+/* Dialog */
+#demo-dialog .dlg{position:relative;pointer-events:auto;display:flex;flex-direction:column;width:480px;max-width:100%;background:var(--color-bg-surface);border-radius:var(--border-radius-400);box-shadow:var(--shadow-high);overflow:hidden;outline:0}
+#demo-dialog .img{height:200px;background:var(--color-bg-surface-brand)}
+#demo-dialog .box{display:flex;flex-direction:column;gap:var(--space-1000);padding:var(--space-600)}
+#demo-dialog .cf{display:flex;flex-direction:column;gap:var(--space-400)}
+#demo-dialog .ti{font-size:var(--text-heading-2xl-size);line-height:var(--text-heading-2xl-line);font-weight:var(--text-heading-2xl-weight);letter-spacing:var(--text-heading-2xl-tracking);color:var(--color-text)}
+#demo-dialog .de{flex:1;min-width:0;font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);color:var(--color-text)}
+#demo-dialog .da{display:flex;align-items:flex-start;gap:var(--space-400)}
+#demo-dialog .art{flex:none;width:72px;height:72px;border-radius:var(--border-radius-300);background:var(--color-bg-surface-brand)}
+#demo-dialog .acts{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-400);min-height:var(--size-control-lg)}
+#demo-dialog .lead{flex:1;display:flex;gap:var(--space-400)}
+#demo-dialog .trail{display:flex;gap:var(--space-400)}
+@media (prefers-reduced-motion:reduce){#demo-dialog *{transition:none!important}}
+</style>
+<script>
+(function () {
+  const CROSS = '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>';
+  let open = true;
+  document.getElementById('demo-dialog').dataset.stage = 'flush';
+  OrbitDemo.mount('demo-dialog', {
+    props: [
+      { name: 'Layout', values: ['Artwork none', 'Artwork trailing', 'Artwork top'], default: 'Artwork none' },
+      { name: 'Title', type: 'text', default: 'End your shift?' },
+      { name: 'Description', type: 'text', default: 'You have one job left today at 4:30 PM. If you end your shift now, it will be given to another expert.' },
+      { name: 'Confirm', type: 'boolean', default: true },
+      { name: 'Dismiss', type: 'boolean', default: false },
+      { name: 'Secondary 1', type: 'boolean', default: false },
+      { name: 'Secondary 2', type: 'boolean', default: false },
+      { name: 'X dismiss', type: 'boolean', default: false },
+    ],
+    render: (s, api) => {
+      const e = api.esc, b = (cls, label) => `<button type="button" class="btn ${cls} js-close">${label}</button>`;
+      const desc = `<div class="de" id="dlg-desc">${e(s.Description)}</div>`;
+      return `<div class="demo-phone${open ? ' is-open' : ''}">
+        <div class="scr"><div class="scr-t">Shift summary</div>
+          <div class="grid"><div class="card"><span>Jobs done</span><b>3 of 4</b></div><div class="card"><span>Earned today</span><b>₹1,240</b></div><div class="card"><span>On shift since</span><b>8:45 AM</b></div></div>
+          <button type="button" class="btn sec js-open">End shift</button></div>
+        <div class="scrim"></div>
+        <div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc" tabindex="-1">
+          ${s.Layout === 'Artwork top' ? '<div class="img"></div>' : ''}
+          <div class="box">
+            <div class="cf"><div class="ti" id="dlg-title">${e(s.Title)}</div>${s.Layout === 'Artwork trailing' ? `<div class="da">${desc}<div class="art"></div></div>` : desc}</div>
+            <div class="acts"><div class="lead">${s['Secondary 1'] ? b('sec', 'Help') : ''}${s['Secondary 2'] ? b('sec', 'Edit') : ''}</div><div class="trail">${s.Dismiss ? b('ter', 'Cancel') : ''}${s.Confirm ? b('pri', 'Done') : ''}</div></div>
+          </div>
+          ${s['X dismiss'] ? `<button type="button" class="x js-close" aria-label="Close"><span>${CROSS}</span></button>` : ''}
+        </div></div></div>`;
+    },
+    after: (stage, s) => {
+      const page = stage.querySelector('.demo-phone'), scr = page.querySelector('.scr'), ov = page.querySelector('.ov'), dlg = ov.querySelector('.dlg'), opener = page.querySelector('.js-open');
+      const canDismiss = s.Dismiss || s['X dismiss'] || !(s.Confirm || s['Secondary 1'] || s['Secondary 2']);   // the scrim and Escape close a dialog that offers a way to dismiss it (or has no action at all)
+      const setOpen = (v, focus) => {
+        open = v; page.classList.toggle('is-open', v); scr.inert = v; ov.inert = !v;
+        if (focus) (v ? dlg : opener).focus({ preventScroll: true });
+      };
+      setOpen(open, false);
+      opener.addEventListener('click', () => setOpen(true, true));
+      page.querySelector('.scrim').addEventListener('click', () => { if (canDismiss) setOpen(false, false); });
+      ov.querySelectorAll('.js-close').forEach(el => el.addEventListener('click', () => setTimeout(() => setOpen(false, true), 120)));
+      page.addEventListener('keydown', ev => { if (ev.key === 'Escape' && open && canDismiss) setOpen(false, true); });
+    },
+  });
+})();
+</script>

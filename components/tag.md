@@ -1,115 +1,111 @@
 # Tag
 
-Status: **Proposed** · Tier: Core · Package: `SnabbitTag` · Figma: Components → Tags (`7:1574`)
+Status: **Reconciled** · Source: Orbit · Figma `211:15135` · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)
 
-A tag labels a thing with its status or category — *Ongoing*, *Paid*, *Cleaning*, *New*. It is read, not tapped. Anything tappable that looks like a tag is a Chip (selection) or an XS Button (action).
-
----
-
-## What changes from Figma
-
-| Today | Proposed | Why |
-| --- | --- | --- |
-| 7 colours: pink, gray, green, yellow, red, blue, **purple** | **6 tones**: brand, neutral, success, warning, error, info. Purple removed. | Purple is not in the palette. If it was standing in for tier, tier has its own component (`TierBadge`, P6). |
-| 3 styles: Filled, Soft, Outline | Same three, renamed `solid`, `soft`, `outline`. **Soft is the default.** | Soft gives colour + readable text at small sizes without shouting; solid is reserved for the one status that must dominate a card. |
-| 4 sizes (14 / 12 / 12 / 10 sp) | **3 sizes**: L 14 sp, M 12 sp, S 10 sp. S restricted. | The type rule forbids `Small` (10 sp) for anything essential — payment status, safety, errors. S exists for dense secondary metadata only. |
-| Palette variables (`Green/color-green-700`) | Semantic tokens; two proposed additions | Same as Button. |
-| Leading icon on every variant | Icon optional, Phosphor, leading only | One icon, one meaning (P1). |
+Labels, categorises or filters content. Display or Selection behaviour, Primary, Secondary or Tertiary hierarchy, eight colour styles and four sizes, with optional leading and trailing icons.
 
 ---
 
-## Anatomy
+## Figma
 
-```
-┌──────────────────┐
-│ [icon] Label     │   container · optional leading icon · label
-└──────────────────┘
-```
+| | |
+| --- | --- |
+| File | *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`) |
+| Page | ❖ Tag (`2010:336`) |
+| Component set | `Tag` (`211:15135`) · 832 variants |
+| Expert examples | `2016:4224` |
 
-Radius `sm` (4 dp) — tags are the one place the smallest radius is used, so they read as labels, not buttons. Internal icon–label gap 4 dp (L/M) or 2 dp (S). Horizontal padding 8 / 6 / 4 dp.
+## Properties
 
----
-
-## Tones × styles
-
-Every value is a semantic token. Two soft-text values have no token yet (proposed below).
-
-| Tone | `solid` fill · label | `soft` fill · label | `outline` border · label |
+| Property | Type | Values | Default |
 | --- | --- | --- | --- |
-| **brand** | `interactiveDefault` · `textInverse` | `bgBrandSubtle` · `textBrand` | `borderBrand` · `textBrand` |
-| **neutral** | gray.800 (`bgInverse`-adjacent)* · `textInverse` | `bgTertiary` · `textBody` | `borderStrong` · `textBody` |
-| **success** | `textSuccess` · `textInverse` | `bgSuccessSubtle` · green.700* | `borderSuccess` · `textSuccess` |
-| **warning** | `textWarning` · `textInverse` | `bgWarningSubtle` · yellow.700* | `borderWarning` · `textWarning` |
-| **error** | `textError` · `textInverse` | `bgErrorSubtle` · red.700* | `borderError` · `textError` |
-| **info** | `textInfo` · `textInverse` | blue.100* · blue.700* | `borderFocus` (blue.500) · `textInfo` |
+| Behavior | Variant | Display · Selection | Display |
+| Hierarchy | Variant | Primary · Secondary · Tertiary | Primary |
+| Color style | Variant | Gray · Blue · Purple · Magenta · Green · Yellow · Red · Orange | Gray |
+| Size | Variant | XSmall · Small · Medium · Large | XSmall |
+| State | Variant | Enabled · Disabled · Hover · Pressed | Enabled |
+| Selected | Variant | False · True | False |
+| Text | Text | any text | Label |
+| Icon leading | Boolean | true · false | true |
+| Icon trailing | Boolean | true · false | false |
+| Leading icon | Instance swap | any Orbit icon | `21:44946` |
+| Trailing icon | Instance swap | any Orbit icon | `21:44946` |
 
-\* **Token proposals.** Soft tags need a darker text step than the 600 status text to pass 4.5:1 on the 100 wash at 12 sp: `textSuccessStrong` = green.700, `textWarningStrong` = yellow.700, `textErrorStrong` = red.700, `textInfoStrong` = blue.700. Info also lacks a subtle wash: `bgInfoSubtle` = blue.100. Neutral solid uses gray.800 rather than `bgInverse` (gray.900) to sit below true black surfaces; propose `bgNeutralStrong` = gray.800. Until added, these are component-owned.
+Not every combination is drawn. Each drawn combination below has all 8 colour styles and all 4 sizes (32 variants).
 
-Contrast (label on fill): solid ≥ 4.5:1 for all tones except warning solid (`textWarning` #D97706 with white = 3.2:1) — **warning solid is therefore disallowed**; use warning soft or outline. Soft with the 700 text ≥ 4.6:1 everywhere.
-
----
-
-## Sizes
-
-| Size | Height | Pad X | Label | Icon | Use |
-| --- | --- | --- | --- | --- | --- |
-| `L` | 28 dp | 8 | `BodyMd` 14 sp Medium | 16 | Card headers, job status, anything the expert must not miss |
-| `M` | 24 dp | 6 | `Caption` 12 sp Medium | 14 | Default in lists and cards |
-| `S` | 20 dp | 4 | `Small` 10 sp Medium | 12 | Dense secondary metadata only. **Never** for payment, safety, errors or instructions. |
-
-Tags are never full-width and never wrap; a label that does not fit is shortened, not clipped.
-
----
-
-## Content
-
-- One or two words, sentence case, ≤ 12 characters in the longest language. *Ongoing*, *Paid*, *New*, *Late*, *Cleaning*.
-- Numbers are fine (*+₹50*, *2 hr*). Numerals stay Latin.
-- Icon (optional) is Phosphor `regular`, leading, from the register, and adds meaning the colour alone does not carry: `check-circle` on *Paid*, `clock` on *Late*, `warning-circle` on *Pending*. A tag whose meaning is a status **should** have an icon (P1: never colour alone).
-- No emoji, no all-caps.
-
----
+| Behavior | Hierarchy | States | Selected |
+| --- | --- | --- | --- |
+| Display | Primary · Secondary · Tertiary | Enabled · Disabled · Hover · Pressed | False |
+| Selection | Primary · Secondary | Enabled · Disabled · Hover · Pressed | False |
+| Selection | Primary · Secondary | Enabled · Hover · Pressed | True |
 
 ## Rules
 
-- **Tone is meaning, not decoration.** success = done/paid/verified; warning = delayed, we are fixing it (retrying, on hold) — not a normal *in progress*, which is info (2026-10-29); error = failed/penalty; info = neutral fact the expert should notice; brand = new/featured; neutral = category. A category is never green; a penalty is never blue.
-- **Tier colours never appear in a tag.** Tier is `TierBadge`.
-- **At most two tags per card**, and at most one `solid`. More than that and nothing is highlighted.
-- **Not interactive.** No pressed state, no ripple. If it must be tapped, it is a Chip.
-- **Red cards are assets, not tags.** A penalty count uses `asset/reward/red-card` + number; the word *Penalty* may be an error tag beside it.
+- **Pick the behaviour first.** `Behavior=Display` labels or categorises content and never holds a selection. `Behavior=Selection` filters content and can be turned on and off.
+- **Hierarchy sets the weight, not the meaning.** Primary is a solid fill, Secondary is a tinted surface, Tertiary has no fill at all. Use one hierarchy for one group of tags.
+- **Tertiary is for Display only.** Figma draws no Tertiary tag with `Behavior=Selection`, so a filter is always Primary or Secondary.
+- **Colour style carries the semantic role.** Gray is Neutral, Blue is Info, Purple is Emphasis, Magenta is Brand, Green is Success, Yellow is Warning, Red is Critical and Orange is Caution. Choose the style by what the tag means, not by how it looks.
+- **Use the tokens of the hierarchy.** Primary pairs a `fill-*` token with the matching `-on-bg-fill` text and icon tokens. Secondary pairs a `surface-*` token with the plain role text and icon tokens. Do not mix the two sets.
+- **Selected is a ring, not a new fill.** A selected tag keeps its fill and gains a `Border/Width/050` inside ring. The ring is `border-selected` on Primary and the role's own border token on Secondary.
+- **Hover and Pressed are a state layer.** Both lay `fill-transparent-selected` over the tag's own fill. Do not swap the fill for a darker colour.
+- **Disabled drops the colour style.** Every disabled tag uses the disabled fill, text and icon tokens, whatever its colour style. A disabled tag is never drawn selected.
+- **Use one of the four sizes.** XSmall 20, Small 24, Medium 32 and Large 40. Height, padding, gap, radius, icon size and text style change together, so do not resize a tag by hand.
+- **Icons are optional and follow the text.** The leading and trailing icons are 12 at XSmall and Small, 16 at Medium and 20 at Large, and take the tag's icon token.
 
----
+## States
 
-## Accessibility
+| State | What changes |
+| --- | --- |
+| Enabled | Primary: the role's fill (`Color/bg/fill/fill-inverse` for Gray) with `-on-bg-fill` text and icon. Secondary: the role's surface (`Color/bg/fill/fill-secondary` for Gray) with the role's text and icon. Tertiary: no fill, `Color/text/text`, the role's icon |
+| Hover | One layer of `Color/bg/fill/fill-transparent-selected` over the Enabled fill. On Tertiary it is the only fill |
+| Pressed | The Hover layer plus a second layer of the same strength |
+| Disabled | Fill `Color/bg/fill/fill-disabled` (Primary), `Color/bg/surface/surface-disabled` (Secondary), none (Tertiary). Text `Color/text/text-disabled`, icon `Color/icon/icon-disabled` |
+| Selected=True | Adds a `Border/Width/050` inside ring: `Color/border/border-selected` on Primary and on Secondary Gray, the role's border token (`Color/border/border-info`, `border-emphasis`, `border-brand`, `border-success`, `border-warning`, `border-critical`, `border-caution`) on Secondary. The ring is part of the layout, so the tag is 4 wider. Fill, text and icon stay as they were |
 
-Tag text is read by screen readers as part of its parent (e.g. "Cleaning job, Ongoing"). Colour is never the sole carrier: icon or wording carries the status. At 130 % font scaling tags grow in height; they do not clip.
+## Sizes
 
----
+| Size | Height | Padding | Gap | Radius | Icon | Text style |
+| --- | --- | --- | --- | --- | --- | --- |
+| XSmall | 20 | `Space/100` | `Space/050` | `Border/Radius/100` | 12 | `Body/body-sm/medium` |
+| Small | 24 | `Space/150` | `Space/050` | `Border/Radius/100` | 12 | `Body/body-lg/medium` |
+| Medium | 32 | `Space/200` | `Space/100` | `Border/Radius/200` | 16 | `Body/body-xl/medium` |
+| Large | 40 | `Space/250` | `Space/100` | `Border/Radius/200` | 20 | `Body/body-xl/semibold` |
 
-## Figma reconciliation
+Width hugs the content.
 
-1. Delete the purple colour set. Rename `Color` → `Tone` (Brand / Neutral / Success / Warning / Error / Info) and `Style` → `Style` (Solid / Soft / Outline).
-2. Collapse four sizes to L / M / S; delete the duplicate 12 sp row.
-3. Remove the Warning · Solid variant.
-4. Rebind fills, strokes and text to semantic variables; soft label text to the proposed `*Strong` tokens.
-5. Make the icon a boolean property, leading only.
+## Tokens
 
-Result: 6 × 3 × 3 − 3 (warning solid) = **51 variants** instead of 84.
+| Part | Token |
+| --- | --- |
+| Primary · Gray | `Color/bg/fill/fill-inverse` · `Color/icon/icon-inverse` · `Color/text/text-inverse` |
+| Primary · Green | `Color/bg/fill/fill-success` · `Color/icon/icon-success-on-bg-fill` · `Color/text/text-success-on-bg-fill` |
+| Primary · other colour fills | `Color/bg/fill/fill-info` · `Color/bg/fill/fill-emphasis` · `Color/bg/fill/fill-brand` · `Color/bg/fill/fill-warning` · `Color/bg/fill/fill-critical` · `Color/bg/fill/fill-caution` |
+| Primary · other colour icons | `Color/icon/icon-info-on-bg-fill` · `Color/icon/icon-emphasis-on-bg-fill` · `Color/icon/icon-brand-on-bg-fill` · `Color/icon/icon-critical-on-bg-fill` · `Color/icon/icon-caution-on-bg-fill` · `Color/icon/icon` (Yellow) |
+| Primary · other colour text | `Color/text/text-info-on-bg-fill` · `Color/text/text-emphasis-on-bg-fill` · `Color/text/text-brand-on-bg-fill` · `Color/text/text-critical-on-bg-fill` · `Color/text/text-caution-on-bg-fill` · `Color/text/text` (Yellow) |
+| Secondary · Gray | `Color/bg/fill/fill-secondary` · `Color/icon/icon` · `Color/text/text` |
+| Secondary · Green | `Color/bg/surface/surface-success` · `Color/icon/icon-success` · `Color/text/text-success` |
+| Secondary · other colour surfaces | `Color/bg/surface/surface-info` · `Color/bg/surface/surface-emphasis` · `Color/bg/surface/surface-brand` · `Color/bg/surface/surface-warning` · `Color/bg/surface/surface-critical` · `Color/bg/surface/surface-caution` |
+| Secondary · other colour icons | `Color/icon/icon-info` · `Color/icon/icon-emphasis` · `Color/icon/icon-brand` · `Color/icon/icon-warning` · `Color/icon/icon-critical` · `Color/icon/icon-caution` |
+| Secondary · other colour text | `Color/text/text-info` · `Color/text/text-emphasis` · `Color/text/text-brand` · `Color/text/text-critical` · `Color/text/text-caution` · `Color/text/text` (Yellow) |
+| Tertiary (no fill) · Gray | `Color/icon/icon` · `Color/text/text` |
+| Tertiary (no fill) · Green | `Color/icon/icon-success` · `Color/text/text` |
+| Tertiary (no fill) · other colours | The Secondary icon token of the role · `Color/text/text` |
+| Disabled · Primary | `Color/bg/fill/fill-disabled` · `Color/icon/icon-disabled` · `Color/text/text-disabled` |
+| Disabled · Secondary | `Color/bg/surface/surface-disabled` · `Color/icon/icon-disabled` · `Color/text/text-disabled` |
+| Disabled · Tertiary | no fill · `Color/icon/icon-disabled` · `Color/text/text-disabled` |
+| Hover · Pressed state layer | `Color/bg/fill/fill-transparent-selected` |
+| Selected ring · Primary and Secondary Gray | `Color/border/border-selected` · `Border/Width/050` |
+| Selected ring · Secondary, other colours | `Color/border/border-info` · `Color/border/border-emphasis` · `Color/border/border-brand` · `Color/border/border-success` · `Color/border/border-warning` · `Color/border/border-critical` · `Color/border/border-caution` · `Border/Width/050` |
 
----
+Size tokens are in the Sizes table.
 
-## Acceptance checklist
+## Notes from Figma
 
-| # | Check | Result |
-| --- | --- | --- |
-| 1 | ⚙ Targets ≥ 48 dp | n/a — not interactive |
-| 2 | ⚙ Semantic tokens only | ✅ except 6 proposed tokens, listed |
-| 3 | ⚙ Type scale only | ✅ BodyMd / Caption / Small (Medium) |
-| 4 | ⚙ Every state by ≥ 2 of colour/icon/shape/motion | ✅ tone + icon + wording; S size documented as metadata-only |
-| 5–6 | ⚙ States / tap guard | n/a |
-| 7 | ⚙ Fits four languages at large font | ⬜ 12-char budget set; verify |
-| 8 | ⚙ Motion | n/a |
-| 9 | Meaning without text | ✅ when icon present — status tags require one |
-| 10 | Greyscale | ✅ solid / soft / outline differ by form; icon carries status |
-| 14 | Status colours only for status; tier only for tier | ✅ purple removed; rule stated |
-| 15–16 | Copy review / device review | ⬜ pending |
+- Primary is solid and Secondary is tinted.
+- The eight colour styles map to Snabbit semantic tokens: Gray to Neutral, Red to Critical, Orange to Caution, Yellow to Warning, Green to Success, Blue to Info, Purple to Emphasis, Magenta to Brand.
+- Four sizes: XSmall 20, Small 24, Medium 32, Large 40.
+- Hover and Pressed use the `fill-transparent-selected` state layer.
+- In the Pressed variants the second state layer is a plain 8% black fill with no token bound. It has the same value as `fill-transparent-selected`.
+- Display and Selection variants with `Selected=False` are bound to the same tokens in every state. They differ only in that Selection has the `Selected=True` variants.
+- Yellow uses `Color/text/text` in every hierarchy, and `Color/icon/icon` on Primary. No `-on-bg-fill` warning token is bound.
+- The default leading and trailing icon is Heart (Solid).

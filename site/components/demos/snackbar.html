@@ -1,0 +1,60 @@
+<style>
+#demo-snackbar{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-snackbar .demo-phone{min-height:360px}
+#demo-snackbar .screen{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-200);padding:var(--space-600) var(--space-400)}
+#demo-snackbar .screen b{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight)}
+#demo-snackbar .screen span{font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);color:var(--color-text-secondary)}
+#demo-snackbar .trigger{margin-top:var(--space-400);height:var(--size-control-md);padding:var(--space-0) var(--space-400);border-radius:var(--border-radius-button);background:var(--color-bg-fill-brand);color:var(--color-text-brand-on-bg-fill);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight)}
+#demo-snackbar .trigger:active{background:var(--color-bg-fill-brand-selected)}
+/* 359 wide on a 375 screen: 8 clear on each side, at the bottom */
+#demo-snackbar .sn{position:absolute;left:8px;right:8px;bottom:var(--space-400);height:56px;display:flex;align-items:center;padding:var(--space-0) var(--space-100) var(--space-0) var(--space-200);border-radius:var(--border-radius-300);background:var(--color-bg-surface-inverse);box-shadow:var(--shadow-mid);color:var(--color-text-inverse);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+#demo-snackbar .sn.out{transform:translateY(24px);opacity:0;pointer-events:none}
+#demo-snackbar .lead{flex:none;display:flex;padding:var(--space-400) var(--space-200)}
+#demo-snackbar .lead svg{width:24px;height:24px;color:var(--color-icon-inverse)}
+#demo-snackbar .img{width:24px;height:24px;border-radius:var(--border-radius-100);background:var(--color-bg-fill-secondary)}
+/* Progress circle, Small: a 24 ring, 3 thick, with a quarter indicator */
+#demo-snackbar .ring{width:24px;height:24px}
+#demo-snackbar .ring .track{stroke:var(--color-bg-fill-secondary)}
+#demo-snackbar .ring .indi{stroke:var(--color-bg-fill-brand);transform-origin:12px 12px;animation:demo-snackbar-spin 1s linear infinite}
+@keyframes demo-snackbar-spin{to{transform:rotate(360deg)}}
+#demo-snackbar .text{flex:1;min-width:0;padding:var(--space-400) var(--space-200);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Undo: Button, Rect, Tertiary, Small, in its 48 high touch box, label in text-inverse */
+#demo-snackbar .undo{flex:none;display:flex;align-items:center;height:48px;padding:var(--space-150) var(--space-0)}
+#demo-snackbar .undo span{display:flex;align-items:center;justify-content:center;min-width:72px;height:36px;padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button);color:var(--color-text-inverse);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking)}
+#demo-snackbar .undo:active span{box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-inverse)}
+#demo-snackbar .undo:focus-visible span,#demo-snackbar .trigger:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-snackbar .sn{transition:none}#demo-snackbar .ring .indi{animation:none}}
+</style>
+<script>
+(function () {
+  const CHECK = '<svg viewBox="28 24 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M40 48C46.6274 48 52 42.6274 52 36C52 29.3726 46.6274 24 40 24C33.3726 24 28 29.3726 28 36C28 42.6274 33.3726 48 40 48ZM46.0048 32.946C46.4483 32.3915 46.3585 31.5825 45.8039 31.1389C45.2495 30.6953 44.4404 30.7852 43.9968 31.3397L37.9181 38.938L35.4865 37.1143C34.9184 36.6882 34.1125 36.8034 33.6865 37.3714C33.2604 37.9395 33.3756 38.7454 33.9436 39.1714L37.3722 41.7429C37.9278 42.1596 38.7138 42.0597 39.1476 41.5174L46.0048 32.946Z"/></svg>';
+  const RING = '<svg class="ring" viewBox="0 0 24 24" fill="none" stroke-width="3" role="img" aria-label="In progress"><circle class="track" cx="12" cy="12" r="10.5"/><path class="indi" d="M12 1.5A10.5 10.5 0 0 1 22.5 12"/></svg>';
+  const COPY = { Image: 'Photo added to the job', Progress: 'Uploading your ID proof', Icon: 'Job marked as done', none: 'Shift started' };
+  let open = true, timer = null;
+  OrbitDemo.mount('demo-snackbar', {
+    props: [
+      { name: 'Leading content', values: ['True', 'False'], default: 'True' },
+      { name: 'Leading content type', values: ['Image', 'Progress', 'Icon'], default: 'Image', when: s => s['Leading content'] === 'True' },
+      { name: 'Button', values: ['False', 'True'], default: 'False' },
+    ],
+    // without leading content Figma names the type N/A
+    variant: s => `Leading content=${s['Leading content']}, Leading content type=${s['Leading content'] === 'True' ? s['Leading content type'] : 'N/A'}, Button=${s.Button}`,
+    render: s => {
+      const type = s['Leading content'] === 'True' ? s['Leading content type'] : 'none';
+      const lead = type === 'none' ? '' : `<div class="lead">${type === 'Icon' ? CHECK : type === 'Progress' ? RING : '<span class="img" role="img" aria-label="Image"></span>'}</div>`;
+      const undo = s.Button === 'True' ? '<button type="button" class="undo"><span>Undo</span></button>' : '';
+      return `<div class="demo-phone"><div class="screen"><b>Deep cleaning, 2 BHK</b><span>Sector 45, Gurugram</span><button type="button" class="trigger">Show snackbar</button></div>
+<div class="sn${open ? '' : ' out'}" role="status">${lead}<div class="text">${COPY[type]}</div>${undo}</div></div>`;
+    },
+    after: stage => {
+      const sn = stage.querySelector('.sn'), undo = stage.querySelector('.undo');
+      const show = on => { open = on; sn.classList.toggle('out', !on); if (undo) undo.tabIndex = on ? 0 : -1; };
+      clearTimeout(timer);
+      // the screen's button shows it; it leaves on its own after 4 seconds, or at once on Undo
+      stage.querySelector('.trigger').addEventListener('click', () => { show(true); clearTimeout(timer); timer = setTimeout(() => show(false), 4000); });
+      if (undo) undo.addEventListener('click', () => { clearTimeout(timer); show(false); });
+      show(open);
+    },
+  });
+})();
+</script>

@@ -1,0 +1,41 @@
+<style>
+#demo-stepper{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-stepper .st{display:flex;align-items:center;gap:var(--space-100);height:48px}
+/* each button is a Secondary, Circle, Small Button: a 36 circle inside a 48 touch box */
+#demo-stepper .st .btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:var(--space-150);border-radius:var(--border-radius-button-full)}
+#demo-stepper .st .btn .disc{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:var(--space-250);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-stepper .st .btn:active .disc{background:var(--color-bg-fill-secondary-selected)}
+#demo-stepper .st .btn:disabled .disc{background:var(--color-bg-fill-disabled);color:var(--color-icon-disabled)}
+#demo-stepper .st .btn:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-4px}
+#demo-stepper .st .v{width:24px;text-align:center;color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);font-variant-numeric:tabular-nums}
+#demo-stepper .st.off .v{color:var(--color-text-disabled)}
+@media (prefers-reduced-motion:reduce){#demo-stepper .st .btn .disc{transition:none}}
+</style>
+<script>
+(function () {
+  const minus = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.67" y="7" width="10.67" height="2" fill="currentColor"/></svg>';
+  const plus = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9.14284 1.71427C9.14284 1.08309 8.63116 0.571411 7.99998 0.571411C7.36881 0.571411 6.85713 1.08309 6.85713 1.71427V6.85713H1.71427C1.08309 6.85713 0.571411 7.36881 0.571411 7.99998C0.571411 8.63116 1.08309 9.14284 1.71427 9.14284H6.85713V14.2857C6.85713 14.9169 7.36881 15.4286 7.99998 15.4286C8.63116 15.4286 9.14284 14.9169 9.14284 14.2857V9.14284H14.2857C14.9169 9.14284 15.4286 8.63116 15.4286 7.99998C15.4286 7.36881 14.9169 6.85713 14.2857 6.85713H9.14284V1.71427Z"/></svg>';
+  let refocus = null;
+  OrbitDemo.mount('demo-stepper', {
+    props: [
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Value', type: 'text', default: '0' },
+    ],
+    render: (s, api) => {
+      const dis = s.State === 'Disabled' ? ' disabled' : '';
+      return `<div class="st${dis ? ' off' : ''}" role="group" aria-label="Jobs per day">
+        <button type="button" class="btn" data-d="-1" aria-label="Subtract"${dis}><span class="disc">${minus}</span></button>
+        <output class="v" aria-live="polite">${api.esc(s.Value)}</output>
+        <button type="button" class="btn" data-d="1" aria-label="Add"${dis}><span class="disc">${plus}</span></button>
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      stage.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+        refocus = b.dataset.d;
+        api.set({ Value: String((parseInt(s.Value, 10) || 0) + Number(b.dataset.d)) });
+      }));
+      if (refocus) { stage.querySelector(`.btn[data-d="${refocus}"]`).focus({ preventScroll: true }); refocus = null; }
+    },
+  });
+})();
+</script>

@@ -1,0 +1,31 @@
+<style>
+#demo-check{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-check .ck{display:flex;width:24px;height:24px;padding:var(--space-050);border-radius:var(--border-radius-100)}
+#demo-check .ck .box{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:var(--border-radius-100);background:var(--color-bg-fill-brand);color:var(--color-icon-inverse);transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-check .ck:disabled .box{background:var(--color-bg-fill-brand-disabled);color:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-check .ck[data-sel="Unchecked"] .box{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected)}
+#demo-check .ck[data-sel="Unchecked"]:disabled .box{background:var(--color-bg-surface-disabled);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-disabled)}
+#demo-check .ck[data-sel="Preselected"] .box{background:transparent;color:var(--color-icon-brand)}
+#demo-check .ck[data-sel="Preselected"]:disabled .box{background:transparent;color:var(--color-icon-disabled)}
+#demo-check .ck:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-check .ck .box{transition:none}}
+</style>
+<script>
+OrbitDemo.mount('demo-check', {
+  props: [
+    { name: 'Selected', values: ['Checked', 'Unchecked', 'Indeterminate', 'Preselected'], default: 'Checked' },
+    { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+  ],
+  render: s => {
+    const tick = '<svg width="20" height="20" viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16.738 7.95512C17.0433 8.20492 17.0883 8.65494 16.8385 8.96025L11.2346 15.8094C10.7233 16.4344 9.79599 16.5117 9.18828 15.9799L7.24393 14.2786C6.94705 14.0188 6.91697 13.5676 7.17674 13.2707C7.43651 12.9738 7.88777 12.9437 8.18465 13.2035L10.129 14.9048L15.7329 8.05564C15.9827 7.75032 16.4327 7.70532 16.738 7.95512Z"/></svg>';
+    const minus = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.67" y="7" width="10.67" height="2" rx="1" fill="currentColor"/></svg>';
+    const mark = s.Selected === 'Unchecked' ? '' : s.Selected === 'Indeterminate' ? minus : tick;
+    const aria = s.Selected === 'Indeterminate' ? 'mixed' : s.Selected === 'Unchecked' ? 'false' : 'true';
+    return `<button type="button" class="ck" role="checkbox" aria-label="Check" aria-checked="${aria}" data-sel="${s.Selected}"${s.State === 'Disabled' ? ' disabled' : ''}><span class="box">${mark}</span></button>`;
+  },
+  after: (stage, s, api) => {
+    // Unchecked turns Checked; every other value clears to Unchecked, except Indeterminate, which resolves to Checked
+    stage.querySelector('.ck').addEventListener('click', () => api.set({ Selected: s.Selected === 'Unchecked' || s.Selected === 'Indeterminate' ? 'Checked' : 'Unchecked' }));
+  },
+});
+</script>

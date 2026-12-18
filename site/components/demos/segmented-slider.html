@@ -1,0 +1,85 @@
+<style>
+#demo-segmented-slider{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-segmented-slider .ss{display:flex;flex-direction:column;justify-content:center;width:375px;max-width:100%;height:48px;padding:var(--space-0);touch-action:none;cursor:pointer}
+#demo-segmented-slider .row{display:flex;align-items:center;height:4px;padding:var(--space-0) var(--space-400)}
+#demo-segmented-slider .core{flex:1;display:flex;gap:var(--space-050);height:4px}
+#demo-segmented-slider .cap,#demo-segmented-slider .seg{position:relative;height:4px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary);transition:background var(--dur) var(--ease)}
+#demo-segmented-slider .cap{width:14px;flex:none}
+#demo-segmented-slider .seg{flex:1}
+#demo-segmented-slider .on{background:var(--color-bg-fill-brand)}
+#demo-segmented-slider .ss.disabled .on{background:var(--color-bg-fill-brand-disabled)}
+/* the knob sits on the end of the last active segment, or on the start of the leading cap when none is active */
+#demo-segmented-slider .knob{position:absolute;top:-12px;left:100%;width:28px;height:28px;margin-left:-14px;border-radius:var(--border-radius-full);background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-secondary),var(--shadow-lowest);cursor:grab;z-index:1;transition:background var(--dur) var(--ease)}
+#demo-segmented-slider .cap .knob{left:0}
+#demo-segmented-slider .knob.active-knob,#demo-segmented-slider .ss.dragging .knob{background:var(--color-bg-fill-brand)}
+#demo-segmented-slider .ss.dragging .knob{cursor:grabbing}
+#demo-segmented-slider .knob.disabled-knob{background:var(--color-bg-fill-secondary-selected)}
+#demo-segmented-slider .knob:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-segmented-slider .pin{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#demo-segmented-slider .pin-head{padding:var(--space-300) var(--space-400);border-radius:var(--border-radius-full);background:var(--color-bg-fill-inverse);color:var(--color-text-inverse);white-space:nowrap;font-size:var(--text-body-md-semibold-size);line-height:var(--text-body-md-semibold-line);font-weight:var(--text-body-md-semibold-weight);letter-spacing:var(--text-body-md-semibold-tracking)}
+#demo-segmented-slider .pin-needle{width:2px;height:20px;background:var(--color-bg-fill-inverse)}
+#demo-segmented-slider .ss.disabled,#demo-segmented-slider .ss.disabled .knob{cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){#demo-segmented-slider .cap,#demo-segmented-slider .seg,#demo-segmented-slider .knob{transition:none}}
+</style>
+<script>
+(function () {
+  const LAYOUTS = ['10 segments active', '9 segments active', '8 segments active', '7 segments active', '6 segments active', '5 segments active', '4 segments active', '3 segments active', '2 segments active', '1 segment active', 'No segment active'];
+  const KNOBS = ['Knob / Enabled', 'Knob / Active', 'Knob / Active + value', 'Knob / Disabled'];
+  const countOf = l => l[0] === 'N' ? 0 : parseInt(l, 10);
+  const layoutOf = n => n === 0 ? 'No segment active' : n === 1 ? '1 segment active' : n + ' segments active';
+  const shown = s => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(i => i < 3 || s['Segment ' + i]);
+  // the segment that carries the knob: the active count, or the last shown segment below it when that one is hidden
+  const holder = (s, n) => shown(s).filter(i => i <= n).pop() || 0;
+  let refocus = false;
+  OrbitDemo.mount('demo-segmented-slider', {
+    props: [
+      { name: 'Layout', values: LAYOUTS, default: '10 segments active' },
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Knob state', values: KNOBS, default: 'Knob / Enabled', when: s => s.State === 'Enabled' },
+    ].concat([3, 4, 5, 6, 7, 8, 9, 10].map(i => ({ name: 'Segment ' + i, type: 'boolean', default: true }))),
+    variant: s => `Layout=${s.Layout}, State=${s.State}`,
+    // every Layout and State pair is drawn; hiding the segment that carries the knob hides the knob in Figma
+    drawn: s => { const n = countOf(s.Layout); return n === 0 || shown(s).includes(n); },
+    render: s => {
+      const off = s.State === 'Disabled', n = countOf(s.Layout), h = holder(s, n);
+      const k = off ? 'Knob / Disabled' : s['Knob state'];
+      const kc = k === 'Knob / Disabled' ? ' disabled-knob' : k === 'Knob / Enabled' ? '' : ' active-knob';
+      const knob = `<div class="knob${kc}" role="slider" tabindex="${off ? -1 : 0}" aria-label="Value" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${n}"${off ? ' aria-disabled="true"' : ''}>${k === 'Knob / Active + value' ? `<span class="pin"><span class="pin-head">${n}</span><span class="pin-needle"></span></span>` : ''}</div>`;
+      return `<div class="ss${off ? ' disabled' : ''}"><div class="row"><div class="cap lead${n >= 1 ? ' on' : ''}" data-i="0">${h === 0 ? knob : ''}</div><div class="core">` +
+        shown(s).map(i => `<div class="seg${i <= n ? ' on' : ''}" data-i="${i}">${i === h ? knob : ''}</div>`).join('') +
+        `</div><div class="cap trail${n === 10 ? ' on' : ''}"></div></div></div>`;
+    },
+    after: (stage, s, api) => {
+      const root = stage.querySelector('.ss'), knob = stage.querySelector('.knob');
+      if (refocus) { refocus = false; knob.focus(); }
+      if (s.State === 'Disabled') return;
+      const stops = [...stage.querySelectorAll('[data-i]')];           // the leading cap, then each shown segment
+      const lead = stage.querySelector('.cap.lead'), trail = stage.querySelector('.cap.trail');
+      let cur = countOf(s.Layout), drag = false;
+      // repaint in place while dragging, so the knob snaps from stop to stop under the finger
+      const paint = n => {
+        cur = n;
+        stops.forEach(el => { const i = Number(el.dataset.i); if (i) el.classList.toggle('on', i <= n); if (i === n) el.appendChild(knob); });
+        lead.classList.toggle('on', n >= 1); trail.classList.toggle('on', n === 10);
+        knob.setAttribute('aria-valuenow', n); const p = knob.querySelector('.pin-head'); if (p) p.textContent = n;
+      };
+      const nearest = x => {
+        let best = 0, d = Infinity;
+        stops.forEach(el => { const r = el.getBoundingClientRect(), i = Number(el.dataset.i), sx = i ? r.right : r.left; if (Math.abs(x - sx) < d) { d = Math.abs(x - sx); best = i; } });
+        return best;
+      };
+      root.addEventListener('pointerdown', e => { drag = true; root.classList.add('dragging'); root.setPointerCapture(e.pointerId); paint(nearest(e.clientX)); e.preventDefault(); });
+      root.addEventListener('pointermove', e => { if (drag) { const n = nearest(e.clientX); if (n !== cur) paint(n); } });
+      const end = () => { if (!drag) return; drag = false; root.classList.remove('dragging'); refocus = true; api.set({ Layout: layoutOf(cur) }); };
+      root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+      knob.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const ids = stops.map(el => Number(el.dataset.i)), at = ids.indexOf(holder(s, cur));
+        const to = e.key === 'Home' ? 0 : e.key === 'End' ? ids.length - 1 : Math.max(0, Math.min(ids.length - 1, at + d));
+        refocus = true; api.set({ Layout: layoutOf(ids[to]) });
+      });
+    },
+  });
+})();
+</script>

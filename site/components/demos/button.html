@@ -1,0 +1,256 @@
+<style>
+#demo-button{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* Button: outer 48 high frame, the button inside it */
+#demo-button .bw{display:flex;flex-direction:column;align-items:center;gap:var(--space-200);max-width:100%}
+#demo-button .b{--bg:transparent;--fg:var(--color-text);--ic:var(--color-icon);--lb:var(--color-bg-surface);position:relative;display:flex;align-items:center;justify-content:center;gap:var(--space-200);height:48px;max-width:100%;padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);background:var(--bg);color:var(--fg);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);white-space:nowrap;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-button .b svg{color:var(--ic)}
+#demo-button .b.fixed{width:256px}
+#demo-button .b.sh-pill,#demo-button .b.sh-circle{border-radius:var(--border-radius-button-full)}
+#demo-button .b.sh-square,#demo-button .b.sh-circle{padding:var(--space-350)}
+#demo-button .b.sh-square.fixed,#demo-button .b.sh-circle.fixed{width:48px}
+#demo-button .b.sm{height:36px;margin:var(--space-150) var(--space-0);padding:var(--space-250) var(--space-400);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking)}
+#demo-button .b.sm.sh-square,#demo-button .b.sm.sh-circle{margin:var(--space-150);padding:var(--space-250)}
+#demo-button .b.sm.sh-square.fixed,#demo-button .b.sm.sh-circle.fixed{width:36px}
+#demo-button .b.sm.lo{padding:var(--space-200)}
+#demo-button .b .lab{overflow:hidden;text-overflow:ellipsis}
+#demo-button .b .in{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-button .b.sm .in{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-button .b .tt{white-space:pre;font-variant-numeric:tabular-nums}
+#demo-button .b .grow{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--space-200);min-width:0}
+#demo-button .b .end-abs{position:absolute;right:var(--space-400);top:50%;transform:translateY(-50%)}
+#demo-button .b.st-loading.sh-pill{min-width:72px}
+/* appearance */
+#demo-button .b.ap-primary{--bg:var(--color-bg-fill-brand);--fg:var(--color-text-inverse);--ic:var(--color-icon-inverse)}
+#demo-button .b.ap-secondary{--bg:var(--color-bg-fill-secondary)}
+#demo-button .b.ap-tertiary{--lb:var(--color-bg-fill-secondary)}
+#demo-button .b.ap-tertiary.sh-pill{--bg:var(--color-bg-fill-secondary)}
+/* state: Pressed is also what pointer down shows on a Default button */
+#demo-button .b.b.b.ap-primary.st-pressed,#demo-button .b.b.b.ap-primary.st-default:active{--bg:var(--color-bg-fill-brand-selected)}
+#demo-button .b.b.b.ap-secondary.st-pressed,#demo-button .b.b.b.ap-secondary.st-default:active{--bg:var(--color-bg-fill-secondary-selected)}
+#demo-button .b.b.b.ap-tertiary.st-pressed,#demo-button .b.b.b.ap-tertiary.st-default:active{--bg:var(--color-bg-fill-selected)}
+#demo-button .b.b.b.st-active{--bg:var(--color-bg-fill-brand);--fg:var(--color-text-inverse);--ic:var(--color-icon-inverse)}
+#demo-button .b.b.b.st-disabled{--bg:var(--color-bg-fill-disabled);--fg:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
+#demo-button .b.b.b.ap-tertiary.st-disabled{--bg:transparent}
+#demo-button .b.b.b.ap-tertiary.sh-pill.st-disabled{--bg:var(--color-bg-fill-disabled)}
+#demo-button .b:focus-visible,#demo-button .sl-h:focus-visible,#demo-button .ck:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* Loader */
+#demo-button .ld{animation:demo-button-spin .8s linear infinite}
+#demo-button .ld .base{color:var(--lb)} #demo-button .ld .prog{color:var(--color-bg-fill-inverse)}
+@keyframes demo-button-spin{to{transform:rotate(360deg)}}
+/* Label bottom */
+#demo-button .bl{width:96px;text-align:center;color:var(--color-text);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-button .bl.sm{width:72px;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+/* Sliding */
+#demo-button .sl{position:relative;width:256px;max-width:100%;height:48px;border-radius:var(--border-radius-button);background:var(--color-bg-fill-secondary);overflow:hidden;user-select:none;-webkit-user-select:none}
+#demo-button .sl.sm{height:36px;margin:var(--space-150) var(--space-0)}
+#demo-button .sl-lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-350) var(--space-350) var(--space-350) 62px;color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);white-space:nowrap;pointer-events:none;transition:color var(--dur) var(--ease)}
+#demo-button .sl.sm .sl-lab{padding:var(--space-200) var(--space-350) var(--space-200) 50px}
+#demo-button .sl .sl-h{position:absolute;left:0;top:0;height:100%;width:48px;min-width:48px;max-width:100%;display:flex;align-items:center;justify-content:flex-end;padding:var(--space-350);border-radius:var(--border-radius-300);background:var(--color-bg-fill-brand);color:var(--color-icon-inverse);cursor:grab;touch-action:none;transition:width var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-button .sl.sm .sl-h{width:36px;min-width:36px;padding:var(--space-250)}
+#demo-button .sl.st-drage .sl-h{width:96px}
+#demo-button .sl.dragging .sl-h{transition:none;cursor:grabbing}
+#demo-button .sl.st-complete .sl-h,#demo-button .sl.st-disabled .sl-h{width:100%;cursor:default}
+#demo-button .sl.st-complete .sl-lab,#demo-button .sl.st-disabled .sl-lab{padding-left:0;padding-right:0;z-index:1}
+#demo-button .sl.st-complete .sl-lab{color:var(--color-text-inverse)}
+#demo-button .sl.st-disabled .sl-h{background:var(--color-bg-fill-disabled);justify-content:flex-start;cursor:not-allowed}
+#demo-button .sl.st-disabled .sl-lab{color:var(--color-text-disabled)}
+/* Button dock */
+#demo-button .dockph{min-height:460px;height:460px}
+#demo-button .dockwide{width:100%;max-width:1024px;height:380px;display:flex;flex-direction:column;background:var(--color-bg);overflow:hidden}
+#demo-button .scr{flex:1;min-height:0;overflow-y:auto;padding:var(--space-400)}
+#demo-button .dockwide .scr{padding:var(--space-600)}
+#demo-button .scr h4{margin:0 0 var(--space-200);color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-button .scr .row{display:flex;justify-content:space-between;gap:var(--space-400);padding:var(--space-350) var(--space-0);border-bottom:var(--border-width-025) solid var(--color-border-secondary);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);color:var(--color-text-secondary)}
+#demo-button .scr .row b{color:var(--color-text);font-weight:var(--text-body-lg-semibold-weight);text-align:right}
+#demo-button .dock{flex:none;position:relative;display:flex;flex-direction:column;background:var(--color-bg-surface);padding-top:var(--space-400)}
+#demo-button .dock.wide{padding-top:var(--space-600)}
+#demo-button .dock.acc{padding-top:var(--space-0)}
+#demo-button .dock.over{box-shadow:var(--shadow-low)}
+#demo-button .dock.nohome{padding-bottom:var(--space-400)}
+#demo-button .dock.wide.nohome{padding-bottom:var(--space-600)}
+#demo-button .dk-acc{display:flex;align-items:center;gap:var(--space-400);height:56px;padding:var(--space-0) var(--space-400);background:var(--color-bg-surface);color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);cursor:pointer}
+#demo-button .dock.wide .dk-acc{padding:var(--space-0) var(--space-600)}
+#demo-button .dk-btns{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-button .dk-btns .b{width:100%}
+#demo-button .dock.wide .dk-btns{flex-direction:row;justify-content:space-between;align-items:center;gap:var(--space-400);padding:var(--space-0) var(--space-600)}
+#demo-button .dk-grp{display:flex;align-items:center;gap:var(--space-400);min-width:0}
+#demo-button .dock.wide .dk-btns .b{width:160px;flex:0 1 160px;min-width:0}
+#demo-button .dk-home{display:flex;justify-content:center;align-items:flex-end;height:34px;padding-bottom:var(--space-200)}
+#demo-button .dk-home i{display:block;width:134px;height:5px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-inverse)}
+#demo-button .ck{display:flex;flex:none;width:24px;height:24px;padding:var(--space-050);border-radius:var(--border-radius-100)}
+#demo-button .ck .box{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:var(--border-radius-100);background:var(--color-bg-fill-brand);color:var(--color-icon-inverse);transition:background var(--dur) var(--ease)}
+#demo-button .ck[aria-checked="false"] .box{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected)}
+#demo-button .ck[aria-checked="false"] svg{display:none}
+@media (prefers-reduced-motion:reduce){#demo-button .b,#demo-button .sl .sl-h,#demo-button .sl-lab,#demo-button .ck .box{transition:none}#demo-button .ld{animation-duration:2.4s}}
+</style>
+<script>
+(function () {
+  const root = document.getElementById('demo-button');
+  const esc = OrbitDemo.esc;
+  const ICON = {
+    heart: z => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.72484 1.01367C7.12708 1.11726 8.58809 1.81038 9.9888 3.20986C11.3909 1.81447 12.8553 1.12553 14.2608 1.02461C15.8474 0.910689 17.249 1.55506 18.2602 2.57141C20.2493 4.57074 20.8554 8.18404 18.3465 10.6612L18.3299 10.6771L10.4732 17.9515C10.1993 18.205 9.7765 18.205 9.50268 17.9515L1.6459 10.6771C1.63869 10.6704 1.63163 10.6636 1.6247 10.6566C-0.847792 8.17042 -0.244222 4.5571 1.73671 2.55772C2.74425 1.5408 4.14126 0.89668 5.72484 1.01367Z"/></svg>`,
+    chevron: () => '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" transform="translate(5 6.667)" d="M10 0V3.167L5 7L0 3.167V0L5 3.833L10 0Z"/></svg>',
+    arrow: () => '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="translate(2 3)" d="M20.2 9L13.7 18H10.2L15.7 10.5H0V7.5H15.7L10.2 0H13.7L20.2 9Z"/></svg>',
+    forward: z => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.5613 6.01008C12.0034 5.45218 12.0034 4.54766 12.5613 3.98976C13.1192 3.43188 14.0237 3.43188 14.5816 3.98976L19.5816 8.98976C20.1395 9.54766 20.1395 10.4522 19.5816 11.0101L14.5816 16.0101C14.0237 16.5679 13.1192 16.5679 12.5613 16.0101C12.0034 15.4522 12.0034 14.5476 12.5613 13.9898L15.1226 11.4285H1.42857C0.639572 11.4285 0 10.7889 0 9.99992C0 9.21095 0.639572 8.57135 1.42857 8.57135H15.1226L12.5613 6.01008Z"/></svg>`,
+    loader: z => `<svg class="ld" width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path class="base" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10 2.62511C5.89925 2.62511 2.62511 5.89925 2.62511 10C2.62511 14.1007 5.89925 17.3749 10 17.3749C14.1007 17.3749 17.3749 14.1007 17.3749 10C17.3749 5.89925 14.1007 2.62511 10 2.62511ZM0.166809 10C0.166809 4.56928 4.56928 0.166809 10 0.166809C15.4307 0.166809 19.8332 4.56928 19.8332 10C19.8332 15.4307 15.4307 19.8332 10 19.8332C4.56928 19.8332 0.166809 15.4307 0.166809 10Z"/><path class="prog" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M17.3749 10C17.3749 5.92696 14.073 2.62511 10 2.62511V0.166809C15.4307 0.166809 19.8332 4.56928 19.8332 10H17.3749Z"/></svg>`,
+    tick: '<svg width="20" height="20" viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16.738 7.95512C17.0433 8.20492 17.0883 8.65494 16.8385 8.96025L11.2346 15.8094C10.7233 16.4344 9.79599 16.5117 9.18828 15.9799L7.24393 14.2786C6.94705 14.0188 6.91697 13.5676 7.17674 13.2707C7.43651 12.9738 7.88777 12.9437 8.18465 13.2035L10.129 14.9048L15.7329 8.05564C15.9827 7.75032 16.4327 7.70532 16.738 7.95512Z"/></svg>',
+  };
+  const isBtn = s => s.View === 'Button', isDock = s => s.View === 'Button dock';
+  const sliding = s => s.shape === 'Sliding', round = s => s.shape === 'Square' || s.shape === 'Circle';
+  const st = s => sliding(s) ? s.state_s : s.state;
+
+  // Timer: counts down from 0:30, holds at 0:00, a press starts it again
+  const TIMER_MS = 30000; let timerEnd = 0, timerId = 0;
+  const fmt = ms => { const t = Math.ceil(Math.max(0, ms) / 1000); return ` (${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')})`; };
+  // Sliding: the drag in progress, kept across re-renders
+  let drag = null, lastShape = 'Rect', accChecked = true, api0 = null;
+
+  // a plain Button, also used inside the dock
+  function button(o) {
+    const z = o.size === 'Small' ? 16 : 20, sm = o.size === 'Small' ? ' sm' : '';
+    const cls = `b sh-${o.shape.toLowerCase()} ap-${o.appearance.toLowerCase()} st-${o.state.toLowerCase()}${sm}${o.fixed ? ' fixed' : ''}${o.layout === 'Label only' && (o.shape === 'Square' || o.shape === 'Circle') ? ' lo' : ''}`;
+    const attrs = `${o.state === 'Disabled' ? ' disabled' : ''}${o.state === 'Loading' ? ' aria-busy="true" aria-label="Loading"' : ''}${o.state === 'Active' ? ' aria-pressed="true"' : ''}${o.attr || ''}`;
+    let inner;
+    if (o.state === 'Loading') inner = ICON.loader(z);
+    else if (o.layout === 'Icon only') inner = ICON.heart(z);
+    else if (o.shape === 'Square' || o.shape === 'Circle') inner = `<span class="in">${o.layout === 'Label only' ? '01' : esc(o.label)}</span>`;
+    else {
+      const text = o.shape === 'Timer' ? `<span class="lab in">${esc(o.label)}</span><span class="tt">${fmt(o.state === 'Disabled' ? 0 : timerEnd ? timerEnd - Date.now() : TIMER_MS)}</span>` : `<span class="lab">${esc(o.label)}</span>`;
+      const lead = o.iconLeading ? ICON.heart(z) : '';
+      if (o.shape === 'Timer') inner = `<span class="grow">${lead}<span style="display:flex;min-width:0">${text}</span></span>${o.iconEnding ? ICON.arrow() : ''}`;
+      else if (o.shape === 'Pill') inner = lead + text + (o.iconEnding ? ICON.chevron() : '');
+      else inner = lead + text + (o.iconEnding ? `<span class="end-abs">${ICON.chevron()}</span>` : '');
+    }
+    const label = o.layout === 'Icon only' && o.state !== 'Loading' ? ` aria-label="${esc(o.label)}"` : '';
+    return `<button type="button" class="${cls}"${label}${attrs}>${inner}</button>`;
+  }
+
+  function slidingButton(s) {
+    const state = s.state_s, sm = s.size === 'Small';
+    if (state === 'Loading') return `<div class="bw">${button({ shape: 'Rect', appearance: 'Primary', state: 'Loading', size: s.size, fixed: true, label: s.Label })}</div>`;
+    const dragging = state === 'Drage' && drag;
+    const pct = state === 'Complete' ? 100 : state === 'Drage' ? (dragging ? Math.round(drag.pct) : 25) : 0;
+    return `<div class="bw"><div class="sl st-${state.toLowerCase()}${sm ? ' sm' : ''}${dragging ? ' dragging' : ''}"><span class="sl-lab">${esc(s.Label)}</span>` +
+      `<button type="button" class="sl-h" role="slider" aria-label="Slide to confirm: ${esc(s.Label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"${state === 'Disabled' ? ' disabled' : ''}${dragging ? ` style="width:${drag.w}px"` : ''}>${ICON.forward(sm ? 16 : 20)}</button></div></div>`;
+  }
+
+  function dock(s) {
+    const wide = s.Display === 'Wide', acc = s['Accessory view'] === 'True', over = s.Overflow === 'True', home = s['Home indicator'] === 'True';
+    const btn = (appearance, label) => button({ shape: 'Rect', appearance, state: 'Default', size: 'Medium', layout: 'Label', label });
+    const b2 = s['Button 2'] ? btn('Tertiary', 'Cancel') : '', b3 = s['Button 3'] ? btn('Secondary', 'Save for later') : '', b4 = s['Button 4'] ? btn('Secondary', 'Get help') : '', primary = btn('Primary', 'Confirm details');
+    const btns = wide ? `<div class="dk-grp">${b4}${b3}</div><div class="dk-grp">${b2}${primary}</div>` : b4 + b3 + primary + b2;
+    const rows = [['Name', 'Asha Kumari'], ['Phone', '98xxx xx210'], ['Service area', 'Indiranagar'], ['Shift', '8 am to 2 pm'], ['Bank account', 'Ending 4471'], ['Weekly payout', 'Every Monday'], ['Emergency contact', 'Added'], ['Uniform size', 'Medium'], ['Language', 'Hindi, Kannada']];
+    // Overflow=False: the content ends above the dock. Overflow=True: it runs on underneath, and the dock takes Shadow/low
+    const list = (over ? rows : rows.slice(0, wide ? 3 : 4)).map(r => `<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+    const accRow = acc ? `<label class="dk-acc"><button type="button" class="ck" role="checkbox" aria-checked="${accChecked}" aria-label="My details are correct"><span class="box">${ICON.tick}</span></button><span>My details are correct</span></label>` : '';
+    const d = `<div class="dock${wide ? ' wide' : ''}${acc ? ' acc' : ''}${over ? ' over' : ''}${home ? '' : ' nohome'}">${accRow}<div class="dk-btns">${btns}</div>${home ? '<div class="dk-home"><i></i></div>' : ''}</div>`;
+    return `<div class="${wide ? 'dockwide' : 'demo-phone dockph'}"><div class="scr"${over ? ' tabindex="0"' : ''}><h4>Check your details</h4>${list}</div>${d}</div>`;
+  }
+
+  // which combinations Figma draws
+  function drawn(s) {
+    if (isDock(s)) return true;
+    const five = ['Default', 'Pressed', 'Active', 'Disabled', 'Loading'], notPrimary = s.appearance !== 'Primary';
+    switch (s.shape) {
+      case 'Rect': return s.Layout === 'Label' && s.behavior === 'Fixed width' && five.includes(s.state) && !(s.appearance === 'Primary' && s.state === 'Active');
+      case 'Pill': return notPrimary && s.Layout === 'Label' && s.behavior === 'Intrinsic width' && five.includes(s.state);
+      case 'Square': case 'Circle': return notPrimary && s.Layout !== 'Label' && s.behavior === 'Fixed width' && five.includes(s.state);
+      case 'Timer': return s.appearance === 'Primary' && s.Layout === 'Label' && s.behavior === 'Fixed width' && s.state !== 'Active';
+      case 'Sliding': return s.behavior === 'Fixed width';
+    }
+  }
+
+  // moving to another shape lands on a combination Figma draws for it
+  function coerce(s) {
+    const p = {};
+    if (s.shape === 'Pill') { if (s.appearance === 'Primary') p.appearance = 'Secondary'; p.Layout = 'Label'; p.behavior = 'Intrinsic width'; }
+    else if (round(s)) { if (s.appearance === 'Primary') p.appearance = 'Secondary'; if (s.Layout === 'Label') p.Layout = 'Icon only'; p.behavior = 'Fixed width'; }
+    else if (s.shape === 'Timer') { p.appearance = 'Primary'; p.Layout = 'Label'; p.behavior = 'Fixed width'; if (s.state === 'Active') p.state = 'Default'; }
+    else if (s.shape === 'Sliding') { p.appearance = 'Secondary'; p.Layout = 'Label'; p.behavior = 'Fixed width'; }
+    else { p.Layout = 'Label'; p.behavior = 'Fixed width'; }
+    Object.keys(p).forEach(k => { if (p[k] === s[k]) delete p[k]; });
+    return p;
+  }
+
+  const api = OrbitDemo.mount('demo-button', {
+    props: [
+      { name: 'View', values: ['Button', 'Button dock'], default: 'Button' },
+      { name: 'shape', values: ['Pill', 'Rect', 'Square', 'Circle', 'Timer', 'Sliding'], default: 'Rect', when: isBtn },
+      { name: 'appearance', values: ['Primary', 'Secondary', 'Tertiary'], default: 'Primary', when: s => isBtn(s) && !sliding(s) },
+      { name: 'state', values: ['Default', 'Pressed', 'Active', 'Disabled', 'Loading'], default: 'Default', when: s => isBtn(s) && !sliding(s) },
+      { name: 'state_s', label: 'state', values: ['Enabled', 'Drage', 'Complete', 'Disabled', 'Loading'], default: 'Enabled', when: s => isBtn(s) && sliding(s) },
+      { name: 'size', values: ['Medium', 'Small'], default: 'Medium', when: isBtn },
+      { name: 'Layout', values: ['Label', 'Icon only', 'Label only'], default: 'Label', when: s => isBtn(s) && !sliding(s) },
+      { name: 'behavior', values: ['Fixed width', 'Intrinsic width'], default: 'Fixed width', when: s => isBtn(s) && !sliding(s) },
+      { name: 'Label', type: 'text', default: 'Label', when: isBtn },
+      { name: 'Icon leading', type: 'boolean', default: false, when: s => isBtn(s) && !sliding(s) && !round(s) && s.Layout === 'Label' },
+      { name: 'Icon ending', type: 'boolean', default: false, when: s => isBtn(s) && !sliding(s) && !round(s) && s.Layout === 'Label' },
+      { name: 'Label bottom', type: 'boolean', default: false, when: s => isBtn(s) && round(s) },
+      { name: 'Display', values: ['Narrow', 'Wide'], default: 'Narrow', when: isDock },
+      { name: 'Accessory view', values: ['False', 'True'], default: 'False', when: isDock },
+      { name: 'Overflow', values: ['False', 'True'], default: 'False', when: isDock },
+      { name: 'Home indicator', values: ['True', 'False'], default: 'True', when: isDock },
+      { name: 'Button 2', type: 'boolean', default: false, when: isDock },
+      { name: 'Button 3', type: 'boolean', default: false, when: isDock },
+      { name: 'Button 4', type: 'boolean', default: false, when: isDock },
+    ],
+    drawn,
+    variant: s => isDock(s)
+      ? `Button dock · Display=${s.Display}, Accessory view=${s['Accessory view']}, Overflow=${s.Overflow}, Home indicator=${s['Home indicator']}`
+      : `shape=${s.shape}, appearance=${sliding(s) ? 'Secondary' : s.appearance}, state=${st(s)}, size=${s.size}, Layout=${sliding(s) ? 'Label' : s.Layout}, behavior=${sliding(s) ? 'Fixed width' : s.behavior}`,
+    render: s => {
+      if (isDock(s)) { root.dataset.stage = s.Display === 'Wide' ? 'flush' : 'bg'; return dock(s); }
+      delete root.dataset.stage;
+      if (sliding(s)) return slidingButton(s);
+      const b = button({ shape: s.shape, appearance: s.appearance, state: s.state, size: s.size, layout: s.Layout, fixed: s.behavior === 'Fixed width', label: s.Label, iconLeading: s['Icon leading'], iconEnding: s['Icon ending'] });
+      const bottom = round(s) && s['Label bottom'] ? `<span class="bl${s.size === 'Small' ? ' sm' : ''}">${esc(s.Label)}</span>` : '';
+      return `<div class="bw">${b}${bottom}</div>`;
+    },
+    after: (stage, s, api) => {
+      api0 = api; clearInterval(timerId);
+      if (isDock(s)) {
+        const ck = stage.querySelector('.ck');
+        if (ck) stage.querySelector('.dk-acc').addEventListener('click', e => { e.preventDefault(); accChecked = !accChecked; ck.setAttribute('aria-checked', accChecked); });
+        return;
+      }
+      if (s.shape !== lastShape) { lastShape = s.shape; if (s.shape !== 'Timer') timerEnd = 0; const p = coerce(s); if (Object.keys(p).length) { api.set(p); return; } }
+      if (s.shape === 'Timer' && s.state !== 'Loading' && s.state !== 'Disabled') {
+        if (!timerEnd) timerEnd = Date.now() + TIMER_MS;
+        const tt = stage.querySelector('.tt');
+        const tick = () => { const left = timerEnd - Date.now(); if (tt) tt.textContent = fmt(left); if (left <= 0) clearInterval(timerId); };
+        tick(); timerId = setInterval(tick, 250);
+        stage.querySelector('.b').addEventListener('click', () => { timerEnd = Date.now() + TIMER_MS; clearInterval(timerId); tick(); timerId = setInterval(tick, 250); });
+      }
+      if (sliding(s)) {
+        const h = stage.querySelector('.sl-h'), sl = stage.querySelector('.sl');
+        if (!h || (s.state_s !== 'Enabled' && s.state_s !== 'Drage')) return;
+        h.addEventListener('pointerdown', e => {
+          e.preventDefault(); h.focus();
+          drag = { x: e.clientX, w0: h.offsetWidth, w: h.offsetWidth, min: s.size === 'Small' ? 36 : 48, max: sl.offsetWidth, pct: 0 };
+          if (s.state_s === 'Drage') sl.classList.add('dragging'); else api.set({ state_s: 'Drage' });
+        });
+        h.addEventListener('keydown', e => {
+          if (['ArrowRight', 'End', 'Enter', ' '].includes(e.key)) { e.preventDefault(); finish(true); }
+          else if (['ArrowLeft', 'Home'].includes(e.key)) { e.preventDefault(); finish(false); }
+        });
+      }
+    },
+  });
+
+  // let go: past nine tenths of the track the slide completes, otherwise the handle returns
+  function finish(done) {
+    const sl = root.querySelector('.sl'), h = root.querySelector('.sl-h'); drag = null;
+    if (sl && h) { sl.classList.remove('dragging'); h.style.width = done ? '100%' : h.style.minWidth; if (!done) h.style.width = getComputedStyle(h).minWidth; }
+    setTimeout(() => api0 && api0.set({ state_s: done ? 'Complete' : 'Enabled' }), 170);
+  }
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const h = root.querySelector('.sl-h'); if (!h) { drag = null; return; }
+    drag.w = Math.min(drag.max, Math.max(drag.min, drag.w0 + e.clientX - drag.x));
+    drag.pct = (drag.w - drag.min) / (drag.max - drag.min) * 100;
+    h.style.width = drag.w + 'px'; h.setAttribute('aria-valuenow', Math.round(drag.pct));
+  });
+  const release = () => { if (drag) finish(drag.pct >= 90); };
+  document.addEventListener('pointerup', release); document.addEventListener('pointercancel', release);
+})();
+</script>

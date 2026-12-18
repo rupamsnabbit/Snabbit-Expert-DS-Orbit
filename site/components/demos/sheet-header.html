@@ -1,0 +1,106 @@
+<style>
+#demo-sheet-header{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-sheet-header .demo-phone{height:560px;box-sizing:content-box}
+/* the screen behind */
+#demo-sheet-header .scr{flex:1;display:flex;flex-direction:column;gap:var(--space-300);padding:var(--space-600) var(--space-400)}
+#demo-sheet-header .scr-t{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);margin-bottom:var(--space-100)}
+#demo-sheet-header .card{display:flex;justify-content:space-between;align-items:center;gap:var(--space-400);padding:var(--space-400);background:var(--color-bg-surface);border:var(--border-width-025) solid var(--color-border);border-radius:var(--border-radius-300);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);color:var(--color-text-secondary)}
+#demo-sheet-header .card b{font-weight:var(--text-heading-md-weight);color:var(--color-text)}
+#demo-sheet-header .btn{display:flex;align-items:center;justify-content:center;width:100%;height:var(--size-control-lg);padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);transition:background var(--dur) var(--ease)}
+#demo-sheet-header .btn:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-sheet-header button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+/* scrim and the sheet the header sits on */
+#demo-sheet-header .scrim{position:absolute;inset:0;background:var(--color-bg-overlay);opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
+#demo-sheet-header .is-open .scrim{opacity:1;visibility:visible;transition:opacity var(--dur) var(--ease)}
+#demo-sheet-header .ov{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:400px;border-radius:var(--border-radius-400) var(--border-radius-400) 0 0;box-shadow:var(--shadow-high);transform:translateY(calc(100% + 48px));visibility:hidden;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur);outline:0}
+#demo-sheet-header .is-open .ov{transform:none;visibility:visible;transition:transform var(--dur) var(--ease)}
+#demo-sheet-header .body{overflow-y:auto;background:var(--color-bg-surface);padding:var(--space-200) var(--space-400) var(--space-600)}
+#demo-sheet-header .rowi{padding:var(--space-400) var(--space-0);border-bottom:var(--border-width-025) solid var(--color-border);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);color:var(--color-text)}
+/* Sheet header */
+#demo-sheet-header .sh{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--space-200);padding:var(--space-0);background:var(--color-bg-surface);border-radius:var(--border-radius-400) var(--border-radius-400) 0 0;box-shadow:var(--shadow-low)}
+#demo-sheet-header .sh.fixed{padding-top:var(--space-200)}
+#demo-sheet-header .sh.drag{cursor:grab;touch-action:none;user-select:none}
+#demo-sheet-header .sh.drag.dragging{cursor:grabbing}
+#demo-sheet-header .grab{display:flex;align-items:center;justify-content:center;width:100%;height:12px}
+#demo-sheet-header .grab i{width:48px;height:4px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary)}
+#demo-sheet-header .row{display:flex;align-items:center;gap:var(--space-0);width:100%;min-height:var(--size-control-lg);padding:var(--space-0) var(--space-200)}
+#demo-sheet-header .row.plain{padding:var(--space-0) var(--space-400)}
+#demo-sheet-header .txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--space-0);text-align:center}
+#demo-sheet-header .ti{width:100%;font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo-sheet-header .de{width:100%;font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo-sheet-header .de.hint{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking)}
+#demo-sheet-header .ib{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-sheet-header .ib:active{background:var(--color-bg-fill-selected)}
+#demo-sheet-header .dv{display:block;width:100%;height:0;box-shadow:0 0 0 calc(var(--border-width-050) / 2) var(--color-border)}
+#demo-sheet-header .pg{position:relative;width:100%;height:2px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary);overflow:hidden}
+#demo-sheet-header .pg i{position:absolute;left:0;top:0;height:2px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);transition:width var(--dur) var(--ease)}
+#demo-sheet-header .pg.ind i{left:127px;width:120px;animation:demo-sheet-header-run 1.4s linear infinite}
+@keyframes demo-sheet-header-run{from{left:-120px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){#demo-sheet-header *{transition:none!important;animation:none!important}}
+</style>
+<script>
+(function () {
+  const BACK = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.43873 6.01014C7.99661 5.45224 7.99661 4.54773 7.43873 3.98983C6.88083 3.43194 5.97631 3.43194 5.41841 3.98983L0.418419 8.98983C-0.139473 9.54773 -0.139473 10.4522 0.418419 11.0101L5.41841 16.0101C5.97631 16.568 6.88083 16.568 7.43873 16.0101C7.99661 15.4523 7.99661 14.5477 7.43873 13.9898L4.87744 11.4286H18.5714C19.3604 11.4286 20 10.789 20 9.99998C20 9.21101 19.3604 8.57141 18.5714 8.57141H4.87744L7.43873 6.01014Z"/></svg>';
+  const CROSS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>';
+  let open = true;
+  const btns = s => s.Buttons === 'True';
+  OrbitDemo.mount('demo-sheet-header', {
+    props: [
+      { name: 'Layout', values: ['Title only', 'Hint only', 'Title + description'], default: 'Title only' },
+      { name: 'Behavior', values: ['Draggable', 'Fixed'], default: 'Draggable' },
+      { name: 'State', values: ['Default', 'Defined progress', 'Indefinite progress'], default: 'Default' },
+      { name: 'Buttons', values: ['True', 'False'], default: 'True' },
+      { name: 'Button leading', type: 'boolean', default: true, when: btns },
+      { name: 'Button trailing', type: 'boolean', default: true, when: btns },
+      { name: 'Title', type: 'text', default: 'Before you start', when: s => s.Layout !== 'Hint only' },
+      { name: 'Description', type: 'text', default: 'Step 2 of 3', when: s => s.Layout !== 'Title only' },
+      { name: 'Progress', label: 'Progress bar · value', type: 'number', min: 0, max: 100, step: 1, default: 67, when: s => s.State === 'Defined progress' },
+    ],
+    render: (s, api) => {
+      const e = api.esc, drag = s.Behavior === 'Draggable';
+      const text = (s.Layout !== 'Hint only' ? `<div class="ti" id="sh-title">${e(s.Title)}</div>` : '')
+        + (s.Layout !== 'Title only' ? `<div class="de${s.Layout === 'Hint only' ? ' hint' : ''}"${s.Layout === 'Hint only' ? ' id="sh-title"' : ''}>${e(s.Description)}</div>` : '');
+      const row = btns(s)
+        ? `<div class="row">${s['Button leading'] ? `<button type="button" class="ib" aria-label="Back">${BACK}</button>` : ''}<div class="txt">${text}</div>${s['Button trailing'] ? `<button type="button" class="ib js-close" aria-label="Close">${CROSS}</button>` : ''}</div>`
+        : `<div class="row plain"><div class="txt">${text}</div></div>`;
+      const foot = s.State === 'Default' ? '<i class="dv"></i>'
+        : s.State === 'Defined progress' ? `<div class="pg" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.Progress}"><i style="width:${s.Progress}%"></i></div>`
+        : '<div class="pg ind" role="progressbar" aria-label="Loading"><i></i></div>';
+      return `<div class="demo-phone${open ? ' is-open' : ''}">
+        <div class="scr"><div class="scr-t">Today's jobs</div>
+          <div class="card"><span>Deep cleaning</span><b>9:00 AM</b></div><div class="card"><span>Kitchen cleaning</span><b>2:30 PM</b></div>
+          <button type="button" class="btn js-open">Open sheet</button></div>
+        <div class="scrim"></div>
+        <div class="ov" role="dialog" aria-modal="true" aria-labelledby="sh-title" tabindex="-1">
+          <div class="sh ${drag ? 'drag' : 'fixed'}">${drag ? '<div class="grab"><i></i></div>' : ''}${row}${foot}</div>
+          <div class="body"><div class="rowi">Wear your uniform and ID card</div><div class="rowi">Check your cleaning kit</div><div class="rowi">Reach the customer's address on time</div><div class="rowi">Take a photo before you begin</div><div class="rowi">Ask the customer for the start code</div><div class="rowi">Mark the job as started</div></div>
+        </div></div>`;
+    },
+    after: (stage, s) => {
+      const phone = stage.querySelector('.demo-phone'), scr = phone.querySelector('.scr'), ov = phone.querySelector('.ov'), opener = phone.querySelector('.js-open'), sh = ov.querySelector('.sh');
+      const setOpen = (v, focus) => {
+        open = v; phone.classList.toggle('is-open', v); scr.inert = v; ov.inert = !v;
+        if (focus) (v ? ov : opener).focus({ preventScroll: true });
+      };
+      setOpen(open, false);
+      opener.addEventListener('click', () => setOpen(true, true));
+      phone.querySelector('.scrim').addEventListener('click', () => setOpen(false, false));
+      ov.querySelectorAll('.js-close').forEach(b => b.addEventListener('click', () => setTimeout(() => setOpen(false, true), 120)));
+      phone.addEventListener('keydown', ev => { if (ev.key === 'Escape' && open) setOpen(false, true); });
+      if (s.Behavior !== 'Draggable') return;
+      // Draggable: pull the header down; past 100 px the sheet closes, otherwise it springs back
+      let y0 = null, dy = 0;
+      sh.addEventListener('pointerdown', ev => {
+        if (ev.target.closest('button')) return;
+        y0 = ev.clientY; dy = 0; sh.setPointerCapture(ev.pointerId); sh.classList.add('dragging'); ov.style.transition = 'none';
+      });
+      sh.addEventListener('pointermove', ev => { if (y0 === null) return; dy = Math.max(0, ev.clientY - y0); ov.style.transform = `translateY(${dy}px)`; });
+      const end = () => {
+        if (y0 === null) return; y0 = null; sh.classList.remove('dragging'); ov.style.transition = ''; ov.style.transform = '';
+        if (dy > 100) setOpen(false, false);
+      };
+      sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
+    },
+  });
+})();
+</script>

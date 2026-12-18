@@ -12,10 +12,32 @@ md = (root / src).read_text()
 # drop the H1 + first paragraph (rendered as the page header instead)
 parts = md.split("\n---\n", 1)
 body_md = parts[1] if len(parts) > 1 else md
+status = ""
+sm = re.match(r"^# .*?\n\n(Status: .*?)\n\n", md, re.S)
+if sm:  # a component spec: the status line becomes a line under the title, the next paragraph is the lede
+    status = sm.group(1); md = md.replace(status + "\n\n", "", 1)
 lede = re.search(r"^# .*?\n\n(.*?)\n\n", md, re.S).group(1)
 lede = re.sub(r"`([^`]+)`", r"<code>\1</code>", lede)
 lede = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", lede)
 lede = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", lede)
+def inline(s):
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+status = f'<p class="status">{inline(status)}</p>' if status else ""
+rel = pathlib.Path(out).relative_to("site").as_posix(); depth = rel.count("/")
+img = root / "site" / "components" / "img" / (pathlib.Path(out).stem + ".png")
+stem = pathlib.Path(out).stem
+demo_f = root / "site" / "components" / "demos" / (stem + ".html")
+demo = demo_css = ""
+if depth and demo_f.exists():   # a live demo: the Orbit variables, the shared demo chrome and runtime, then the component's own file
+    demo_css = '<link rel="stylesheet" href="../tokens.css"><style>' + (root / "site/components/_demo.css").read_text() + "</style>"
+    demo = (f'<div class="demo" id="demo-{stem}"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div>'
+            + "<script>" + (root / "site/components/_demo.js").read_text() + "</script>" + demo_f.read_text())
+if depth and img.exists():
+    tag = f'<img src="img/{img.name}" alt="{stem}: Snabbit Expert examples from Figma">'
+    figure = (f'<details class="render"><summary>Figma reference: Snabbit Expert examples</summary>{tag}</details>' if demo
+              else f'<figure class="render">{tag}<figcaption>Snabbit Expert examples, rendered from Figma</figcaption></figure>')
+else: figure = ""
 H1 = re.match(r"^# (.*)", md).group(1).replace("Snabbit Expert — ", "")
 if H1.lower().startswith("benchmark"): H1 = "Benchmark"
 
@@ -126,18 +148,23 @@ td{{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-alig
 tr:last-child td{{border-bottom:0}}
 td:first-child{{color:var(--text);font-weight:500;white-space:nowrap}}
 hr{{display:none}}
+p.status{{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}}
+figure.render{{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}}
+figure.render img{{max-width:100%;height:auto;border-radius:8px}}
+figure.render figcaption{{font-size:12.5px;color:#6B7280;margin-top:10px}}
 {NAV_CSS}
 @media (max-width:900px){{
-  .shell{{grid-template-columns:1fr}}
-  .rail{{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}}
+  .shell{{grid-template-columns:minmax(0,1fr)}}
+  .rail{{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}}
   .nav{{flex-direction:row;flex-wrap:wrap;gap:4px}} .nav a.sub{{padding-left:8px}} .rail-foot{{display:none}}
   .main{{padding:32px 20px 80px}} h1{{font-size:32px}} h2{{margin-top:56px}}
 }}
 </style>
+{demo_css}
 <div class="shell">
   <aside class="rail">
     <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>{SUB}</small></div></div>
-    {nav_html(0, pathlib.Path(out).name)}<nav class="nav" id="nav">{page_nav}</nav>
+    {nav_html(depth, rel)}<nav class="nav" id="nav">{page_nav}</nav>
     <div class="rail-foot">Snabbit Expert Design System · generated from {src}</div>
   </aside>
   <main class="main">
@@ -145,7 +172,10 @@ hr{{display:none}}
       <div class="eyebrow">Snabbit Expert · Mobile</div>
       <h1>{H1}</h1>
       <p class="lede">{lede}</p>
+      {status}
     </header>
+    {demo}
+    {figure}
     {html}
   </main>
 </div>

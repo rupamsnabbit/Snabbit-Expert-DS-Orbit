@@ -1,0 +1,68 @@
+<style>
+#demo-modal-overlay{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* the frame is drawn at Figma's size (375 × 812 or 1440 × 1024) and scaled down to fit the stage */
+#demo-modal-overlay .fit{position:relative;flex:none;overflow:hidden}
+#demo-modal-overlay .frame{position:absolute;left:0;top:0;max-width:none;min-height:0;transform-origin:0 0}
+#demo-modal-overlay .frame.mobile{width:375px;height:812px;border:0}
+#demo-modal-overlay .frame.web{width:1440px;height:1024px;border:1px solid var(--color-border)}
+/* the page behind */
+#demo-modal-overlay .scr{flex:1;display:flex;flex-direction:column;gap:var(--space-300);padding:var(--space-1200) var(--space-400) var(--space-600)}
+#demo-modal-overlay .web .scr{padding:var(--space-1200) var(--space-2000);gap:var(--space-600)}
+#demo-modal-overlay .scr-t{font-size:var(--text-heading-2xl-size);line-height:var(--text-heading-2xl-line);font-weight:var(--text-heading-2xl-weight);letter-spacing:var(--text-heading-2xl-tracking);color:var(--color-text)}
+#demo-modal-overlay .grid{display:grid;grid-template-columns:1fr;gap:var(--space-300)}
+#demo-modal-overlay .web .grid{grid-template-columns:repeat(3,1fr);gap:var(--space-600)}
+#demo-modal-overlay .card{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-400);background:var(--color-bg-surface);border:var(--border-width-025) solid var(--color-border);border-radius:var(--border-radius-300);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);color:var(--color-text-secondary)}
+#demo-modal-overlay .web .card{padding:var(--space-600);min-height:180px}
+#demo-modal-overlay .card b{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);color:var(--color-text)}
+#demo-modal-overlay .btn{display:flex;align-items:center;justify-content:center;align-self:flex-start;min-width:96px;height:var(--size-control-lg);padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);background:var(--color-bg-fill-brand);color:var(--color-text-inverse);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);transition:background var(--dur) var(--ease)}
+#demo-modal-overlay .mobile .btn{align-self:stretch}
+#demo-modal-overlay .btn:active{background:var(--color-bg-fill-brand-selected)}
+#demo-modal-overlay button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-4px}
+/* Modal overlay */
+#demo-modal-overlay .scrim{position:absolute;inset:0;width:100%;height:100%;border-radius:0;cursor:default;opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
+#demo-modal-overlay .scrim.dark{background:var(--color-bg-overlay)}
+#demo-modal-overlay .scrim.light{background:var(--color-bg-fill-transparent-selected)}
+#demo-modal-overlay .is-open .scrim{opacity:1;visibility:visible;transition:opacity var(--dur) var(--ease)}
+@media (prefers-reduced-motion:reduce){#demo-modal-overlay *{transition:none!important}}
+</style>
+<script>
+(function () {
+  let open = true, fitNow = null;
+  const root = document.getElementById('demo-modal-overlay');
+  if (root && window.ResizeObserver) new ResizeObserver(() => fitNow && fitNow()).observe(root);
+  OrbitDemo.mount('demo-modal-overlay', {
+    props: [
+      { name: 'Platform', values: ['Mobile', 'Web'], default: 'Mobile' },
+      { name: 'Scrim', values: ['Dark', 'Light'], default: 'Dark' },
+    ],
+    render: s => {
+      const web = s.Platform === 'Web';
+      const cards = web
+        ? '<div class="card"><span>Experts on shift</span><b>128</b></div><div class="card"><span>Jobs in progress</span><b>64</b></div><div class="card"><span>Payouts due today</span><b>₹2,48,000</b></div>'
+        : '<div class="card"><span>Jobs done</span><b>3</b></div><div class="card"><span>Next job</span><b>2:30 PM</b></div><div class="card"><span>This week</span><b>₹6,480</b></div>';
+      return `<div class="fit"><div class="demo-phone frame ${web ? 'web' : 'mobile'}${open ? ' is-open' : ''}">
+        <div class="scr"><div class="scr-t">${web ? 'Hub dashboard' : "Today's earnings"}</div><div class="grid">${cards}</div>
+          <button type="button" class="btn js-open">Show overlay</button></div>
+        <button type="button" class="scrim ${s.Scrim === 'Dark' ? 'dark' : 'light'}" aria-label="Dismiss overlay"></button>
+      </div></div>`;
+    },
+    after: (stage, s) => {
+      const fit = stage.querySelector('.fit'), frame = fit.firstElementChild, scr = frame.querySelector('.scr'), scrim = frame.querySelector('.scrim'), opener = frame.querySelector('.js-open');
+      const W = s.Platform === 'Web' ? 1440 : 375, H = s.Platform === 'Web' ? 1024 : 812, cap = s.Platform === 'Web' ? 0.5 : 0.6;
+      fitNow = () => {
+        const k = Math.min(cap, Math.max(120, stage.clientWidth - 48) / W);
+        fit.style.width = W * k + 'px'; fit.style.height = H * k + 'px'; frame.style.transform = `scale(${k})`;
+      };
+      fitNow();
+      const setOpen = (v, focus) => {
+        open = v; frame.classList.toggle('is-open', v); scr.inert = v;
+        if (focus) (v ? scrim : opener).focus({ preventScroll: true });
+      };
+      setOpen(open, false);
+      opener.addEventListener('click', () => setOpen(true, true));
+      scrim.addEventListener('click', () => setOpen(false, true));
+      frame.addEventListener('keydown', ev => { if (ev.key === 'Escape' && open) setOpen(false, true); });
+    },
+  });
+})();
+</script>

@@ -1,0 +1,498 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Country field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a class="on" href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/country-field.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Country field</h1>
+      <p class="lede">A phone-number input: a fixed-width dial-code select (+91) beside a number field, with optional label and hint. Four sizes.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>143:25294</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-country-field"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-country-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-country-field .cf{width:375px;max-width:100%;padding:var(--space-0) var(--space-400);display:flex;flex-direction:column;gap:var(--space-200)}
+/* sizes: field height, radius, artwork slot, artwork, width of the dial-code select */
+#demo-country-field .cf.xs{--h:28px;--rad:var(--border-radius-200);--slot:28px;--art:8px;--cw:116px}
+#demo-country-field .cf.sm{--h:36px;--rad:var(--border-radius-card);--slot:32px;--art:11px;--cw:128px}
+#demo-country-field .cf.md{--h:48px;--rad:var(--border-radius-card);--slot:36px;--art:14px;--cw:140px}
+#demo-country-field .cf.lg{--h:56px;--rad:var(--border-radius-card);--slot:40px;--art:17px;--cw:148px}
+#demo-country-field .cf.open{padding-bottom:calc(var(--h) * 4 - var(--space-600))}
+#demo-country-field .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-country-field .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-country-field .t-lg-sb{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-country-field .t-xl-md{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-country-field .t-xl-sb{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-country-field .t-h-md{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-country-field .lab{color:var(--color-text)}
+#demo-country-field .hint{color:var(--color-text-secondary)}
+#demo-country-field .fields{display:flex;gap:var(--space-200)}
+#demo-country-field .cbox{position:relative;flex:none;width:var(--cw)}
+/* both fields are Input / Field shells */
+#demo-country-field .cf .fld{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-200);border-radius:var(--rad);background:var(--color-bg-fill-secondary);text-align:left;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-country-field .cf .number{flex:1;min-width:0;cursor:text}
+#demo-country-field .fld .val{flex:1;min-width:0;padding:var(--space-0) var(--space-200);color:var(--color-text-secondary);white-space:nowrap}
+#demo-country-field .fld input.val{color:var(--color-text)}
+#demo-country-field .fld input.val::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-country-field .fld .slot{flex:none;width:var(--slot);display:flex;align-items:center;justify-content:center;color:var(--color-icon)}
+#demo-country-field .fld .slot svg{width:var(--art);height:var(--art)}
+/* the nested field's own states: Pressed on pointer down, Active while it has the caret or its menu is open */
+#demo-country-field .cf .country:active{background:var(--color-bg-fill-selected)}
+#demo-country-field .cf .number:focus-within,#demo-country-field .cf .country[aria-expanded="true"]{padding:calc(var(--space-200) + var(--border-width-050));background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-inverse)}
+#demo-country-field .cf .country:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* the dial-code menu, as Select draws its menu */
+#demo-country-field .menu{position:absolute;left:0;right:0;top:100%;z-index:2;border-radius:var(--border-radius-card);background:var(--color-bg-surface);box-shadow:var(--shadow-mid);overflow:hidden;animation:demo-country-field-in var(--dur) var(--ease)}
+@keyframes demo-country-field-in{from{opacity:0;transform:translateY(-4px)}}
+#demo-country-field .menu .opt{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-0) var(--space-400);color:var(--color-text);text-align:left}
+#demo-country-field .menu .opt:active{background:var(--color-bg-fill-selected)}
+#demo-country-field .menu .opt:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:calc(var(--border-width-focus) * -1);border-radius:var(--border-radius-card)}
+@media (prefers-reduced-motion:reduce){#demo-country-field .cf .fld{transition:none}#demo-country-field .menu{animation:none}}
+</style>
+<script>
+(function () {
+  const SIZE = {
+    'XSmall [Web]': { c: 'xs', lab: 't-sm', val: 't-sm', hint: 't-sm' },
+    'Small': { c: 'sm', lab: 't-lg-sb', val: 't-lg', hint: 't-lg' },
+    'Medium': { c: 'md', lab: 't-xl-sb', val: 't-xl-md', hint: 't-lg' },
+    'Large': { c: 'lg', lab: 't-h-md', val: 't-xl-md', hint: 't-lg' },
+  };
+  const CODES = [['+91', 'India'], ['+971', 'United Arab Emirates'], ['+65', 'Singapore'], ['+1', 'United States']];
+  const flag = '<svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M0.999983 0H7.14284C7.25107 0 7.34998 0.0611434 7.39838 0.157939C7.44678 0.254734 7.43633 0.370566 7.37141 0.457143L5.7857 2.57143L7.37141 4.68571C7.43633 4.77229 7.44678 4.88812 7.39838 4.98492C7.34998 5.08171 7.25107 5.14286 7.14284 5.14286H1.42855V7.57143C1.42855 7.80811 1.23667 8 0.999983 8C0.763291 8 0.571411 7.80811 0.571411 7.57143V0.428571C0.571411 0.191878 0.763291 0 0.999983 0Z"/></svg>';
+  const chev = '<svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M2.08368 3.08368C1.97211 3.19526 1.97211 3.37617 2.08368 3.48775L3.69696 5.10103C3.86433 5.26837 4.13568 5.26837 4.30305 5.10103L5.91632 3.48775C6.02789 3.37617 6.02789 3.19526 5.91632 3.08368C5.80475 2.97211 5.62383 2.97211 5.51226 3.08368L4 4.59594L2.48775 3.08368C2.37617 2.97211 2.19526 2.97211 2.08368 3.08368Z"/></svg>';
+  let dial = 0, number = '', open = false, focus = null;
+
+  OrbitDemo.mount('demo-country-field', {
+    props: [
+      { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+      { name: 'Label', type: 'boolean', default: true },
+      { name: 'Hint', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const z = SIZE[s.Size];
+      const menu = open ? `<div class="menu" role="listbox" aria-label="Dial code">${CODES.map((c, i) => `<button type="button" class="opt ${z.val}" role="option" aria-selected="${i === dial}" aria-label="${c[1]} ${c[0]}" data-i="${i}">${c[0]}</button>`).join('')}</div>` : '';
+      return `<div class="cf ${z.c}${open ? ' open' : ''}">
+        ${s.Label ? `<label class="lab ${z.lab}" for="demo-country-field-in">Mobile number</label>` : ''}
+        <div class="fields">
+          <div class="cbox">
+            <button type="button" class="fld country" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Dial code, ${CODES[dial][1]} ${CODES[dial][0]}">
+              <span class="slot">${flag}</span><span class="val ${z.val}">${CODES[dial][0]}</span><span class="slot">${chev}</span>
+            </button>${menu}
+          </div>
+          <label class="fld number"><input class="val ${z.val}" id="demo-country-field-in" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Mobile number" placeholder="98765 43210" value="${api.esc(number)}"></label>
+        </div>
+        ${s.Hint ? `<span class="hint ${z.hint}">We will send a code to this number</span>` : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      const btn = stage.querySelector('.country'), input = stage.querySelector('input.val'), opts = [...stage.querySelectorAll('.opt')];
+      const toggle = (to, f) => { open = to; focus = f; api.set({}, { keepControls: true }); };
+      btn.addEventListener('click', e => { e.stopPropagation(); toggle(!open, open ? 'btn' : dial); });
+      btn.addEventListener('keydown', e => { if (e.key === 'Escape' && open) toggle(false, 'btn'); });
+      opts.forEach((o, i) => {
+        o.addEventListener('click', e => { e.stopPropagation(); dial = i; toggle(false, 'btn'); });
+        o.addEventListener('keydown', e => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus(); }
+          if (e.key === 'Escape') toggle(false, 'btn');
+        });
+      });
+      stage.onclick = open ? () => toggle(false, null) : null;   // a press anywhere else closes the menu
+      input.addEventListener('click', e => e.stopPropagation());
+      input.addEventListener('focus', () => { if (open) { open = false; number = input.value; toggle(false, 'input'); } });
+      input.addEventListener('input', () => {
+        const d = input.value.replace(/\D/g, '').slice(0, 10);
+        input.value = number = d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d;
+      });
+      if (focus === 'btn') btn.focus({ preventScroll: true });
+      else if (focus === 'input') input.focus({ preventScroll: true });
+      else if (focus !== null && opts[focus]) opts[focus].focus({ preventScroll: true });
+      focus = null;
+    },
+  });
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/country-field.png" alt="country-field: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Country field (<code>2010:292</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Country field</code> (<code>143:25294</code>) · 4 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2014:1411</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>XSmall [Web] · Small · Medium · Large</td>
+<td>XSmall [Web]</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Hint</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it for a phone number.</strong> A dial-code select sits beside a number field, under one label and over one hint. Do not build the pair from two separate fields.</li>
+<li><strong>The dial code has a fixed width and the number fills the rest.</strong> The select is 116, 128, 140 or 148 wide by size; the number field takes the remaining width after a <code>Space/200</code> gap.</li>
+<li><strong>The dial code carries the meaning.</strong> Orbit has no flag set, so the generic Flag icon stands in the leading artwork slot. Swap that artwork per country; never drop the code.</li>
+<li><strong>Both fields share one size.</strong> The select and the number field are the same <code>Input / Field</code> size, so their height, radius and text style always match.</li>
+<li><strong>One label and one hint for the pair.</strong> The Label and Hint booleans switch the rows off; neither field gets its own.</li>
+<li><strong>States come from the nested fields.</strong> The set draws Enabled only. Focus, Active, Error, Disabled and the rest are set on the two nested <code>Input / Field</code> instances, with the tokens in <a href="shared-parts.md">Shared parts</a>.</li>
+<li><strong>Use foundation tokens for everything else.</strong> The gutter is <code>Space/400</code> and the row gap is <code>Space/200</code>, the same as every other form field.</li>
+</ul>
+<h2 id="states">States</h2>
+<p>The set has no State property. Each nested <code>Input / Field</code> takes the states listed in <a href="shared-parts.md">Shared parts</a>. As drawn:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What is drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Both fields <code>Color/bg/fill/fill-secondary</code>, no ring. Dial code and number in <code>Color/text/text-secondary</code>. Flag and chevron in <code>Color/icon/icon</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<p>Drawn with Label and Hint shown.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSmall [Web]</td>
+<td>375 × 76</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>375 × 84</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>375 × 98</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>375 × 108</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outer frame</td>
+<td>padding <code>Space/400</code> · <code>Space/0</code> · gap <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Fields row</td>
+<td>gap <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Country select and number field · fill</td>
+<td><code>Color/bg/fill/fill-secondary</code></td>
+</tr>
+<tr>
+<td>Country select and number field · shape</td>
+<td>XSmall [Web] <code>Border/Radius/200</code> · Small, Medium, Large <code>Border/border-radius-card</code></td>
+</tr>
+<tr>
+<td>Country select and number field · padding</td>
+<td><code>Space/200</code></td>
+</tr>
+<tr>
+<td>Leading and trailing artwork</td>
+<td><code>Color/icon/icon</code> · padding <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Label · colour</td>
+<td><code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Label · style, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/semibold</code> · <code>Body/body-xl/semibold</code> · <code>Heading/heading-md</code></td>
+</tr>
+<tr>
+<td>Value · colour</td>
+<td><code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Value · style, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/default</code> · <code>Body/body-xl/medium</code> · <code>Body/body-xl/medium</code></td>
+</tr>
+<tr>
+<td>Hint · colour</td>
+<td><code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Hint · style, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/default</code> · <code>Body/body-lg/default</code> · <code>Body/body-lg/default</code></td>
+</tr>
+<tr>
+<td>Hint row</td>
+<td>gap <code>Space/100</code></td>
+</tr>
+<tr>
+<td>Label row</td>
+<td>gap <code>Space/400</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>One Size axis. A fixed-width dial-code select (Flag icon, +91, chevron) sits beside a number field that fills the rest of the width.</li>
+<li>The foundation has no flag set, so the generic Flag icon stands in and the dial code carries the meaning. Swap the leading artwork per country.</li>
+<li>Only Enabled is drawn. No variant shows the dial-code list open; the set has no Menu layer.</li>
+<li>The dial code "+91" is drawn in <code>Color/text/text-secondary</code>, the placeholder colour, although it is a value.</li>
+<li>The select is 116, 128, 140 and 148 wide at XSmall [Web], Small, Medium and Large.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

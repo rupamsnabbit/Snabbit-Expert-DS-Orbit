@@ -1,0 +1,578 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Search field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a class="on" href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/search-field.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Search field</h1>
+      <p class="lede">A text field with a leading search icon for finding content, with optional label and hint. Four sizes and 8 states.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>126:23243</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-search-field"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-search-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-search-field .tf{width:375px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-search-field .part{width:375px;max-width:100%}
+#demo-search-field .lab{display:flex;align-items:flex-end;gap:var(--space-400);color:var(--color-text);cursor:default}
+#demo-search-field .lab .t{flex:1;min-width:0}
+#demo-search-field .lab.xs .t{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-search-field .lab.sm .t{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-search-field .lab.md .t{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-search-field .lab.lg .t{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-search-field .lab .cnt{display:flex;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking);font-variant-numeric:tabular-nums}
+#demo-search-field .hint{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-search-field .hint.xs{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-search-field .hint .ic{display:flex;padding:var(--space-050) var(--space-0);color:var(--color-icon)}
+#demo-search-field .hint .ic svg{width:16px;height:16px}
+#demo-search-field .hint.xs .ic svg{width:14px;height:14px}
+#demo-search-field .fld{position:relative;display:flex;align-items:center;gap:var(--space-0);width:100%;padding:var(--space-200);border:0 solid transparent;border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);cursor:text;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+#demo-search-field .fld.xs{height:28px;border-radius:var(--border-radius-200)}
+#demo-search-field .fld.sm{height:36px}
+#demo-search-field .fld.md{height:48px}
+#demo-search-field .fld.lg{height:56px}
+#demo-search-field .fld.st-focus{border:var(--border-width-050) solid var(--color-bg-fill-brand)}
+#demo-search-field .fld.st-active,#demo-search-field .fld.st-active-typing{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-inverse)}
+#demo-search-field .fld.st-error{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-critical)}
+#demo-search-field .fld.st-success{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-success)}
+#demo-search-field .fld.st-read-only{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary)}
+#demo-search-field .fld.st-pressed,#demo-search-field .fld.is-pressed{background:var(--color-bg-fill-selected)}
+#demo-search-field .fld.st-disabled{background:var(--color-bg-surface-disabled);cursor:not-allowed}
+#demo-search-field .slot{display:flex;align-items:center;align-self:stretch;flex:none;padding:var(--space-0) var(--space-200)}
+#demo-search-field .slot.val{flex:1;min-width:0}
+#demo-search-field .slot.art{justify-content:center;color:var(--color-icon)}
+#demo-search-field .xs .slot.art{width:28px} #demo-search-field .sm .slot.art{width:32px} #demo-search-field .md .slot.art{width:36px} #demo-search-field .lg .slot.art{width:40px}
+#demo-search-field .xs .slot.art svg{width:8px;height:8px} #demo-search-field .sm .slot.art svg{width:11px;height:11px} #demo-search-field .md .slot.art svg{width:14px;height:14px} #demo-search-field .lg .slot.art svg{width:17px;height:17px}
+#demo-search-field .act{color:var(--color-icon-secondary)}
+#demo-search-field .act.ok{color:var(--color-icon-success)}
+#demo-search-field .act.warn{color:var(--color-icon-caution)}
+#demo-search-field .xs .act svg{width:12px;height:12px} #demo-search-field .sm .act svg{width:16px;height:16px} #demo-search-field .md .act svg{width:20px;height:20px} #demo-search-field .lg .act svg{width:24px;height:24px}
+#demo-search-field .slot.lbl{color:var(--color-text);white-space:nowrap}
+#demo-search-field .xs .slot.lbl{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-search-field .sm .slot.lbl{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)} #demo-search-field .md .slot.lbl{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)} #demo-search-field .lg .slot.lbl{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-search-field .st-disabled .slot.lbl{color:var(--color-text-disabled)}
+#demo-search-field [data-tail]{display:contents}
+#demo-search-field .fld input,#demo-search-field .fld textarea{display:block;width:100%;color:var(--color-text);caret-color:var(--color-text)}
+#demo-search-field .fld input::placeholder,#demo-search-field .fld textarea::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-search-field .st-loading input,#demo-search-field .st-loading textarea{color:var(--color-text-secondary)}
+#demo-search-field .st-disabled input,#demo-search-field .st-disabled textarea,#demo-search-field .st-disabled input::placeholder,#demo-search-field .st-disabled textarea::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
+#demo-search-field .xs input{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-search-field .sm input,#demo-search-field .sm textarea{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)} #demo-search-field .md input,#demo-search-field .lg input,#demo-search-field .md textarea,#demo-search-field .lg textarea{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-search-field .fld button{border-radius:var(--border-radius-200)}
+#demo-search-field .fld button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-search-field .spin svg{animation:orbit-fld-spin 900ms linear infinite}
+@keyframes orbit-fld-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#demo-search-field .spin svg{animation:none} #demo-search-field .fld{transition:none}}
+</style>
+<script>
+(function () {
+const IC = {
+  cross: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>',
+  check: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+  loader: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>',
+  search: '<svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M2.42857 7.28571C2.42857 4.60319 4.60319 2.42857 7.28571 2.42857C9.96824 2.42857 12.1429 4.60319 12.1429 7.28571C12.1429 9.96824 9.96824 12.1429 7.28571 12.1429C4.60319 12.1429 2.42857 9.96824 2.42857 7.28571ZM7.28571 0C3.26192 0 0 3.26192 0 7.28571C0 11.3095 3.26192 14.5714 7.28571 14.5714C8.85916 14.5714 10.3161 14.0726 11.5071 13.2245L14.9271 16.6446C15.4013 17.1188 16.1702 17.1188 16.6443 16.6446C17.1185 16.1704 17.1185 15.4015 16.6443 14.9273L13.2244 11.5074C14.0726 10.3163 14.5714 8.85928 14.5714 7.28571C14.5714 3.26192 11.3095 0 7.28571 0Z"/></svg>'
+};
+const SZ = { 'XSmall [Web]': 'xs', Small: 'sm', Medium: 'md', Large: 'lg' };
+const FILLED = ['Active - Typing', 'Error', 'Error - Char', 'Success', 'Success - Char', 'Incomplete', 'Complete', 'Read only'];
+const esc = OrbitDemo.esc;
+const cls = st => st.replace(' - Char', '').toLowerCase().replace(/[^a-z]+/g, '-');
+let val = '', live = null, ptr = false, kb = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') kb = true; }, true);
+document.addEventListener('pointerdown', () => { kb = false; }, true);
+// The clear, status and loader slots Input / Field shows by state.
+const tail = (st, f) => {
+  f = f || {};
+  if ((st === 'Active - Typing' || st === 'Error' || st === 'Error - Char') && f.clear !== false) return `<button type="button" class="slot act" data-clear aria-label="Clear">${IC.cross}</button>`;
+  if ((st === 'Success' || st === 'Success - Char' || st === 'Complete') && f.status !== false) return `<span class="slot act ok">${IC.check}</span>`;
+  if (st === 'Incomplete' && f.status !== false) return `<span class="slot act warn">${IC.warn}</span>`;
+  if (st === 'Loading' && f.loader !== false) return `<span class="slot act spin" role="status" aria-label="Loading">${IC.loader}</span>`;
+  return '';
+};
+const label = (size, text, id, count) => `<label class="lab ${SZ[size]}"${id ? ` for="${id}"` : ''}><span class="t">${esc(text)}</span>${count == null ? '' : `<span class="cnt"><span data-count>${esc(count)}</span></span>`}</label>`;
+const hint = (size, text, icon) => `<div class="hint${size === 'XSmall [Web]' ? ' xs' : ''}">${icon ? `<span class="ic">${icon}</span>` : ''}<span>${esc(text)}</span></div>`;
+const attrs = (st, o) => `id="${o.id}" placeholder="${esc(o.placeholder)}"${st === 'Disabled' ? ' disabled' : ''}${st === 'Read only' || st === 'Loading' ? ' readonly' : ''}${st === 'Error' || st === 'Error - Char' ? ' aria-invalid="true"' : ''} autocomplete="off" spellcheck="false"`;
+// Input / Field: leading artwork, leading label, value, trailing label, trailing artwork, then clear / status / loader.
+const field = o => {
+  const st = o.state;
+  return `<div class="fld ${SZ[o.size]} st-${cls(st)}" data-fld>${o.lead ? `<span class="slot art">${o.lead}</span>` : ''}${o.leadLabel ? `<span class="slot lbl">${esc(o.leadLabel)}</span>` : ''}`
+    + `<span class="slot val"><input type="${o.type || 'text'}" value="${esc(o.value)}" ${attrs(st, o)}></span>`
+    + `${o.trailLabel ? `<span class="slot lbl">${esc(o.trailLabel)}</span>` : ''}${o.trail || ''}<span data-tail>${tail(st, o)}</span></div>`;
+};
+// What the field holds in a state: a value where Figma draws one, the placeholder elsewhere.
+const shown = (st, sample, keep) => {
+  if (FILLED.includes(st)) { if (!val) val = sample; return val; }
+  if (!(keep && keep.includes(st))) val = '';
+  return val;
+};
+// Focus, typing, press and clear. o.prop names the State property; o.follow lists extra states that go back to Active once typed in.
+function wire(stage, s, api, o) {
+  const fld = stage.querySelector('[data-fld]'), inp = fld.querySelector('input,textarea'), P = o.prop || 'State';
+  if (live) { const l = live; live = null; inp.focus({ preventScroll: true }); try { inp.setSelectionRange(l.a, l.b); } catch (e) {} }
+  const follow = ['Enabled', 'Focus', 'Active', 'Pressed', 'Active - Typing'].concat(o.follow || []);
+  const active = () => inp.value ? 'Active - Typing' : 'Active';
+  const go = (st, patch) => { if (s[P] === st && !patch) return; live = { a: inp.selectionStart, b: inp.selectionEnd }; api.set(Object.assign({ [P]: st }, patch || {})); };
+  inp.addEventListener('focus', () => { if (ptr) return; if (s[P] === 'Enabled' || s[P] === 'Pressed') go(kb ? 'Focus' : active()); });
+  inp.addEventListener('input', () => {
+    val = inp.value; if (o.onInput) o.onInput(inp);
+    const next = o.next && o.next(s[P], inp);
+    if (next) go(next); else if (follow.includes(s[P])) go(active()); else if (!inp.value) go('Active');
+  });
+  inp.addEventListener('blur', () => setTimeout(() => {
+    if (!inp.isConnected || stage.contains(document.activeElement)) return;
+    if (s[P] === 'Focus' || s[P] === 'Active') api.set({ [P]: 'Enabled' });
+  }, 0));
+  fld.addEventListener('mousedown', e => { if (e.target !== inp) e.preventDefault(); });
+  fld.addEventListener('pointerdown', e => {
+    if (inp.disabled || e.target.closest('button,.grip')) return;
+    ptr = true; if (s[P] === 'Enabled' || s[P] === 'Focus') fld.classList.add('is-pressed');
+    const up = () => {
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      fld.classList.remove('is-pressed'); if (!fld.isConnected) { ptr = false; return; }
+      if (document.activeElement !== inp) inp.focus({ preventScroll: true }); ptr = false;
+      if (['Enabled', 'Focus', 'Pressed'].includes(s[P])) go(active());
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+  const c = fld.querySelector('[data-clear]');
+  if (c) c.addEventListener('click', () => { val = ''; live = { a: 0, b: 0 }; api.set({ [P]: 'Active' }); });
+  return { fld, inp, go };
+}
+let timer = 0;
+OrbitDemo.mount('demo-search-field', {
+  props: [
+    { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+    { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Active - Typing', 'Pressed', 'Disabled', 'Loading', 'Complete'], default: 'Enabled' },
+    { name: 'Label', type: 'boolean', default: true },
+    { name: 'Hint', type: 'boolean', default: true },
+  ],
+  render: s => `<div class="tf" role="search">${s.Label ? label(s.Size, 'Find a booking', 'sf-in') : ''}`
+    + field({ size: s.Size, state: s.State, id: 'sf-in', type: 'search', lead: IC.search, placeholder: 'Search', value: shown(s.State, 'Deep cleaning', ['Loading']) })
+    + `${s.Hint ? hint(s.Size, 'Search by customer name or booking ID, then press Enter') : ''}</div>`,
+  after: (stage, s, api) => {
+    const w = wire(stage, s, api, { follow: ['Complete'] });
+    // Enter runs the search: Loading, then Complete.
+    w.inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !w.inp.value || s.State === 'Loading') return;
+      w.go('Loading'); clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (api.state.State !== 'Loading') return;
+        const i = stage.querySelector('input'); if (document.activeElement === i) live = { a: i.selectionStart, b: i.selectionEnd };
+        api.set({ State: 'Complete' });
+      }, 900);
+    });
+  },
+});
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/search-field.png" alt="search-field: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Search field (<code>2010:323</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Search field</code> (<code>126:23243</code>) · 32 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2015:4689</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>XSmall [Web] · Small · Medium · Large</td>
+<td>XSmall [Web]</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Variant</td>
+<td>Enabled · Focus · Active · Active - Typing · Pressed · Disabled · Loading · Complete</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Hint</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it to find content.</strong> It is the Text field shell with the leading slot switched on and swapped to the Search icon.</li>
+<li><strong>The search icon leads and stays.</strong> It is in every state in <code>Color/icon/icon</code>. Do not move it to the trailing edge or swap it.</li>
+<li><strong>It has eight states and no validation.</strong> There is no Error, Success, Incomplete or Read only. A search does not fail validation; show an empty result in the content below.</li>
+<li><strong>Loading and Complete report the search.</strong> Loading shows the loader, Complete shows the check in <code>Color/icon/icon-success</code>. Both keep the rest fill with no ring.</li>
+<li><strong>Clear comes with typing.</strong> The cross shows on Active - Typing only.</li>
+<li><strong>Switch Label and Hint off for a bare search bar.</strong> Both are on by default to match the rest of the family.</li>
+<li><strong>Pick the size by the field height.</strong> 28 (XSmall [Web]), 36 (Small), 48 (Medium) or 56 (Large). XSmall [Web] is for web only.</li>
+<li><strong>Do not rebuild it from parts.</strong> Label, field and hint are the shared Input / Label, Input / Field and Input / Hint.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. The word Search in <code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Fill stays <code>Color/bg/fill/fill-secondary</code>; a <code>Border/Width/050</code> inside ring in <code>Color/bg/fill/fill-brand</code>. Placeholder unchanged</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Fill <code>Color/bg/surface/surface</code>; <code>Border/Width/050</code> ring in <code>Color/border/border-inverse</code>. Still the placeholder</td>
+</tr>
+<tr>
+<td>Active - Typing</td>
+<td>As Active, with the value in <code>Color/text/text</code> and the Clear cross in <code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>Fill <code>Color/bg/fill/fill-selected</code>, no ring. Placeholder unchanged</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Fill <code>Color/bg/surface/surface-disabled</code>, no ring. Placeholder in <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Placeholder in <code>Color/text/text-secondary</code>; Loader in <code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Value in <code>Color/text/text</code>; Simple check in <code>Color/icon/icon-success</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The search icon is <code>Color/icon/icon</code> in every state.</p>
+<h2 id="sizes">Sizes</h2>
+<p>Boxes are drawn with Label and Hint on.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSmall [Web]</td>
+<td>375 × 76</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>375 × 84</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>375 × 98</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>375 × 108</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container · spacing</td>
+<td><code>Space/200</code> · <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>Color/text/text</code> · <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Label, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/semibold</code> · <code>Body/body-xl/semibold</code> · <code>Heading/heading-md</code></td>
+</tr>
+<tr>
+<td>Field · shape</td>
+<td><code>Border/Radius/200</code> · <code>Border/border-radius-card</code> · <code>Border/Width/050</code> · <code>Space/0</code> · <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Field · fill, by state</td>
+<td><code>Color/bg/surface/surface</code> · <code>Color/bg/surface/surface-disabled</code> · <code>Color/bg/fill/fill-secondary</code> · <code>Color/bg/fill/fill-selected</code></td>
+</tr>
+<tr>
+<td>Field · stroke, by state</td>
+<td><code>Color/border/border-inverse</code> · <code>Color/bg/fill/fill-brand</code></td>
+</tr>
+<tr>
+<td>Leading artwork · Clear · Loader · Status · spacing</td>
+<td><code>Space/0</code> · <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Icons</td>
+<td><code>Color/icon/icon</code> · <code>Color/icon/icon-secondary</code> · <code>Color/icon/icon-success</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td><code>Color/text/text</code> · <code>Color/text/text-secondary</code> · <code>Color/text/text-disabled</code> · <code>Space/0</code> · <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Value, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/default</code> · <code>Body/body-xl/medium</code></td>
+</tr>
+<tr>
+<td>Hint</td>
+<td><code>Color/text/text-secondary</code> · <code>Space/100</code></td>
+</tr>
+<tr>
+<td>Hint, by size</td>
+<td><code>Body/body-sm/default</code> · <code>Body/body-lg/default</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>The set is Size (4) × State (8).</li>
+<li>It is the same shell as Text field with the leading slot switched on and swapped to the Search icon. The value reads "Search" rather than "Placeholder".</li>
+<li>Label and Hint default on, matching the rest of the family. Switch them off for a bare search bar.</li>
+<li>There is no Error, Success, Incomplete or Read only state.</li>
+<li>The search icon stays <code>Color/icon/icon</code> in Disabled while the value drops to <code>Color/text/text-disabled</code>.</li>
+<li>The search icon is drawn at the artwork size: 8, 11, 14 or 17 inside a 28, 32, 36 or 40 slot.</li>
+<li>The Focus ring is bound to <code>Color/bg/fill/fill-brand</code>, a fill token, not to a border token.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

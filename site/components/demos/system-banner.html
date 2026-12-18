@@ -1,0 +1,100 @@
+<style>
+#demo-system-banner{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-system-banner .demo-phone{min-height:320px}
+#demo-system-banner .demo-phone.d-Android{width:360px}
+#demo-system-banner .web{width:100%;min-height:240px;display:flex;flex-direction:column;background:var(--color-bg)}
+#demo-system-banner .sb{flex:none;display:flex;flex-direction:column;background:var(--sb-bg);color:var(--sb-text);overflow:hidden;max-height:120px;transition:max-height var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+#demo-system-banner .sb.out{max-height:0;opacity:0}
+#demo-system-banner .s-Accent{--sb-bg:var(--color-bg-fill-brand);--sb-text:var(--color-text-brand-on-bg-fill);--sb-icon:var(--color-icon-brand-on-bg-fill)}
+#demo-system-banner .s-Positive{--sb-bg:var(--color-bg-fill-success);--sb-text:var(--color-text-success-on-bg-fill);--sb-icon:var(--color-icon-success-on-bg-fill)}
+#demo-system-banner .s-Warning{--sb-bg:var(--color-bg-fill-warning);--sb-text:var(--color-text);--sb-icon:var(--color-icon)}
+#demo-system-banner .s-Negative{--sb-bg:var(--color-bg-fill-critical);--sb-text:var(--color-text-critical-on-bg-fill);--sb-icon:var(--color-icon-critical-on-bg-fill)}
+/* status bar, drawn by Orbit: Android 24, iOS 20, iOS X 44 high */
+#demo-system-banner .status{display:flex;align-items:center;justify-content:space-between;height:24px;padding:var(--space-0) var(--space-200)}
+#demo-system-banner .d-iOS .status{height:20px}
+#demo-system-banner .d-iOSX .status{height:44px;align-items:flex-end;padding:var(--space-0) var(--space-600) var(--space-200)}
+#demo-system-banner .time{font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking)}
+#demo-system-banner .ind{display:flex;align-items:center;gap:var(--space-100)}
+#demo-system-banner .ind i,#demo-system-banner .signal{display:block;width:14px;height:8px;border-radius:var(--border-radius-050);background:var(--sb-icon)}
+#demo-system-banner .ind i:nth-child(2){width:12px}
+#demo-system-banner .ind i:nth-child(3){width:22px;height:10px}
+#demo-system-banner .signal{width:18px}
+#demo-system-banner .d-iOSX .ind{height:16px}
+/* the message row, 48 high */
+#demo-system-banner .row{display:flex;align-items:center;min-height:48px}
+#demo-system-banner .art{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:48px;color:var(--sb-icon)}
+#demo-system-banner .art svg{width:20px;height:20px}
+#demo-system-banner .txt{flex:1;min-width:0;padding:var(--space-400) var(--space-0);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking);overflow-wrap:anywhere}
+#demo-system-banner .row.no-art .txt{padding-left:var(--space-400)}
+#demo-system-banner .row.no-act .txt{padding-right:var(--space-400)}
+#demo-system-banner .act{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:48px}
+#demo-system-banner .ib{flex:none;width:48px;height:48px;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--sb-icon);transition:background var(--dur) var(--ease)}
+#demo-system-banner .ib svg{width:20px;height:20px}
+#demo-system-banner .ib:active{background:var(--color-bg-fill-transparent-selected)}
+#demo-system-banner .ib:focus-visible,#demo-system-banner .again:focus-visible{outline:var(--border-width-focus) solid currentColor;outline-offset:-4px}
+/* Web: 48 high, content starts 64 in; Simple keeps 48 clear on the right, Icon button puts the Cross at the edge */
+#demo-system-banner .d-Web .row{padding-left:var(--space-1600)}
+#demo-system-banner .d-Web .row.no-act{padding-right:var(--space-1200)}
+#demo-system-banner .d-Web .art{width:24px}
+#demo-system-banner .d-Web .art svg{width:24px;height:24px}
+#demo-system-banner .d-Web .row .txt{padding-left:var(--space-400);padding-right:var(--space-0)}
+#demo-system-banner .d-Web .row.no-art .txt{padding-left:var(--space-0)}
+/* the screen under the banner */
+#demo-system-banner .screen{flex:1;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-600) var(--space-400);color:var(--color-text)}
+#demo-system-banner .d-Web + .screen{padding-left:var(--space-1600)}
+#demo-system-banner .screen b{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight)}
+#demo-system-banner .screen span{font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);color:var(--color-text-secondary)}
+#demo-system-banner .again{align-self:flex-start;color:var(--color-text-link);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);padding:var(--space-200) var(--space-0)}
+#demo-system-banner .again:focus-visible{outline-color:var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-system-banner .sb,#demo-system-banner .ib{transition:none}}
+</style>
+<script>
+(function () {
+  const root = document.getElementById('demo-system-banner');
+  const ic = (box, d) => `<svg viewBox="${box}" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="${d}"/></svg>`;
+  const ART = {
+    Accent: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM29.8571 51.3929C29.364 51.3929 28.9643 51.7926 28.9643 52.2857C28.9643 52.7789 29.364 53.1786 29.8571 53.1786H34.1429C34.636 53.1786 35.0357 52.7789 35.0357 52.2857C35.0357 51.7926 34.636 51.3929 34.1429 51.3929H32.8929V47.2857C32.8929 46.7926 32.4931 46.3929 32 46.3929H30.5714C30.0783 46.3929 29.6786 46.7926 29.6786 47.2857C29.6786 47.7788 30.0783 48.1786 30.5714 48.1786H31.1071V51.3929H29.8571ZM33.4286 43.7143C33.4286 44.5033 32.789 45.1429 32 45.1429C31.211 45.1429 30.5714 44.5033 30.5714 43.7143C30.5714 42.9253 31.211 42.2857 32 42.2857C32.789 42.2857 33.4286 42.9253 33.4286 43.7143Z'),
+    Positive: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM37.004 45.455C37.3736 44.993 37.2987 44.3187 36.8366 43.9491C36.3746 43.5794 35.7003 43.6543 35.3307 44.1164L30.2651 50.4483L28.2387 48.9286C27.7653 48.5735 27.0938 48.6695 26.7387 49.1429C26.3837 49.6162 26.4796 50.2878 26.953 50.6429L29.8102 52.7857C30.2731 53.133 30.9282 53.0497 31.2897 52.5979L37.004 45.455Z'),
+    Warning: ic('22 38 20 20', 'M30.149 40.4697C30.9759 39.0522 33.024 39.0522 33.8509 40.4697L41.3637 53.3489C42.197 54.7774 41.1665 56.5714 39.5128 56.5714H24.4872C22.8333 56.5714 21.8029 54.7774 22.6362 53.3489L30.149 40.4697ZM32 43.8929C32.5917 43.8929 33.0714 44.3726 33.0714 44.9643V48.8929C33.0714 49.4846 32.5917 49.9643 32 49.9643C31.4082 49.9643 30.9285 49.4846 30.9285 48.8929V44.9643C30.9285 44.3726 31.4082 43.8929 32 43.8929ZM33.4285 52.8214C33.4285 53.6104 32.7889 54.25 32 54.25C31.211 54.25 30.5714 53.6104 30.5714 52.8214C30.5714 52.0325 31.211 51.3929 32 51.3929C32.7889 51.3929 33.4285 52.0325 33.4285 52.8214Z'),
+    Negative: ic('22 38 20 20', 'M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM32 42.4643C32.5917 42.4643 33.0714 42.944 33.0714 43.5357V48.1786C33.0714 48.7703 32.5917 49.25 32 49.25C31.4083 49.25 30.9286 48.7703 30.9286 48.1786V43.5357C30.9286 42.944 31.4083 42.4643 32 42.4643ZM33.4286 52.1071C33.4286 52.8961 32.789 53.5357 32 53.5357C31.211 53.5357 30.5714 52.8961 30.5714 52.1071C30.5714 51.3182 31.211 50.6786 32 50.6786C32.789 50.6786 33.4286 51.3182 33.4286 52.1071Z'),
+  };
+  const CROSS = ic('78 22 20 20', 'M92.756 28.4223C93.0813 28.097 93.0813 27.5694 92.756 27.244C92.4306 26.9187 91.9031 26.9187 91.5777 27.244L88 30.8217L84.4223 27.244C84.097 26.9187 83.5694 26.9187 83.244 27.244C82.9187 27.5694 82.9187 28.097 83.244 28.4223L86.8217 32L83.244 35.5777C82.9187 35.9031 82.9187 36.4306 83.244 36.756C83.5694 37.0813 84.097 37.0813 84.4223 36.756L88 33.1783L91.5777 36.756C91.9031 37.0813 92.4306 37.0813 92.756 36.756C93.0813 36.4306 93.0813 35.9031 92.756 35.5777L89.1783 32L92.756 28.4223Z');
+  const CHEVRON = ic('318 38 20 20', 'M325.709 43.2092C325.988 42.9303 326.44 42.9303 326.719 43.2092L330.753 47.2424C331.171 47.6608 331.171 48.3392 330.753 48.7576L326.719 52.7908C326.44 53.0697 325.988 53.0697 325.709 52.7908C325.43 52.5119 325.43 52.0596 325.709 51.7807L329.49 48L325.709 44.2194C325.43 43.9404 325.43 43.4882 325.709 43.2092Z');
+  const IND = '<span class="ind"><i></i><i></i><i></i></span>';
+  const STATUS = {
+    Android: `<div class="status" aria-hidden="true"><span class="time">12:30</span>${IND}</div>`,
+    iOS: `<div class="status" aria-hidden="true"><span class="signal"></span><span class="time">9:41 PM</span>${IND}</div>`,
+    'iOS X': `<div class="status" aria-hidden="true"><span class="time">9:41</span>${IND}</div>`,
+    Web: '',
+  };
+  OrbitDemo.mount('demo-system-banner', {
+    props: [
+      { name: 'Device', values: ['Android', 'iOS', 'iOS X', 'Web'], default: 'Android' },
+      { name: 'Layout', values: ['Simple', 'Icon button'], default: 'Simple' },
+      { name: 'Artwork', values: ['Artwork none', 'Artwork icon'], default: 'Artwork none' },
+      { name: 'Style', values: ['Accent', 'Positive', 'Warning', 'Negative'], default: 'Accent' },
+      { name: 'Text', type: 'text', default: 'You are offline. Go online to get jobs' },
+    ],
+    render: (s, api) => {
+      const web = s.Device === 'Web', hasArt = s.Artwork === 'Artwork icon', hasAct = s.Layout === 'Icon button';
+      root.dataset.stage = web ? 'flush' : '';
+      const dev = s.Device.replace(' ', '');
+      // mobile: a chevron that opens the matter. Web: a Cross that dismisses
+      const btn = web ? `<button type="button" class="ib" data-act="dismiss" aria-label="Dismiss">${CROSS}</button>`
+        : `<div class="act"><button type="button" class="ib" aria-label="Open">${CHEVRON}</button></div>`;
+      const banner = `<div class="sb s-${s.Style} d-${dev}" role="status">${STATUS[s.Device]}<div class="row${hasArt ? '' : ' no-art'}${hasAct ? '' : ' no-act'}">${hasArt ? `<div class="art">${ART[s.Style]}</div>` : ''}<div class="txt">${api.esc(s.Text)}</div>${hasAct ? btn : ''}</div></div>`;
+      const screen = '<div class="screen"><b>Today\'s earnings</b><span>3 jobs done, 1 to go</span></div>';
+      return web ? `<div class="web">${banner}${screen}</div>` : `<div class="demo-phone d-${dev}">${banner}${screen}</div>`;
+    },
+    after: (stage, s, api) => {
+      const x = stage.querySelector('[data-act="dismiss"]'); if (!x) return;
+      x.addEventListener('click', () => {
+        stage.querySelector('.sb').classList.add('out');
+        const screen = stage.querySelector('.screen');
+        screen.insertAdjacentHTML('beforeend', '<button type="button" class="again">Show the banner again</button>');
+        const again = screen.querySelector('.again'); again.addEventListener('click', () => api.set({})); again.focus();
+      });
+    },
+  });
+})();
+</script>

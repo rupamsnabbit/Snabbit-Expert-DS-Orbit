@@ -1,0 +1,23 @@
+<style>
+#demo-artwork .art{display:flex;width:48px;height:48px}
+#demo-artwork .art .image{display:flex;width:48px;height:48px}
+#demo-artwork .art svg{width:48px;height:48px;overflow:hidden}
+#demo-artwork .b-seal,#demo-artwork .b-band{fill:var(--color-bg-fill-brand)}
+#demo-artwork .b-ribbon{fill:var(--color-bg-fill-inverse)}
+#demo-artwork .b-ring{fill:var(--color-bg-surface-brand)}
+#demo-artwork .b-core{fill:var(--color-bg-fill)}
+</style>
+<script>
+OrbitDemo.mount('demo-artwork', {
+  props: [],
+  variant: () => 'Artwork container > Image container > badge',
+  // one look, no properties: the 48 x 48 container with the badge placed inside it
+  render: () => `<div class="art" role="img" aria-label="Badge artwork"><div class="image"><svg viewBox="0 0 48 48" aria-hidden="true">
+<path class="b-seal" d="M24 38.0537C22.1182 38.0537 20.5923 36.1455 18.9139 35.6298C17.1846 35.0624 14.7941 35.6298 13.37 34.5467C11.895 33.4637 11.7425 30.9881 10.6744 29.5441C9.60629 28.0484 7.3684 27.1717 6.80892 25.3666C6.24945 23.6647 7.52098 21.6017 7.52098 19.6935C7.52098 17.7853 6.24945 15.7224 6.80892 14.0204C7.3684 12.2669 9.60629 11.3386 10.6744 9.84296C11.7425 8.34732 11.895 5.92336 13.37 4.84031C14.845 3.75727 17.1846 4.32459 18.9139 3.75728C20.5923 3.18997 22.169 1.33331 24 1.33331C25.8819 1.33331 27.4077 3.24154 29.0862 3.75728C30.8154 4.32459 33.2059 3.75727 34.63 4.84031C36.105 5.92336 36.2576 8.3989 37.3257 9.84296C38.3937 11.3386 40.6316 12.2153 41.1911 14.0204C41.7506 15.7224 40.4791 17.7853 40.4791 19.6935C40.4791 21.6017 41.7506 23.6647 41.1911 25.3666C40.6316 27.1201 38.3937 28.0484 37.3257 29.5441C36.2576 31.0397 36.105 33.4637 34.63 34.5467C33.155 35.6298 30.8154 35.0624 29.0862 35.6298C27.4586 36.1971 25.8819 38.0537 24 38.0537Z"/>
+<path class="b-ribbon" d="M31.3749 19.6937V46.6667L24 42.025L16.676 46.6667V19.6937H31.3749Z"/>
+<path class="b-band" d="M31.3749 17.2698H16.676V19.6938H31.3749V17.2698Z"/>
+<path class="b-ring" d="M24 30.8854C30.0955 30.8854 35.0369 25.8748 35.0369 19.6939C35.0369 13.513 30.0955 8.50244 24 8.50244C17.9045 8.50244 12.9631 13.513 12.9631 19.6939C12.9631 25.8748 17.9045 30.8854 24 30.8854Z"/>
+<path class="b-core" d="M23.999 27.1711C28.0721 27.1711 31.3739 23.823 31.3739 19.6929C31.3739 15.5628 28.0721 12.2147 23.999 12.2147C19.926 12.2147 16.6241 15.5628 16.6241 19.6929C16.6241 23.823 19.926 27.1711 23.999 27.1711Z"/>
+</svg></div></div>`,
+});
+</script>

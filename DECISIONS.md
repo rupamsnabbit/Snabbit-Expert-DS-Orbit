@@ -391,3 +391,13 @@ finger asset in `foundations/assets.md`; Saathi's fixed seat and *tap me* state 
 
 **Revisit if.** Expert tests show 10 s is too soon (she was still reading or listening) or the bounce is read as an
 error.
+
+## 2026-12-18 — Orbit is the design system; the earlier system is withdrawn
+
+**Decision.** The design lead, 2026-12-18: the tokens, semantics and components this repository held are obsolete. The design system is **Orbit**, drawn in Figma *Snabbit ODS Foundation* (`HqlaXmjuvpwWgwDczq7QnB`) and *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`). Orbit has a Snabbit Consumer theme and a Snabbit Expert theme; this repository carries the Expert theme only.
+
+**Consequence.** `tokens/tokens.json` and `tokens/DESIGN_TOKENS.md` are replaced by the Orbit variables and styles in the Expert mode, under Figma's own names. Every earlier component spec and its live page is removed; `components/` now holds one spec per Orbit component page, written from Figma, each with a render of the page's Expert examples. `foundations/icons.md` is the Orbit icon set; the Phosphor meaning register is removed. The site build, the lint and the CSS export read the new shape. This reverses, where they conflict: *Phosphor is the only icon set* (2026-09-07), the three-weight and smallest-12 type rule, the flat-surface elevation rule, and every decision that names a withdrawn component or token.
+
+**Not changed by this entry.** The principles, the patterns, the briefs, the other foundations and the project folders. They were written against the withdrawn system and still name its tokens and components (Amount, Timer, HeaderNav, BottomSheet, Statement, SOSControl, VoicePrompt and others that Orbit does not have). They are read for behaviour and flow until each is brought across. Motion and timeout tokens are carried over because Orbit has none.
+
+**Revisit if.** Orbit adds motion tokens, Expert-only components, or a third theme.

@@ -1,0 +1,425 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Message card - Carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a class="on" href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/message-card-carousel.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Message card - Carousel</h1>
+      <p class="lede">A horizontal row of Message cards for scrolling through promotions, with artwork trailing or on top.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>232:25194</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-message-card-carousel"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-message-card-carousel{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-message-card-carousel .vp{width:375px;max-width:100%;background:var(--color-bg-surface);box-shadow:0 0 0 var(--border-width-025) var(--color-border-secondary)}
+#demo-message-card-carousel .row{display:flex;align-items:flex-start;padding:var(--space-0) var(--space-200);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--space-200);scrollbar-width:none;cursor:grab;outline-offset:-2px}
+#demo-message-card-carousel .row::-webkit-scrollbar{display:none}
+#demo-message-card-carousel .row.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+#demo-message-card-carousel .row:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus)}
+#demo-message-card-carousel .mc{flex:none;width:343px;max-width:calc(100% - var(--space-400));padding:var(--space-400) var(--space-200);scroll-snap-align:start}
+#demo-message-card-carousel .card{display:flex;overflow:hidden;border-radius:var(--border-radius-300);background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border)}
+#demo-message-card-carousel .row[data-art="Artwork top"] .card{flex-direction:column}
+#demo-message-card-carousel .row[data-art="Artwork trailing"] .card{min-height:104px}
+#demo-message-card-carousel .mc[data-style="Light"] .card{background:var(--color-bg-surface-brand);border:0}
+#demo-message-card-carousel .mc[data-style="Dark"] .card{background:var(--color-bg-surface-inverse);border:0}
+#demo-message-card-carousel .content{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--space-100);padding:var(--space-card-padding)}
+#demo-message-card-carousel .row[data-art="Artwork trailing"] .content{padding-right:var(--space-200)}
+#demo-message-card-carousel .heading{margin:0;align-self:stretch;color:var(--color-text);font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking)}
+#demo-message-card-carousel .para{margin:0;align-self:stretch;color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-message-card-carousel .mc[data-style="Dark"] .heading{color:var(--color-text-inverse)}
+#demo-message-card-carousel .mc[data-style="Dark"] .para{color:var(--color-text-inverse-secondary)}
+#demo-message-card-carousel .action{padding-top:var(--space-200);display:flex}
+#demo-message-card-carousel .btn{display:flex;align-items:center;padding:var(--space-150) var(--space-0);border-radius:var(--border-radius-button-full)}
+#demo-message-card-carousel .btn .in{padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-message-card-carousel .btn:active .in{background:var(--color-bg-fill-secondary-selected)}
+#demo-message-card-carousel .mc[data-style="Dark"] .btn .in{background:var(--color-bg-surface)}
+#demo-message-card-carousel .mc[data-style="Dark"] .btn:active .in{background:var(--color-bg-surface-selected)}
+#demo-message-card-carousel .btn:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-message-card-carousel .art{flex:none;display:flex;align-items:center;justify-content:center;background:var(--color-bg-surface-brand);color:var(--color-icon-brand)}
+#demo-message-card-carousel .row[data-art="Artwork trailing"] .art{width:112px}
+#demo-message-card-carousel .row[data-art="Artwork top"] .art{height:132px}
+#demo-message-card-carousel .mc[data-style="Light"] .art{background:var(--color-bg-surface-brand-selected)}
+#demo-message-card-carousel .mc[data-style="Dark"] .art{background:var(--color-bg-fill-brand);color:var(--color-icon-brand-on-bg-fill)}
+#demo-message-card-carousel .art svg{width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){#demo-message-card-carousel .btn .in{transition:none}}
+</style>
+<script>
+(function () {
+  const GIFT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.28571 4.28577C1.85062 4.28577 0 6.34179 0 8.72185V18.2143H20.8981L18.4848 15.801C17.6479 14.9642 17.6479 13.6074 18.4848 12.7705C19.3216 11.9337 20.6784 11.9337 21.5152 12.7705L23.9286 15.1839V4.28577H4.28571ZM27.5 35.7143V24.8162L29.9134 27.2296C30.7503 28.0664 32.1069 28.0664 32.9437 27.2296C33.7806 26.3927 33.7806 25.0359 32.9437 24.1991L30.5306 21.7858H40V31.2783C40 33.6583 38.1494 35.7143 35.7143 35.7143H27.5ZM23.9286 24.8162V35.7143H4.28571C1.85062 35.7143 0 33.6583 0 31.2783V21.7858H20.8981L18.4848 24.1991C17.6479 25.0359 17.6479 26.3927 18.4848 27.2296C19.3216 28.0664 20.6784 28.0664 21.5152 27.2296L23.9286 24.8162ZM30.5306 18.2143L32.9437 15.801C33.7806 14.9642 33.7806 13.6074 32.9437 12.7705C32.1069 11.9337 30.7503 11.9337 29.9134 12.7705L27.5 15.1839V4.28577H35.7143C38.1494 4.28577 40 6.34179 40 8.72185V18.2143H30.5306Z"/></svg>';
+  // Figma's row: four Message cards, Headline + paragraph with Button pill, styled White, Dark, Light, White
+  const CARDS = [
+    ['White', 'Weekend bonus', 'Finish 6 jobs by Sunday and earn an extra payout.', 'See details'],
+    ['Dark', 'Refer a friend', 'Invite another professional and you both get a bonus.', 'Invite'],
+    ['Light', 'Add bank account', 'Link your account to get your earnings every week.', 'Add now'],
+    ['White', 'New training', 'A short course on deep cleaning is ready for you.', 'Start'],
+  ];
+  OrbitDemo.mount('demo-message-card-carousel', {
+    props: [{ name: 'Artwork', values: ['Artwork trailing', 'Artwork top'], default: 'Artwork trailing' }],
+    render: (s, api) => `<div class="vp"><div class="row" data-art="${s.Artwork}" tabindex="0" role="region" aria-label="Offers">${CARDS.map(([style, h, p, l]) => {
+      const art = `<div class="art">${GIFT}</div>`;
+      const body = `<div class="content"><p class="heading">${api.esc(h)}</p><p class="para">${api.esc(p)}</p><div class="action"><button type="button" class="btn"><span class="in">${api.esc(l)}</span></button></div></div>`;
+      return `<div class="mc" data-style="${style}"><div class="card">${s.Artwork === 'Artwork top' ? art + body : body + art}</div></div>`;
+    }).join('')}</div></div>`,
+    after: stage => {
+      const row = stage.querySelector('.row');
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const step = dir => row.scrollBy({ left: dir * row.querySelector('.mc').offsetWidth, behavior: smooth ? 'smooth' : 'auto' });
+      row.addEventListener('keydown', e => { if (e.target !== row) return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+      // drag with a mouse; touch scrolls natively
+      let x0 = null, s0 = 0, moved = false;
+      row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = row.scrollLeft; moved = false; });
+      row.addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4 && !moved) { moved = true; row.classList.add('drag'); row.setPointerCapture(e.pointerId); } if (moved) row.scrollLeft = s0 - dx; });
+      const end = () => { if (x0 === null) return; x0 = null; if (moved) { row.classList.remove('drag'); const w = row.querySelector('.mc').offsetWidth; row.scrollTo({ left: Math.round(row.scrollLeft / w) * w, behavior: smooth ? 'smooth' : 'auto' }); } };
+      row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+      row.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    },
+  });
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/message-card-carousel.png" alt="message-card-carousel: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Message card - Carousel (<code>2010:307</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Message card - Carousel</code> (<code>232:25194</code>) · 2 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2014:5041</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artwork</td>
+<td>Variant</td>
+<td>Artwork trailing · Artwork top</td>
+<td>Artwork trailing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it when there is more than one promotion.</strong> The carousel is a horizontal row of Message cards that the expert scrolls sideways. A single promotion is a Message card.</li>
+<li><strong>Every card is the same Message card layout.</strong> All cards are <code>Layout=Headline + paragraph</code> with <code>Sub layout=Button pill</code>, so the row keeps one rhythm. Do not mix cards with and without a button or paragraph.</li>
+<li><strong>One artwork position per row.</strong> <code>Artwork</code> is set once for the whole carousel: every card is Artwork trailing or every card is Artwork top.</li>
+<li><strong>Styles may alternate.</strong> The row is drawn mixing White, Dark and Light cards. Style is the only thing that varies from card to card.</li>
+<li><strong>Cards are 343 wide so the next one shows.</strong> In a 375 wide screen the row has <code>Space/200</code> at each end and each card carries <code>Space/200</code> at its sides, which leaves the edge of the next card in view.</li>
+<li><strong>The row sits on <code>Color/bg/surface/surface</code> and clips its content.</strong> It has no shadow, no border and no page indicator of its own.</li>
+<li><strong>Card rules still apply.</strong> Colours, artwork sizes and the two line paragraph come from Message card. Change them there, not in the carousel.</li>
+</ul>
+<h2 id="states">States</h2>
+<p>The carousel has one look per <code>Artwork</code> value and no states of its own. Its cards are Message cards in <code>State=Enabled</code>.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Artwork</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artwork trailing</td>
+<td>Each card has 112 wide artwork at its trailing side; the row is 204 high</td>
+</tr>
+<tr>
+<td>Artwork top</td>
+<td>Each card has 132 high artwork above its content; the row is 320 high</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Artwork</th>
+<th>Box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artwork trailing</td>
+<td>1388 × 204</td>
+</tr>
+<tr>
+<td>Artwork top</td>
+<td>1388 × 320</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<p>The carousel is built from Message card instances, so its tokens are the Message card tokens.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card · shape</td>
+<td><code>Border/Radius/300</code></td>
+</tr>
+<tr>
+<td>Card · fills</td>
+<td><code>Color/bg/surface/surface</code> · <code>Color/bg/surface/surface-brand</code> · <code>Color/bg/surface/surface-inverse</code></td>
+</tr>
+<tr>
+<td>Card · border</td>
+<td><code>Color/border/border</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Content · padding and gap</td>
+<td><code>Space/card-padding</code> · <code>Space/100</code> · <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Heading</td>
+<td><code>Heading/heading-lg</code> · <code>Color/text/text</code> · <code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td><code>Body/body-lg/default</code> · <code>Color/text/text-secondary</code> · <code>Color/text/text-inverse-secondary</code></td>
+</tr>
+<tr>
+<td>Artwork</td>
+<td><code>Color/bg/surface/surface-brand</code> · <code>Color/bg/surface/surface-brand-selected</code> · <code>Color/bg/fill/fill-brand</code> · <code>Color/icon/icon-brand</code> · <code>Color/icon/icon-brand-on-bg-fill</code></td>
+</tr>
+<tr>
+<td>Button</td>
+<td><code>Border/border-radius-button-full</code> · <code>Color/bg/fill/fill-secondary</code> · <code>Heading/heading-sm</code> · <code>Space/150</code> · <code>Space/250</code> · <code>Space/400</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>A horizontal row of Snabbit Message card instances, each set to Headline + paragraph with Button pill.</li>
+<li>The row mixes White, Dark and Light card styles.</li>
+<li>Artwork is trailing or on top.</li>
+<li>The masters hold four cards in the order White, Dark, Light, White and are 1388 wide, the full length of the row. Scrolling is not drawn.</li>
+<li>Inside the carousel each Message card has <code>Space/200</code> side padding in place of its own <code>Space/400</code>, which makes the card 343 wide.</li>
+<li>White cards are 4 taller than Dark and Light cards in the same row, so the cards do not share a bottom edge.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

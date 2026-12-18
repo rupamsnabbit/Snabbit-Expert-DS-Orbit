@@ -1,131 +1,161 @@
 # Card
 
-Status: **Proposed** · Tier: Core · Package: `SnabbitCard` · Figma: Cards – States (`379:6040`); informs Earnings Card, Summary Card, Attendance Card, Job States, Navigation Card, Metric Card (all compositions)
+Status: **Reconciled** · Source: Orbit · Figma `230:23337` · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)
 
-A card is a bounded surface that says "these things belong together and this is one thing you can look at or tap." It is the most-used container in the app, and the place where the system either holds or falls apart — because every team draws its own card. This spec makes the card boring on purpose: one shape, one border, no shadow, a fixed set of slots. Everything interesting happens *inside* it, using the other components.
-
----
-
-## What changes from Figma
-
-| Today | Proposed | Why |
-| --- | --- | --- |
-| A base card with 4 looks (plain, dashed, header band, pink border); every feature card drawn from scratch | One `Card` with **slots** (header · media · body · footer) and **kinds** (static · tappable · expandable); features compose, never redraw | Transfer of learning: every card behaves like every other card. |
-| Shadows on some cards, none on others | **Flat.** 1 dp `borderDefault` on `bgPrimary`, radius `lg`. No shadow ever, except the one floating map card | Tokens say elevation is flat; a shadow on a ₹10k phone is a rendering cost and, in sunlight, invisible (P8). |
-| Pink-bordered card as a generic "highlight" | `borderBrand` 2 dp means **selected**, nothing else | Border colour is a state, not decoration. Highlighting is done by content (Tag, Amount tone). |
-| Dashed border as a state | Dashed = `empty` kind: an **add** slot (*Add bank account*) | The only legitimate use. |
-| Header band (`bgTertiary`) | Kept as the `header` slot's `banded` option, for grouped cards with a title | |
+Ready-composed card templates built from Card elements: Isolated or Feed, with artwork trailing, media top, middle or bottom, or an artwork background. Each comes in Enabled and Loading.
 
 ---
 
-## Anatomy
+## Figma
 
-```
-┌ card ──────────────────────────────────────────┐  radius lg 12 · border thin borderDefault · bgPrimary
-│ header   Title                    [Tag|Icon]   │  optional · Title 18 Medium · trailing one Tag or one IconButton
-│ media    ────────── 16:9 image ──────────────  │  optional · full-bleed, top corners follow radius
-│ body     (anything — composed from components) │  16 padding · 12 gap between children
-│ footer   [ghost]              [secondary/M]    │  optional · one or two Buttons, M, never a filled primary unless the card is the screen's one action
-└────────────────────────────────────────────────┘
-```
+| | |
+| --- | --- |
+| File | *Snabbit ODS Components* (`2lfSLV19sIL7wXsUTh2aU9`) |
+| Page | ❖ Card (`2010:290`) |
+| Components | 20 standalone components named `Card / <Context> / <Layout> / <State>`. There is no component set. The first is `Card / Isolated / Artwork trailing / Enabled` (`230:23337`) |
+| Sub-components | `Card element - Line item` (`228:23348`) · 10 variants<br>`Card element - Button item` (`228:23420`) · 6 variants<br>`Card element - Media item` (`228:23982`) · 34 variants |
+| Expert examples | Isolated `2017:744` (render `site/components/img/card.png`) · Feed `2017:869` (render `site/components/img/card-feed.png`) |
 
-Padding 16 dp all round; internal gap 12 dp; between cards 12 dp; screen margin 16 dp. A card is always the full content width (328 dp on the baseline); half-width cards exist only as a **pair** in a 2-column grid (e.g. two metric cards), never three across.
+## Properties
 
----
+The card templates have no component properties. The three parts of the component name act as the axes.
 
-## Kinds
+| Name part | Values |
+| --- | --- |
+| Context | Isolated · Feed |
+| Layout | Artwork trailing · Media top · Media middle · Media bottom · Artwork background |
+| State | Enabled · Loading |
 
-| Kind | Tap | Affordance | Use |
+| Layout | Isolated · Enabled | Isolated · Loading | Feed · Enabled | Feed · Loading |
+| --- | --- | --- | --- | --- |
+| Artwork trailing | `230:23337` | `230:23358` | `230:23371` | `230:23395` |
+| Media top | `230:23412` | `230:23438` | `230:23454` | `230:23484` |
+| Media middle | `230:23504` | `230:23532` | `230:23548` | `230:23580` |
+| Media bottom | `230:23600` | `230:23626` | `230:23642` | `230:23672` |
+| Artwork background | `230:23692` | `230:23713` | `230:23727` | `230:23752` |
+
+### Card element - Line item
+
+| Property | Type | Values | Default |
 | --- | --- | --- | --- |
-| `static` | none | — | Earnings summary, info groups |
-| `tappable` | whole card opens something | trailing `caret-right` in the header, or the body's own chevron row; pressed wash | Job card → job detail; navigation cards |
-| `expandable` | header toggles the body | trailing `caret-down` / `caret-up` IconButton XS ghost, rotates 180° in 200 ms | Earnings breakdown (*You will earn ₹150 ▾*) |
-| `empty` | whole card | dashed `borderStrong` 1.5 dp, `plus-circle` icon + one line, centred | *Add bank account*, *Add a document* |
-| `hero` | → **HeroCard** (own spec, 2026-09-22) | | the filled two-part card that opens every tracker screen |
-| `selectable` | → **SelectionCard** (own spec) | | Options with description/price/image |
-| `promo` | → **PromoCard** (own spec, 2026-09-24) | | A referral, contest or festival offer: picture on a pink ground, one line, one Button |
+| Class | Variant | Eyebrow · Heading · Paragraph · Tags · Compact lists · Progress bar · Currency | Eyebrow |
+| State | Variant | Loading · Enabled | Loading |
+| Icon leading | Boolean | true · false | false |
+| Icon trailing | Boolean | true · false | false |
 
-**`hero` and colour.** The shipped heroes are filled pink, green and blue by screen (streak · perfect jobs · early logins). That is three hues meaning only *different*, which P6 reserves for status — recorded in `references/shipped-app-2026-09-22/` as a departure. The spec's `hero` is `bgPrimary` with the figure carrying the weight; the shipped fills stay until the design lead decides, because reusing them costs tech nothing and changing them costs a sprint.
+Loading is drawn for Eyebrow, Heading and Paragraph only.
 
-A `tappable` card never also contains Buttons; if it needs an action it is a `static` card with a footer. One tap target per card, or many small ones — never both (P3).
+### Card element - Button item
 
----
+| Property | Type | Values | Default |
+| --- | --- | --- | --- |
+| Layout | Variant | Left · Center · Full width | Left |
+| State | Variant | Enabled · Loading | Enabled |
+
+### Card element - Media item
+
+| Property | Type | Values | Default |
+| --- | --- | --- | --- |
+| Layout | Variant | Inset · Bleed | Inset |
+| Media | Variant | Logo · Photo · Video · Illustration · Carousel | Logo |
+| Size | Variant | None · Small · Large | None |
+| State | Variant | Enabled · Loading | Enabled |
+| Favorite button | Boolean | true · false | false |
+
+`Size=None` is drawn for the Logo media only.
+
+## Rules
+
+- **Start from a template.** A card is one of the 20 ready-composed templates. Pick by Context, Layout and State; do not assemble a card from loose frames.
+- **Build only from Card elements.** Content is Line item, Button item and Media item, stacked in the body with `Space/card-gap` between them and `Space/card-padding` above and below. Anything else in a card is outside Orbit.
+- **Isolated stands alone, Feed stacks.** Isolated has `Border/border-radius-card` and a `Border/Width/050` stroke in `Color/border/border`. Feed is full-bleed with square corners and an 8 high `Color/bg/fill/fill-secondary` connector above and below, so stacked cards are separated by 16.
+- **Mark the ends of a feed.** Feed templates carry hidden First card and Last card rectangles. Switch them on for the first and last card of a list.
+- **Cards are flat.** No template has a shadow. Separation comes from the stroke (Isolated) or the connectors (Feed).
+- **Elements keep a `Space/400` side inset.** Line items, Button items and inset Media items all sit 16 from the card edge. The card itself has no horizontal padding.
+- **The card action is a quiet button.** Button item is a Button (Pill, Secondary, Small) aligned Left or Center, or a Button (Rect, Secondary, Small) at Full width. A card does not carry a Primary button.
+- **Media has two heights.** Media item is Small (142) or Large (216), Inset with `Border/Radius/300` or Bleed at full width. Media top and Media middle use Large; Media bottom uses Small.
+- **Artwork background is a placeholder for an image.** The `Color/bg/surface/surface-brand` fill stands in for imagery behind the content, with a 200 high clear area between the text and the button.
+- **Loading mirrors the layout.** Each template has a Loading twin in which text, artwork, media and button become `Color/bg/fill/fill-secondary` blocks in the same positions.
 
 ## States
 
-| State | Border | Fill | Notes |
-| --- | --- | --- | --- |
-| default | `borderDefault` 1 dp | `bgPrimary` | |
-| pressed (tappable) | as default | `bgSecondary` 100 ms | `light` haptic |
-| selected | `borderBrand` 2 dp | `bgPrimary` | only via SelectionCard or a picker |
-| disabled | `borderDefault` | `bgTertiary` | content at `textTertiary`; not tappable — rare; prefer removing the card |
-| loading | `borderDefault` | `bgPrimary` | body is a **skeleton** of the real layout (title bar, two lines, amount block), never a spinner in a box |
-| error | `borderDefault` | `bgPrimary` | an inline error **Banner** as the first body child; the card itself does not go red |
-| empty (kind) | dashed `borderStrong` 1.5 | `bgSecondary` | |
+| State | What changes |
+| --- | --- |
+| Enabled · Isolated | `Color/bg/surface/surface`, `Border/border-radius-card`, `Border/Width/050` stroke in `Color/border/border`. Heading `Color/text/text`, paragraph `Color/text/text-secondary`, trailing artwork a 56 circle in `Color/bg/surface/surface-brand` with a 24 icon in `Color/icon/icon-brand` |
+| Enabled · Feed | Same content on `Color/bg/surface/surface` with no radius and no stroke; `Color/bg/fill/fill-secondary` connectors top and bottom add 12 to the height |
+| Enabled · Artwork background | Card fill `Color/bg/surface/surface-brand`; the Isolated version drops its stroke |
+| Loading | Heading a 200 × 32 block and paragraph a 280 × 24 block (`Border/Radius/100`), trailing artwork circle, media area and an 80 × 36 button block (`Border/Radius/full`) all `Color/bg/fill/fill-secondary`. Artwork background goes back to `Color/bg/surface/surface`, with the stroke when Isolated. The card is 6 taller, or 10 for Isolated Artwork background |
 
----
+## Sizes
 
-## Slots
+All cards and card elements are 375 wide.
 
-**Header.** Title `Title` 18 sp Medium `textPrimary`, one line, ≤ 24 chars; optional leading Phosphor 24 dp or Avatar 40; trailing **one** of: Tag (status), IconButton XS ghost (expand / overflow-free actions), Amount `md`, `caret-right`. Optional **description line** under the title, `BodyMd` `textSecondary`, the card's key facts joined by a middle dot (*60 min · 6 items*), wrapping to two lines, never truncated. **When the trailing slot is taken** — an `expandable` card's caret always takes it — a status Tag moves to the **start of the description line** (`Tag` M, then the facts), never beside the caret and never replacing it (*[Added] 15 min · 2 items*; `beauty-job-cycle`, 2026-09-23). Banded option: `bgTertiary` fill on the header row only, for grouped cards (*Today · 3 jobs*).
+| Layout | Isolated · Enabled | Isolated · Loading | Feed · Enabled | Feed · Loading |
+| --- | --- | --- | --- | --- |
+| Artwork trailing | 375 × 162 | 375 × 168 | 375 × 174 | 375 × 180 |
+| Media top | 375 × 394 | 375 × 400 | 375 × 406 | 375 × 412 |
+| Media middle | 375 × 394 | 375 × 400 | 375 × 406 | 375 × 412 |
+| Media bottom | 375 × 320 | 375 × 326 | 375 × 332 | 375 × 338 |
+| Artwork background | 375 × 374 | 375 × 384 | 375 × 390 | 375 × 396 |
 
-**Media.** 16:9, full-bleed to the card edges, top corners clipped to radius `lg`. Photo or scene asset. Never required for meaning (P8): with images blocked the card still reads. Three additions from the notifications pattern (2026-09-24): a video shows a **`play` disc** 40 dp `bgPrimary` / `iconBrand` centred; a **views chip** — `Caption` `textInverse` on `bgInverse` at 60 %, bottom-right, *120 views* — may sit on the media (words, never an `eye`, which means *show / hide an amount*); and **2–5 images** may be a swipeable row with a PageIndicator **12 dp below the media, inside the card**, never on the image (`page-indicator.md`).
-
-**Body.** Free composition from core components: Amount `hero`/`lg`, ListItem rows (with `borderSubtle` dividers inset 16), Tags, ProgressBar, text at `BodyLg`/`BodyMd`. Max hierarchy inside a card: **three levels** (P-type rule) — a title, a hero figure or lead line, and supporting rows.
-
-**Footer.** One or two Buttons at `M`. One → full-width `secondary` or `tertiary`. Two → `ghost` left, `secondary` right, 12 dp apart, equal width. A filled `primary` in a card footer is allowed **only** when the card is the screen's one next action (the job card's *Accept* on the alert). Footer sits 16 dp below the body with a `borderSubtle` divider when the body has rows. **`reactions` option** (2026-09-24): instead of Buttons, a row of ≤ 4 Chip `reaction` (`chip.md`) at `spacing.3` gaps with one IconButton `S` `bookmark-simple` trailing, wrapped to 48 dp — the Post's footer (`patterns/notification-centre.md`). A footer holds Buttons **or** reactions, never both.
-
----
-
-## Composition rules
-
-- **Never a card inside a card.** Rows inside a card are ListItems with dividers, not nested cards.
-- **Never a card for one line.** A single row is a ListItem on the page; a card holds a group.
-- **Cards don't scroll internally.** If the content is long, the card grows or becomes a list screen.
-- **One hero per card, one primary per screen.** Two cards on a screen cannot both have a `hero` Amount.
-- **Flat.** The only shadow in the app is the floating card over the map (`elevation.floating`), which is a pattern-level exception documented there.
-- **Colour by content, not by container.** A card's fill is `bgPrimary`; status is shown by a Tag, an Amount tone or a Banner inside. Tinted cards (green for earned, red for penalty) are not allowed — with two tinted cards on a screen the page stops reading as one surface.
-- Cards live on `bgSecondary` pages (`#F9FAFB`) so the border and fill separate without a shadow. On a `bgPrimary` page the border does the work alone.
-- **Post** (`patterns/notification-centre.md`) is the composition that fills every slot: header with an icon box or Avatar, a title that wraps to two lines and a `Caption` date; media with the `play` disc and views chip; a ≤ 3-line body; the `reactions` footer. It is recorded there, not as a kind here.
-
----
-
-## Accessibility
-
-A `tappable` card is a single button with an accessible name composed from its title and key values ("Cleaning, 2 hours, ₹450, 9:30 am, opens job"). Inside a `static` card each control is reachable on its own. `expandable` announces expanded/collapsed. Skeleton loading is announced once as "loading". Font scaling: cards grow; media keeps 16:9; nothing clips.
-
----
-
-## Token proposals
-
-None. Dashed empty border uses `borderStrong` at `thick` (1.5 dp), both existing.
-
----
-
-## Figma reconciliation
-
-1. Cards – States → **Card**: `Kind` (Static / Tappable / Expandable / Empty), `State` (Default / Pressed / Selected / Disabled / Loading), slot booleans `Header`, `Banded`, `Media`, `Footer`, `Footer buttons` (1 / 2).
-2. Remove the pink-border look as a style; it exists only as `Selected`.
-3. Rebuild Earnings Card, Summary Card, Attendance Card, Job States, Navigation Card and Metric Card **as instances** of Card with composed bodies (Amount, ListItem, Tag). Move them to their feature pages as compositions.
-4. Delete drop shadows on every card in the file.
-5. Bind border, fill and radius to tokens.
-
-Result: **~24 core variants** and six feature cards rebuilt as compositions.
-
----
-
-## Acceptance checklist
-
-| # | Check | Result |
+| Card element | Variant | Height |
 | --- | --- | --- |
-| 1 | ⚙ Targets | ✅ tappable card ≥ 56 dp; footer Buttons M 48 |
-| 2 | ⚙ Semantic tokens only | ✅ |
-| 3 | ⚙ Type scale | ✅ Title / BodyLg / BodyMd |
-| 4 | ⚙ States by ≥ 2 channels | ✅ selected = border + check (SelectionCard); expandable = chevron rotation + content |
-| 5 | ⚙ Loading / error / empty | ✅ skeleton · inline Banner · empty kind |
-| 6 | ⚙ Tap guard | ✅ via Button; tappable card debounced 300 ms |
-| 8 | ⚙ Motion ≤ 300 ms | ✅ expand 200 ms; reduced-motion → instant |
-| 9 | Meaning without text | ✅ shape says "group"; content components carry meaning |
-| 10 | Greyscale | ✅ no colour-only container states |
-| 14 | Status colours only for status | ✅ no tinted cards |
-| 15–16 | Review | ⬜ pending |
+| Line item | Eyebrow | 16 |
+| Line item | Heading | 32 |
+| Line item | Paragraph | 18 (Enabled) · 24 (Loading) |
+| Line item | Progress bar | 28 |
+| Line item | Currency | 48 |
+| Line item | Tags | 56 |
+| Line item | Compact lists | 160 |
+| Button item | all | 48 |
+| Media item | Size=None (Logo) | 36 |
+| Media item | Size=Small | 142 |
+| Media item | Size=Large | 216 |
+
+## Tokens
+
+| Part | Token |
+| --- | --- |
+| Card · Isolated | `Color/bg/surface/surface` · `Border/border-radius-card` · `Color/border/border` · `Border/Width/050` |
+| Card · Feed | `Color/bg/surface/surface` |
+| Card · Feed connectors (First card, Last card, Top and Bottom connector) | `Color/bg/fill/fill-secondary` · connectors 8 high · First card and Last card 16 high, hidden by default |
+| Card · Artwork background | `Color/bg/surface/surface-brand` |
+| Card · body | padding `Space/card-padding` · gap `Space/card-gap` |
+| Card · content | gap `Space/300` · horizontal inset `Space/400` |
+| Card · trailing artwork | `Color/bg/surface/surface-brand` · `Border/Radius/full` · Loading `Color/bg/fill/fill-secondary` |
+| Line item · inset | `Space/400` |
+| Line item · Eyebrow | `Color/text/text-secondary` · `Body/body-lg/default` · gap `Space/200` |
+| Line item · Heading | `Color/text/text` · `Heading/heading-xl` |
+| Line item · Paragraph | `Color/text/text-secondary` · `Body/body-xl/default` |
+| Line item · Currency | `Color/text/text` · `Heading/heading-3xl` |
+| Line item · Progress bar | gap `Space/100` · `Space/200` · caption `Color/text/text-secondary` · `Body/body-xl/default` |
+| Line item · Tags | row gap `Space/200` · tag `Color/bg/fill/fill-secondary` · `Border/Radius/100` · padding `Space/150` · gap `Space/050` |
+| Line item · Compact lists | label `Color/text/text` · value `Color/text/text-secondary` · `Body/body-lg/default` · row padding `Space/200` · `Space/400` · gap `Space/200` |
+| Line item · Loading skeleton | `Color/bg/fill/fill-secondary` · `Border/Radius/100` |
+| Button item | inset `Space/400` · button outer padding `Space/150` · label `Heading/heading-sm` |
+| Button item · Loading skeleton | `Color/bg/fill/fill-secondary` · `Border/Radius/full` · `Border/Radius/300` |
+| Media item · Inset | inset `Space/400` · `Border/Radius/300` |
+| Media item · Photo and Video, as used in the templates | area `Color/bg/fill/fill-secondary` · Camera icon `Color/icon/icon-secondary` |
+| Media item · placeholder artwork | `Color/bg/surface/surface-brand` · `Color/icon/icon-brand` · `Color/icon/icon-secondary` |
+| Media item · Logo | `Color/bg/surface/surface-brand` · `Border/Radius/100` |
+| Media item · Video play button | `Color/bg/overlay` · `Color/icon/icon-inverse` · `Border/Radius/full` · padding `Space/300` |
+| Media item · Carousel | slide `Border/Radius/300` · gap `Space/200` |
+| Media item · Loading | `Color/bg/fill/fill-secondary` |
+
+## Notes from Figma
+
+- Each card is a template composed from Card elements: Line item and Button item, plus Media item in the Media layouts.
+- Isolated cards use `Border/border-radius-card` with a `border/border` stroke.
+- Feed cards are full-bleed with `fill-secondary` connectors. Toggle the First card and Last card rectangles at the ends of a list.
+- Artwork background uses `surface-brand` as a placeholder for imagery.
+- Line item classes: Eyebrow (optional leading and trailing icons), Heading, Paragraph, Currency, Progress bar (Progress bar, Determinate), Tags (Tag, Display, Secondary, Gray, Small, wrapping) and Compact lists.
+- Button item is a Button (Pill, Secondary, Small) aligned Left or Center, or a Button (Rect, Secondary, Small) at Full width.
+- Media item is Bleed (full width) or Inset (`Space/400` sides, `Border/Radius/300`). Small is 142 high and Large is 216 high.
+- Media artwork is a tinted placeholder with no source imagery. The Favorite button is an icon Button with Heart.
+- Loading states are `fill-secondary` skeletons.
+- The templates use only the Heading and Paragraph line items, Button item (Left) and Media item (Inset; Photo or Video). Media top is Photo, Large; Media middle is Video, Large; Media bottom is Photo, Small.
+- In the Expert theme the Photo and Video media areas are bound to `Color/bg/fill/fill-secondary` with a `Color/icon/icon-secondary` icon, a neutral placeholder and not a brand tint.
+- Isolated Artwork background, Enabled, has no stroke and its body is the full 375 wide; its Loading twin has the stroke and a `Color/bg/surface/surface` fill.
+- On Artwork background the trailing artwork circle is `Color/bg/surface/surface-brand` on a `Color/bg/surface/surface-brand` card, so only the icon is seen.
+- In Loading the 280 wide paragraph block is wider than the 267 wide text column beside the trailing artwork.
+- First card and Last card are drawn hidden in every Feed template; no example shows them switched on.

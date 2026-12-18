@@ -1,0 +1,30 @@
+<style>
+#demo-progress-bar-indeterminate .pb{display:flex;flex-direction:column;align-items:center;width:375px;max-width:100%;gap:var(--space-200)}
+#demo-progress-bar-indeterminate .pb.md{gap:var(--space-150)}
+#demo-progress-bar-indeterminate .pb.sm{gap:var(--space-100)}
+#demo-progress-bar-indeterminate .track{position:relative;align-self:stretch;height:8px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary);overflow:hidden}
+#demo-progress-bar-indeterminate .pb.md .track{height:4px}
+#demo-progress-bar-indeterminate .pb.sm .track{height:2px}
+/* the Indicator is 120 of 375 wide and is drawn centred; in code it travels across the track */
+#demo-progress-bar-indeterminate .ind{position:absolute;top:0;bottom:0;left:0;width:32%;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);animation:demo-pbi-slide 1400ms cubic-bezier(.2,0,0,1) infinite}
+@keyframes demo-pbi-slide{from{transform:translateX(-100%)}to{transform:translateX(312.5%)}}
+#demo-progress-bar-indeterminate .label{color:var(--color-text);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-progress-bar-indeterminate .pb.md .label{font-size:var(--text-body-md-medium-size);line-height:var(--text-body-md-medium-line);font-weight:var(--text-body-md-medium-weight);letter-spacing:var(--text-body-md-medium-tracking)}
+#demo-progress-bar-indeterminate .pb.sm .label{font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+/* reduced motion: the still frame Figma draws, the segment centred */
+@media (prefers-reduced-motion:reduce){#demo-progress-bar-indeterminate .ind{animation:none;transform:translateX(106.25%)}}
+</style>
+<script>
+OrbitDemo.mount('demo-progress-bar-indeterminate', {
+  props: [
+    { name: 'Size', values: ['Large', 'Medium', 'Small'], default: 'Large' },
+    { name: 'Layout', values: ['Label none', 'Label'], default: 'Label none' },
+    { name: 'Label', type: 'text', default: 'Uploading…', when: s => s.Layout === 'Label' },
+  ],
+  render: (s, api) => {
+    const size = { Small: 'sm', Medium: 'md', Large: 'lg' }[s.Size];
+    const label = s.Layout === 'Label' ? `<span class="label">${api.esc(s.Label)}</span>` : '';
+    return `<div class="pb ${size}"><div class="track" role="progressbar" aria-label="${api.esc(s.Label || 'Loading')}" aria-busy="true"><div class="ind"></div></div>${label}</div>`;
+  },
+});
+</script>

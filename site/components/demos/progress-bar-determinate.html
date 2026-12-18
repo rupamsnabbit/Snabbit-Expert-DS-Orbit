@@ -1,0 +1,38 @@
+<style>
+#demo-progress-bar-determinate{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-progress-bar-determinate .pb{display:flex;flex-direction:column;align-items:center;width:375px;max-width:100%;gap:var(--space-100)}
+#demo-progress-bar-determinate .pb.md{gap:var(--space-150)}
+#demo-progress-bar-determinate .pb.lg{gap:var(--space-200)}
+#demo-progress-bar-determinate .track{position:relative;align-self:stretch;height:2px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary);overflow:hidden}
+#demo-progress-bar-determinate .pb.md .track{height:4px}
+#demo-progress-bar-determinate .pb.lg .track{height:8px}
+#demo-progress-bar-determinate .ind{position:absolute;left:0;top:0;bottom:0;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);transition:width var(--dur) var(--ease)}
+#demo-progress-bar-determinate .label{color:var(--color-text);font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+#demo-progress-bar-determinate .pb.md .label{font-size:var(--text-body-md-medium-size);line-height:var(--text-body-md-medium-line);font-weight:var(--text-body-md-medium-weight);letter-spacing:var(--text-body-md-medium-tracking)}
+#demo-progress-bar-determinate .pb.lg .label{font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+@media (prefers-reduced-motion:reduce){#demo-progress-bar-determinate .ind{transition:none}}
+</style>
+<script>
+(function () {
+  let prev = 67; // the width the indicator had before this render, so a change travels
+  OrbitDemo.mount('demo-progress-bar-determinate', {
+    props: [
+      { name: 'Size', values: ['Small', 'Medium', 'Large'], default: 'Small' },
+      { name: 'Layout', values: ['Label', 'Label none'], default: 'Label' },
+      { name: 'Show Label', type: 'boolean', default: true, when: s => s.Layout === 'Label' },
+      { name: 'Label', type: 'text', default: 'Uploading…', when: s => s.Layout === 'Label' && s['Show Label'] },
+      // not a Figma property: Figma sets progress by resizing the Indicator layer (drawn at 250 of 375)
+      { name: 'Progress', label: 'Progress (Indicator width, %)', type: 'number', min: 0, max: 100, step: 1, default: 67 },
+    ],
+    render: (s, api) => {
+      const size = { Small: 'sm', Medium: 'md', Large: 'lg' }[s.Size];
+      const label = s.Layout === 'Label' && s['Show Label'] ? `<span class="label">${api.esc(s.Label)}</span>` : '';
+      return `<div class="pb ${size}"><div class="track" role="progressbar" aria-label="${api.esc(s.Label || 'Progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.Progress}"><div class="ind" style="width:${prev}%"></div></div>${label}</div>`;
+    },
+    after: (stage, s) => {
+      const ind = stage.querySelector('.ind'); ind.getBoundingClientRect();
+      ind.style.width = s.Progress + '%'; prev = s.Progress;
+    },
+  });
+})();
+</script>

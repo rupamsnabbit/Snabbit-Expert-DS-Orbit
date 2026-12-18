@@ -1,248 +1,629 @@
 <meta charset="utf-8">
-<title>Snabbit Expert TextField</title>
+<title>Snabbit Expert Text field</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#FFFFFF;--bg-2:#F9FAFB;--bg-3:#F3F4F6;--text:#111827;--text-body:#374151;--text-2:#6B7280;--text-3:#9CA3AF;--border:#E5E7EB;--border-subtle:#F3F4F6;--brand:#F70F79;--brand-wash:#FEF1F7;--brand-ink:#97094A;--focus:#3B82F6;--ok:#059669;--ok-wash:#ECFDF5;--bad:#DC2626;--bad-wash:#FEF2F2;
---sans:"Outfit",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}}
-:root[data-theme="dark"]{--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:24px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .sbtn,.sbtn *{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
-button{font:inherit} :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
-.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}.brand small{color:var(--text-2);font-size:12px}
-.nav{display:flex;flex-direction:column;gap:2px}.nav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:12px 8px 4px;font-weight:500}
-.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px}.nav a:hover{background:var(--bg-2);color:var(--text)}.nav a.on{background:var(--brand-wash);color:var(--brand-ink);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
 .rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
-.main{padding:40px 56px 96px;max-width:1080px;width:100%}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
 .eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em}
-.lede{font-size:17px;color:var(--text-2);max-width:62ch;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-body)}
-.chip.status{background:#FEF3C7;color:#B45309;border-color:transparent;font-weight:600}
-section{padding-top:64px} section>header{margin-bottom:20px;max-width:68ch}
-h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:6px 0 8px;letter-spacing:-.01em} h3{font-size:16px;font-weight:600;color:var(--text);margin:32px 0 12px}
-section>header p,.sub{color:var(--text-2);margin:0;font-size:15px}
-.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:68ch}.rules li{padding-left:18px;position:relative;font-size:14px}.rules li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--brand)}
-
-/* stage */
-.stage{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:24px;color:#111827}
-.stage.dark{background:#F9FAFB}
-.matrix{display:grid;gap:14px 20px;align-items:center}
-.matrix .h{font-family:var(--mono);font-size:11.5px;color:#6B7280;text-transform:uppercase;letter-spacing:.06em}
-.matrix .r{font-family:var(--mono);font-size:12.5px;color:#111827;white-space:nowrap}
-.matrix .r small{display:block;color:#9CA3AF;font-size:11px;text-transform:none;letter-spacing:0}
-.na{width:24px;height:2px;background:#E5E7EB;border-radius:1px}
-.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
-.szd{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.szd .lbl{font-family:var(--mono);font-size:12px;color:var(--text-2)}.szd .lbl b{color:var(--text);font-weight:500}
-
-/* the button itself — everything from tokens via CSS vars set by JS */
-.sbtn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;white-space:nowrap;font-family:var(--sans);position:relative;overflow:hidden;
-  height:var(--h);padding:0 var(--px);border-radius:var(--r);font-size:var(--fs);font-weight:var(--fw);line-height:1;gap:var(--gap);
-  background:var(--fill,transparent);color:var(--ink);box-shadow:inset 0 0 0 var(--bw,0) var(--bc,transparent);transition:background .1s ease-out,box-shadow .1s}
-.sbtn.full{width:100%}
-.sbtn:active:not(.disabled):not(.loading){background:var(--fill-p)}
-.sbtn.pressed{background:var(--fill-p)}
-.sbtn.focused{outline:2px solid #3B82F6;outline-offset:2px}
-.sbtn.disabled{cursor:not-allowed}
-.sbtn svg{width:var(--ic);height:var(--ic);flex:none}
-.sbtn .spin{width:var(--ic);height:var(--ic);border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.sbtn .hf{position:absolute;inset:0;background:rgba(0,0,0,.18);transform-origin:left;transform:scaleX(0)}
-.sbtn.holding .hf{transform:scaleX(1);transition:transform .6s linear}
-.sbtn>*{position:relative}
-.demo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.demo .card{flex:1;min-width:260px;border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--bg)}
-.demo .card h4{margin:0 0 6px;font-size:14px;color:var(--text)}.demo .card p{margin:0 0 14px;font-size:13px;color:var(--text-2)}
-.demo .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;color:#111827}
-.logline{font-family:var(--mono);font-size:12px;color:var(--text-2);margin-top:10px;min-height:16px}
-
-/* phone mock */
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ph{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;color:#111827}
-.ph .bar{padding:10px 16px;border-bottom:1px solid #F3F4F6;font-size:12px;color:#6B7280;display:flex;justify-content:space-between}
-.ph .bar b{font-weight:600}
-.ph .body{padding:16px;min-height:220px;display:flex;flex-direction:column;gap:12px}
-.ph .body .hd{font-size:20px;font-weight:600;line-height:28px}.ph .body .tx{font-size:14px;color:#374151;line-height:20px}
-.ph .foot{padding:12px 16px 24px;border-top:1px solid #F3F4F6;display:flex;flex-direction:column;gap:12px}
-.ph .foot.row{flex-direction:row}
-.verdict{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:12px 0 6px}
-.verdict.ok{background:var(--ok-wash);color:var(--ok)}.verdict.bad{background:var(--bad-wash);color:var(--bad)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:9px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top}tr:last-child td{border-bottom:0}
-td.tk{font-family:var(--mono);font-size:12.5px;color:var(--text)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;font-family:var(--mono)}.toast.show{opacity:1;transform:translateX(-50%)}
-@media (max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}.nav{flex-direction:row;flex-wrap:wrap;gap:4px}.nav .grp,.rail-foot{display:none}.main{padding:32px 20px 80px}h1{font-size:32px}}
-
-.tf{display:flex;flex-direction:column;gap:8px;width:328px;color:#111827;font-family:var(--sans)}
-.tf .lb{font-size:14px;line-height:20px;font-weight:500;color:#374151}
-.tf .box{display:flex;align-items:center;gap:12px;height:var(--h,56px);padding:0 16px;border-radius:12px;background:var(--fill,#fff);box-shadow:inset 0 0 0 var(--bw,1px) var(--bc,#E5E7EB);position:relative}
-.tf .box svg.lead{width:20px;height:20px;flex:none;color:#6B7280}
-.tf .pre{font-size:16px;color:#374151;margin-right:-4px}
-.tf input,.tf textarea{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;line-height:24px;color:#111827;padding:0;caret-color:#F70F79}
-.tf input::placeholder,.tf textarea::placeholder{color:#9CA3AF}
-.tf .box.dis input{color:#9CA3AF}
-.tf .trail{display:flex;align-items:center;gap:6px;flex:none}
-.tf .trail>span>svg{width:20px;height:20px;display:block}
-.tf .chg{border:0;background:transparent;color:#F70F79;font:inherit;font-size:14px;font-weight:500;padding:0 6px;height:40px;border-radius:8px;cursor:pointer}
-.tf .chg.dis{color:#9CA3AF;cursor:default}
-.tf .clr{width:32px;height:32px;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:#374151;cursor:pointer}
-.tf .clr svg{width:16px;height:16px}
-.tf .help{display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:20px;color:#6B7280}
-.tf .help svg{width:16px;height:16px;flex:none;margin-top:2px}
-.tf .help.err{color:#DC2626}.tf .help.ok{color:#059669}.tf .help.dis{color:#9CA3AF}
-.tf .help .rs{color:#F70F79;font-weight:500;cursor:pointer;border:0;background:none;font:inherit;padding:0}
-.tf .help .rs[disabled]{color:#9CA3AF;cursor:default}
-.tf .otp{display:flex;gap:8px}
-.tf .otp input{width:48px;height:56px;border-radius:12px;box-shadow:inset 0 0 0 1px #E5E7EB;text-align:center;font-size:20px;font-weight:600;background:#fff;flex:none}
-.tf .otp input:focus{box-shadow:inset 0 0 0 2px #F70F79}
-.tf .otp.err input{box-shadow:inset 0 0 0 2px #EF4444}
-.tf .otp.shake{animation:shk .12s linear 2}
-@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.tf .otp.shake{animation:none}}
-.tf textarea{resize:none;height:calc(24px*3);padding:14px 0}
-.tf .box.multi{height:auto;align-items:flex-start;padding-right:16px}
-.tf .cnt{position:absolute;right:12px;bottom:8px;font-size:12px;color:#9CA3AF;font-variant-numeric:tabular-nums}
-.tf .box.search{background:#F9FAFB;box-shadow:none}
-.tf .spin{width:18px;height:18px;border-radius:50%;border:2px solid #6B7280;border-right-color:transparent;animation:sp .7s linear infinite}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(328px,1fr));gap:28px 32px}
-.stg{display:flex;flex-direction:column;gap:6px}.stg .cap{font-family:var(--mono);font-size:12px;color:var(--text-2)}.stg .cap b{color:var(--text);font-weight:500}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
 
 .sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
 .sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
 .sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
-@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:wrap;gap:4px;border-bottom:0;padding-bottom:0}.sitenav .grp{display:none}}
-</style>
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
 
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
 <div class="shell">
   <aside class="rail">
-    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Components · TextField</small></div></div>
-    <nav class="sitenav" aria-label="Site"><div class="grp">Foundations</div><a href="../index.html">Tokens</a><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../icons.html">Icons</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/accordion.html">Accordion</a><a href="../components/amount.html">Amount</a><a href="../components/avatar.html">Avatar</a><a href="../components/badge.html">Badge</a><a href="../components/benefit-tile.html">BenefitTile</a><a href="../components/feedback.html">Banner · Toast · Snackbar</a><a href="../components/bottom-sheet.html">BottomSheet</a><a href="../components/bottom-tab-bar.html">BottomTabBar</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/selection-controls.html">Checkbox · Radio · Switch</a><a href="../components/chip.html">Chip</a><a href="../components/coachmark.html">Coachmark</a><a href="../components/date-picker.html">DatePicker</a><a href="../components/empty-state.html">EmptyState</a><a href="../components/header-nav.html">HeaderNav</a><a href="../components/hero-card.html">HeroCard</a><a href="../components/how-to-clip.html">HowToClip</a><a href="../components/icon-button.html">IconButton</a><a href="../components/job-alert.html">JobAlert</a><a href="../components/list-item.html">ListItem</a><a href="../components/map-marker.html">MapMarker · MapSnippet</a><a href="../components/media-capture.html">MediaCapture</a><a href="../components/nudge.html">Nudge</a><a href="../components/numeric-keypad.html">NumericKeypad</a><a href="../components/page-indicator.html">PageIndicator</a><a href="../components/popover.html">Popover</a><a href="../components/progress-bar.html">ProgressBar</a><a href="../components/progress-button.html">ProgressButton</a><a href="../components/promo-card.html">PromoCard</a><a href="../components/rate-table.html">RateTable</a><a href="../components/selection-card.html">SelectionCard</a><a href="../components/shield-card.html">ShieldCard</a><a href="../components/skeleton.html">Skeleton · Spinner</a><a href="../components/sos-control.html">SOSControl</a><a href="../components/stat-rating-divider.html">Stat · Rating · Divider</a><a href="../components/statement.html">Statement</a><a href="../components/stepper.html">Stepper</a><a href="../components/tabs.html">Tabs · Segmented</a><a href="../components/tag.html">Tag</a><a class="on" href="../components/text-field.html">TextField</a><a href="../components/timer.html">Timer</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/voice-prompt.html">VoicePrompt</a><a href="../components/week-strip.html">WeekStrip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav>
-    <nav class="nav" id="nav"><div class="grp">On this page</div><a href="#overview">Overview</a><a href="#kinds">Kinds</a><a href="#states">States</a><a href="#live">Live behaviour</a><a href="#content">Content rules</a><a href="#figma">Figma changes</a></nav>
-    <div class="rail-foot">Rendered from tokens.json · spec in components/text-field.md</div>
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a class="on" href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/text-field.md</div>
   </aside>
   <main class="main">
-    <header id="overview">
-      <div class="eyebrow">Core component</div><h1>TextField</h1>
-      <p class="lede">One component for everything the expert types. Five Figma frames become one field with a <code>kind</code> — same label, border, error and helper everywhere, so learning one means learning all.</p>
-      <div class="meta"><span class="chip status">Proposed</span><span class="chip">Tier 1 · Core</span><span class="chip"><code>SnabbitTextField</code></span><span class="chip">7 kinds × 2 sizes × 7 states</span><span class="chip">Replaces 5 frames</span></div>
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Text field</h1>
+      <p class="lede">A single-line text input with optional label and hint. Four sizes and 12 states, from Enabled and Focus to Error, Success, Read only, Disabled and Loading.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>121:22359</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
     </header>
+    <div class="demo" id="demo-text-field"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-text-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-text-field .tf{width:375px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-text-field .part{width:375px;max-width:100%}
+#demo-text-field .lab{display:flex;align-items:flex-end;gap:var(--space-400);color:var(--color-text);cursor:default}
+#demo-text-field .lab .t{flex:1;min-width:0}
+#demo-text-field .lab.xs .t{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-text-field .lab.sm .t{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-text-field .lab.md .t{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-text-field .lab.lg .t{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-text-field .lab .cnt{display:flex;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking);font-variant-numeric:tabular-nums}
+#demo-text-field .hint{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-text-field .hint.xs{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-text-field .hint .ic{display:flex;padding:var(--space-050) var(--space-0);color:var(--color-icon)}
+#demo-text-field .hint .ic svg{width:16px;height:16px}
+#demo-text-field .hint.xs .ic svg{width:14px;height:14px}
+#demo-text-field .fld{position:relative;display:flex;align-items:center;gap:var(--space-0);width:100%;padding:var(--space-200);border:0 solid transparent;border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);cursor:text;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+#demo-text-field .fld.xs{height:28px;border-radius:var(--border-radius-200)}
+#demo-text-field .fld.sm{height:36px}
+#demo-text-field .fld.md{height:48px}
+#demo-text-field .fld.lg{height:56px}
+#demo-text-field .fld.st-focus{border:var(--border-width-050) solid var(--color-bg-fill-brand)}
+#demo-text-field .fld.st-active,#demo-text-field .fld.st-active-typing{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-inverse)}
+#demo-text-field .fld.st-error{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-critical)}
+#demo-text-field .fld.st-success{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-success)}
+#demo-text-field .fld.st-read-only{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary)}
+#demo-text-field .fld.st-pressed,#demo-text-field .fld.is-pressed{background:var(--color-bg-fill-selected)}
+#demo-text-field .fld.st-disabled{background:var(--color-bg-surface-disabled);cursor:not-allowed}
+#demo-text-field .slot{display:flex;align-items:center;align-self:stretch;flex:none;padding:var(--space-0) var(--space-200)}
+#demo-text-field .slot.val{flex:1;min-width:0}
+#demo-text-field .slot.art{justify-content:center;color:var(--color-icon)}
+#demo-text-field .xs .slot.art{width:28px} #demo-text-field .sm .slot.art{width:32px} #demo-text-field .md .slot.art{width:36px} #demo-text-field .lg .slot.art{width:40px}
+#demo-text-field .xs .slot.art svg{width:8px;height:8px} #demo-text-field .sm .slot.art svg{width:11px;height:11px} #demo-text-field .md .slot.art svg{width:14px;height:14px} #demo-text-field .lg .slot.art svg{width:17px;height:17px}
+#demo-text-field .act{color:var(--color-icon-secondary)}
+#demo-text-field .act.ok{color:var(--color-icon-success)}
+#demo-text-field .act.warn{color:var(--color-icon-caution)}
+#demo-text-field .xs .act svg{width:12px;height:12px} #demo-text-field .sm .act svg{width:16px;height:16px} #demo-text-field .md .act svg{width:20px;height:20px} #demo-text-field .lg .act svg{width:24px;height:24px}
+#demo-text-field .slot.lbl{color:var(--color-text);white-space:nowrap}
+#demo-text-field .xs .slot.lbl{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-text-field .sm .slot.lbl{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)} #demo-text-field .md .slot.lbl{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)} #demo-text-field .lg .slot.lbl{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-text-field .st-disabled .slot.lbl{color:var(--color-text-disabled)}
+#demo-text-field [data-tail]{display:contents}
+#demo-text-field .fld input,#demo-text-field .fld textarea{display:block;width:100%;color:var(--color-text);caret-color:var(--color-text)}
+#demo-text-field .fld input::placeholder,#demo-text-field .fld textarea::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-text-field .st-loading input,#demo-text-field .st-loading textarea{color:var(--color-text-secondary)}
+#demo-text-field .st-disabled input,#demo-text-field .st-disabled textarea,#demo-text-field .st-disabled input::placeholder,#demo-text-field .st-disabled textarea::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
+#demo-text-field .xs input{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-text-field .sm input,#demo-text-field .sm textarea{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)} #demo-text-field .md input,#demo-text-field .lg input,#demo-text-field .md textarea,#demo-text-field .lg textarea{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-text-field .fld button{border-radius:var(--border-radius-200)}
+#demo-text-field .fld button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-text-field .spin svg{animation:orbit-fld-spin 900ms linear infinite}
+@keyframes orbit-fld-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#demo-text-field .spin svg{animation:none} #demo-text-field .fld{transition:none}}
+</style>
+<script>
+(function () {
+const IC = {
+  cross: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>',
+  check: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+  warn: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M8.14924 2.46975C8.97612 1.05224 11.0243 1.05224 11.8512 2.46975L19.3639 15.3489C20.1972 16.7774 19.1668 18.5714 17.5131 18.5714H2.4874C0.833555 18.5714 -0.196882 16.7774 0.636438 15.3489L8.14924 2.46975ZM10.0002 5.89288C10.5919 5.89288 11.0716 6.37257 11.0716 6.9643V10.8929C11.0716 11.4846 10.5919 11.9643 10.0002 11.9643C9.40848 11.9643 8.92878 11.4846 8.92878 10.8929V6.9643C8.92878 6.37257 9.40848 5.89288 10.0002 5.89288ZM11.4288 14.8214C11.4288 15.6104 10.7892 16.25 10.0002 16.25C9.21124 16.25 8.57164 15.6104 8.57164 14.8214C8.57164 14.0325 9.21124 13.3929 10.0002 13.3929C10.7892 13.3929 11.4288 14.0325 11.4288 14.8214Z"/></svg>',
+  loader: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>'
+};
+const SZ = { 'XSmall [Web]': 'xs', Small: 'sm', Medium: 'md', Large: 'lg' };
+const FILLED = ['Active - Typing', 'Error', 'Error - Char', 'Success', 'Success - Char', 'Incomplete', 'Complete', 'Read only'];
+const esc = OrbitDemo.esc;
+const cls = st => st.replace(' - Char', '').toLowerCase().replace(/[^a-z]+/g, '-');
+let val = '', live = null, ptr = false, kb = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') kb = true; }, true);
+document.addEventListener('pointerdown', () => { kb = false; }, true);
+// The clear, status and loader slots Input / Field shows by state.
+const tail = (st, f) => {
+  f = f || {};
+  if ((st === 'Active - Typing' || st === 'Error' || st === 'Error - Char') && f.clear !== false) return `<button type="button" class="slot act" data-clear aria-label="Clear">${IC.cross}</button>`;
+  if ((st === 'Success' || st === 'Success - Char' || st === 'Complete') && f.status !== false) return `<span class="slot act ok">${IC.check}</span>`;
+  if (st === 'Incomplete' && f.status !== false) return `<span class="slot act warn">${IC.warn}</span>`;
+  if (st === 'Loading' && f.loader !== false) return `<span class="slot act spin" role="status" aria-label="Loading">${IC.loader}</span>`;
+  return '';
+};
+const label = (size, text, id, count) => `<label class="lab ${SZ[size]}"${id ? ` for="${id}"` : ''}><span class="t">${esc(text)}</span>${count == null ? '' : `<span class="cnt"><span data-count>${esc(count)}</span></span>`}</label>`;
+const hint = (size, text, icon) => `<div class="hint${size === 'XSmall [Web]' ? ' xs' : ''}">${icon ? `<span class="ic">${icon}</span>` : ''}<span>${esc(text)}</span></div>`;
+const attrs = (st, o) => `id="${o.id}" placeholder="${esc(o.placeholder)}"${st === 'Disabled' ? ' disabled' : ''}${st === 'Read only' || st === 'Loading' ? ' readonly' : ''}${st === 'Error' || st === 'Error - Char' ? ' aria-invalid="true"' : ''} autocomplete="off" spellcheck="false"`;
+// Input / Field: leading artwork, leading label, value, trailing label, trailing artwork, then clear / status / loader.
+const field = o => {
+  const st = o.state;
+  return `<div class="fld ${SZ[o.size]} st-${cls(st)}" data-fld>${o.lead ? `<span class="slot art">${o.lead}</span>` : ''}${o.leadLabel ? `<span class="slot lbl">${esc(o.leadLabel)}</span>` : ''}`
+    + `<span class="slot val"><input type="${o.type || 'text'}" value="${esc(o.value)}" ${attrs(st, o)}></span>`
+    + `${o.trailLabel ? `<span class="slot lbl">${esc(o.trailLabel)}</span>` : ''}${o.trail || ''}<span data-tail>${tail(st, o)}</span></div>`;
+};
+// What the field holds in a state: a value where Figma draws one, the placeholder elsewhere.
+const shown = (st, sample, keep) => {
+  if (FILLED.includes(st)) { if (!val) val = sample; return val; }
+  if (!(keep && keep.includes(st))) val = '';
+  return val;
+};
+// Focus, typing, press and clear. o.prop names the State property; o.follow lists extra states that go back to Active once typed in.
+function wire(stage, s, api, o) {
+  const fld = stage.querySelector('[data-fld]'), inp = fld.querySelector('input,textarea'), P = o.prop || 'State';
+  if (live) { const l = live; live = null; inp.focus({ preventScroll: true }); try { inp.setSelectionRange(l.a, l.b); } catch (e) {} }
+  const follow = ['Enabled', 'Focus', 'Active', 'Pressed', 'Active - Typing'].concat(o.follow || []);
+  const active = () => inp.value ? 'Active - Typing' : 'Active';
+  const go = (st, patch) => { if (s[P] === st && !patch) return; live = { a: inp.selectionStart, b: inp.selectionEnd }; api.set(Object.assign({ [P]: st }, patch || {})); };
+  inp.addEventListener('focus', () => { if (ptr) return; if (s[P] === 'Enabled' || s[P] === 'Pressed') go(kb ? 'Focus' : active()); });
+  inp.addEventListener('input', () => {
+    val = inp.value; if (o.onInput) o.onInput(inp);
+    const next = o.next && o.next(s[P], inp);
+    if (next) go(next); else if (follow.includes(s[P])) go(active()); else if (!inp.value) go('Active');
+  });
+  inp.addEventListener('blur', () => setTimeout(() => {
+    if (!inp.isConnected || stage.contains(document.activeElement)) return;
+    if (s[P] === 'Focus' || s[P] === 'Active') api.set({ [P]: 'Enabled' });
+  }, 0));
+  fld.addEventListener('mousedown', e => { if (e.target !== inp) e.preventDefault(); });
+  fld.addEventListener('pointerdown', e => {
+    if (inp.disabled || e.target.closest('button,.grip')) return;
+    ptr = true; if (s[P] === 'Enabled' || s[P] === 'Focus') fld.classList.add('is-pressed');
+    const up = () => {
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      fld.classList.remove('is-pressed'); if (!fld.isConnected) { ptr = false; return; }
+      if (document.activeElement !== inp) inp.focus({ preventScroll: true }); ptr = false;
+      if (['Enabled', 'Focus', 'Pressed'].includes(s[P])) go(active());
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+  const c = fld.querySelector('[data-clear]');
+  if (c) c.addEventListener('click', () => { val = ''; live = { a: 0, b: 0 }; api.set({ [P]: 'Active' }); });
+  return { fld, inp, go };
+}
+OrbitDemo.mount('demo-text-field', {
+  props: [
+    { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+    { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Active - Typing', 'Error', 'Success', 'Incomplete', 'Complete', 'Pressed', 'Read only', 'Disabled', 'Loading'], default: 'Enabled' },
+    { name: 'Label', type: 'boolean', default: true },
+    { name: 'Hint', type: 'boolean', default: true },
+  ],
+  render: s => `<div class="tf">${s.Label ? label(s.Size, 'Full name', 'tf-in') : ''}`
+    + field({ size: s.Size, state: s.State, id: 'tf-in', placeholder: 'As on your bank account', value: shown(s.State, 'Ramesh Kumar') })
+    + `${s.Hint ? hint(s.Size, 'We use this name for your payouts') : ''}</div>`,
+  after: (stage, s, api) => { wire(stage, s, api, {}); },
+});
+})();
+</script>
 
-    <section id="kinds">
-      <header><div class="eyebrow">One component</div><h2>Kinds</h2><p>Every kind shares the same anatomy: label above (always visible), 56 dp field, optional leading Phosphor icon, one trailing slot, helper line below at 14 sp. Search is the only kind allowed without a label — its icon and placement are the label.</p></header>
-      <div class="stage"><div class="grid2" id="kinds-grid"></div></div>
-    </section>
-
-    <section id="states">
-      <header><div class="eyebrow">Behaviour</div><h2>States</h2><p>Error is carried by three channels — border, icon, message — and appears on blur or submit, never on every keystroke. Verified data is read-only until <em>Change</em> is tapped.</p></header>
-      <div class="stage"><div class="grid2" id="states-grid"></div></div>
-    </section>
-
-    <section id="live">
-      <header><div class="eyebrow">Try it</div><h2>Live behaviour</h2><p>Real inputs. Phone formats as you type and validates on blur; OTP auto-advances and shakes on a wrong code (try anything except 123456); the counter tracks the note.</p></header>
-      <div class="stage"><div class="grid2" id="live-grid"></div></div>
-    </section>
-
-    <section id="content">
-      <header><div class="eyebrow">Words</div><h2>Content rules</h2></header>
-      <div class="tbl-wrap"><table><thead><tr><th>Part</th><th>Rule</th><th>Do</th><th>Don't</th></tr></thead><tbody>
-        <tr><td>Label</td><td>Noun, sentence case, ≤ 20 chars, always visible</td><td>Mobile number</td><td>Enter your mobile number here</td></tr>
-        <tr><td>Placeholder</td><td>An example of a valid value, never the instruction</td><td>98765 43210</td><td>Type number</td></tr>
-        <tr><td>Helper</td><td>One line ≤ 40 chars: what happens, or the format</td><td>We'll send an OTP to this number</td><td>Required field *</td></tr>
-        <tr><td>Error</td><td>The problem and the fix, no blame</td><td>Enter all 10 digits</td><td>Invalid input</td></tr>
-        <tr><td>Leading icon</td><td>Means the content; from the register</td><td><code>phone</code> on a phone field</td><td>A decorative sparkle</td></tr>
-      </tbody></table></div>
-    </section>
-
-    <section id="figma">
-      <header><div class="eyebrow">Reconciliation</div><h2>What changes in Figma</h2></header>
-      <ol class="rules"><li>Merge Input field, Mobile and OTP, Number Input, Text Box, Search Box into one component with <code>Kind</code>, <code>Size</code>, <code>State</code>, and booleans for leading icon and helper.</li><li>Field height 56 (L) / 48 (M), radius 12, padding 16.</li><li>Disabled: grey the <em>Change</em> action and drop the verified check.</li><li>Helper and error to <code>BodyMd</code>; error line gets <code>x-circle</code>.</li><li>OTP: <code>Boxes</code> 4 / 6; add error and filled states; <em>Resend</em> as a ghost Button in the helper.</li><li>Rebind to semantic variables.</li></ol>
-    </section>
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/text-field.png" alt="text-field: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Text field (<code>2010:338</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Text field</code> (<code>121:22359</code>) · 48 variants</td>
+</tr>
+<tr>
+<td>Nested parts (on the Shared parts page, <code>2010:343</code>)</td>
+<td><code>Input / Label</code> (<code>119:21507</code>) · <code>Input / Field</code> (<code>120:22452</code>) · <code>Input / Hint</code> (<code>119:21524</code>)</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2016:3427</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>XSmall [Web] · Small · Medium · Large</td>
+<td>XSmall [Web]</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Variant</td>
+<td>Enabled · Focus · Active · Active - Typing · Error · Success · Incomplete · Complete · Pressed · Read only · Disabled · Loading</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Hint</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<p>The label text, value, hint, artwork swaps and slot toggles belong to the nested <code>Input / Label</code>, <code>Input / Field</code> and <code>Input / Hint</code> parts. See <a href="shared-parts.md">Shared parts</a>.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it for one line of typed text.</strong> More than one line is a Text area; a password is a Password field; finding content is a Search field.</li>
+<li><strong>Do not rebuild it from parts.</strong> The component is Input / Label, Input / Field and Input / Hint stacked with <code>Space/200</code> between. Change the label, value, hint, artwork and slot toggles on the instance.</li>
+<li><strong>Pick the size by the field height.</strong> 28 (XSmall [Web]), 36 (Small), 48 (Medium) or 56 (Large). XSmall [Web] is for web only.</li>
+<li><strong>Keep the 16 gutter.</strong> The component is 375 wide with <code>Space/400</code> on each side, and the height hugs.</li>
+<li><strong>Label and Hint are optional rows.</strong> Switch them off with their booleans; do not hide them by emptying the text.</li>
+<li><strong>Show validation with the state.</strong> Error takes a <code>Color/bg/fill/fill-critical</code> ring, Success a <code>Color/bg/fill/fill-success</code> ring. Do not recolour the label or the hint.</li>
+<li><strong>Incomplete and Complete are quiet.</strong> They keep the rest fill and show only a status icon, in <code>Color/icon/icon-caution</code> or <code>Color/icon/icon-success</code>.</li>
+<li><strong>Clear comes with the state.</strong> The cross shows on Active - Typing and Error only. Do not add a clear button to other states.</li>
+<li><strong>Read only is not Disabled.</strong> Read only keeps the value in <code>Color/text/text</code> inside a <code>Color/border/border-secondary</code> ring. Disabled drops to <code>Color/bg/surface/surface-disabled</code> and <code>Color/text/text-disabled</code>.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Placeholder in <code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Fill stays <code>Color/bg/fill/fill-secondary</code>; a <code>Border/Width/050</code> inside ring in <code>Color/bg/fill/fill-brand</code>. Placeholder unchanged</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Fill <code>Color/bg/surface/surface</code>; <code>Border/Width/050</code> ring in <code>Color/border/border-inverse</code>. Still the placeholder</td>
+</tr>
+<tr>
+<td>Active - Typing</td>
+<td>As Active, with the value in <code>Color/text/text</code> and the Clear cross in <code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Fill <code>Color/bg/surface/surface</code>; ring <code>Color/bg/fill/fill-critical</code>. Value in <code>Color/text/text</code>; the Clear cross stays</td>
+</tr>
+<tr>
+<td>Success</td>
+<td>Fill <code>Color/bg/surface/surface</code>; ring <code>Color/bg/fill/fill-success</code>. Simple check in <code>Color/icon/icon-success</code></td>
+</tr>
+<tr>
+<td>Incomplete</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Value in <code>Color/text/text</code>; Warning Triangle in <code>Color/icon/icon-caution</code></td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Value in <code>Color/text/text</code>; Simple check in <code>Color/icon/icon-success</code></td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>Fill <code>Color/bg/fill/fill-selected</code>, no ring. Placeholder unchanged</td>
+</tr>
+<tr>
+<td>Read only</td>
+<td>Fill <code>Color/bg/surface/surface</code>; ring <code>Color/border/border-secondary</code>. Value in <code>Color/text/text</code>; no trailing icon</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Fill <code>Color/bg/surface/surface-disabled</code>, no ring. Placeholder in <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no ring. Placeholder in <code>Color/text/text-secondary</code>; Loader in <code>Color/icon/icon-secondary</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The label and hint do not change with the state.</p>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Component (label and hint on)</th>
+<th>Field height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSmall [Web]</td>
+<td>375 × 76</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>375 × 84</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>375 × 98</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>375 × 108</td>
+<td>56</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Component · spacing</td>
+<td><code>Space/400</code> · <code>Space/200</code> · <code>Space/100</code> · <code>Space/0</code></td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Label · text style by size</td>
+<td>XSmall [Web] <code>Body/body-sm/default</code> · Small <code>Body/body-lg/semibold</code> · Medium <code>Body/body-xl/semibold</code> · Large <code>Heading/heading-md</code></td>
+</tr>
+<tr>
+<td>Field · radius</td>
+<td><code>Border/border-radius-card</code> · XSmall [Web] <code>Border/Radius/200</code></td>
+</tr>
+<tr>
+<td>Field · Enabled, Incomplete, Complete, Loading</td>
+<td><code>Color/bg/fill/fill-secondary</code></td>
+</tr>
+<tr>
+<td>Field · Focus</td>
+<td><code>Color/bg/fill/fill-secondary</code> · ring <code>Color/bg/fill/fill-brand</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Field · Active, Active - Typing</td>
+<td><code>Color/bg/surface/surface</code> · ring <code>Color/border/border-inverse</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Field · Error</td>
+<td><code>Color/bg/surface/surface</code> · ring <code>Color/bg/fill/fill-critical</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Field · Success</td>
+<td><code>Color/bg/surface/surface</code> · ring <code>Color/bg/fill/fill-success</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Field · Pressed</td>
+<td><code>Color/bg/fill/fill-selected</code></td>
+</tr>
+<tr>
+<td>Field · Read only</td>
+<td><code>Color/bg/surface/surface</code> · ring <code>Color/border/border-secondary</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Field · Disabled</td>
+<td><code>Color/bg/surface/surface-disabled</code></td>
+</tr>
+<tr>
+<td>Value · placeholder</td>
+<td><code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Value · entered text</td>
+<td><code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Value · Disabled</td>
+<td><code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Value · text style by size</td>
+<td>XSmall [Web] <code>Body/body-sm/default</code> · Small <code>Body/body-lg/default</code> · Medium and Large <code>Body/body-xl/medium</code></td>
+</tr>
+<tr>
+<td>Clear icon · Active - Typing, Error</td>
+<td><code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Status icon · Success, Complete</td>
+<td><code>Color/icon/icon-success</code></td>
+</tr>
+<tr>
+<td>Status icon · Incomplete</td>
+<td><code>Color/icon/icon-caution</code></td>
+</tr>
+<tr>
+<td>Loader · Loading</td>
+<td><code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Hint</td>
+<td><code>Color/text/text-secondary</code> · <code>Body/body-lg/default</code> · XSmall [Web] <code>Body/body-sm/default</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>The variants are Size (4) by State (12).</li>
+<li>The component is a vertical stack of three nested components: Input / Label, Input / Field and Input / Hint.</li>
+<li>Each nested part is exposed, so the label text, value, hint, artwork swaps and the four slot toggles are reachable from an instance.</li>
+<li>The Label and Hint booleans switch the top and bottom rows off.</li>
+<li>It is 375 wide with a 16 gutter, and the height hugs.</li>
+<li>All colour, radius, spacing, stroke weight and type are bound to Snabbit Foundation.</li>
+<li>No state shows a typed value at rest without an icon. After typing, the drawn choices are Active - Typing, Complete, Incomplete, Error, Success or Read only.</li>
+<li>The Focus, Error and Success rings are bound to fill tokens (<code>Color/bg/fill/fill-brand</code>, <code>Color/bg/fill/fill-critical</code>, <code>Color/bg/fill/fill-success</code>), not to border tokens.</li>
+<li>The label stays <code>Color/text/text</code> and the hint stays <code>Color/text/text-secondary</code> in Disabled.</li>
+</ul>
   </main>
 </div>
-
-<script id="tokens-json" type="application/json">{"$schema":"https://design-tokens.github.io/community-group/format/","meta":{"name":"Snabbit Expert Design Tokens","package":"com.snabbit:design-system","version":"0.20.0","platform":"Compose Multiplatform (Android + iOS)","source":"tokens/DESIGN_TOKENS.md","themeApi":"SnabbitTheme","modes":["light"],"notes":["The installed package is canonical. If this file and the package disagree, the package wins and this file must be updated in the same change.","Dark mode is not defined in 0.19.0. Semantic names are mode-ready; a dark mapping is the next token task.","Palette names (pink600, gray700) are allowed only while building a semantic token the package does not yet expose.","Decisions: Outfit only (Indic falls back to system face). Phosphor Icons only \u2014 regular by default, fill for selected/active."]},"color":{"palette":{"pink":{"50":"#FEF1F7","100":"#FDE4EF","200":"#FBC9DF","300":"#F9AECF","400":"#F65CA1","500":"#F4368D","600":"#F70F79","700":"#C70C61","800":"#97094A","900":"#670632"},"gray":{"50":"#F9FAFB","100":"#F3F4F6","200":"#E5E7EB","300":"#D1D5DB","400":"#9CA3AF","500":"#6B7280","600":"#4B5563","700":"#374151","800":"#1F2937","900":"#111827"},"green":{"50":"#ECFDF5","100":"#D1FAE5","200":"#A7F3D0","300":"#6EE7B7","400":"#34D399","500":"#10B981","600":"#059669","700":"#047857","800":"#065F46"},"red":{"50":"#FEF2F2","100":"#FEE2E2","200":"#FECACA","300":"#FCA5A5","400":"#F87171","500":"#EF4444","600":"#DC2626","700":"#B91C1C"},"yellow":{"50":"#FFFBEB","100":"#FEF3C7","200":"#FDE68A","300":"#FCD34D","400":"#FBBF24","500":"#F59E0B","600":"#D97706","700":"#B45309"},"blue":{"50":"#EFF6FF","100":"#DBEAFE","200":"#BFDBFE","300":"#93C5FD","400":"#60A5FA","500":"#3B82F6","600":"#2563EB","700":"#1D4ED8"}},"semantic":{"text":[{"name":"textPrimary","ref":"gray.900","value":"#111827","use":"Titles and highest-emphasis content"},{"name":"textBody","ref":"gray.700","value":"#374151","use":"Default readable content"},{"name":"textSecondary","ref":"gray.500","value":"#6B7280","use":"Supporting content and metadata"},{"name":"textTertiary","ref":"gray.400","value":"#9CA3AF","use":"Low-emphasis, non-essential metadata"},{"name":"textDisabled","ref":"gray.300","value":"#D1D5DB","use":"Disabled labels only"},{"name":"textInverse","ref":"white","value":"#FFFFFF","use":"Text on dark or brand fills"},{"name":"textBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored text and links"},{"name":"textSuccess","ref":"green.600","value":"#059669","use":"Success text and strong positive amount"},{"name":"textWarning","ref":"yellow.600","value":"#D97706","use":"Attention or waiting text"},{"name":"textError","ref":"red.600","value":"#DC2626","use":"Error or destructive message"},{"name":"textInfo","ref":"blue.600","value":"#2563EB","use":"Informational message and link-like status"}],"background":[{"name":"bgPrimary","ref":"white","value":"#FFFFFF","use":"Screen and card surfaces"},{"name":"bgSecondary","ref":"gray.50","value":"#F9FAFB","use":"Subtle grouped surface"},{"name":"bgTertiary","ref":"gray.100","value":"#F3F4F6","use":"Muted/header surface"},{"name":"bgInverse","ref":"gray.900","value":"#111827","use":"Dark high-contrast surface, scrim base"},{"name":"bgBrand","ref":"pink.600","value":"#F70F79","use":"Primary brand fill"},{"name":"bgBrandSubtle","ref":"pink.50","value":"#FEF1F7","use":"Soft brand callout or selected wash"},{"name":"bgSuccess","ref":"green.50","value":"#ECFDF5","use":"Success callout"},{"name":"bgSuccessSubtle","ref":"green.100","value":"#D1FAE5","use":"Success emphasis"},{"name":"bgWarning","ref":"yellow.50","value":"#FFFBEB","use":"Warning callout"},{"name":"bgWarningSubtle","ref":"yellow.100","value":"#FEF3C7","use":"Warning emphasis"},{"name":"bgError","ref":"red.50","value":"#FEF2F2","use":"Error callout"},{"name":"bgErrorSubtle","ref":"red.100","value":"#FEE2E2","use":"Error emphasis"},{"name":"bgInfo","ref":"blue.50","value":"#EFF6FF","use":"Informational callout"}],"border":[{"name":"borderDefault","ref":"gray.200","value":"#E5E7EB","use":"Standard structural border"},{"name":"borderSubtle","ref":"gray.100","value":"#F3F4F6","use":"Low-emphasis card boundary"},{"name":"borderStrong","ref":"gray.500","value":"#6B7280","use":"Strong neutral separation"},{"name":"borderBrand","ref":"pink.600","value":"#F70F79","use":"Selected or brand emphasis boundary"},{"name":"borderFocus","ref":"blue.500","value":"#3B82F6","use":"Keyboard/input focus"},{"name":"borderSuccess","ref":"green.500","value":"#10B981","use":"Success boundary"},{"name":"borderWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning boundary"},{"name":"borderError","ref":"red.500","value":"#EF4444","use":"Error boundary"}],"icon":[{"name":"iconBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored icon"},{"name":"iconSuccess","ref":"green.500","value":"#10B981","use":"Success icon"},{"name":"iconWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning icon"},{"name":"iconError","ref":"red.500","value":"#EF4444","use":"Error icon"}],"interactive":[{"name":"interactiveDefault","ref":"pink.600","value":"#F70F79","use":"Primary brand action, resting"},{"name":"interactiveHover","ref":"pink.500","value":"#F4368D","use":"Hover / loading \u2014 package-controlled"},{"name":"interactivePressed","ref":"pink.700","value":"#C70C61","use":"Pressed \u2014 package-controlled"},{"name":"interactiveAccept","ref":"green.700","value":"#047857","use":"Accept a job \u2014 the only filled green action, used solely where an accept sits beside a decline"},{"name":"interactiveAcceptPressed","ref":"green.800","value":"#065F46","use":"Accept pressed \u2014 package-controlled"}]}},"typography":{"fontFamily":{"compose":"Outfit","legacyFlutter":"Metropolis","indicFallback":"system"},"rule":"Outfit is the only type family. It covers Latin and numerals; Devanagari and Kannada glyphs fall back to the platform system face. Do not add another family.","scale":[{"name":"Display","size":32,"lineHeight":40,"weight":600,"weightName":"SemiBold","use":"Rare hero result or safety state"},{"name":"Heading1","size":28,"lineHeight":37.3,"weight":600,"weightName":"SemiBold","use":"High-salience screen title"},{"name":"Heading2","size":24,"lineHeight":32,"weight":600,"weightName":"SemiBold","use":"Major section or result"},{"name":"Heading3","size":20,"lineHeight":28,"weight":600,"weightName":"SemiBold","use":"Card or section title"},{"name":"Title","size":18,"lineHeight":24,"weight":500,"weightName":"Medium","use":"Navigation title or prominent label"},{"name":"BodyLg","size":16,"lineHeight":24,"weight":400,"weightName":"Regular","use":"Primary explanation"},{"name":"BodyMd","size":14,"lineHeight":20,"weight":400,"weightName":"Regular","use":"Default supporting content"},{"name":"Caption","size":12,"lineHeight":16,"weight":400,"weightName":"Regular","use":"Metadata and helper content"},{"name":"Small","size":10,"lineHeight":14,"weight":400,"weightName":"Regular","use":"Compact, non-essential metadata only"},{"name":"ButtonLg","size":16,"lineHeight":16,"weight":600,"weightName":"SemiBold","use":"Large CTA"},{"name":"ButtonMd","size":14,"lineHeight":14,"weight":600,"weightName":"SemiBold","use":"Standard/compact CTA"}],"rules":["Use sentence case for UI text.","Use at most three hierarchy levels on one screen.","Do not use Small for actions, errors, payment status, safety guidance, or essential instructions.","Respect system font scaling and verify two-line labels and titles."],"indic":{"scripts":["Devanagari (Hindi, Marathi)","Kannada"],"fallbackFace":{"android":"Noto Sans Devanagari \u00b7 Noto Sans Kannada (system)","ios":"Devanagari Sangam MN \u00b7 Kannada Sangam MN (system)","rule":"Never bundle a second family; the platform face is the fallback and is not styled to imitate Outfit"},"lineHeightMultiplier":1.15,"weightMap":{"400":"Regular","500":"Medium where the face has it, else Regular","600":"SemiBold where the face has it, else Bold","rule":"Never synthesise bold or italic; the UI uses no italics"},"expansion":{"hi":1.2,"mr":1.25,"kn":1.35,"rule":"Approximate width of a translated string relative to English at the same size; character budgets in specs are English \u2014 the translation must fit the same box"},"maxFontScale":1.3,"truncationAllowed":["HeaderNav title","ListItem title that opens a detail","MapMarker label"],"note":"Indic ascenders/descenders exceed Outfit metrics. Multiply the scale's line height by 1.15 for text containers that may hold Hindi, Marathi or Kannada; text wraps, it is never truncated except in the three named places, and then it is read aloud in full. Numerals are Latin in every language."}},"spacing":{"unit":"dp","scale":[{"name":"0","value":0,"use":"Intentional flush alignment"},{"name":"1","value":2,"use":"Optical correction only"},{"name":"2","value":4,"use":"Tight icon/text or inline gap"},{"name":"3","value":8,"use":"Small internal gap"},{"name":"4","value":12,"use":"Standard internal gap"},{"name":"5","value":16,"use":"Default component padding and screen margin"},{"name":"6","value":20,"use":"Large component padding"},{"name":"7","value":24,"use":"Section gap or spacious screen margin"},{"name":"8","value":32,"use":"Large section separation"},{"name":"9","value":40,"use":"Major separation"},{"name":"10","value":48,"use":"Touch target or major separation"},{"name":"11","value":64,"use":"Rare hero separation"}],"aliases":{"componentPadding":[4,8,16,24,32],"componentGap":[4,8,12,16],"layoutPadding":[16,24,32],"layoutGap":[16,24,32]},"forbidden":[6,10,14,18,22],"rule":"Do not add arbitrary 6, 10, 14, 18, or 22 dp layout values. A value owned by a design-system component (6 dp tag gap, 10 dp medium-button radius) is valid only through that component."},"radius":{"unit":"dp","scale":[{"name":"none","value":0,"use":"Dividers and intentionally square joins"},{"name":"sm","value":4,"use":"Small controls and tags"},{"name":"md","value":8,"use":"Inputs and compact controls"},{"name":"lg","value":12,"use":"Default card and large control"},{"name":"xl","value":16,"use":"Selected card, sheet, prominent surface"},{"name":"xxl","value":24,"use":"Large hero surface only"},{"name":"full","value":9999,"use":"Pill, avatar, circle"}]},"borderWidth":{"unit":"dp","scale":[{"name":"thin","value":1,"use":"Default structural border"},{"name":"thick","value":1.5,"use":"Emphasised border"},{"name":"thicker","value":2,"use":"Selection or strong emphasis \u2014 not routine decoration"}]},"elevation":{"unit":"dp","rule":"The package exposes no global shadow scale in 0.19.0. Default is flat with border/background hierarchy.","scale":[{"name":"flat","value":0,"use":"Screens, cards, buttons, app bars"},{"name":"floating","value":4,"use":"Floating map/control surface already established in app code"},{"name":"modal","value":null,"use":"Component-owned \u2014 use SnabbitBottomSheet; do not recreate its scrim/elevation"}]},"motion":{"unit":"ms","rule":"Motion is information or acknowledgement, never decoration. Anything decorative finishes within 300 ms; gestures, timers and loops are exempt because they carry meaning. Animate transform and opacity only.","duration":[{"name":"instant","value":0,"use":"Content swaps: skeleton \u2192 content, tab content, list updates"},{"name":"xfast","value":80,"use":"Key press scale, OTP shake \u2014 feedback that must beat the finger"},{"name":"fast","value":100,"use":"Pressed washes, fade-outs, small things leaving"},{"name":"standard","value":200,"use":"Open / close, slide, expand, indicator moves \u2014 the default"},{"name":"slow","value":300,"use":"Sheet entering, progress fills, Stepper node completing, value changes"},{"name":"emphasis","value":400,"use":"One-shot emphasis: goal-reached bounce, pause / play glyph flash"},{"name":"gesture","value":600,"use":"Hold-to-confirm fill (danger Buttons, keypad clear); the gesture's own length"},{"name":"celebrate","value":800,"use":"Accept celebration, Spinner revolution"},{"name":"beat","value":1000,"use":"Pulses that mean live: record dot, urgent Timer digits"},{"name":"loop","value":1200,"use":"Skeleton shimmer, Coachmark spotlight pulse cycle"}],"easing":[{"name":"enter","value":"cubic-bezier(0, 0, 0.2, 1)","use":"Things arriving: sheets, keypad, toasts, expanding content (ease-out)"},{"name":"exit","value":"cubic-bezier(0.4, 0, 1, 1)","use":"Things leaving (ease-in)"},{"name":"move","value":"cubic-bezier(0.4, 0, 0.2, 1)","use":"Things moving while on screen: tab indicator, page pill, segment"},{"name":"linear","value":"linear","use":"Anything that measures time: hold fills, Timer ring, progress, shimmer, spin"}],"reducedMotion":"When the OS asks for reduced motion: decorative motion becomes a fade of the same duration or instant; motion that carries information (Timer ring draining, progress fill, level meter, the dashed-to-green camera guide) stays; hold gestures show a countdown label instead of a sweep; pulses stop and the state is carried by weight or words."},"timeout":{"unit":"ms","rule":"Timeouts are behaviour, not animation: how long the app waits before it acts or speaks. They are named so no spec hard-codes a wait.","scale":[{"name":"tapGuard","value":300,"use":"After a tap, further taps are ignored (Button, Card, ListItem)"},{"name":"loadingMin","value":400,"use":"A spinner or skeleton, once shown, stays at least this long so it never flickers"},{"name":"settle","value":300,"use":"After a component appears, before it speaks or plays (Coachmark voice, HowToClip autoplay); also the OTP auto-submit pause"},{"name":"screenSettle","value":500,"use":"After a screen appears, before its VoicePrompt bar autoplays"},{"name":"loading","value":3000,"use":"The three-second rule: after this, loading becomes an honest failure with a way out"},{"name":"toast","value":3000,"use":"Toast visible"},{"name":"snackbar","value":6000,"use":"Snackbar visible, or until acted on"},{"name":"autoAdvance","value":6000,"use":"Promotional carousel page dwell; pauses on touch, one loop only"},{"name":"autoContinue","value":800,"use":"MediaCapture success overlay before moving on"},{"name":"holdSOS","value":1500,"use":"SOS hold length \u2014 longer than the danger hold on purpose"},{"name":"sosCancel","value":5000,"use":"Window to cancel a triggered SOS before the call connects"},{"name":"expiredClose","value":2000,"use":"An expired job alert stays readable before it closes"},{"name":"safetyCheck","value":30000,"use":"No answer to Are you in danger? is treated as danger"},{"name":"jobAlert","value":null,"use":"Server-set window for a job alert (default 90 000); the Timer reads it"}]},"icon":{"library":"Phosphor Icons","rule":"Phosphor only. No other icon set, no custom glyphs. One Phosphor icon = one meaning in the app, recorded in foundations/icons.md.","weights":{"default":"regular","selected":"fill","emphasis":"bold","never":["thin","light","duotone"]},"unit":"dp","sizes":[16,20,24,32,40],"defaultAction":24,"mediumControl":20,"minTouchTarget":48,"buttonOwned":{"XS":16,"S":18,"M":20,"L":24}},"button":{"unit":"dp","sizes":[{"name":"XS","height":32,"paddingX":12,"radius":6,"icon":16,"labelSize":12,"labelWeight":500,"labelWeightName":"Medium"},{"name":"S","height":40,"paddingX":16,"radius":8,"icon":18,"labelSize":14,"labelWeight":500,"labelWeightName":"Medium"},{"name":"M","height":48,"paddingX":20,"radius":10,"icon":20,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"},{"name":"L","height":56,"paddingX":24,"radius":12,"icon":24,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"}],"rules":["Prefer M for standard actions and L for full-width bottom actions.","XS and S need a 48 dp parent hit area when interactive.","Loading keeps the label visible and adds a spinner.","Disabled and loading states must block duplicate taps."]},"grid":{"unit":"dp","baselineViewport":{"width":360,"height":800},"verifyWidths":[320,360,412],"screenMargin":16,"spaciousMargin":24,"nestedPadding":[12,16],"sectionGap":[24,32],"bottomActionPadding":16,"rules":["Use one horizontal margin consistently within a screen.","Cards align to the screen grid.","Bottom actions use 16 dp horizontal/top padding plus the system safe-area inset.","Keep scroll content clear of a persistent footer by the footer height plus safe area.","Do not center long form content in a fixed-width column on phone surfaces."]},"governance":{"addingAToken":["Confirm the package has no semantic token for the need.","Check this document and the closest existing pattern.","Record the proposed name, value, purpose, affected states, contrast, and migration plan in a component brief.","Prefer adding the token to the design-system package. If temporarily local, isolate it in the app design-system layer, not a feature file.","Update this file, the component library, and affected screenshots in the same change."]},"illustration":{"purple":null,"yellow":["yellow.300","yellow.400"],"note":"Accent hues used only inside illustration assets (foundations/assets.md). purple: hex to be read from the Snabbit Assets Figma file and locked; until then no new asset introduces a purple."}}</script>
 <script>
 (function(){
-const T=JSON.parse(document.getElementById("tokens-json").textContent); const $=s=>document.querySelector(s);
-const sem={}; Object.values(T.color.semantic).flat().forEach(t=>sem[t.name]=t.value);
-const ICO={user:'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z',
- phone:'M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z',
- idcard:'M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z',
- rupee:'M216,72H160.62a48.14,48.14,0,0,0-19.05-24H208a8,8,0,0,0,0-16H64a8,8,0,0,0,0,16h48a32,32,0,0,1,29.95,24H64a8,8,0,0,0,0,16h77.95A32,32,0,0,1,112,112H64a8,8,0,0,0-6.09,13.19l90.5,105.59a8,8,0,1,0,12.15-10.41L82.32,128H112a48.07,48.07,0,0,0,47.74-40H216a8,8,0,0,0,0-16Z',
- mag:'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',
- x:'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',
- xc:'M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
- cc:'M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z',
- ccf:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z',
- info:'M144,176a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Zm120,44A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z'};
-const svg=(n,c)=>`<svg class="${c||''}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
-const B={def:`--bw:1px;--bc:${sem.borderDefault}`,foc:`--bw:2px;--bc:${sem.borderBrand}`,err:`--bw:2px;--bc:${sem.borderError}`,dis:`--bw:1px;--bc:${sem.borderDefault};--fill:${sem.bgTertiary}`};
-function field(o){ // {label,icon,pre,val,ph,trail,help,helpKind,state,kind,size,id}
-  const st=B[o.state||'def']; const dis=o.state==='dis';
-  const tr=o.trail==='clear'?`<button class="clr" aria-label="Clear">${svg('x')}</button>`
-    :o.trail==='verified'?`<span style="color:${sem.iconSuccess}">${svg('ccf')}</span><button class="chg ${dis?'dis':''}">Change</button>`
-    :o.trail==='change'?`<button class="chg ${dis?'dis':''}">Change</button>`
-    :o.trail==='spin'?`<span class="spin"></span>`:o.trail?`<span class="pre" style="margin:0">${o.trail}</span>`:'';
-  const hk=o.helpKind||''; const hi=hk==='err'?svg('xc'):hk==='ok'?svg('cc'):'';
-  const help=o.help!==undefined?`<div class="help ${hk} ${dis?'dis':''}">${hi}<span>${o.help}</span></div>`:'';
-  const cls=`box ${o.kind==='search'?'search':''} ${dis?'dis':''}`;
-  return `<div class="tf" ${o.id?`id="${o.id}"`:''}>${o.label?`<div class="lb">${o.label}</div>`:''}<div class="${cls}" style="${st};${o.size==='M'?'--h:48px':''}">${o.icon?svg(o.icon,'lead'):''}${o.pre?`<span class="pre">${o.pre}</span>`:''}<input type="text" value="${o.val||''}" placeholder="${o.ph||''}" ${dis?'disabled':''} ${o.inputmode?`inputmode="${o.inputmode}"`:''} aria-label="${o.label||o.ph||''}">${tr?`<div class="trail">${tr}</div>`:''}</div>${help}</div>`;}
-function otp(o){return `<div class="tf" ${o.id?`id="${o.id}"`:''}><div class="lb">Enter OTP</div><div class="otp ${o.err?'err':''}">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="digit ${i+1} of 6" value="${o.vals?o.vals[i]||'':''}">`).join('')}</div><div class="help ${o.err?'err':''}">${o.err?svg('xc'):''}<span>${o.help}</span></div></div>`;}
-function multi(o){return `<div class="tf" ${o.id?`id="${o.id}"`:''}><div class="lb">${o.label}</div><div class="box multi" style="${B.def}"><textarea placeholder="${o.ph}" maxlength="${o.max}" aria-label="${o.label}">${o.val||''}</textarea><span class="cnt">${(o.val||'').length}/${o.max}</span></div><div class="help"><span>${o.help}</span></div></div>`;}
-const W=(cap,html)=>`<div class="stg">${html}<div class="cap">${cap}</div></div>`;
-
-$('#kinds-grid').innerHTML=[
- W('<b>text</b> · leading icon · helper',field({label:'Full name',icon:'user',ph:'Radhika Sharma',help:'This will appear on your profile'})),
- W('<b>phone</b> · fixed +91 prefix',field({label:'Mobile number',icon:'phone',pre:'+91',ph:'98765 43210',help:"We'll send an OTP to this number",inputmode:'numeric'})),
- W('<b>otp</b> · 6 boxes · auto-advance',otp({help:'Resend OTP in 29 s'})),
- W('<b>number</b> · unit suffix',field({label:'Hours per day',val:'8',trail:'hr',help:'You can change this any week'})),
- W('<b>amount</b> · ₹ prefix · Indian grouping',field({label:'Amount',icon:'rupee',pre:'₹',val:'1,25,000',help:'Tabular numerals, no paise unless typed'})),
- W('<b>search</b> · no label · bgSecondary',field({kind:'search',icon:'mag',ph:'Search jobs',trail:'clear'})),
- W('<b>multiline</b> · grows 3→6 lines · counter',multi({label:'Note for the customer',ph:'Anything they should know',max:120,help:'Optional'})),
- W('<b>size M</b> · 48 dp · dense sheets only',field({label:'PAN number',icon:'idcard',ph:'ABCDE1234F',size:'M'}))
-].join('');
-
-$('#states-grid').innerHTML=[
- W('<b>default</b>',field({label:'Mobile number',icon:'phone',pre:'+91',ph:'98765 43210',help:"We'll send an OTP to this number"})),
- W('<b>focused</b> · borderBrand 2 dp · clear appears',field({label:'Mobile number',icon:'phone',pre:'+91',val:'98765 4',state:'foc',trail:'clear',help:"We'll send an OTP to this number"})),
- W('<b>filled</b>',field({label:'Mobile number',icon:'phone',pre:'+91',val:'98765 43210',trail:'clear',help:"We'll send an OTP to this number"})),
- W('<b>error</b> · border + icon + message',field({label:'Mobile number',icon:'phone',pre:'+91',val:'98765 4',state:'err',trail:'clear',help:'Enter all 10 digits',helpKind:'err'})),
- W('<b>verified</b> · read-only until Change',field({label:'Mobile number',icon:'phone',pre:'+91',val:'98765 43210',trail:'verified',help:'Verified',helpKind:'ok'})),
- W('<b>loading</b> · validating',field({label:'PAN number',icon:'idcard',val:'ABCDE1234F',trail:'spin',help:'Checking…'})),
- W('<b>disabled</b> · Change greyed too',field({label:'Mobile number',icon:'phone',pre:'+91',val:'98765 43210',state:'dis',trail:'change',help:"Can't be changed during a job"})),
- W('<b>otp · error</b> · shake once, all borders red',otp({vals:'482913',err:true,help:'Wrong code. Check the SMS and try again'}))
-].join('');
-
-$('#live-grid').innerHTML=[
- W('<b>phone</b> · type, then tap elsewhere',field({id:'lp',label:'Mobile number',icon:'phone',pre:'+91',ph:'98765 43210',help:"We'll send an OTP to this number",inputmode:'numeric'})),
- W('<b>otp</b> · 123456 is correct',otp({id:'lo',help:'Resend OTP in <button class="rs" disabled>30 s</button>'})),
- W('<b>multiline</b> · counter',multi({id:'lm',label:'Note for the customer',ph:'Anything they should know',max:120,help:'Optional'}))
-].join('');
-
-// phone live
-const lp=$('#lp'), pi=lp.querySelector('input'), pbox=lp.querySelector('.box'), phelp=lp.querySelector('.help');
-const setState=(el,s)=>{el.style.cssText=B[s];};
-pi.addEventListener('focus',()=>{setState(pbox,'foc');});
-pi.addEventListener('input',()=>{let d=pi.value.replace(/\D/g,'').slice(0,10); pi.value=d.length>5?d.slice(0,5)+' '+d.slice(5):d; setState(pbox,'foc'); phelp.className='help'; phelp.innerHTML="<span>We'll send an OTP to this number</span>";});
-pi.addEventListener('blur',()=>{const d=pi.value.replace(/\D/g,''); if(d.length===0){setState(pbox,'def');} else if(d.length<10){setState(pbox,'err');phelp.className='help err';phelp.innerHTML=svg('xc')+'<span>Enter all 10 digits</span>';} else {setState(pbox,'def');phelp.className='help ok';phelp.innerHTML=svg('cc')+'<span>Looks good</span>';}});
-// otp live
-const lo=$('#lo'), boxes=[...lo.querySelectorAll('.otp input')], og=lo.querySelector('.otp'), oh=lo.querySelector('.help');
-boxes.forEach((b,i)=>{b.addEventListener('input',()=>{b.value=b.value.replace(/\D/g,'').slice(-1); og.classList.remove('err'); if(b.value&&i<5)boxes[i+1].focus(); if(boxes.every(x=>x.value)){const code=boxes.map(x=>x.value).join(''); if(code==='123456'){oh.className='help ok';oh.innerHTML=svg('cc')+'<span>Verified</span>';} else {og.classList.add('err','shake');setTimeout(()=>og.classList.remove('shake'),300);oh.className='help err';oh.innerHTML=svg('xc')+'<span>Wrong code. Check the SMS and try again</span>';}}});
- b.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!b.value&&i>0){boxes[i-1].focus();boxes[i-1].value='';}});
- b.addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6); if(t.length){e.preventDefault();[...t].forEach((c,j)=>boxes[j].value=c);boxes[Math.min(t.length,5)].focus();boxes[5].dispatchEvent(new Event('input'));}});});
-let left=30; const rs=lo.querySelector('.rs'); const tick=setInterval(()=>{left--; if(left<=0){clearInterval(tick);rs.disabled=false;rs.textContent='Resend OTP';oh.querySelector('span').childNodes[0].textContent="Didn't receive? ";} else rs.textContent=left+' s';},1000);
-// multiline counter
-const lm=$('#lm'), ta=lm.querySelector('textarea'), cnt=lm.querySelector('.cnt'); ta.addEventListener('input',()=>{cnt.textContent=ta.value.length+'/120'; ta.style.height='auto'; ta.style.height=Math.min(Math.max(ta.scrollHeight,72),144)+'px';});
-
-const links=[...document.querySelectorAll('#nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});targets.forEach(t=>io.observe(t));}
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
 })();
 </script>

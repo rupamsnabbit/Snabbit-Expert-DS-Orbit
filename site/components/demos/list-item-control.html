@@ -1,0 +1,128 @@
+<style>
+#demo-list-item-control{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-list-item-control .rows{width:375px;max-width:100%}
+#demo-list-item-control .li{position:relative;background:var(--color-bg-surface);cursor:pointer}
+#demo-list-item-control .li.dis,#demo-list-item-control .li.inert{cursor:default}
+#demo-list-item-control .cf{display:flex;align-items:center;gap:var(--space-400);padding:var(--space-0) var(--space-400)}
+#demo-list-item-control .art{color:var(--color-icon)}
+#demo-list-item-control .li.dis .art{color:var(--color-icon-disabled)}
+#demo-list-item-control .artf{padding:var(--space-400) var(--space-0)}
+#demo-list-item-control .li.dis .artf{opacity:.4}
+#demo-list-item-control .tf{flex:1;min-width:0;padding:var(--space-400) var(--space-0);display:flex;flex-direction:column;gap:var(--space-100)}
+#demo-list-item-control .lab{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-list-item-control .par{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary)}
+#demo-list-item-control .li.dis .lab,#demo-list-item-control .li.dis .par{color:var(--color-text-disabled)}
+#demo-list-item-control .ctl{display:flex;align-items:center}
+#demo-list-item-control .dv{position:absolute;left:var(--space-400);right:0;bottom:0;border-top:var(--border-width-025) solid var(--color-border)}
+#demo-list-item-control .ctl button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* Switch, iOS */
+#demo-list-item-control .sw{display:flex;align-items:center;width:52px;height:48px;padding:var(--space-200) var(--space-0);border-radius:var(--border-radius-full)}
+#demo-list-item-control .sw .track{position:relative;width:52px;height:32px;border-radius:var(--border-radius-full);padding:var(--space-050);background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .sw .knob{position:absolute;top:2px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--color-bg-surface);box-shadow:var(--shadow-lowest);transition:left var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-list-item-control .sw[aria-checked="false"] .track{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-list-item-control .sw[aria-checked="false"] .knob{left:3px}
+#demo-list-item-control .sw:disabled .track{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .sw[aria-checked="false"]:disabled .track{background:var(--color-bg-fill-disabled)}
+/* Switch, Android + web */
+#demo-list-item-control .sw.aw{width:36px;padding:var(--space-350) var(--space-0)}
+#demo-list-item-control .sw.aw .track{width:36px;height:20px;padding:0;background:none;box-shadow:none;border-radius:0}
+#demo-list-item-control .sw.aw .bar{position:absolute;left:1px;top:3px;width:34px;height:14px;border-radius:var(--border-radius-full);background:var(--color-bg-surface-brand);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .sw.aw .knob{top:0;left:16px;width:20px;height:20px;background:var(--color-bg-fill-brand)}
+#demo-list-item-control .sw.aw[aria-checked="false"] .bar{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-list-item-control .sw.aw[aria-checked="false"] .knob{left:0;background:var(--color-bg-surface)}
+#demo-list-item-control .sw.aw:disabled .bar{background:var(--color-bg-fill-disabled)}
+#demo-list-item-control .sw.aw:disabled .knob{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .sw.aw[aria-checked="false"]:disabled .knob{background:var(--color-bg-surface-disabled)}
+/* Check and Radio */
+#demo-list-item-control .ck,#demo-list-item-control .rd{width:24px;height:24px;padding:var(--space-050);display:block}
+#demo-list-item-control .ck .box,#demo-list-item-control .rd .outer{width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-list-item-control .ck .box{border-radius:var(--border-radius-100);color:var(--color-icon-inverse)}
+#demo-list-item-control .rd .outer{border-radius:var(--border-radius-full)}
+#demo-list-item-control .rd .dot{width:8px;height:8px;border-radius:50%;background:var(--color-icon-brand-on-bg-fill)}
+#demo-list-item-control .ck[aria-checked="false"] .box,#demo-list-item-control .rd[aria-checked="false"] .outer{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected)}
+#demo-list-item-control .ck[aria-checked="false"] svg,#demo-list-item-control .rd[aria-checked="false"] .dot{visibility:hidden}
+#demo-list-item-control .ck:disabled .box{background:var(--color-bg-fill-brand-disabled);color:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-list-item-control .rd:disabled .outer{background:var(--color-bg-fill-brand-disabled)}
+#demo-list-item-control .rd:disabled .dot{background:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-list-item-control .ck[aria-checked="false"]:disabled .box,#demo-list-item-control .rd[aria-checked="false"]:disabled .outer{background:var(--color-bg-surface-disabled);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-disabled)}
+#demo-list-item-control .ck:focus-visible,#demo-list-item-control .rd:focus-visible{border-radius:var(--border-radius-100)}
+/* Grabber */
+#demo-list-item-control .grab{width:24px;height:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-100);cursor:grab}
+#demo-list-item-control .grab i{display:block;width:16px;height:2px;border-radius:var(--border-radius-full);background:var(--color-icon)}
+#demo-list-item-control .grab:disabled i{background:var(--color-icon-disabled)}
+/* Stepper */
+#demo-list-item-control .stp{display:flex;align-items:center;gap:var(--space-100)}
+#demo-list-item-control .stp .slot{width:48px;height:48px;padding:var(--space-150)}
+#demo-list-item-control .stp .btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:var(--space-250);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-list-item-control .stp .btn:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-list-item-control .stp .btn:disabled{background:var(--color-bg-fill-disabled);color:var(--color-icon-disabled)}
+#demo-list-item-control .stp .val{width:24px;text-align:center;font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-list-item-control .li.dis .stp .val{color:var(--color-text-disabled)}
+@media (prefers-reduced-motion:reduce){#demo-list-item-control *{transition:none !important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-list-item-control').dataset.stage = 'bg';
+  const HEART = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.86981 2.0164C8.55249 2.14071 10.3057 2.97246 11.9866 4.65183C13.669 2.97736 15.4264 2.15064 17.1129 2.02953C19.0168 1.89283 20.6988 2.66607 21.9122 3.88569C24.2992 6.28489 25.0265 10.6209 22.0158 13.5935L21.9959 13.6125L12.5678 22.3418C12.2392 22.646 11.7318 22.646 11.4032 22.3418L1.97508 13.6125C1.96643 13.6045 1.95796 13.5963 1.94964 13.5879C-1.01735 10.6045 -0.293066 6.26852 2.08405 3.86927C3.2931 2.64896 4.96951 1.87602 6.86981 2.0164Z"/></svg>';
+  const BADGE = '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path style="fill:var(--color-bg-fill-brand)" d="M24.0001 38.0537C22.1182 38.0537 20.5924 36.1455 18.914 35.6298C17.1847 35.0624 14.7942 35.6298 13.3701 34.5467C11.8951 33.4637 11.7425 30.9881 10.6744 29.5441C9.60636 28.0484 7.36846 27.1717 6.80898 25.3666C6.24951 23.6647 7.52104 21.6017 7.52104 19.6935C7.52104 17.7853 6.24951 15.7224 6.80898 14.0204C7.36846 12.2669 9.60636 11.3386 10.6744 9.84296C11.7425 8.34732 11.8951 5.92336 13.3701 4.84031C14.8451 3.75727 17.1847 4.32459 18.914 3.75728C20.5924 3.18997 22.1691 1.33331 24.0001 1.33331C25.882 1.33331 27.4078 3.24154 29.0862 3.75728C30.8155 4.32459 33.206 3.75727 34.6301 4.84031C36.1051 5.92336 36.2576 8.3989 37.3257 9.84296C38.3938 11.3386 40.6317 12.2153 41.1912 14.0204C41.7507 15.7224 40.4791 17.7853 40.4791 19.6935C40.4791 21.6017 41.7507 23.6647 41.1912 25.3666C40.6317 27.1201 38.3938 28.0484 37.3257 29.5441C36.2576 31.0397 36.1051 33.4637 34.6301 34.5467C33.1551 35.6298 30.8155 35.0624 29.0862 35.6298C27.4587 36.1971 25.882 38.0537 24.0001 38.0537Z"/>'
+    + '<path style="fill:var(--color-bg-fill-inverse)" d="M31.3749 19.6937V46.6667L24.0001 42.025L16.676 46.6667V19.6937H31.3749Z"/>'
+    + '<path style="fill:var(--color-bg-fill-brand)" d="M31.3749 17.2698H16.676V19.6938H31.3749V17.2698Z"/>'
+    + '<path style="fill:var(--color-bg-surface-brand)" d="M24 30.8853C30.0955 30.8853 35.0369 25.8747 35.0369 19.6939C35.0369 13.513 30.0955 8.50238 24 8.50238C17.9045 8.50238 12.9631 13.513 12.9631 19.6939C12.9631 25.8747 17.9045 30.8853 24 30.8853Z"/>'
+    + '<path style="fill:var(--color-bg-fill)" d="M23.9991 27.171C28.0722 27.171 31.374 23.8229 31.374 19.6928C31.374 15.5628 28.0722 12.2147 23.9991 12.2147C19.9261 12.2147 16.6243 15.5628 16.6243 19.6928C16.6243 23.8229 19.9261 27.171 23.9991 27.171Z"/></svg>';
+  const CHECK = '<svg width="10" height="9" viewBox="0 0 10 9" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.73803 0.161482C10.0433 0.411281 10.0883 0.861301 9.83853 1.16661L4.23464 8.01576C3.7233 8.64076 2.79599 8.71805 2.18828 8.18626L0.243934 6.48499C-0.0529481 6.2252 -0.0830318 5.77395 0.17674 5.47706C0.436512 5.18018 0.887768 5.15009 1.18465 5.40987L3.12899 7.1112L8.73289 0.261996C8.98268 -0.0433243 9.43268 -0.0883249 9.73803 0.161482Z"/></svg>';
+  const MINUS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.67" y="7" width="10.67" height="2" rx="1"/></svg>';
+  const PLUS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.14284 1.71427C9.14284 1.08309 8.63116 0.571411 7.99998 0.571411C7.36881 0.571411 6.85713 1.08309 6.85713 1.71427V6.85713H1.71427C1.08309 6.85713 0.571411 7.36881 0.571411 7.99998C0.571411 8.63116 1.08309 9.14284 1.71427 9.14284H6.85713V14.2857C6.85713 14.9169 7.36881 15.4286 7.99998 15.4286C8.63116 15.4286 9.14284 14.9169 9.14284 14.2857V9.14284H14.2857C14.9169 9.14284 15.4286 8.63116 15.4286 7.99998C15.4286 7.36881 14.9169 6.85713 14.2857 6.85713H9.14284V1.71427Z"/></svg>';
+  // what the control holds is not a property of the row (Figma draws On, Checked and Selected only); it lives here
+  const st = { on: true, checked: true, radio: 0, value: 0 };
+  OrbitDemo.mount('demo-list-item-control', {
+    props: [
+      { name: 'Control', values: ['iOS switch', 'Android + web switch', 'Check', 'Radio', 'Grabber', 'Stepper'], default: 'iOS switch' },
+      { name: 'Artwork', values: ['None', 'Icon small', 'Icon medium', 'Icon large', 'Custom'], default: 'None' },
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Label', type: 'text', default: 'Job alerts' },
+      { name: 'Paragraph', type: 'text', default: 'New jobs near you', when: s => s['Line 2'] },
+      { name: 'Line 2', type: 'boolean', default: true },
+      { name: 'Divider', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const e = api.esc, dis = s.State === 'Disabled', d = dis ? ' disabled' : '';
+      const art = s.Artwork === 'Custom' ? `<div class="artf">${BADGE}</div>` : s.Artwork === 'None' ? '' : `<span class="art">${HEART}</span>`;
+      const control = (i, label) => {
+        const a = `aria-label="${e(label)}"`;
+        switch (s.Control) {
+          case 'iOS switch': return `<button type="button" class="sw" role="switch" ${a} aria-checked="${st.on}"${d}><span class="track"><span class="knob"></span></span></button>`;
+          case 'Android + web switch': return `<button type="button" class="sw aw" role="switch" ${a} aria-checked="${st.on}"${d}><span class="track"><span class="bar"></span><span class="knob"></span></span></button>`;
+          case 'Check': return `<button type="button" class="ck" role="checkbox" ${a} aria-checked="${st.checked}"${d}><span class="box">${CHECK}</span></button>`;
+          case 'Radio': return `<button type="button" class="rd" role="radio" ${a} aria-checked="${st.radio === i}" data-i="${i}"${d}><span class="outer"><span class="dot"></span></span></button>`;
+          case 'Grabber': return `<button type="button" class="grab" aria-label="Reorder ${e(label)}"${d}><i></i><i></i></button>`;
+          case 'Stepper': return `<div class="stp" role="group" ${a}><div class="slot"><button type="button" class="btn" data-d="-1" aria-label="Decrease"${d}>${MINUS}</button></div><span class="val" aria-live="polite">${st.value}</span><div class="slot"><button type="button" class="btn" data-d="1" aria-label="Increase"${d}>${PLUS}</button></div></div>`;
+        }
+      };
+      const inert = s.Control === 'Grabber' || s.Control === 'Stepper';
+      const row = (i, label, par) => `<div class="li${dis ? ' dis' : ''}${inert ? ' inert' : ''}"><div class="cf">${art}<div class="tf"><div class="lab">${e(label)}</div>${s['Line 2'] ? `<div class="par">${e(par)}</div>` : ''}</div><div class="ctl">${control(i, label)}</div></div>${s.Divider ? '<div class="dv"></div>' : ''}</div>`;
+      // a radio is one of a set, so Radio shows the row twice
+      const rows = s.Control === 'Radio' ? row(0, s.Label, s.Paragraph) + row(1, 'Only urgent jobs', 'Jobs that start within the hour') : row(0, s.Label, s.Paragraph);
+      return `<div class="rows"${s.Control === 'Radio' ? ' role="radiogroup"' : ''}>${rows}</div>`;
+    },
+    after: (stage, s) => {
+      if (s.State === 'Disabled') return;
+      stage.querySelectorAll('.li').forEach(row => {
+        const c = row.querySelector('.sw,.ck,.rd');
+        if (c) {
+          const act = () => {
+            if (c.classList.contains('rd')) { st.radio = Number(c.dataset.i); stage.querySelectorAll('.rd').forEach(r => r.setAttribute('aria-checked', r === c)); return; }
+            const key = c.classList.contains('ck') ? 'checked' : 'on';
+            st[key] = !st[key]; c.setAttribute('aria-checked', st[key]);
+          };
+          // the row's text is the control's label, so the whole row acts
+          row.addEventListener('click', act);
+        }
+        row.querySelectorAll('.stp .btn').forEach(b => b.addEventListener('click', () => {
+          st.value = Math.max(0, st.value + Number(b.dataset.d)); row.querySelector('.val').textContent = st.value;
+        }));
+      });
+    },
+  });
+})();
+</script>

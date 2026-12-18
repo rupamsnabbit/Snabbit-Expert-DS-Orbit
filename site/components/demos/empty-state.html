@@ -1,0 +1,65 @@
+<style>
+#demo-empty-state{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-empty-state .es{width:375px;max-width:100%;display:flex;flex-direction:column;align-items:center;padding:var(--space-800)}
+#demo-empty-state .es .badge{padding-bottom:var(--space-400)}
+#demo-empty-state .es .art{width:64px;height:64px;color:var(--color-icon)}
+#demo-empty-state .es[data-class="Success"] .art{color:var(--color-icon-success)}
+#demo-empty-state .es[data-class="Warning"] .art{color:var(--color-icon-warning)}
+#demo-empty-state .es[data-class="Failure"] .art{color:var(--color-icon-critical)}
+#demo-empty-state .es[data-class="Custom"] .art{color:var(--color-icon-brand)}
+#demo-empty-state .es .ring{display:block;width:64px;height:64px;position:relative}
+#demo-empty-state .es .ring svg{position:absolute;inset:0;width:64px;height:64px;fill:none;stroke-width:4}
+#demo-empty-state .es .ring .trk{stroke:var(--color-bg-fill-secondary)}
+#demo-empty-state .es .ring .ind{stroke:var(--color-bg-fill-brand);transform-origin:32px 32px;animation:demo-es-spin 1s linear infinite}
+@keyframes demo-es-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#demo-empty-state .es .ring .ind{animation:none}#demo-empty-state .es .btn .pill{transition:none}}
+#demo-empty-state .es .head{padding-bottom:var(--space-300);margin:0;text-align:center;color:var(--color-text);font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);max-width:100%;overflow-wrap:anywhere}
+#demo-empty-state .es .para{padding-bottom:var(--space-300);margin:0;align-self:stretch;text-align:center;color:var(--color-text-secondary);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);overflow-wrap:anywhere}
+#demo-empty-state .es .btn{display:flex;align-items:center;justify-content:center;height:var(--size-control-lg);padding:var(--space-150) var(--space-0);border-radius:var(--border-radius-button-full)}
+#demo-empty-state .es .btn .pill{display:flex;align-items:center;padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-empty-state .es .btn:active .pill{background:var(--color-bg-fill-secondary-selected)}
+#demo-empty-state .es .btn:focus-visible{outline:none}
+#demo-empty-state .es .btn:focus-visible .pill{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+</style>
+<script>
+(function () {
+  const P = d => `<svg class="art" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="${d}"/></svg>`;
+  const ART = {
+    'First time use': P('M32 64C49.6731 64 64 49.6731 64 32C64 14.3269 49.6731 0 32 0C14.3269 0 0 14.3269 0 32C0 49.6731 14.3269 64 32 64ZM32 18.8571C29.4753 18.8571 27.4286 20.9039 27.4286 23.4286C27.4286 25.3221 25.8935 26.8571 24 26.8571C22.1065 26.8571 20.5714 25.3221 20.5714 23.4286C20.5714 17.1168 25.6882 12 32 12C38.3118 12 43.4286 17.1168 43.4286 23.4286C43.4286 28.5459 40.0653 32.8776 35.4286 34.3339V34.8571C35.4286 36.7507 33.8935 38.2857 32 38.2857C30.1065 38.2857 28.5714 36.7507 28.5714 34.8571V31.4286C28.5714 29.535 30.1065 28 32 28C34.5247 28 36.5714 25.9533 36.5714 23.4286C36.5714 20.9039 34.5247 18.8571 32 18.8571ZM32 42.8571C34.5247 42.8571 36.5714 44.9039 36.5714 47.4286C36.5714 49.9534 34.5247 52 32 52C29.4753 52 27.4286 49.9534 27.4286 47.4286C27.4286 44.9039 29.4753 42.8571 32 42.8571Z'),
+    'Success': P('M32 64C49.6731 64 64 49.6731 64 32C64 14.3269 49.6731 0 32 0C14.3269 0 0 14.3269 0 32C0 49.6731 14.3269 64 32 64ZM48.0128 23.8561C49.1954 22.3775 48.9559 20.2199 47.477 19.037C45.9986 17.8541 43.841 18.0939 42.6581 19.5725L26.4483 39.8347L19.9639 34.9714C18.4491 33.8353 16.3001 34.1423 15.1639 35.6571C14.0278 37.172 14.3348 39.321 15.8496 40.4571L24.9925 47.3143C26.474 48.4256 28.5701 48.1591 29.7269 46.7131L48.0128 23.8561Z'),
+    'Warning': P('M26.0768 7.90318C28.7228 3.36714 35.2769 3.36716 37.9229 7.90318L61.9638 49.1164C64.6303 53.6878 61.3329 59.4286 56.0411 59.4286H7.95891C2.66662 59.4286 -0.63078 53.6878 2.03584 49.1164L26.0768 7.90318ZM31.9999 18.8572C33.8934 18.8572 35.4285 20.3922 35.4285 22.2858V34.8572C35.4285 36.7507 33.8934 38.2858 31.9999 38.2858C30.1064 38.2858 28.5713 36.7507 28.5713 34.8572V22.2858C28.5713 20.3922 30.1064 18.8572 31.9999 18.8572ZM36.5713 47.4286C36.5713 49.9534 34.5246 52 31.9999 52C29.4752 52 27.4285 49.9534 27.4285 47.4286C27.4285 44.9039 29.4752 42.8572 31.9999 42.8572C34.5246 42.8572 36.5713 44.9039 36.5713 47.4286Z'),
+    'Failure': P('M32 64C49.6731 64 64 49.6731 64 32C64 14.3269 49.6731 0 32 0C14.3269 0 0 14.3269 0 32C0 49.6731 14.3269 64 32 64ZM32 14.2857C33.8935 14.2857 35.4286 15.8208 35.4286 17.7143V32.5714C35.4286 34.465 33.8935 36 32 36C30.1065 36 28.5714 34.465 28.5714 32.5714V17.7143C28.5714 15.8208 30.1065 14.2857 32 14.2857ZM36.5714 45.1429C36.5714 47.6677 34.5247 49.7143 32 49.7143C29.4753 49.7143 27.4286 47.6677 27.4286 45.1429C27.4286 42.6181 29.4753 40.5714 32 40.5714C34.5247 40.5714 36.5714 42.6181 36.5714 45.1429Z'),
+    'Custom': P('M6.85714 6.85712C2.96099 6.85712 0 10.1468 0 13.9549V29.1428H33.437L29.5756 25.2815C28.2367 23.9426 28.2367 21.7717 29.5756 20.4328C30.9146 19.0938 33.0854 19.0938 34.4244 20.4328L38.2857 24.2941V6.85712H6.85714ZM44 57.1428V39.7058L47.8615 43.5672C49.2005 44.9061 51.371 44.9061 52.7099 43.5672C54.0489 42.2283 54.0489 40.0574 52.7099 38.7185L48.8489 34.8571H64V50.0452C64 53.8532 61.0391 57.1428 57.1429 57.1428H44ZM38.2857 39.7058V57.1428H6.85714C2.96099 57.1428 0 53.8532 0 50.0452V34.8571H33.437L29.5756 38.7185C28.2367 40.0574 28.2367 42.2283 29.5756 43.5672C30.9146 44.9061 33.0854 44.9061 34.4244 43.5672L38.2857 39.7058ZM48.8489 29.1428L52.7099 25.2815C54.0489 23.9426 54.0489 21.7717 52.7099 20.4328C51.371 19.0938 49.2005 19.0938 47.8615 20.4328L44 24.2941V6.85712H57.1429C61.0391 6.85712 64 10.1468 64 13.9549V29.1428H48.8489Z'),
+  };
+  // Progress circle, X large: 64 ring, 4 thick, a quarter arc from 12 o'clock
+  const RING = '<span class="ring" role="progressbar" aria-label="Loading"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="30"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ind" d="M32 2A30 30 0 0 1 62 32"/></svg></span>';
+  const notProgress = s => s.Class !== 'Progress';
+  let lastClass = 'First time use';
+  OrbitDemo.mount('demo-empty-state', {
+    props: [
+      { name: 'Class', values: ['First time use', 'Progress', 'Success', 'Warning', 'Failure', 'Custom'], default: 'First time use' },
+      { name: 'Headline', type: 'text', default: 'Single line headline' },
+      { name: 'Paragraph', type: 'boolean', default: true, when: notProgress },
+      { name: 'Paragraph text', type: 'text', default: 'New jobs near you will show up here as soon as customers book.', when: s => notProgress(s) && s.Paragraph },
+      { name: 'Button', type: 'boolean', default: true, when: notProgress },
+    ],
+    render: (s, api) => {
+      const prog = s.Class === 'Progress';
+      return `<div class="es" data-class="${api.esc(s.Class)}">
+        <div class="badge">${prog ? RING : ART[s.Class]}</div>
+        <p class="head">${api.esc(s.Headline)}</p>
+        ${!prog && s.Paragraph ? `<p class="para">${api.esc(s['Paragraph text'])}</p>` : ''}
+        ${!prog && s.Button ? '<button type="button" class="btn"><span class="pill">Button label</span></button>' : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      // Figma's Progress example reads "Loading..."; follow it when the headline is still a default
+      if (s.Class !== lastClass) {
+        const was = lastClass; lastClass = s.Class;
+        if (s.Class === 'Progress' && s.Headline === 'Single line headline') api.set({ Headline: 'Loading...' });
+        else if (was === 'Progress' && s.Headline === 'Loading...') api.set({ Headline: 'Single line headline' });
+      }
+    },
+  });
+})();
+</script>

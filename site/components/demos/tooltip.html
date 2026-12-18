@@ -1,0 +1,67 @@
+<style>
+#demo-tooltip{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-tooltip .anchor{position:relative;display:inline-flex;margin:64px 0}
+#demo-tooltip .anchor.p-Left{margin:16px 190px 16px 0}
+#demo-tooltip .anchor.p-Right{margin:16px 0 16px 190px}
+/* the element the tooltip explains */
+#demo-tooltip .target{width:48px;height:48px;padding:var(--space-300);border-radius:var(--border-radius-button-full);color:var(--color-icon);background:var(--color-bg-fill-secondary)}
+#demo-tooltip .target svg{width:24px;height:24px}
+#demo-tooltip .target:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-tooltip .target:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-tooltip .tip{position:absolute;display:flex;align-items:center;z-index:1;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+#demo-tooltip .tip.p-Bottom{flex-direction:column;bottom:100%;left:50%;transform:translate(-50%,0)}
+#demo-tooltip .tip.p-Top{flex-direction:column;top:100%;left:50%;transform:translate(-50%,0)}
+#demo-tooltip .tip.p-Left{left:100%;top:50%;transform:translate(0,-50%)}
+#demo-tooltip .tip.p-Right{right:100%;top:50%;transform:translate(0,-50%)}
+#demo-tooltip .tip.out{opacity:0;pointer-events:none}
+#demo-tooltip .tip.p-Bottom.out{transform:translate(-50%,4px)}
+#demo-tooltip .tip.p-Top.out{transform:translate(-50%,-4px)}
+#demo-tooltip .tip.p-Left.out{transform:translate(-4px,-50%)}
+#demo-tooltip .tip.p-Right.out{transform:translate(4px,-50%)}
+#demo-tooltip .box{display:flex;align-items:center;height:48px;padding:var(--space-0) var(--space-400);border-radius:var(--border-radius-200);background:var(--color-bg-surface-inverse);box-shadow:var(--shadow-mid)}
+#demo-tooltip .box.has-btn{padding-right:var(--space-0)}
+#demo-tooltip .label{padding:var(--space-400) var(--space-0);color:var(--color-text-inverse);white-space:nowrap;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-tooltip .ptr{fill:var(--color-bg-surface-inverse)}
+/* dismiss: Button, Circle, Tertiary, Medium, Icon only, with the Cross in icon-inverse */
+#demo-tooltip .ib{flex:none;width:48px;height:48px;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--color-icon-inverse)}
+#demo-tooltip .ib svg{width:20px;height:20px}
+#demo-tooltip .ib:active{color:var(--color-icon-inverse-secondary)}
+#demo-tooltip .ib:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-6px}
+@media (prefers-reduced-motion:reduce){#demo-tooltip .tip{transition:none}}
+</style>
+<script>
+(function () {
+  const INFO = '<svg viewBox="22 38 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M32 58C37.5229 58 42 53.5229 42 48C42 42.4772 37.5229 38 32 38C26.4772 38 22 42.4772 22 48C22 53.5229 26.4772 58 32 58ZM29.8571 51.3929C29.364 51.3929 28.9643 51.7926 28.9643 52.2857C28.9643 52.7789 29.364 53.1786 29.8571 53.1786H34.1429C34.636 53.1786 35.0357 52.7789 35.0357 52.2857C35.0357 51.7926 34.636 51.3929 34.1429 51.3929H32.8929V47.2857C32.8929 46.7926 32.4931 46.3929 32 46.3929H30.5714C30.0783 46.3929 29.6786 46.7926 29.6786 47.2857C29.6786 47.7788 30.0783 48.1786 30.5714 48.1786H31.1071V51.3929H29.8571ZM33.4286 43.7143C33.4286 44.5033 32.789 45.1429 32 45.1429C31.211 45.1429 30.5714 44.5033 30.5714 43.7143C30.5714 42.9253 31.211 42.2857 32 42.2857C32.789 42.2857 33.4286 42.9253 33.4286 43.7143Z"/></svg>';
+  const CROSS = '<svg viewBox="78 22 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M92.756 28.4223C93.0813 28.097 93.0813 27.5694 92.756 27.244C92.4306 26.9187 91.9031 26.9187 91.5777 27.244L88 30.8217L84.4223 27.244C84.097 26.9187 83.5694 26.9187 83.244 27.244C82.9187 27.5694 82.9187 28.097 83.244 28.4223L86.8217 32L83.244 35.5777C82.9187 35.9031 82.9187 36.4306 83.244 36.756C83.5694 37.0813 84.097 37.0813 84.4223 36.756L88 33.1783L91.5777 36.756C91.9031 37.0813 92.4306 37.0813 92.756 36.756C93.0813 36.4306 93.0813 35.9031 92.756 35.5777L89.1783 32L92.756 28.4223Z"/></svg>';
+  // the pointer is 16 x 8 above and below, 8 x 16 at the sides
+  const PTR = {
+    Bottom: '<svg class="ptr" width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M0 0H16L8 8Z"/></svg>',
+    Top: '<svg class="ptr" width="16" height="8" viewBox="0 0 16 8" aria-hidden="true"><path d="M0 8H16L8 0Z"/></svg>',
+    Left: '<svg class="ptr" width="8" height="16" viewBox="0 0 8 16" aria-hidden="true"><path d="M8 0V16L0 8Z"/></svg>',
+    Right: '<svg class="ptr" width="8" height="16" viewBox="0 0 8 16" aria-hidden="true"><path d="M0 0V16L8 8Z"/></svg>',
+  };
+  let open = true;
+  OrbitDemo.mount('demo-tooltip', {
+    props: [
+      { name: 'Layout', values: ['Simple', 'Icon button'], default: 'Simple' },
+      { name: 'Sub layout', values: ['Bottom pointer', 'Top pointer', 'Left pointer', 'Right pointer'], default: 'Bottom pointer' },
+    ],
+    render: s => {
+      const side = s['Sub layout'].split(' ')[0], btn = s.Layout === 'Icon button';
+      const box = `<div class="box${btn ? ' has-btn' : ''}"><div class="label">Paid every Monday</div>${btn ? `<button type="button" class="ib" aria-label="Dismiss">${CROSS}</button>` : ''}</div>`;
+      // the pointer sits on the named side of the tooltip and points at the element
+      const inner = side === 'Top' || side === 'Left' ? PTR[side] + box : box + PTR[side];
+      return `<div class="anchor p-${side}"><button type="button" class="target" aria-label="About payouts" aria-describedby="demo-tooltip-tip" aria-expanded="${open}">${INFO}</button><div class="tip p-${side}${open ? '' : ' out'}" id="demo-tooltip-tip" role="tooltip">${inner}</div></div>`;
+    },
+    after: stage => {
+      const tip = stage.querySelector('.tip'), target = stage.querySelector('.target'), ib = stage.querySelector('.ib');
+      const show = on => { open = on; tip.classList.toggle('out', !on); target.setAttribute('aria-expanded', on); if (ib) ib.tabIndex = on ? 0 : -1; };
+      show(open);
+      // press the element to show or hide its tooltip; Escape or the Cross dismisses it
+      target.addEventListener('click', () => show(!open));
+      stage.querySelector('.anchor').addEventListener('keydown', e => { if (e.key === 'Escape') { show(false); target.focus(); } });
+      if (ib) ib.addEventListener('click', () => { show(false); target.focus(); });
+    },
+  });
+})();
+</script>

@@ -1,0 +1,804 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Progress steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a class="on" href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a class="sub" href="#progress-steps-element-horizontal">Progress steps element - horizontal</a><a class="sub" href="#progress-steps-element-vertical">Progress steps element - vertical</a><a href="#rules">Rules</a><a href="#states">States</a><a class="sub" href="#progress-steps-element-horizontal">Progress steps element - horizontal</a><a class="sub" href="#progress-steps-element-vertical">Progress steps element - vertical</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a class="sub" href="#progress-steps-element-horizontal">Progress steps element - horizontal</a><a class="sub" href="#progress-steps-element-vertical">Progress steps element - vertical</a><a class="sub" href="#progress-steps">Progress steps</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/progress-steps.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Progress steps</h1>
+      <p class="lede">Shows where the user is in a multi-step flow. It is drawn as horizontal numbered steps or as a vertical list of bulleted or numbered steps, with up to eight steps.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>217:15195</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
+    </header>
+    <div class="demo" id="demo-progress-steps"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-progress-steps{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* Horizontal: Progress steps element - horizontal. Step 1 is Layout=Leading, the rest Layout=Trailing and share the width */
+#demo-progress-steps .ps-h{display:flex;width:100%;max-width:796px;padding:0 42px}
+#demo-progress-steps .hs{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-100);flex:1 1 0;min-width:36px}
+#demo-progress-steps .hs.lead{flex:none;width:36px}
+#demo-progress-steps .hs .cn{display:flex;align-items:center;align-self:stretch}
+#demo-progress-steps .hs .line{flex:1 1 0;height:2px;background:var(--color-bg-fill-secondary);transition:background var(--dur) var(--ease)}
+#demo-progress-steps .hs .node{flex:none;width:36px;height:36px;border-radius:var(--border-radius-full);display:flex;align-items:center;justify-content:center;background:var(--color-bg-fill-secondary);color:var(--color-text-secondary);font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking);transition:background var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-progress-steps .hs .lf{width:36px;display:flex;justify-content:center}
+#demo-progress-steps .hs .lab{flex:none;width:120px;text-align:center;color:var(--color-text-secondary);font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking);transition:color var(--dur) var(--ease)}
+/* Progress=In progress and Progress=Completed */
+#demo-progress-steps .hs.started .line,#demo-progress-steps .hs.started .node{background:var(--color-bg-fill-inverse)}
+#demo-progress-steps .hs.started .node{color:var(--color-text-inverse)}
+#demo-progress-steps .hs.started .lab{color:var(--color-text)}
+#demo-progress-steps .hs .node svg{stroke:var(--color-icon-inverse);stroke-width:var(--border-width-025)}
+/* Active=True: an outside ring */
+#demo-progress-steps .hs.active .node{box-shadow:0 0 0 var(--border-width-050) var(--color-icon-brand)}
+#demo-progress-steps .hs:focus-visible{outline:0}
+#demo-progress-steps .hs:focus-visible .node{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:4px}
+/* Vertical: Progress steps element - vertical */
+#demo-progress-steps .ps-v{width:375px;max-width:100%;display:flex;flex-direction:column}
+#demo-progress-steps .vs{position:relative;display:flex;gap:var(--space-300)}
+#demo-progress-steps .vs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--border-width-025);background:var(--color-border)}
+#demo-progress-steps .vs .path{flex:none;width:24px;display:flex;flex-direction:column;align-items:center}
+#demo-progress-steps .vs .path i{display:block;width:2px;background:var(--color-bg-fill-inverse)}
+#demo-progress-steps .vs .path .top{height:21px}
+#demo-progress-steps .vs.compact .path .top{height:17px}
+#demo-progress-steps .vs .path .bot{flex:1 1 0}
+#demo-progress-steps .vs .dot{width:6px;height:6px;border-radius:50%;background:var(--color-bg-fill-inverse)}
+#demo-progress-steps .vs.large .path{width:48px}
+#demo-progress-steps .vs.large .path .top{height:6px}
+#demo-progress-steps .vs .num{width:36px;height:36px;border-radius:var(--border-radius-full);display:flex;align-items:center;justify-content:center;background:var(--color-bg-fill-inverse);color:var(--color-text-inverse);font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking)}
+#demo-progress-steps .vs .txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--space-050);padding:var(--space-400) 0}
+#demo-progress-steps .vs.compact .txt{padding:var(--space-300) 0}
+#demo-progress-steps .vs .l{color:var(--color-text);font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-progress-steps .vs .p{color:var(--color-text-secondary);font-size:var(--text-body-md-default-size);line-height:var(--text-body-md-default-line);font-weight:var(--text-body-md-default-weight);letter-spacing:var(--text-body-md-default-tracking)}
+#demo-progress-steps .vs .ctl{flex:none;display:flex;align-items:center;gap:var(--space-200)}
+/* the trailing control is Orbit's Button: Pill, Secondary, Small, inside its 48 high touch box */
+#demo-progress-steps .vs .act{padding:var(--space-150) 0;display:flex}
+#demo-progress-steps .vs .act span{display:flex;align-items:center;height:36px;padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-progress-steps .vs .act:active span{background:var(--color-bg-fill-secondary-selected)}
+#demo-progress-steps .vs .act:focus-visible{outline:0}
+#demo-progress-steps .vs .act:focus-visible span{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-progress-steps .hs .line,#demo-progress-steps .hs .node,#demo-progress-steps .hs .lab,#demo-progress-steps .vs .act span{transition:none}}
+</style>
+<script>
+(function () {
+  const STEPS = [
+    ['Account', 'Create account', 'Add your name and phone number.'],
+    ['Identity', 'Verify identity', 'Upload your ID and a selfie.'],
+    ['Bank', 'Add bank account', 'Your earnings are paid here.'],
+    ['Documents', 'Upload documents', 'Address proof and a recent photo.'],
+    ['Training', 'Complete training', 'Four short videos about the job.'],
+    ['Work area', 'Set work area', 'Choose where you want to work.'],
+    ['Review', 'Review details', 'Check everything before you submit.'],
+    ['Shift', 'Start your shift', 'Pick your first working day.'],
+  ];
+  const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 9.23086L5.98282 10.9658C6.24461 11.1949 6.64407 11.1616 6.86434 10.8924L12 4.61548" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const shown = s => [1, 2].concat([3, 4, 5, 6, 7, 8].filter(n => s['Step ' + n]));
+  OrbitDemo.mount('demo-progress-steps', {
+    props: [
+      { name: 'Layout', values: ['Horizontal', 'Vertical'], default: 'Horizontal' },
+      { name: 'Sublayout', values: ['Numbered', 'Bullets'], default: 'Numbered' },
+      { name: 'Step 3', type: 'boolean', default: true },
+      { name: 'Step 4', type: 'boolean', default: false },
+      { name: 'Step 5', type: 'boolean', default: false },
+      { name: 'Step 6', type: 'boolean', default: false },
+      { name: 'Step 7', type: 'boolean', default: false },
+      { name: 'Step 8', type: 'boolean', default: false },
+      // not a property of the set: each horizontal step carries Progress and Active on its own element
+      { name: 'Active', label: 'Active step (element Progress + Active)', type: 'number', min: 1, max: 8, step: 1, default: 2, when: s => s.Layout === 'Horizontal' },
+    ],
+    drawn: s => !(s.Layout === 'Horizontal' && s.Sublayout === 'Bullets'),
+    render: (s, api) => {
+      const steps = shown(s);
+      if (s.Layout === 'Horizontal') {
+        const act = Math.min(s.Active, steps.length);
+        return `<div class="ps-h">${steps.map((n, i) => {
+          const pos = i + 1, done = pos < act, on = pos === act;
+          const prog = done ? 'Completed' : on ? 'In progress' : 'Not started';
+          return `<button type="button" class="hs ${i ? 'trail' : 'lead'}${done || on ? ' started' : ''}${on ? ' active' : ''}" data-pos="${pos}" aria-label="Step ${n}, ${api.esc(STEPS[n - 1][0])}, ${prog}"${on ? ' aria-current="step"' : ''}><span class="cn">${i ? '<span class="line"></span>' : ''}<span class="node">${done ? CHECK : n}</span></span><span class="lf"><span class="lab">${api.esc(STEPS[n - 1][0])}</span></span></button>`;
+        }).join('')}</div>`;
+      }
+      const numbered = s.Sublayout === 'Numbered';
+      return `<div class="ps-v">${steps.map(n => {
+        // as the set composes it: Step 3 is Size=Standard with Layout=Text button; Bullets keeps the other steps Compact
+        const button = n === 3, compact = !numbered && !button;
+        const marker = numbered ? `<span class="num">${n}</span>` : '<span class="dot"></span>';
+        return `<div class="vs${numbered ? ' large' : ''}${compact ? ' compact' : ''}"><div class="path"><i class="top"></i>${marker}<i class="bot"></i></div><div class="txt"><span class="l">${api.esc(STEPS[n - 1][1])}</span>${compact ? '' : `<span class="p">${api.esc(STEPS[n - 1][2])}</span>`}</div>${button ? '<div class="ctl"><button type="button" class="act"><span>Add</span></button></div>' : ''}</div>`;
+      }).join('')}</div>`;
+    },
+    after: (stage, s, api) => {
+      // press a horizontal step to move there: the steps before it become Completed, it becomes In progress + Active
+      stage.querySelectorAll('.hs').forEach(b => b.addEventListener('click', () => api.set({ Active: Number(b.dataset.pos) })));
+    },
+  });
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/progress-steps.png" alt="progress-steps: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Progress steps (<code>2010:321</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Progress steps</code> (<code>217:15195</code>) · 3 variants</td>
+</tr>
+<tr>
+<td>Sub-components</td>
+<td><code>Progress steps element - horizontal</code> (<code>217:14873</code>) · 18 variants<br><code>Progress steps element - vertical</code> (<code>216:15399</code>) · 46 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2015:4019</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Variant</td>
+<td>Horizontal · Vertical</td>
+<td>Horizontal</td>
+</tr>
+<tr>
+<td>Sublayout</td>
+<td>Variant</td>
+<td>Numbered · Bullets</td>
+<td>Numbered</td>
+</tr>
+<tr>
+<td>Step 3</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Step 4</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Step 6</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Step 7</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Step 8</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three combinations are drawn: Horizontal + Numbered, Vertical + Bullets and Vertical + Numbered.</p>
+<h3 id="progress-steps-element-horizontal">Progress steps element - horizontal</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Variant</td>
+<td>Leading · Trailing</td>
+<td>Leading</td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>Variant</td>
+<td>Not started · In progress · Completed</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Variant</td>
+<td>False · True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Enabled</td>
+<td>Variant</td>
+<td>True · False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Label bottom</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Text</td>
+<td>any text</td>
+<td>Name of step</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>Text</td>
+<td>any text</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="progress-steps-element-vertical">Progress steps element - vertical</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>Variant</td>
+<td>Standard · Compact</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Artwork</td>
+<td>Variant</td>
+<td>Artwork small · Artwork x small · Artwork none · Artwork medium · Artwork large</td>
+<td>Artwork small</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Variant</td>
+<td>Simple · Label trailing · Chevron · Icon buttons · Text button · Chevron + Label trailing</td>
+<td>Simple</td>
+</tr>
+<tr>
+<td>Line 3</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Text</td>
+<td>any text</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Paragraph</td>
+<td>Text</td>
+<td>any text</td>
+<td>Paragraph</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>Text</td>
+<td>any text</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it to show where the user is in a flow with named steps.</strong> Each step has a marker and a label. For a count of steps with no names, use <em>Progress bar - Stepped</em>.</li>
+<li><strong>Two to eight steps.</strong> Step 1 and Step 2 are always present, and Step 3 to Step 8 are switched on to set the count.</li>
+<li><strong>Three compositions are drawn.</strong> Horizontal + Numbered, Vertical + Bullets and Vertical + Numbered. There is no horizontal bulleted row.</li>
+<li><strong>Horizontal: the first step is Leading, every other step is Trailing.</strong> A Trailing step carries the connector line that leads into its node, and the Trailing steps share the width equally. A step never has a line after it.</li>
+<li><strong>Horizontal: started is dark, not started is light.</strong> In progress and Completed both take <code>Color/bg/fill/fill-inverse</code> for the node and its line; Not started takes <code>Color/bg/fill/fill-secondary</code>. A completed node swaps its number for the Simple check icon.</li>
+<li><strong>Horizontal: only one step is Active.</strong> Active adds a <code>Border/Width/050</code> ring in <code>Color/icon/icon-brand</code> outside the node. It marks the step the user is on, so it goes on a single step.</li>
+<li><strong>Horizontal: a disabled step is never Active.</strong> <code>Enabled=False</code> is drawn for each Progress value with <code>Active=False</code> only. Node and line take <code>Color/bg/fill/fill-disabled</code>, number and label <code>Color/text/text-disabled</code>.</li>
+<li><strong>Horizontal: the label is one short line.</strong> It is <code>Body/body-sm/medium</code>, 120 wide and centred under the 36 node, so it overhangs the node on both sides. Leave that room at the two ends of the row, or switch <code>Label bottom</code> off.</li>
+<li><strong>Vertical: the marker says what kind of list it is.</strong> Bullets uses the x small dot and Numbered uses the large numbered circle, both <code>Color/bg/fill/fill-inverse</code>. Use one marker size down the whole list.</li>
+<li><strong>Vertical: Standard has a paragraph, Compact has the label only.</strong> A Standard row is 66 high with <code>Body/body-lg/semibold</code> over <code>Body/body-md/default</code>; a Compact row is 40 high. Trailing actions are Orbit Buttons, the Pill Secondary Small text button or Circle icon buttons, and need a Standard row.</li>
+</ul>
+<h2 id="states">States</h2>
+<h3 id="progress-steps-element-horizontal">Progress steps element - horizontal</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress=Not started</td>
+<td>Node and line <code>Color/bg/fill/fill-secondary</code>; number and label <code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Progress=In progress</td>
+<td>Node and line <code>Color/bg/fill/fill-inverse</code>; number <code>Color/text/text-inverse</code>; label <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Progress=Completed</td>
+<td>As In progress, with the number replaced by the Simple check icon in <code>Color/icon/icon-inverse</code> at <code>Border/Width/025</code></td>
+</tr>
+<tr>
+<td>Active=True</td>
+<td>Adds a <code>Border/Width/050</code> outside stroke in <code>Color/icon/icon-brand</code> to the node. Fill, number and label stay as the Progress value sets them</td>
+</tr>
+<tr>
+<td>Enabled=False</td>
+<td>Node and line <code>Color/bg/fill/fill-disabled</code>; number and label <code>Color/text/text-disabled</code>; check icon <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Label bottom=false</td>
+<td>The label under the node is hidden</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="progress-steps-element-vertical">Progress steps element - vertical</h3>
+<p>The vertical element has no progress, active or disabled state. Rail and marker are <code>Color/bg/fill/fill-inverse</code> on every row.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size=Standard</td>
+<td>Row 66 high, text padded by <code>Space/400</code>, Label and Paragraph shown</td>
+</tr>
+<tr>
+<td>Size=Compact</td>
+<td>Row 40 high, text padded by <code>Space/300</code>, Label only</td>
+</tr>
+<tr>
+<td>Artwork=Artwork none</td>
+<td>Rail with no marker</td>
+</tr>
+<tr>
+<td>Artwork=Artwork x small</td>
+<td>A 6 dot in <code>Color/bg/fill/fill-inverse</code></td>
+</tr>
+<tr>
+<td>Artwork=Artwork small</td>
+<td>A 10 ring: <code>Color/bg/surface/surface</code> with a <code>Border/Width/050</code> stroke in <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Artwork=Artwork medium</td>
+<td>A 16 icon in <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Artwork=Artwork large</td>
+<td>A 36 circle in <code>Color/bg/fill/fill-inverse</code> with the number in <code>Color/text/text-inverse</code>; the rail column widens from 24 to 48</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Variant</th>
+<th>Box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress steps</td>
+<td>Horizontal · Numbered</td>
+<td>796 × 56</td>
+</tr>
+<tr>
+<td>Progress steps</td>
+<td>Vertical · Bullets</td>
+<td>375 × 146</td>
+</tr>
+<tr>
+<td>Progress steps</td>
+<td>Vertical · Numbered</td>
+<td>375 × 198</td>
+</tr>
+<tr>
+<td>Element - horizontal</td>
+<td>Layout=Leading</td>
+<td>36 × 56</td>
+</tr>
+<tr>
+<td>Element - horizontal</td>
+<td>Layout=Trailing</td>
+<td>130 × 56</td>
+</tr>
+<tr>
+<td>Element - vertical</td>
+<td>Size=Standard</td>
+<td>375 × 66</td>
+</tr>
+<tr>
+<td>Element - vertical</td>
+<td>Size=Compact</td>
+<td>375 × 40</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<h3 id="progress-steps-element-horizontal">Progress steps element - horizontal</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container · gap</td>
+<td><code>Space/100</code></td>
+</tr>
+<tr>
+<td>Node · shape</td>
+<td><code>Border/Radius/full</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Node · fill</td>
+<td><code>Color/bg/fill/fill-inverse</code> · <code>Color/bg/fill/fill-secondary</code> · <code>Color/bg/fill/fill-disabled</code></td>
+</tr>
+<tr>
+<td>Node · stroke</td>
+<td><code>Color/icon/icon-brand</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>Body/body-sm/semibold</code> · <code>Color/text/text-inverse</code> · <code>Color/text/text-secondary</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Check icon</td>
+<td><code>Border/Width/025</code> · <code>Color/icon/icon-inverse</code> · <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Line</td>
+<td><code>Color/bg/fill/fill-inverse</code> · <code>Color/bg/fill/fill-secondary</code> · <code>Color/bg/fill/fill-disabled</code></td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>Body/body-sm/medium</code> · <code>Color/text/text</code> · <code>Color/text/text-secondary</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="progress-steps-element-vertical">Progress steps element - vertical</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content frame · spacing</td>
+<td><code>Space/300</code></td>
+</tr>
+<tr>
+<td>Top line · Bottom line · Line</td>
+<td><code>Color/bg/fill/fill-inverse</code></td>
+</tr>
+<tr>
+<td>Marker · shape</td>
+<td><code>Border/Radius/full</code> · <code>Border/Width/050</code></td>
+</tr>
+<tr>
+<td>Marker · fill</td>
+<td><code>Color/bg/fill/fill-inverse</code> · <code>Color/bg/surface/surface</code></td>
+</tr>
+<tr>
+<td>Marker · stroke</td>
+<td><code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Marker icon</td>
+<td><code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>Body/body-sm/semibold</code> · <code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Text frame · spacing</td>
+<td><code>Space/050</code> · <code>Space/300</code> · <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Label leading · Label trailing</td>
+<td><code>Body/body-lg/semibold</code> · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Paragraph leading · Paragraph trailing · Line 3</td>
+<td><code>Body/body-md/default</code> · <code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Trailing text · gap</td>
+<td><code>Space/050</code></td>
+</tr>
+<tr>
+<td>Control frame · spacing</td>
+<td><code>Space/200</code></td>
+</tr>
+<tr>
+<td>Chevron</td>
+<td><code>Border/Width/025</code> · <code>Color/icon/icon-secondary</code></td>
+</tr>
+<tr>
+<td>Action · spacing</td>
+<td><code>Space/150</code></td>
+</tr>
+<tr>
+<td>Button</td>
+<td><code>Color/bg/fill/fill-secondary</code> · <code>Border/border-radius-button-full</code> · <code>Space/250</code> · <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Button label</td>
+<td><code>Heading/heading-sm</code> · <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Cell divider</td>
+<td><code>Border/Width/025</code> · <code>Color/border/border</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="progress-steps">Progress steps</h3>
+<p>The set composes the two elements above and carries their tokens.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 1 to Step 8 · spacing</td>
+<td><code>Space/100</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>Horizontal (Numbered) composes <code>Progress steps element - horizontal</code>. Vertical (Bullets or Numbered) composes <code>Progress steps element - vertical</code>.</li>
+<li>Toggle Step 3 to Step 8 to set the number of steps.</li>
+<li>Horizontal element: a 36 node that is <code>fill-inverse</code> when started or completed, <code>fill-secondary</code> when not started and <code>fill-disabled</code> when disabled. The Trailing layout adds a leading connector line.</li>
+<li>Horizontal element: Completed uses the Simple check icon (Outline, X Small).</li>
+<li>Horizontal element: the description says Active adds a "border-brand" ring. The ring is bound to <code>Color/icon/icon-brand</code>, an icon token used as a stroke, at <code>Border/Width/050</code> outside the node.</li>
+<li>Vertical element: a path rail in <code>fill-inverse</code> with a marker. The marker is none, an x small dot, a small ring, a medium icon or a large numbered circle.</li>
+<li>Vertical element: Standard shows Label and Paragraph. Compact shows Label only.</li>
+<li>Vertical element: trailing controls reuse the Button (Circle icon-only, Pill text) and the Divider / Cell component.</li>
+<li>Horizontal element: 18 of the 24 combinations are drawn. <code>Enabled=False</code> exists only with <code>Active=False</code>.</li>
+<li>Horizontal element: In progress and Completed share every colour and differ only by number or check.</li>
+<li>Vertical element: 46 variants. Compact is not drawn with Icon buttons or Text button, and Artwork large is drawn in Standard only.</li>
+<li>Vertical element: it has no state for a completed, current or upcoming step, so a vertical list cannot show how far the user has got. The rail also runs above the first marker and below the last one.</li>
+<li>In both vertical compositions Step 3 is the row with the Text button; the other steps are Simple. In Vertical + Bullets Step 3 is Standard and the other steps are Compact.</li>
+<li>The Vertical + Bullets example in the default set uses the labels "Create account", "Verify payment" and "Schedule appointment".</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

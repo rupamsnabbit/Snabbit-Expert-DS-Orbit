@@ -3,265 +3,1054 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#FFFFFF;--bg-2:#F9FAFB;--bg-3:#F3F4F6;--text:#111827;--text-body:#374151;--text-2:#6B7280;--text-3:#9CA3AF;--border:#E5E7EB;--border-subtle:#F3F4F6;--brand:#F70F79;--brand-wash:#FEF1F7;--brand-ink:#97094A;--focus:#3B82F6;--ok:#059669;--ok-wash:#ECFDF5;--bad:#DC2626;--bad-wash:#FEF2F2;
---sans:"Outfit",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}}
-:root[data-theme="dark"]{--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:24px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .sbtn,.sbtn *{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
-button{font:inherit} :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
-.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}.brand small{color:var(--text-2);font-size:12px}
-.nav{display:flex;flex-direction:column;gap:2px}.nav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:12px 8px 4px;font-weight:500}
-.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px}.nav a:hover{background:var(--bg-2);color:var(--text)}.nav a.on{background:var(--brand-wash);color:var(--brand-ink);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
 .rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
-.main{padding:40px 56px 96px;max-width:1080px;width:100%}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
 .eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em}
-.lede{font-size:17px;color:var(--text-2);max-width:62ch;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-body)}
-.chip.status{background:#FEF3C7;color:#B45309;border-color:transparent;font-weight:600}
-section{padding-top:64px} section>header{margin-bottom:20px;max-width:68ch}
-h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:6px 0 8px;letter-spacing:-.01em} h3{font-size:16px;font-weight:600;color:var(--text);margin:32px 0 12px}
-section>header p,.sub{color:var(--text-2);margin:0;font-size:15px}
-.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:68ch}.rules li{padding-left:18px;position:relative;font-size:14px}.rules li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--brand)}
-
-/* stage */
-.stage{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:24px;color:#111827}
-.stage.dark{background:#F9FAFB}
-.matrix{display:grid;gap:14px 20px;align-items:center}
-.matrix .h{font-family:var(--mono);font-size:11.5px;color:#6B7280;text-transform:uppercase;letter-spacing:.06em}
-.matrix .r{font-family:var(--mono);font-size:12.5px;color:#111827;white-space:nowrap}
-.matrix .r small{display:block;color:#9CA3AF;font-size:11px;text-transform:none;letter-spacing:0}
-.na{width:24px;height:2px;background:#E5E7EB;border-radius:1px}
-.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
-.szd{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.szd .lbl{font-family:var(--mono);font-size:12px;color:var(--text-2)}.szd .lbl b{color:var(--text);font-weight:500}
-
-/* the button itself — everything from tokens via CSS vars set by JS */
-.sbtn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;white-space:nowrap;font-family:var(--sans);position:relative;overflow:hidden;
-  height:var(--h);padding:0 var(--px);border-radius:var(--r);font-size:var(--fs);font-weight:var(--fw);line-height:1;gap:var(--gap);
-  background:var(--fill,transparent);color:var(--ink);box-shadow:inset 0 0 0 var(--bw,0) var(--bc,transparent);transition:background .1s ease-out,box-shadow .1s}
-.sbtn.full{width:100%}
-.sbtn:active:not(.disabled):not(.loading){background:var(--fill-p)}
-.sbtn.pressed{background:var(--fill-p)}
-.sbtn.focused{outline:2px solid #3B82F6;outline-offset:2px}
-.sbtn.disabled{cursor:not-allowed}
-.sbtn svg{width:var(--ic);height:var(--ic);flex:none}
-.sbtn .spin{width:var(--ic);height:var(--ic);border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.sbtn .hf{position:absolute;inset:0;background:rgba(0,0,0,.18);transform-origin:left;transform:scaleX(0)}
-.sbtn.holding .hf{transform:scaleX(1);transition:transform .6s linear}
-.sbtn>*{position:relative}
-.demo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.demo .card{flex:1;min-width:260px;border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--bg)}
-.demo .card h4{margin:0 0 6px;font-size:14px;color:var(--text)}.demo .card p{margin:0 0 14px;font-size:13px;color:var(--text-2)}
-.demo .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;color:#111827}
-.logline{font-family:var(--mono);font-size:12px;color:var(--text-2);margin-top:10px;min-height:16px}
-
-/* phone mock */
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ph{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;color:#111827}
-.ph .bar{padding:10px 16px;border-bottom:1px solid #F3F4F6;font-size:12px;color:#6B7280;display:flex;justify-content:space-between}
-.ph .bar b{font-weight:600}
-.ph .body{padding:16px;min-height:220px;display:flex;flex-direction:column;gap:12px}
-.ph .body .hd{font-size:20px;font-weight:600;line-height:28px}.ph .body .tx{font-size:14px;color:#374151;line-height:20px}
-.ph .foot{padding:12px 16px 24px;border-top:1px solid #F3F4F6;display:flex;flex-direction:column;gap:12px}
-.ph .foot.row{flex-direction:row}
-.verdict{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:12px 0 6px}
-.verdict.ok{background:var(--ok-wash);color:var(--ok)}.verdict.bad{background:var(--bad-wash);color:var(--bad)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:9px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top}tr:last-child td{border-bottom:0}
-td.tk{font-family:var(--mono);font-size:12.5px;color:var(--text)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;font-family:var(--mono)}.toast.show{opacity:1;transform:translateX(-50%)}
-@media (max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}.nav{flex-direction:row;flex-wrap:wrap;gap:4px}.nav .grp,.rail-foot{display:none}.main{padding:32px 20px 80px}h1{font-size:32px}}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
 
 .sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
 .sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
 .sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
-@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:wrap;gap:4px;border-bottom:0;padding-bottom:0}.sitenav .grp{display:none}}
-</style>
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
 
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
 <div class="shell">
   <aside class="rail">
-    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Components · Button</small></div></div>
-    <nav class="sitenav" aria-label="Site"><div class="grp">Foundations</div><a href="../index.html">Tokens</a><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../icons.html">Icons</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/accordion.html">Accordion</a><a href="../components/amount.html">Amount</a><a href="../components/avatar.html">Avatar</a><a href="../components/badge.html">Badge</a><a href="../components/benefit-tile.html">BenefitTile</a><a href="../components/feedback.html">Banner · Toast · Snackbar</a><a href="../components/bottom-sheet.html">BottomSheet</a><a href="../components/bottom-tab-bar.html">BottomTabBar</a><a class="on" href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/selection-controls.html">Checkbox · Radio · Switch</a><a href="../components/chip.html">Chip</a><a href="../components/coachmark.html">Coachmark</a><a href="../components/date-picker.html">DatePicker</a><a href="../components/empty-state.html">EmptyState</a><a href="../components/header-nav.html">HeaderNav</a><a href="../components/hero-card.html">HeroCard</a><a href="../components/how-to-clip.html">HowToClip</a><a href="../components/icon-button.html">IconButton</a><a href="../components/job-alert.html">JobAlert</a><a href="../components/list-item.html">ListItem</a><a href="../components/map-marker.html">MapMarker · MapSnippet</a><a href="../components/media-capture.html">MediaCapture</a><a href="../components/nudge.html">Nudge</a><a href="../components/numeric-keypad.html">NumericKeypad</a><a href="../components/page-indicator.html">PageIndicator</a><a href="../components/popover.html">Popover</a><a href="../components/progress-bar.html">ProgressBar</a><a href="../components/progress-button.html">ProgressButton</a><a href="../components/promo-card.html">PromoCard</a><a href="../components/rate-table.html">RateTable</a><a href="../components/selection-card.html">SelectionCard</a><a href="../components/shield-card.html">ShieldCard</a><a href="../components/skeleton.html">Skeleton · Spinner</a><a href="../components/sos-control.html">SOSControl</a><a href="../components/stat-rating-divider.html">Stat · Rating · Divider</a><a href="../components/statement.html">Statement</a><a href="../components/stepper.html">Stepper</a><a href="../components/tabs.html">Tabs · Segmented</a><a href="../components/tag.html">Tag</a><a href="../components/text-field.html">TextField</a><a href="../components/timer.html">Timer</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/voice-prompt.html">VoicePrompt</a><a href="../components/week-strip.html">WeekStrip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav>
-    <nav class="nav" id="nav">
-      <div class="grp">On this page</div>
-      <a href="#overview">Overview</a><a href="#variants">Variants × tones</a><a href="#sizes">Sizes</a><a href="#states">States &amp; behaviour</a><a href="#placement">Placement</a><a href="#tokens">Tokens used</a><a href="#figma">Figma changes</a>
-    </nav>
-    <div class="rail-foot">Rendered from tokens.json · spec in components/button.md</div>
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a class="on" href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a class="sub" href="#button-dock">Button dock</a><a class="sub" href="#button-label">Button/Label</a><a class="sub" href="#loader-placeholder-1-placeholder-2">Loader, Placeholder 1, Placeholder 2</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#sizes">Sizes</a><a href="#tokens">Tokens</a><a class="sub" href="#button-dock">Button dock</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/button.md</div>
   </aside>
-
   <main class="main">
-    <header id="overview">
-      <div class="eyebrow">Core component</div>
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
       <h1>Button</h1>
-      <p class="lede">The one thing on a screen the expert is meant to do next. Big, says what will happen, never lets a tap go unanswered.</p>
-      <div class="meta"><span class="chip status">Proposed</span><span class="chip">Tier 1 · Core</span><span class="chip"><code>SnabbitButton</code></span><span class="chip">4 variants × 3 tones × 4 sizes</span><span class="chip">Icons: Phosphor regular</span></div>
+      <p class="lede">Triggers an action. Pill, Rect, Square, Circle, Timer and Sliding shapes in Primary, Secondary and Tertiary appearances, Medium and Small sizes, with label, icon-only, loading and disabled states. Button dock pins the main action or actions to the bottom of a screen.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>1:11939</code> · Theme: Snabbit Expert · Orbit status: Stable (18 Dec 2026)</p>
     </header>
+    <div class="demo" id="demo-button"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-button{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+/* Button: outer 48 high frame, the button inside it */
+#demo-button .bw{display:flex;flex-direction:column;align-items:center;gap:var(--space-200);max-width:100%}
+#demo-button .b{--bg:transparent;--fg:var(--color-text);--ic:var(--color-icon);--lb:var(--color-bg-surface);position:relative;display:flex;align-items:center;justify-content:center;gap:var(--space-200);height:48px;max-width:100%;padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);background:var(--bg);color:var(--fg);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);white-space:nowrap;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-button .b svg{color:var(--ic)}
+#demo-button .b.fixed{width:256px}
+#demo-button .b.sh-pill,#demo-button .b.sh-circle{border-radius:var(--border-radius-button-full)}
+#demo-button .b.sh-square,#demo-button .b.sh-circle{padding:var(--space-350)}
+#demo-button .b.sh-square.fixed,#demo-button .b.sh-circle.fixed{width:48px}
+#demo-button .b.sm{height:36px;margin:var(--space-150) var(--space-0);padding:var(--space-250) var(--space-400);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking)}
+#demo-button .b.sm.sh-square,#demo-button .b.sm.sh-circle{margin:var(--space-150);padding:var(--space-250)}
+#demo-button .b.sm.sh-square.fixed,#demo-button .b.sm.sh-circle.fixed{width:36px}
+#demo-button .b.sm.lo{padding:var(--space-200)}
+#demo-button .b .lab{overflow:hidden;text-overflow:ellipsis}
+#demo-button .b .in{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-button .b.sm .in{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-button .b .tt{white-space:pre;font-variant-numeric:tabular-nums}
+#demo-button .b .grow{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--space-200);min-width:0}
+#demo-button .b .end-abs{position:absolute;right:var(--space-400);top:50%;transform:translateY(-50%)}
+#demo-button .b.st-loading.sh-pill{min-width:72px}
+/* appearance */
+#demo-button .b.ap-primary{--bg:var(--color-bg-fill-brand);--fg:var(--color-text-inverse);--ic:var(--color-icon-inverse)}
+#demo-button .b.ap-secondary{--bg:var(--color-bg-fill-secondary)}
+#demo-button .b.ap-tertiary{--lb:var(--color-bg-fill-secondary)}
+#demo-button .b.ap-tertiary.sh-pill{--bg:var(--color-bg-fill-secondary)}
+/* state: Pressed is also what pointer down shows on a Default button */
+#demo-button .b.b.b.ap-primary.st-pressed,#demo-button .b.b.b.ap-primary.st-default:active{--bg:var(--color-bg-fill-brand-selected)}
+#demo-button .b.b.b.ap-secondary.st-pressed,#demo-button .b.b.b.ap-secondary.st-default:active{--bg:var(--color-bg-fill-secondary-selected)}
+#demo-button .b.b.b.ap-tertiary.st-pressed,#demo-button .b.b.b.ap-tertiary.st-default:active{--bg:var(--color-bg-fill-selected)}
+#demo-button .b.b.b.st-active{--bg:var(--color-bg-fill-brand);--fg:var(--color-text-inverse);--ic:var(--color-icon-inverse)}
+#demo-button .b.b.b.st-disabled{--bg:var(--color-bg-fill-disabled);--fg:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
+#demo-button .b.b.b.ap-tertiary.st-disabled{--bg:transparent}
+#demo-button .b.b.b.ap-tertiary.sh-pill.st-disabled{--bg:var(--color-bg-fill-disabled)}
+#demo-button .b:focus-visible,#demo-button .sl-h:focus-visible,#demo-button .ck:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* Loader */
+#demo-button .ld{animation:demo-button-spin .8s linear infinite}
+#demo-button .ld .base{color:var(--lb)} #demo-button .ld .prog{color:var(--color-bg-fill-inverse)}
+@keyframes demo-button-spin{to{transform:rotate(360deg)}}
+/* Label bottom */
+#demo-button .bl{width:96px;text-align:center;color:var(--color-text);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-button .bl.sm{width:72px;font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+/* Sliding */
+#demo-button .sl{position:relative;width:256px;max-width:100%;height:48px;border-radius:var(--border-radius-button);background:var(--color-bg-fill-secondary);overflow:hidden;user-select:none;-webkit-user-select:none}
+#demo-button .sl.sm{height:36px;margin:var(--space-150) var(--space-0)}
+#demo-button .sl-lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-350) var(--space-350) var(--space-350) 62px;color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);white-space:nowrap;pointer-events:none;transition:color var(--dur) var(--ease)}
+#demo-button .sl.sm .sl-lab{padding:var(--space-200) var(--space-350) var(--space-200) 50px}
+#demo-button .sl .sl-h{position:absolute;left:0;top:0;height:100%;width:48px;min-width:48px;max-width:100%;display:flex;align-items:center;justify-content:flex-end;padding:var(--space-350);border-radius:var(--border-radius-300);background:var(--color-bg-fill-brand);color:var(--color-icon-inverse);cursor:grab;touch-action:none;transition:width var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-button .sl.sm .sl-h{width:36px;min-width:36px;padding:var(--space-250)}
+#demo-button .sl.st-drage .sl-h{width:96px}
+#demo-button .sl.dragging .sl-h{transition:none;cursor:grabbing}
+#demo-button .sl.st-complete .sl-h,#demo-button .sl.st-disabled .sl-h{width:100%;cursor:default}
+#demo-button .sl.st-complete .sl-lab,#demo-button .sl.st-disabled .sl-lab{padding-left:0;padding-right:0;z-index:1}
+#demo-button .sl.st-complete .sl-lab{color:var(--color-text-inverse)}
+#demo-button .sl.st-disabled .sl-h{background:var(--color-bg-fill-disabled);justify-content:flex-start;cursor:not-allowed}
+#demo-button .sl.st-disabled .sl-lab{color:var(--color-text-disabled)}
+/* Button dock */
+#demo-button .dockph{min-height:460px;height:460px}
+#demo-button .dockwide{width:100%;max-width:1024px;height:380px;display:flex;flex-direction:column;background:var(--color-bg);overflow:hidden}
+#demo-button .scr{flex:1;min-height:0;overflow-y:auto;padding:var(--space-400)}
+#demo-button .dockwide .scr{padding:var(--space-600)}
+#demo-button .scr h4{margin:0 0 var(--space-200);color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-button .scr .row{display:flex;justify-content:space-between;gap:var(--space-400);padding:var(--space-350) var(--space-0);border-bottom:var(--border-width-025) solid var(--color-border-secondary);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);color:var(--color-text-secondary)}
+#demo-button .scr .row b{color:var(--color-text);font-weight:var(--text-body-lg-semibold-weight);text-align:right}
+#demo-button .dock{flex:none;position:relative;display:flex;flex-direction:column;background:var(--color-bg-surface);padding-top:var(--space-400)}
+#demo-button .dock.wide{padding-top:var(--space-600)}
+#demo-button .dock.acc{padding-top:var(--space-0)}
+#demo-button .dock.over{box-shadow:var(--shadow-low)}
+#demo-button .dock.nohome{padding-bottom:var(--space-400)}
+#demo-button .dock.wide.nohome{padding-bottom:var(--space-600)}
+#demo-button .dk-acc{display:flex;align-items:center;gap:var(--space-400);height:56px;padding:var(--space-0) var(--space-400);background:var(--color-bg-surface);color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);cursor:pointer}
+#demo-button .dock.wide .dk-acc{padding:var(--space-0) var(--space-600)}
+#demo-button .dk-btns{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-button .dk-btns .b{width:100%}
+#demo-button .dock.wide .dk-btns{flex-direction:row;justify-content:space-between;align-items:center;gap:var(--space-400);padding:var(--space-0) var(--space-600)}
+#demo-button .dk-grp{display:flex;align-items:center;gap:var(--space-400);min-width:0}
+#demo-button .dock.wide .dk-btns .b{width:160px;flex:0 1 160px;min-width:0}
+#demo-button .dk-home{display:flex;justify-content:center;align-items:flex-end;height:34px;padding-bottom:var(--space-200)}
+#demo-button .dk-home i{display:block;width:134px;height:5px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-inverse)}
+#demo-button .ck{display:flex;flex:none;width:24px;height:24px;padding:var(--space-050);border-radius:var(--border-radius-100)}
+#demo-button .ck .box{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:var(--border-radius-100);background:var(--color-bg-fill-brand);color:var(--color-icon-inverse);transition:background var(--dur) var(--ease)}
+#demo-button .ck[aria-checked="false"] .box{background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected)}
+#demo-button .ck[aria-checked="false"] svg{display:none}
+@media (prefers-reduced-motion:reduce){#demo-button .b,#demo-button .sl .sl-h,#demo-button .sl-lab,#demo-button .ck .box{transition:none}#demo-button .ld{animation-duration:2.4s}}
+</style>
+<script>
+(function () {
+  const root = document.getElementById('demo-button');
+  const esc = OrbitDemo.esc;
+  const ICON = {
+    heart: z => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.72484 1.01367C7.12708 1.11726 8.58809 1.81038 9.9888 3.20986C11.3909 1.81447 12.8553 1.12553 14.2608 1.02461C15.8474 0.910689 17.249 1.55506 18.2602 2.57141C20.2493 4.57074 20.8554 8.18404 18.3465 10.6612L18.3299 10.6771L10.4732 17.9515C10.1993 18.205 9.7765 18.205 9.50268 17.9515L1.6459 10.6771C1.63869 10.6704 1.63163 10.6636 1.6247 10.6566C-0.847792 8.17042 -0.244222 4.5571 1.73671 2.55772C2.74425 1.5408 4.14126 0.89668 5.72484 1.01367Z"/></svg>`,
+    chevron: () => '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" transform="translate(5 6.667)" d="M10 0V3.167L5 7L0 3.167V0L5 3.833L10 0Z"/></svg>',
+    arrow: () => '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="translate(2 3)" d="M20.2 9L13.7 18H10.2L15.7 10.5H0V7.5H15.7L10.2 0H13.7L20.2 9Z"/></svg>',
+    forward: z => `<svg width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.5613 6.01008C12.0034 5.45218 12.0034 4.54766 12.5613 3.98976C13.1192 3.43188 14.0237 3.43188 14.5816 3.98976L19.5816 8.98976C20.1395 9.54766 20.1395 10.4522 19.5816 11.0101L14.5816 16.0101C14.0237 16.5679 13.1192 16.5679 12.5613 16.0101C12.0034 15.4522 12.0034 14.5476 12.5613 13.9898L15.1226 11.4285H1.42857C0.639572 11.4285 0 10.7889 0 9.99992C0 9.21095 0.639572 8.57135 1.42857 8.57135H15.1226L12.5613 6.01008Z"/></svg>`,
+    loader: z => `<svg class="ld" width="${z}" height="${z}" viewBox="0 0 20 20" aria-hidden="true"><path class="base" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10 2.62511C5.89925 2.62511 2.62511 5.89925 2.62511 10C2.62511 14.1007 5.89925 17.3749 10 17.3749C14.1007 17.3749 17.3749 14.1007 17.3749 10C17.3749 5.89925 14.1007 2.62511 10 2.62511ZM0.166809 10C0.166809 4.56928 4.56928 0.166809 10 0.166809C15.4307 0.166809 19.8332 4.56928 19.8332 10C19.8332 15.4307 15.4307 19.8332 10 19.8332C4.56928 19.8332 0.166809 15.4307 0.166809 10Z"/><path class="prog" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M17.3749 10C17.3749 5.92696 14.073 2.62511 10 2.62511V0.166809C15.4307 0.166809 19.8332 4.56928 19.8332 10H17.3749Z"/></svg>`,
+    tick: '<svg width="20" height="20" viewBox="2 2 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16.738 7.95512C17.0433 8.20492 17.0883 8.65494 16.8385 8.96025L11.2346 15.8094C10.7233 16.4344 9.79599 16.5117 9.18828 15.9799L7.24393 14.2786C6.94705 14.0188 6.91697 13.5676 7.17674 13.2707C7.43651 12.9738 7.88777 12.9437 8.18465 13.2035L10.129 14.9048L15.7329 8.05564C15.9827 7.75032 16.4327 7.70532 16.738 7.95512Z"/></svg>',
+  };
+  const isBtn = s => s.View === 'Button', isDock = s => s.View === 'Button dock';
+  const sliding = s => s.shape === 'Sliding', round = s => s.shape === 'Square' || s.shape === 'Circle';
+  const st = s => sliding(s) ? s.state_s : s.state;
 
-    <section id="variants">
-      <header><div class="eyebrow">Emphasis × meaning</div><h2>Variants × tones</h2>
-        <p>A <em>variant</em> is how much the action matters on this screen. A <em>tone</em> is what kind of action it is. Greyed cells are combinations that are not allowed — nothing neutral is ever the one next action, and danger is filled only inside a confirmation sheet, and <b>accept</b> is filled only where a decline sits beside it.</p></header>
-      <div class="stage" id="vt"></div>
-      <ul class="rules">
-        <li><b>Success is not a variant.</b> Green is a status colour; a green button makes the action look like a result (P6).</li>
-        <li><b>Link is not a button.</b> Inline text links become a small <code>Link</code> component.</li>
-        <li><b>Icon on one side only.</b> Leading says what the action is; trailing only for direction (P1).</li>
-      </ul>
-    </section>
+  // Timer: counts down from 0:30, holds at 0:00, a press starts it again
+  const TIMER_MS = 30000; let timerEnd = 0, timerId = 0;
+  const fmt = ms => { const t = Math.ceil(Math.max(0, ms) / 1000); return ` (${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')})`; };
+  // Sliding: the drag in progress, kept across re-renders
+  let drag = null, lastShape = 'Rect', accChecked = true, api0 = null;
 
-    <section id="sizes">
-      <header><div class="eyebrow">Sizing</div><h2>Sizes</h2><p>Rendered at true dp (1 dp = 1 px). Each size owns height, padding, radius, icon and label; nothing inside the component overrides them.</p></header>
-      <div class="stage"><div class="sizes" id="sz"></div></div>
-      <div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th>Size</th><th>Height</th><th>Pad X</th><th>Radius</th><th>Icon</th><th>Gap</th><th>Label</th><th>Use</th></tr></thead><tbody id="sztbl"></tbody></table></div>
-    </section>
+  // a plain Button, also used inside the dock
+  function button(o) {
+    const z = o.size === 'Small' ? 16 : 20, sm = o.size === 'Small' ? ' sm' : '';
+    const cls = `b sh-${o.shape.toLowerCase()} ap-${o.appearance.toLowerCase()} st-${o.state.toLowerCase()}${sm}${o.fixed ? ' fixed' : ''}${o.layout === 'Label only' && (o.shape === 'Square' || o.shape === 'Circle') ? ' lo' : ''}`;
+    const attrs = `${o.state === 'Disabled' ? ' disabled' : ''}${o.state === 'Loading' ? ' aria-busy="true" aria-label="Loading"' : ''}${o.state === 'Active' ? ' aria-pressed="true"' : ''}${o.attr || ''}`;
+    let inner;
+    if (o.state === 'Loading') inner = ICON.loader(z);
+    else if (o.layout === 'Icon only') inner = ICON.heart(z);
+    else if (o.shape === 'Square' || o.shape === 'Circle') inner = `<span class="in">${o.layout === 'Label only' ? '01' : esc(o.label)}</span>`;
+    else {
+      const text = o.shape === 'Timer' ? `<span class="lab in">${esc(o.label)}</span><span class="tt">${fmt(o.state === 'Disabled' ? 0 : timerEnd ? timerEnd - Date.now() : TIMER_MS)}</span>` : `<span class="lab">${esc(o.label)}</span>`;
+      const lead = o.iconLeading ? ICON.heart(z) : '';
+      if (o.shape === 'Timer') inner = `<span class="grow">${lead}<span style="display:flex;min-width:0">${text}</span></span>${o.iconEnding ? ICON.arrow() : ''}`;
+      else if (o.shape === 'Pill') inner = lead + text + (o.iconEnding ? ICON.chevron() : '');
+      else inner = lead + text + (o.iconEnding ? `<span class="end-abs">${ICON.chevron()}</span>` : '');
+    }
+    const label = o.layout === 'Icon only' && o.state !== 'Loading' ? ` aria-label="${esc(o.label)}"` : '';
+    return `<button type="button" class="${cls}"${label}${attrs}>${inner}</button>`;
+  }
 
-    <section id="states">
-      <header><div class="eyebrow">Behaviour</div><h2>States</h2><p>Five states, and a hold gesture for anything that loses the expert money or a job. Try them — these are live.</p></header>
-      <div class="stage"><div class="matrix" id="st"></div></div>
-      <h3>Live behaviour</h3>
-      <div class="demo">
-        <div class="card"><h4>Loading keeps the label</h4><p>Tap once. The spinner takes the icon slot, the label stays, further taps are ignored until it clears (P5).</p><div class="live" id="d-load"></div><div class="logline" id="l-load"></div></div>
-        <div class="card"><h4>Hold to confirm (danger)</h4><p>Press and hold 600 ms. Let go early and nothing happens. Completing changes the label to the outcome (P3).</p><div class="live" id="d-hold"></div><div class="logline" id="l-hold"></div></div>
-        <div class="card"><h4>Duplicate-tap guard</h4><p>Tap as fast as you can. Only one click registers per 300 ms.</p><div class="live" id="d-guard"></div><div class="logline" id="l-guard"></div></div>
-      </div>
-    </section>
+  function slidingButton(s) {
+    const state = s.state_s, sm = s.size === 'Small';
+    if (state === 'Loading') return `<div class="bw">${button({ shape: 'Rect', appearance: 'Primary', state: 'Loading', size: s.size, fixed: true, label: s.Label })}</div>`;
+    const dragging = state === 'Drage' && drag;
+    const pct = state === 'Complete' ? 100 : state === 'Drage' ? (dragging ? Math.round(drag.pct) : 25) : 0;
+    return `<div class="bw"><div class="sl st-${state.toLowerCase()}${sm ? ' sm' : ''}${dragging ? ' dragging' : ''}"><span class="sl-lab">${esc(s.Label)}</span>` +
+      `<button type="button" class="sl-h" role="slider" aria-label="Slide to confirm: ${esc(s.Label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"${state === 'Disabled' ? ' disabled' : ''}${dragging ? ` style="width:${drag.w}px"` : ''}>${ICON.forward(sm ? 16 : 20)}</button></div></div>`;
+  }
 
-    <section id="placement">
-      <header><div class="eyebrow">On the screen</div><h2>Placement</h2><p>The rules from P2 and P3, shown on a 360 dp phone.</p></header>
-      <p class="sub" style="margin:-8px 0 16px;font-size:13px"><b style="color:var(--text)">Placement diagrams, not final screens.</b> They show only where the button goes. The real job-alert screen is designed as a pattern once Timer, Amount and the pictograms exist, and replaces these.</p>
-      <div class="phones" id="phones"></div>
-    </section>
+  function dock(s) {
+    const wide = s.Display === 'Wide', acc = s['Accessory view'] === 'True', over = s.Overflow === 'True', home = s['Home indicator'] === 'True';
+    const btn = (appearance, label) => button({ shape: 'Rect', appearance, state: 'Default', size: 'Medium', layout: 'Label', label });
+    const b2 = s['Button 2'] ? btn('Tertiary', 'Cancel') : '', b3 = s['Button 3'] ? btn('Secondary', 'Save for later') : '', b4 = s['Button 4'] ? btn('Secondary', 'Get help') : '', primary = btn('Primary', 'Confirm details');
+    const btns = wide ? `<div class="dk-grp">${b4}${b3}</div><div class="dk-grp">${b2}${primary}</div>` : b4 + b3 + primary + b2;
+    const rows = [['Name', 'Asha Kumari'], ['Phone', '98xxx xx210'], ['Service area', 'Indiranagar'], ['Shift', '8 am to 2 pm'], ['Bank account', 'Ending 4471'], ['Weekly payout', 'Every Monday'], ['Emergency contact', 'Added'], ['Uniform size', 'Medium'], ['Language', 'Hindi, Kannada']];
+    // Overflow=False: the content ends above the dock. Overflow=True: it runs on underneath, and the dock takes Shadow/low
+    const list = (over ? rows : rows.slice(0, wide ? 3 : 4)).map(r => `<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+    const accRow = acc ? `<label class="dk-acc"><button type="button" class="ck" role="checkbox" aria-checked="${accChecked}" aria-label="My details are correct"><span class="box">${ICON.tick}</span></button><span>My details are correct</span></label>` : '';
+    const d = `<div class="dock${wide ? ' wide' : ''}${acc ? ' acc' : ''}${over ? ' over' : ''}${home ? '' : ' nohome'}">${accRow}<div class="dk-btns">${btns}</div>${home ? '<div class="dk-home"><i></i></div>' : ''}</div>`;
+    return `<div class="${wide ? 'dockwide' : 'demo-phone dockph'}"><div class="scr"${over ? ' tabindex="0"' : ''}><h4>Check your details</h4>${list}</div>${d}</div>`;
+  }
 
-    <section id="tokens">
-      <header><div class="eyebrow">Traceability</div><h2>Tokens used</h2><p>Every colour in this component, by name. Two pressed fills have no semantic token yet and are proposed.</p></header>
-      <div class="tbl-wrap"><table><thead><tr><th>Where</th><th>Token</th><th>Value</th></tr></thead><tbody id="tokens-tbl"></tbody></table></div>
-    </section>
+  // which combinations Figma draws
+  function drawn(s) {
+    if (isDock(s)) return true;
+    const five = ['Default', 'Pressed', 'Active', 'Disabled', 'Loading'], notPrimary = s.appearance !== 'Primary';
+    switch (s.shape) {
+      case 'Rect': return s.Layout === 'Label' && s.behavior === 'Fixed width' && five.includes(s.state) && !(s.appearance === 'Primary' && s.state === 'Active');
+      case 'Pill': return notPrimary && s.Layout === 'Label' && s.behavior === 'Intrinsic width' && five.includes(s.state);
+      case 'Square': case 'Circle': return notPrimary && s.Layout !== 'Label' && s.behavior === 'Fixed width' && five.includes(s.state);
+      case 'Timer': return s.appearance === 'Primary' && s.Layout === 'Label' && s.behavior === 'Fixed width' && s.state !== 'Active';
+      case 'Sliding': return s.behavior === 'Fixed width';
+    }
+  }
 
-    <section id="figma">
-      <header><div class="eyebrow">Reconciliation</div><h2>What changes in Figma</h2></header>
-      <ol class="rules" style="counter-reset:n">
-        <li>Rename <code>Style</code> → <code>Variant</code> (Primary / Secondary / Tertiary / Ghost); add <code>Tone</code> (Brand / Neutral / Danger). Delete Success, Link, Neutral Filled, Neutral Stroke, Text.</li>
-        <li><code>State</code>: add Pressed, Focused, Loading; add a <code>Hold</code> boolean on Danger.</li>
-        <li><code>Content</code>: delete Icon Both.</li>
-        <li>Rebind every fill, stroke and text colour to semantic variables; text styles to <code>ButtonLg</code> / <code>ButtonMd</code>.</li>
-        <li>Disabled: <code>bgTertiary</code> fill + <code>textTertiary</code> label instead of the pink-200 wash.</li>
-        <li>Move Button Groups, Progress Buttons, Block/Unblock off the Components page.</li>
-      </ol>
-      <p class="sub" style="margin-top:14px">Result: ~90 variants instead of 294.</p>
-    </section>
+  // moving to another shape lands on a combination Figma draws for it
+  function coerce(s) {
+    const p = {};
+    if (s.shape === 'Pill') { if (s.appearance === 'Primary') p.appearance = 'Secondary'; p.Layout = 'Label'; p.behavior = 'Intrinsic width'; }
+    else if (round(s)) { if (s.appearance === 'Primary') p.appearance = 'Secondary'; if (s.Layout === 'Label') p.Layout = 'Icon only'; p.behavior = 'Fixed width'; }
+    else if (s.shape === 'Timer') { p.appearance = 'Primary'; p.Layout = 'Label'; p.behavior = 'Fixed width'; if (s.state === 'Active') p.state = 'Default'; }
+    else if (s.shape === 'Sliding') { p.appearance = 'Secondary'; p.Layout = 'Label'; p.behavior = 'Fixed width'; }
+    else { p.Layout = 'Label'; p.behavior = 'Fixed width'; }
+    Object.keys(p).forEach(k => { if (p[k] === s[k]) delete p[k]; });
+    return p;
+  }
+
+  const api = OrbitDemo.mount('demo-button', {
+    props: [
+      { name: 'View', values: ['Button', 'Button dock'], default: 'Button' },
+      { name: 'shape', values: ['Pill', 'Rect', 'Square', 'Circle', 'Timer', 'Sliding'], default: 'Rect', when: isBtn },
+      { name: 'appearance', values: ['Primary', 'Secondary', 'Tertiary'], default: 'Primary', when: s => isBtn(s) && !sliding(s) },
+      { name: 'state', values: ['Default', 'Pressed', 'Active', 'Disabled', 'Loading'], default: 'Default', when: s => isBtn(s) && !sliding(s) },
+      { name: 'state_s', label: 'state', values: ['Enabled', 'Drage', 'Complete', 'Disabled', 'Loading'], default: 'Enabled', when: s => isBtn(s) && sliding(s) },
+      { name: 'size', values: ['Medium', 'Small'], default: 'Medium', when: isBtn },
+      { name: 'Layout', values: ['Label', 'Icon only', 'Label only'], default: 'Label', when: s => isBtn(s) && !sliding(s) },
+      { name: 'behavior', values: ['Fixed width', 'Intrinsic width'], default: 'Fixed width', when: s => isBtn(s) && !sliding(s) },
+      { name: 'Label', type: 'text', default: 'Label', when: isBtn },
+      { name: 'Icon leading', type: 'boolean', default: false, when: s => isBtn(s) && !sliding(s) && !round(s) && s.Layout === 'Label' },
+      { name: 'Icon ending', type: 'boolean', default: false, when: s => isBtn(s) && !sliding(s) && !round(s) && s.Layout === 'Label' },
+      { name: 'Label bottom', type: 'boolean', default: false, when: s => isBtn(s) && round(s) },
+      { name: 'Display', values: ['Narrow', 'Wide'], default: 'Narrow', when: isDock },
+      { name: 'Accessory view', values: ['False', 'True'], default: 'False', when: isDock },
+      { name: 'Overflow', values: ['False', 'True'], default: 'False', when: isDock },
+      { name: 'Home indicator', values: ['True', 'False'], default: 'True', when: isDock },
+      { name: 'Button 2', type: 'boolean', default: false, when: isDock },
+      { name: 'Button 3', type: 'boolean', default: false, when: isDock },
+      { name: 'Button 4', type: 'boolean', default: false, when: isDock },
+    ],
+    drawn,
+    variant: s => isDock(s)
+      ? `Button dock · Display=${s.Display}, Accessory view=${s['Accessory view']}, Overflow=${s.Overflow}, Home indicator=${s['Home indicator']}`
+      : `shape=${s.shape}, appearance=${sliding(s) ? 'Secondary' : s.appearance}, state=${st(s)}, size=${s.size}, Layout=${sliding(s) ? 'Label' : s.Layout}, behavior=${sliding(s) ? 'Fixed width' : s.behavior}`,
+    render: s => {
+      if (isDock(s)) { root.dataset.stage = s.Display === 'Wide' ? 'flush' : 'bg'; return dock(s); }
+      delete root.dataset.stage;
+      if (sliding(s)) return slidingButton(s);
+      const b = button({ shape: s.shape, appearance: s.appearance, state: s.state, size: s.size, layout: s.Layout, fixed: s.behavior === 'Fixed width', label: s.Label, iconLeading: s['Icon leading'], iconEnding: s['Icon ending'] });
+      const bottom = round(s) && s['Label bottom'] ? `<span class="bl${s.size === 'Small' ? ' sm' : ''}">${esc(s.Label)}</span>` : '';
+      return `<div class="bw">${b}${bottom}</div>`;
+    },
+    after: (stage, s, api) => {
+      api0 = api; clearInterval(timerId);
+      if (isDock(s)) {
+        const ck = stage.querySelector('.ck');
+        if (ck) stage.querySelector('.dk-acc').addEventListener('click', e => { e.preventDefault(); accChecked = !accChecked; ck.setAttribute('aria-checked', accChecked); });
+        return;
+      }
+      if (s.shape !== lastShape) { lastShape = s.shape; if (s.shape !== 'Timer') timerEnd = 0; const p = coerce(s); if (Object.keys(p).length) { api.set(p); return; } }
+      if (s.shape === 'Timer' && s.state !== 'Loading' && s.state !== 'Disabled') {
+        if (!timerEnd) timerEnd = Date.now() + TIMER_MS;
+        const tt = stage.querySelector('.tt');
+        const tick = () => { const left = timerEnd - Date.now(); if (tt) tt.textContent = fmt(left); if (left <= 0) clearInterval(timerId); };
+        tick(); timerId = setInterval(tick, 250);
+        stage.querySelector('.b').addEventListener('click', () => { timerEnd = Date.now() + TIMER_MS; clearInterval(timerId); tick(); timerId = setInterval(tick, 250); });
+      }
+      if (sliding(s)) {
+        const h = stage.querySelector('.sl-h'), sl = stage.querySelector('.sl');
+        if (!h || (s.state_s !== 'Enabled' && s.state_s !== 'Drage')) return;
+        h.addEventListener('pointerdown', e => {
+          e.preventDefault(); h.focus();
+          drag = { x: e.clientX, w0: h.offsetWidth, w: h.offsetWidth, min: s.size === 'Small' ? 36 : 48, max: sl.offsetWidth, pct: 0 };
+          if (s.state_s === 'Drage') sl.classList.add('dragging'); else api.set({ state_s: 'Drage' });
+        });
+        h.addEventListener('keydown', e => {
+          if (['ArrowRight', 'End', 'Enter', ' '].includes(e.key)) { e.preventDefault(); finish(true); }
+          else if (['ArrowLeft', 'Home'].includes(e.key)) { e.preventDefault(); finish(false); }
+        });
+      }
+    },
+  });
+
+  // let go: past nine tenths of the track the slide completes, otherwise the handle returns
+  function finish(done) {
+    const sl = root.querySelector('.sl'), h = root.querySelector('.sl-h'); drag = null;
+    if (sl && h) { sl.classList.remove('dragging'); h.style.width = done ? '100%' : h.style.minWidth; if (!done) h.style.width = getComputedStyle(h).minWidth; }
+    setTimeout(() => api0 && api0.set({ state_s: done ? 'Complete' : 'Enabled' }), 170);
+  }
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const h = root.querySelector('.sl-h'); if (!h) { drag = null; return; }
+    drag.w = Math.min(drag.max, Math.max(drag.min, drag.w0 + e.clientX - drag.x));
+    drag.pct = (drag.w - drag.min) / (drag.max - drag.min) * 100;
+    h.style.width = drag.w + 'px'; h.setAttribute('aria-valuenow', Math.round(drag.pct));
+  });
+  const release = () => { if (drag) finish(drag.pct >= 90); };
+  document.addEventListener('pointerup', release); document.addEventListener('pointercancel', release);
+})();
+</script>
+
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/button.png" alt="button: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Button (<code>2010:288</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Button</code> (<code>1:11939</code>) · 146 variants</td>
+</tr>
+<tr>
+<td>Sub-components</td>
+<td><code>Button dock</code> (<code>2056:2514</code>) · 16 variants<br><code>Button/Label</code> (<code>2:13206</code>) · component<br><code>Loader</code> (<code>15:3656</code>) · 2 variants<br><code>Placeholder 1</code> (<code>1:11893</code>) · 4 variants<br><code>Placeholder 2</code> (<code>17:3703</code>) · 2 variants<br>Icons · 2 components: <code>chevron_down_small</code> (<code>1:11919</code>), <code>arrow_right</code> (<code>2:14092</code>)</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2015:476</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shape</td>
+<td>Variant</td>
+<td>Pill · Rect · Square · Circle · Timer · Sliding</td>
+<td>Rect</td>
+</tr>
+<tr>
+<td>appearance</td>
+<td>Variant</td>
+<td>Primary · Secondary · Tertiary</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>state</td>
+<td>Variant</td>
+<td>Default · Pressed · Disabled · Loading · Active · Complete · Drage · Enabled</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>size</td>
+<td>Variant</td>
+<td>Medium · Small</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Layout</td>
+<td>Variant</td>
+<td>Label · Icon only · Label only</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>behavior</td>
+<td>Variant</td>
+<td>Fixed width · Intrinsic width</td>
+<td>Fixed width</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Text</td>
+<td>any</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Icon leading</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Icon ending</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Label bottom</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Drage</code> is how Figma spells the drag state of the Sliding shape.</p>
+<p>Not every combination is drawn. Each shape comes in both sizes with these values:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>shape</th>
+<th>appearance</th>
+<th>state</th>
+<th>Layout</th>
+<th>behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rect</td>
+<td>Primary · Secondary · Tertiary</td>
+<td>Default · Pressed · Active · Disabled · Loading</td>
+<td>Label</td>
+<td>Fixed width</td>
+</tr>
+<tr>
+<td>Pill</td>
+<td>Secondary · Tertiary</td>
+<td>Default · Pressed · Active · Disabled · Loading</td>
+<td>Label</td>
+<td>Intrinsic width</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>Secondary · Tertiary</td>
+<td>Default · Pressed · Active · Disabled · Loading</td>
+<td>Icon only · Label only</td>
+<td>Fixed width</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td>Secondary · Tertiary</td>
+<td>Default · Pressed · Active · Disabled · Loading</td>
+<td>Icon only · Label only</td>
+<td>Fixed width</td>
+</tr>
+<tr>
+<td>Timer</td>
+<td>Primary</td>
+<td>Default · Pressed · Disabled · Loading</td>
+<td>Label</td>
+<td>Fixed width</td>
+</tr>
+<tr>
+<td>Sliding</td>
+<td>Secondary</td>
+<td>Enabled · Drage · Complete · Disabled · Loading</td>
+<td>Label</td>
+<td>Fixed width</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="button-dock">Button dock</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>Variant</td>
+<td>Narrow · Wide</td>
+<td>Narrow</td>
+</tr>
+<tr>
+<td>Accessory view</td>
+<td>Variant</td>
+<td>False · True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Overflow</td>
+<td>Variant</td>
+<td>False · True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Home indicator</td>
+<td>Variant</td>
+<td>True · False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>Button 2</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Button 3</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Button 4</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="button-label">Button/Label</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Label</td>
+<td>Text</td>
+<td>any</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Spacer</td>
+<td>Boolean</td>
+<td>true · false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loader-placeholder-1-placeholder-2">Loader, Placeholder 1, Placeholder 2</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loader</td>
+<td>Size</td>
+<td>Variant</td>
+<td>Default · Small</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Placeholder 1</td>
+<td>Style</td>
+<td>Variant</td>
+<td>Fill · Outline</td>
+<td>Fill</td>
+</tr>
+<tr>
+<td>Placeholder 1</td>
+<td>Size</td>
+<td>Variant</td>
+<td>Default · Small</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Placeholder 2</td>
+<td>Size</td>
+<td>Variant</td>
+<td>Default · Small</td>
+<td>Default</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>One Primary per screen region.</strong> Primary is the brand fill, <code>Color/bg/fill/fill-brand</code>, and marks the main action. Button dock draws exactly one Primary, with the other actions as Secondary and Tertiary.</li>
+<li><strong>Pick the shape for the job.</strong> Rect is the full width action, Pill is a compact intrinsic width action, Square and Circle hold one icon or a short label such as "01", Timer is a Rect whose label carries a countdown, Sliding is an action confirmed by dragging the handle across.</li>
+<li><strong>Primary is drawn for Rect and Timer only.</strong> Pill, Square and Circle come in Secondary and Tertiary. Sliding comes in Secondary only. Do not build a Primary Pill or icon button.</li>
+<li><strong>Tertiary has no fill until it is touched.</strong> A Tertiary Rect, Square or Circle is the label or icon alone and takes <code>fill-selected</code> when pressed. The Tertiary Pill is the exception: it keeps <code>fill-secondary</code> at rest.</li>
+<li><strong>Active means selected, not pressed.</strong> Active turns a Secondary or Tertiary button to <code>fill-brand</code> with inverse text and icon, and stays on. Pressed is the momentary look on pointer down. Primary has no Active state.</li>
+<li><strong>Small is a shorter button in the same 48 box.</strong> Every variant is 48 high. Small adds <code>Space/150</code> on the outer frame around a 36 high button, so the touch area does not shrink. Do not crop the frame to the 36 button.</li>
+<li><strong>Loading replaces the content, not the button.</strong> The Loader takes the place of the label and icons, and the button keeps its fill, shape and width.</li>
+<li><strong>Disabled is one look for every appearance.</strong> <code>fill-disabled</code> with <code>text-disabled</code> and <code>icon-disabled</code>. A disabled Tertiary Rect, Square or Circle has no fill, only the disabled label or icon.</li>
+<li><strong>Use the tokens for shape.</strong> Rect, Square, Timer and Sliding take <code>Border/border-radius-button</code>. Pill and Circle take <code>Border/border-radius-button-full</code>. Do not set a radius by hand.</li>
+<li><strong>Pin the screen's main actions with Button dock.</strong> Narrow stacks full width buttons for mobile, Wide splits them into a Leading and a Trailing group for tablet and web. The dock takes <code>Shadow/low</code> only when Overflow is True, which is when content scrolls underneath it.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>Primary <code>Color/bg/fill/fill-brand</code> with <code>Color/text/text-inverse</code> and <code>Color/icon/icon-inverse</code>. Secondary <code>Color/bg/fill/fill-secondary</code> with <code>Color/text/text</code> and <code>Color/icon/icon</code>. Tertiary no fill (Pill: <code>Color/bg/fill/fill-secondary</code>) with <code>Color/text/text</code> and <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>Fill only. Primary <code>Color/bg/fill/fill-brand-selected</code>, Secondary <code>Color/bg/fill/fill-secondary-selected</code>, Tertiary <code>Color/bg/fill/fill-selected</code></td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Secondary and Tertiary only. Fill <code>Color/bg/fill/fill-brand</code>, label <code>Color/text/text-inverse</code>, icon <code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Fill <code>Color/bg/fill/fill-disabled</code>, label <code>Color/text/text-disabled</code>, icon <code>Color/icon/icon-disabled</code>. Tertiary Rect, Square and Circle keep no fill</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>The label and icons are replaced by the Loader: track <code>Color/bg/surface/surface</code> (Tertiary: <code>Color/bg/fill/fill-secondary</code>), progress <code>Color/bg/fill/fill-inverse</code>. The fill stays as Default. A loading Pill is 72 wide</td>
+</tr>
+<tr>
+<td>Sliding · Enabled</td>
+<td>Track <code>Color/bg/fill/fill-secondary</code>, label <code>Color/text/text</code>. Handle 48 wide (Small 36) at the leading edge, <code>Color/bg/fill/fill-brand</code>, <code>Border/Radius/300</code>, arrow <code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td>Sliding · Drage</td>
+<td>The handle stretches from the leading edge with the arrow at its trailing end. Drawn at 96 wide</td>
+</tr>
+<tr>
+<td>Sliding · Complete</td>
+<td>The handle covers the whole track. The label is centred on it in <code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Sliding · Disabled</td>
+<td>The handle covers the whole track in <code>Color/bg/fill/fill-disabled</code> with the arrow at the leading end. Label <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Sliding · Loading</td>
+<td>The track and handle are replaced by a <code>Color/bg/fill/fill-brand</code> button with the Loader</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizes">Sizes</h2>
+<p>Every Button variant is 48 high in both sizes. Small variants add <code>Space/150</code> padding on the outer frame around a shorter button.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>shape</th>
+<th>Medium</th>
+<th>Small</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rect · Timer · Sliding</td>
+<td>256 × 48</td>
+<td>256 × 48</td>
+</tr>
+<tr>
+<td>Square · Circle</td>
+<td>48 × 48</td>
+<td>48 × 48</td>
+</tr>
+<tr>
+<td>Pill (intrinsic width)</td>
+<td>72 to 76 × 48</td>
+<td>69 to 72 × 48</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Button dock</th>
+<th>Home indicator=True</th>
+<th>Home indicator=False</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Narrow</td>
+<td>375 × 98</td>
+<td>375 × 80</td>
+</tr>
+<tr>
+<td>Narrow · Accessory view</td>
+<td>375 × 138</td>
+<td>375 × 120</td>
+</tr>
+<tr>
+<td>Wide</td>
+<td>1024 × 106</td>
+<td>1024 × 96</td>
+</tr>
+<tr>
+<td>Wide · Accessory view</td>
+<td>1024 × 138</td>
+<td>1024 × 128</td>
+</tr>
+</tbody>
+</table></div>
+<p>Loader, Placeholder 1 and Placeholder 2 are 20 × 20 at Default and 16 × 16 at Small.</p>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape · Rect, Square, Timer, Sliding</td>
+<td><code>Border/border-radius-button</code></td>
+</tr>
+<tr>
+<td>Shape · Pill, Circle</td>
+<td><code>Border/border-radius-button-full</code></td>
+</tr>
+<tr>
+<td>Sliding · handle</td>
+<td><code>Border/Radius/300</code></td>
+</tr>
+<tr>
+<td>Padding · Medium</td>
+<td><code>Space/350</code> · <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Padding · Small</td>
+<td><code>Space/250</code> · <code>Space/400</code> · outer frame <code>Space/150</code> · Square and Circle with Label only <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Label · Rect, Pill</td>
+<td>Medium <code>Heading/heading-md</code> · Small <code>Heading/heading-sm</code></td>
+</tr>
+<tr>
+<td>Label · Square, Circle (Label only)</td>
+<td>Medium <code>Body/body-xl/semibold</code> · Small <code>Body/body-lg/semibold</code></td>
+</tr>
+<tr>
+<td>Label · Timer</td>
+<td>label Medium <code>Body/body-xl/semibold</code> · Small <code>Body/body-lg/semibold</code> · time Medium <code>Heading/heading-md</code> · Small <code>Heading/heading-sm</code></td>
+</tr>
+<tr>
+<td>Label · Sliding</td>
+<td><code>Heading/heading-md</code> in both sizes</td>
+</tr>
+<tr>
+<td>Primary · Default</td>
+<td><code>Color/bg/fill/fill-brand</code> · <code>Color/text/text-inverse</code> · <code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td>Primary · Pressed</td>
+<td><code>Color/bg/fill/fill-brand-selected</code> · <code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Primary · Disabled</td>
+<td><code>Color/bg/fill/fill-disabled</code> · <code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Primary · Loading</td>
+<td><code>Color/bg/fill/fill-brand</code></td>
+</tr>
+<tr>
+<td>Secondary · Default</td>
+<td><code>Color/bg/fill/fill-secondary</code> · <code>Color/text/text</code> · <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Secondary · Pressed</td>
+<td><code>Color/bg/fill/fill-secondary-selected</code> · <code>Color/text/text</code> · <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Secondary · Active</td>
+<td><code>Color/bg/fill/fill-brand</code> · <code>Color/text/text-inverse</code> · <code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td>Secondary · Disabled</td>
+<td><code>Color/bg/fill/fill-disabled</code> · <code>Color/text/text-disabled</code> · <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Secondary · Loading</td>
+<td><code>Color/bg/fill/fill-secondary</code></td>
+</tr>
+<tr>
+<td>Tertiary · Default</td>
+<td>no fill · Pill <code>Color/bg/fill/fill-secondary</code> · <code>Color/text/text</code> · <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Tertiary · Pressed</td>
+<td><code>Color/bg/fill/fill-selected</code> · <code>Color/text/text</code> · <code>Color/icon/icon</code></td>
+</tr>
+<tr>
+<td>Tertiary · Active</td>
+<td><code>Color/bg/fill/fill-brand</code> · <code>Color/text/text-inverse</code> · <code>Color/icon/icon-inverse</code></td>
+</tr>
+<tr>
+<td>Tertiary · Disabled</td>
+<td>no fill · Pill <code>Color/bg/fill/fill-disabled</code> · <code>Color/text/text-disabled</code> · <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Tertiary · Loading</td>
+<td>no fill · Pill <code>Color/bg/fill/fill-secondary</code></td>
+</tr>
+<tr>
+<td>Sliding · track</td>
+<td><code>Color/bg/fill/fill-secondary</code> · label <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Sliding · handle</td>
+<td><code>Color/bg/fill/fill-brand</code> · <code>Color/icon/icon-inverse</code> · Disabled <code>Color/bg/fill/fill-disabled</code></td>
+</tr>
+<tr>
+<td>Sliding · Loading</td>
+<td><code>Color/bg/fill/fill-brand</code></td>
+</tr>
+<tr>
+<td>Sliding · Complete label</td>
+<td><code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>progress <code>Color/bg/fill/fill-inverse</code> · track <code>Color/bg/surface/surface</code> · track on Tertiary <code>Color/bg/fill/fill-secondary</code></td>
+</tr>
+<tr>
+<td>Button/Label (Label bottom)</td>
+<td><code>Color/text/text</code> · <code>Body/body-xl/medium</code> · 96 wide, <code>Space/200</code> below the button</td>
+</tr>
+<tr>
+<td>Placeholder 1 · Placeholder 2 · icons</td>
+<td><code>Color/icon/icon-inverse</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="button-dock">Button dock</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface</td>
+<td><code>Color/bg/surface/surface</code> · <code>Shadow/low</code></td>
+</tr>
+<tr>
+<td>Narrow · padding and gap</td>
+<td><code>Space/400</code> · buttons gap <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Wide · padding and gap</td>
+<td><code>Space/600</code> · Leading and Trailing group gap <code>Space/400</code></td>
+</tr>
+<tr>
+<td>Home indicator</td>
+<td>bar <code>Color/bg/fill/fill-inverse</code> · <code>Border/Radius/full</code> · padding <code>Space/200</code></td>
+</tr>
+<tr>
+<td>Accessory view</td>
+<td><code>Color/bg/surface/surface</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Shadow/low</code> resolves through the <code>Elevation/shadow-low/*</code> variables.</p>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>The <code>Button</code> set has no description in Figma. Every variant carries the same search keywords, "medium, secondary, button, action, bar, label, default", whatever its shape, appearance or state.</li>
+<li>A Tertiary Rect, Square or Circle has no fill at Default, Disabled and Loading. The Tertiary Pill is filled with <code>Color/bg/fill/fill-secondary</code>, so at rest it looks the same as the Secondary Pill.</li>
+<li>The Timer label is two text layers: the label, then the time as " (0:00)". The Timer variants draw no progress fill behind the label.</li>
+<li>Icon leading shows Placeholder 1 before the label. Icon ending shows <code>chevron_down_small</code>: pinned to the trailing edge on Rect, after the label on Pill. Timer also holds a hidden 24 px <code>arrow_right</code> at its trailing end.</li>
+<li>Label bottom shows <code>Button/Label</code> under a Square or Circle button.</li>
+<li>Square and Circle with Layout=Label only hold a short fixed text, drawn as "01".</li>
+<li>The Sliding label stays <code>Heading/heading-md</code> at size Small, where every other shape drops to <code>Heading/heading-sm</code>.</li>
+<li>Sliding at state Loading is drawn with <code>Color/bg/fill/fill-brand</code>, although its appearance is Secondary.</li>
+<li>Sliding at state Disabled keeps the arrow in <code>Color/icon/icon-inverse</code>, not <code>Color/icon/icon-disabled</code>.</li>
+<li>The loading Pill is 72 wide in both sizes, so a Small Pill gets wider when it loads.</li>
+<li>Button dock is a sticky footer that pins a screen's main action or actions to the bottom edge.</li>
+<li>Narrow (mobile, 375): buttons stack full width, <code>Space/400</code> sides, <code>Space/200</code> gap, in the order Button 4, Button 3, Primary, Button 2.</li>
+<li>Wide (tablet and web, 1024): a Leading group (Button 3, Button 4, Secondary) and a Trailing group (Button 2 Tertiary, then Primary), <code>Space/600</code> padding.</li>
+<li>Accessory view adds a List item control row (Check) above the buttons.</li>
+<li>Overflow means content scrolls underneath, so the dock takes <code>Shadow/low</code>. With Overflow=False the dock has no shadow.</li>
+<li>Home indicator adds the iOS bar (34 px).</li>
+<li>The Button 2 to Button 4 booleans show extra actions. All buttons and the accessory row are exposed instances.</li>
+</ul>
   </main>
 </div>
-<div class="toast" id="toast"></div>
-
-<script id="tokens-json" type="application/json">{"$schema":"https://design-tokens.github.io/community-group/format/","meta":{"name":"Snabbit Expert Design Tokens","package":"com.snabbit:design-system","version":"0.20.0","platform":"Compose Multiplatform (Android + iOS)","source":"tokens/DESIGN_TOKENS.md","themeApi":"SnabbitTheme","modes":["light"],"notes":["The installed package is canonical. If this file and the package disagree, the package wins and this file must be updated in the same change.","Dark mode is not defined in 0.19.0. Semantic names are mode-ready; a dark mapping is the next token task.","Palette names (pink600, gray700) are allowed only while building a semantic token the package does not yet expose.","Decisions: Outfit only (Indic falls back to system face). Phosphor Icons only \u2014 regular by default, fill for selected/active."]},"color":{"palette":{"pink":{"50":"#FEF1F7","100":"#FDE4EF","200":"#FBC9DF","300":"#F9AECF","400":"#F65CA1","500":"#F4368D","600":"#F70F79","700":"#C70C61","800":"#97094A","900":"#670632"},"gray":{"50":"#F9FAFB","100":"#F3F4F6","200":"#E5E7EB","300":"#D1D5DB","400":"#9CA3AF","500":"#6B7280","600":"#4B5563","700":"#374151","800":"#1F2937","900":"#111827"},"green":{"50":"#ECFDF5","100":"#D1FAE5","200":"#A7F3D0","300":"#6EE7B7","400":"#34D399","500":"#10B981","600":"#059669","700":"#047857","800":"#065F46"},"red":{"50":"#FEF2F2","100":"#FEE2E2","200":"#FECACA","300":"#FCA5A5","400":"#F87171","500":"#EF4444","600":"#DC2626","700":"#B91C1C"},"yellow":{"50":"#FFFBEB","100":"#FEF3C7","200":"#FDE68A","300":"#FCD34D","400":"#FBBF24","500":"#F59E0B","600":"#D97706","700":"#B45309"},"blue":{"50":"#EFF6FF","100":"#DBEAFE","200":"#BFDBFE","300":"#93C5FD","400":"#60A5FA","500":"#3B82F6","600":"#2563EB","700":"#1D4ED8"}},"semantic":{"text":[{"name":"textPrimary","ref":"gray.900","value":"#111827","use":"Titles and highest-emphasis content"},{"name":"textBody","ref":"gray.700","value":"#374151","use":"Default readable content"},{"name":"textSecondary","ref":"gray.500","value":"#6B7280","use":"Supporting content and metadata"},{"name":"textTertiary","ref":"gray.400","value":"#9CA3AF","use":"Low-emphasis, non-essential metadata"},{"name":"textDisabled","ref":"gray.300","value":"#D1D5DB","use":"Disabled labels only"},{"name":"textInverse","ref":"white","value":"#FFFFFF","use":"Text on dark or brand fills"},{"name":"textBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored text and links"},{"name":"textSuccess","ref":"green.600","value":"#059669","use":"Success text and strong positive amount"},{"name":"textWarning","ref":"yellow.600","value":"#D97706","use":"Attention or waiting text"},{"name":"textError","ref":"red.600","value":"#DC2626","use":"Error or destructive message"},{"name":"textInfo","ref":"blue.600","value":"#2563EB","use":"Informational message and link-like status"}],"background":[{"name":"bgPrimary","ref":"white","value":"#FFFFFF","use":"Screen and card surfaces"},{"name":"bgSecondary","ref":"gray.50","value":"#F9FAFB","use":"Subtle grouped surface"},{"name":"bgTertiary","ref":"gray.100","value":"#F3F4F6","use":"Muted/header surface"},{"name":"bgInverse","ref":"gray.900","value":"#111827","use":"Dark high-contrast surface, scrim base"},{"name":"bgBrand","ref":"pink.600","value":"#F70F79","use":"Primary brand fill"},{"name":"bgBrandSubtle","ref":"pink.50","value":"#FEF1F7","use":"Soft brand callout or selected wash"},{"name":"bgSuccess","ref":"green.50","value":"#ECFDF5","use":"Success callout"},{"name":"bgSuccessSubtle","ref":"green.100","value":"#D1FAE5","use":"Success emphasis"},{"name":"bgWarning","ref":"yellow.50","value":"#FFFBEB","use":"Warning callout"},{"name":"bgWarningSubtle","ref":"yellow.100","value":"#FEF3C7","use":"Warning emphasis"},{"name":"bgError","ref":"red.50","value":"#FEF2F2","use":"Error callout"},{"name":"bgErrorSubtle","ref":"red.100","value":"#FEE2E2","use":"Error emphasis"},{"name":"bgInfo","ref":"blue.50","value":"#EFF6FF","use":"Informational callout"}],"border":[{"name":"borderDefault","ref":"gray.200","value":"#E5E7EB","use":"Standard structural border"},{"name":"borderSubtle","ref":"gray.100","value":"#F3F4F6","use":"Low-emphasis card boundary"},{"name":"borderStrong","ref":"gray.500","value":"#6B7280","use":"Strong neutral separation"},{"name":"borderBrand","ref":"pink.600","value":"#F70F79","use":"Selected or brand emphasis boundary"},{"name":"borderFocus","ref":"blue.500","value":"#3B82F6","use":"Keyboard/input focus"},{"name":"borderSuccess","ref":"green.500","value":"#10B981","use":"Success boundary"},{"name":"borderWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning boundary"},{"name":"borderError","ref":"red.500","value":"#EF4444","use":"Error boundary"}],"icon":[{"name":"iconBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored icon"},{"name":"iconSuccess","ref":"green.500","value":"#10B981","use":"Success icon"},{"name":"iconWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning icon"},{"name":"iconError","ref":"red.500","value":"#EF4444","use":"Error icon"}],"interactive":[{"name":"interactiveDefault","ref":"pink.600","value":"#F70F79","use":"Primary brand action, resting"},{"name":"interactiveHover","ref":"pink.500","value":"#F4368D","use":"Hover / loading \u2014 package-controlled"},{"name":"interactivePressed","ref":"pink.700","value":"#C70C61","use":"Pressed \u2014 package-controlled"},{"name":"interactiveAccept","ref":"green.700","value":"#047857","use":"Accept a job \u2014 the only filled green action, used solely where an accept sits beside a decline"},{"name":"interactiveAcceptPressed","ref":"green.800","value":"#065F46","use":"Accept pressed \u2014 package-controlled"}]}},"typography":{"fontFamily":{"compose":"Outfit","legacyFlutter":"Metropolis","indicFallback":"system"},"rule":"Outfit is the only type family. It covers Latin and numerals; Devanagari and Kannada glyphs fall back to the platform system face. Do not add another family.","scale":[{"name":"Display","size":32,"lineHeight":40,"weight":600,"weightName":"SemiBold","use":"Rare hero result or safety state"},{"name":"Heading1","size":28,"lineHeight":37.3,"weight":600,"weightName":"SemiBold","use":"High-salience screen title"},{"name":"Heading2","size":24,"lineHeight":32,"weight":600,"weightName":"SemiBold","use":"Major section or result"},{"name":"Heading3","size":20,"lineHeight":28,"weight":600,"weightName":"SemiBold","use":"Card or section title"},{"name":"Title","size":18,"lineHeight":24,"weight":500,"weightName":"Medium","use":"Navigation title or prominent label"},{"name":"BodyLg","size":16,"lineHeight":24,"weight":400,"weightName":"Regular","use":"Primary explanation"},{"name":"BodyMd","size":14,"lineHeight":20,"weight":400,"weightName":"Regular","use":"Default supporting content"},{"name":"Caption","size":12,"lineHeight":16,"weight":400,"weightName":"Regular","use":"Metadata and helper content"},{"name":"Small","size":10,"lineHeight":14,"weight":400,"weightName":"Regular","use":"Compact, non-essential metadata only"},{"name":"ButtonLg","size":16,"lineHeight":16,"weight":600,"weightName":"SemiBold","use":"Large CTA"},{"name":"ButtonMd","size":14,"lineHeight":14,"weight":600,"weightName":"SemiBold","use":"Standard/compact CTA"}],"rules":["Use sentence case for UI text.","Use at most three hierarchy levels on one screen.","Do not use Small for actions, errors, payment status, safety guidance, or essential instructions.","Respect system font scaling and verify two-line labels and titles."],"indic":{"scripts":["Devanagari (Hindi, Marathi)","Kannada"],"fallbackFace":{"android":"Noto Sans Devanagari \u00b7 Noto Sans Kannada (system)","ios":"Devanagari Sangam MN \u00b7 Kannada Sangam MN (system)","rule":"Never bundle a second family; the platform face is the fallback and is not styled to imitate Outfit"},"lineHeightMultiplier":1.15,"weightMap":{"400":"Regular","500":"Medium where the face has it, else Regular","600":"SemiBold where the face has it, else Bold","rule":"Never synthesise bold or italic; the UI uses no italics"},"expansion":{"hi":1.2,"mr":1.25,"kn":1.35,"rule":"Approximate width of a translated string relative to English at the same size; character budgets in specs are English \u2014 the translation must fit the same box"},"maxFontScale":1.3,"truncationAllowed":["HeaderNav title","ListItem title that opens a detail","MapMarker label"],"note":"Indic ascenders/descenders exceed Outfit metrics. Multiply the scale's line height by 1.15 for text containers that may hold Hindi, Marathi or Kannada; text wraps, it is never truncated except in the three named places, and then it is read aloud in full. Numerals are Latin in every language."}},"spacing":{"unit":"dp","scale":[{"name":"0","value":0,"use":"Intentional flush alignment"},{"name":"1","value":2,"use":"Optical correction only"},{"name":"2","value":4,"use":"Tight icon/text or inline gap"},{"name":"3","value":8,"use":"Small internal gap"},{"name":"4","value":12,"use":"Standard internal gap"},{"name":"5","value":16,"use":"Default component padding and screen margin"},{"name":"6","value":20,"use":"Large component padding"},{"name":"7","value":24,"use":"Section gap or spacious screen margin"},{"name":"8","value":32,"use":"Large section separation"},{"name":"9","value":40,"use":"Major separation"},{"name":"10","value":48,"use":"Touch target or major separation"},{"name":"11","value":64,"use":"Rare hero separation"}],"aliases":{"componentPadding":[4,8,16,24,32],"componentGap":[4,8,12,16],"layoutPadding":[16,24,32],"layoutGap":[16,24,32]},"forbidden":[6,10,14,18,22],"rule":"Do not add arbitrary 6, 10, 14, 18, or 22 dp layout values. A value owned by a design-system component (6 dp tag gap, 10 dp medium-button radius) is valid only through that component."},"radius":{"unit":"dp","scale":[{"name":"none","value":0,"use":"Dividers and intentionally square joins"},{"name":"sm","value":4,"use":"Small controls and tags"},{"name":"md","value":8,"use":"Inputs and compact controls"},{"name":"lg","value":12,"use":"Default card and large control"},{"name":"xl","value":16,"use":"Selected card, sheet, prominent surface"},{"name":"xxl","value":24,"use":"Large hero surface only"},{"name":"full","value":9999,"use":"Pill, avatar, circle"}]},"borderWidth":{"unit":"dp","scale":[{"name":"thin","value":1,"use":"Default structural border"},{"name":"thick","value":1.5,"use":"Emphasised border"},{"name":"thicker","value":2,"use":"Selection or strong emphasis \u2014 not routine decoration"}]},"elevation":{"unit":"dp","rule":"The package exposes no global shadow scale in 0.19.0. Default is flat with border/background hierarchy.","scale":[{"name":"flat","value":0,"use":"Screens, cards, buttons, app bars"},{"name":"floating","value":4,"use":"Floating map/control surface already established in app code"},{"name":"modal","value":null,"use":"Component-owned \u2014 use SnabbitBottomSheet; do not recreate its scrim/elevation"}]},"motion":{"unit":"ms","rule":"Motion is information or acknowledgement, never decoration. Anything decorative finishes within 300 ms; gestures, timers and loops are exempt because they carry meaning. Animate transform and opacity only.","duration":[{"name":"instant","value":0,"use":"Content swaps: skeleton \u2192 content, tab content, list updates"},{"name":"xfast","value":80,"use":"Key press scale, OTP shake \u2014 feedback that must beat the finger"},{"name":"fast","value":100,"use":"Pressed washes, fade-outs, small things leaving"},{"name":"standard","value":200,"use":"Open / close, slide, expand, indicator moves \u2014 the default"},{"name":"slow","value":300,"use":"Sheet entering, progress fills, Stepper node completing, value changes"},{"name":"emphasis","value":400,"use":"One-shot emphasis: goal-reached bounce, pause / play glyph flash"},{"name":"gesture","value":600,"use":"Hold-to-confirm fill (danger Buttons, keypad clear); the gesture's own length"},{"name":"celebrate","value":800,"use":"Accept celebration, Spinner revolution"},{"name":"beat","value":1000,"use":"Pulses that mean live: record dot, urgent Timer digits"},{"name":"loop","value":1200,"use":"Skeleton shimmer, Coachmark spotlight pulse cycle"}],"easing":[{"name":"enter","value":"cubic-bezier(0, 0, 0.2, 1)","use":"Things arriving: sheets, keypad, toasts, expanding content (ease-out)"},{"name":"exit","value":"cubic-bezier(0.4, 0, 1, 1)","use":"Things leaving (ease-in)"},{"name":"move","value":"cubic-bezier(0.4, 0, 0.2, 1)","use":"Things moving while on screen: tab indicator, page pill, segment"},{"name":"linear","value":"linear","use":"Anything that measures time: hold fills, Timer ring, progress, shimmer, spin"}],"reducedMotion":"When the OS asks for reduced motion: decorative motion becomes a fade of the same duration or instant; motion that carries information (Timer ring draining, progress fill, level meter, the dashed-to-green camera guide) stays; hold gestures show a countdown label instead of a sweep; pulses stop and the state is carried by weight or words."},"timeout":{"unit":"ms","rule":"Timeouts are behaviour, not animation: how long the app waits before it acts or speaks. They are named so no spec hard-codes a wait.","scale":[{"name":"tapGuard","value":300,"use":"After a tap, further taps are ignored (Button, Card, ListItem)"},{"name":"loadingMin","value":400,"use":"A spinner or skeleton, once shown, stays at least this long so it never flickers"},{"name":"settle","value":300,"use":"After a component appears, before it speaks or plays (Coachmark voice, HowToClip autoplay); also the OTP auto-submit pause"},{"name":"screenSettle","value":500,"use":"After a screen appears, before its VoicePrompt bar autoplays"},{"name":"loading","value":3000,"use":"The three-second rule: after this, loading becomes an honest failure with a way out"},{"name":"toast","value":3000,"use":"Toast visible"},{"name":"snackbar","value":6000,"use":"Snackbar visible, or until acted on"},{"name":"autoAdvance","value":6000,"use":"Promotional carousel page dwell; pauses on touch, one loop only"},{"name":"autoContinue","value":800,"use":"MediaCapture success overlay before moving on"},{"name":"holdSOS","value":1500,"use":"SOS hold length \u2014 longer than the danger hold on purpose"},{"name":"sosCancel","value":5000,"use":"Window to cancel a triggered SOS before the call connects"},{"name":"expiredClose","value":2000,"use":"An expired job alert stays readable before it closes"},{"name":"safetyCheck","value":30000,"use":"No answer to Are you in danger? is treated as danger"},{"name":"jobAlert","value":null,"use":"Server-set window for a job alert (default 90 000); the Timer reads it"}]},"icon":{"library":"Phosphor Icons","rule":"Phosphor only. No other icon set, no custom glyphs. One Phosphor icon = one meaning in the app, recorded in foundations/icons.md.","weights":{"default":"regular","selected":"fill","emphasis":"bold","never":["thin","light","duotone"]},"unit":"dp","sizes":[16,20,24,32,40],"defaultAction":24,"mediumControl":20,"minTouchTarget":48,"buttonOwned":{"XS":16,"S":18,"M":20,"L":24}},"button":{"unit":"dp","sizes":[{"name":"XS","height":32,"paddingX":12,"radius":6,"icon":16,"labelSize":12,"labelWeight":500,"labelWeightName":"Medium"},{"name":"S","height":40,"paddingX":16,"radius":8,"icon":18,"labelSize":14,"labelWeight":500,"labelWeightName":"Medium"},{"name":"M","height":48,"paddingX":20,"radius":10,"icon":20,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"},{"name":"L","height":56,"paddingX":24,"radius":12,"icon":24,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"}],"rules":["Prefer M for standard actions and L for full-width bottom actions.","XS and S need a 48 dp parent hit area when interactive.","Loading keeps the label visible and adds a spinner.","Disabled and loading states must block duplicate taps."]},"grid":{"unit":"dp","baselineViewport":{"width":360,"height":800},"verifyWidths":[320,360,412],"screenMargin":16,"spaciousMargin":24,"nestedPadding":[12,16],"sectionGap":[24,32],"bottomActionPadding":16,"rules":["Use one horizontal margin consistently within a screen.","Cards align to the screen grid.","Bottom actions use 16 dp horizontal/top padding plus the system safe-area inset.","Keep scroll content clear of a persistent footer by the footer height plus safe area.","Do not center long form content in a fixed-width column on phone surfaces."]},"governance":{"addingAToken":["Confirm the package has no semantic token for the need.","Check this document and the closest existing pattern.","Record the proposed name, value, purpose, affected states, contrast, and migration plan in a component brief.","Prefer adding the token to the design-system package. If temporarily local, isolate it in the app design-system layer, not a feature file.","Update this file, the component library, and affected screenshots in the same change."]},"illustration":{"purple":null,"yellow":["yellow.300","yellow.400"],"note":"Accent hues used only inside illustration assets (foundations/assets.md). purple: hex to be read from the Snabbit Assets Figma file and locked; until then no new asset introduces a purple."}}</script>
 <script>
 (function(){
-const T=JSON.parse(document.getElementById("tokens-json").textContent);
-const $=s=>document.querySelector(s);
-const sem={}; Object.values(T.color.semantic).flat().forEach(t=>sem[t.name]=t.value);
-const P=T.color.palette;
-// component-owned pressed fills (proposed tokens)
-const prop={bgBrandSubtlePressed:P.pink['100'],bgTertiaryPressed:P.gray['200']};
-
-// Phosphor regular paths (viewBox 0 0 256 256)
-const ICO={
- check:'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
- x:'M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z',
- phone:'M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z',
- caret:'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z'};
-const svg=(n)=>`<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
-
-// colour table: variant×tone → {fill, ink, bw, bc, fillP}
-const C={
- 'primary|brand':  {fill:sem.interactiveDefault, ink:sem.textInverse, fillP:sem.interactivePressed},
- 'primary|danger': {fill:sem.borderError, ink:sem.textInverse, fillP:sem.textError, note:'confirmation sheet only'},
- 'primary|accept': {fill:sem.interactiveAccept, ink:sem.textInverse, fillP:sem.interactiveAcceptPressed, note:'only with a decline beside it'},
- 'secondary|brand':{fill:sem.bgPrimary, ink:sem.textBrand, bw:1.5, bc:sem.borderBrand, fillP:sem.bgBrandSubtle},
- 'secondary|neutral':{fill:sem.bgPrimary, ink:sem.textBody, bw:1.5, bc:sem.borderStrong, fillP:sem.bgSecondary},
- 'secondary|danger':{fill:sem.bgPrimary, ink:sem.textError, bw:1.5, bc:sem.borderError, fillP:sem.bgError},
- 'tertiary|brand': {fill:sem.bgBrandSubtle, ink:sem.textBrand, fillP:prop.bgBrandSubtlePressed},
- 'tertiary|neutral':{fill:sem.bgTertiary, ink:sem.textBody, fillP:prop.bgTertiaryPressed},
- 'ghost|brand':    {fill:'transparent', ink:sem.textBrand, fillP:sem.bgBrandSubtle},
- 'ghost|neutral':  {fill:'transparent', ink:sem.textBody, fillP:sem.bgSecondary},
- 'ghost|danger':   {fill:'transparent', ink:sem.textError, fillP:sem.bgError},
-};
-const DIS={fill:sem.bgTertiary, ink:sem.textTertiary};
-const SZ={}; T.button.sizes.forEach(s=>SZ[s.name]=s);
-const GAP={L:8,M:8,S:6,XS:4};
-
-function btn(o){ // {v,t,size,label,icon,trail,state,full,cls}
-  const s=SZ[o.size||'M']; let c=C[o.v+'|'+o.t]; if(!c) return `<span class="na"></span>`;
-  const dis=o.state==='disabled'; const col=dis?{...c,fill:DIS.fill,ink:DIS.ink,bw:0}:c;
-  const style=`--h:${s.height}px;--px:${s.paddingX}px;--r:${s.radius}px;--fs:${s.labelSize}px;--fw:${s.labelWeight};--ic:${s.icon}px;--gap:${GAP[s.name]}px;--fill:${col.fill};--ink:${col.ink};--bw:${col.bw||0}px;--bc:${col.bc||'transparent'};--fill-p:${c.fillP}`;
-  const ico=o.state==='loading'?'<span class="spin"></span>':(o.icon?svg(o.icon):'');
-  const cls=['sbtn',o.state||'',o.full?'full':'',o.cls||''].join(' ');
-  return `<button type="button" class="${cls}" style="${style}" ${dis?'aria-disabled="true"':''} ${o.id?`id="${o.id}"`:''}>${o.hold?'<span class="hf"></span>':''}${o.trail?'':ico}<span class="lb">${o.label||'Accept job'}</span>${o.trail?svg(o.trail):''}</button>`;
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
 }
-
-// ---- variants × tones matrix
-const V=['primary','secondary','tertiary','ghost'], TN=['brand','neutral','danger','accept'];
-const LBL={brand:'Save what I used',neutral:'View details',danger:'Decline',accept:'Accept job'}, IC={brand:'check',neutral:null,danger:'x',accept:'check'};
-let m=`<div class="matrix" style="grid-template-columns:120px repeat(3,1fr)"><div></div>${TN.map(t=>`<div class="h">${t}</div>`).join('')}`;
-V.forEach(v=>{m+=`<div class="r">${v}</div>`+TN.map(t=>{const c=C[v+'|'+t];return `<div>${c?btn({v,t,size:'M',label:LBL[t],icon:IC[t]}):'<span class="na" title="not allowed"></span>'}${c&&c.note?`<div style="font-size:11px;color:#9CA3AF;margin-top:6px">${c.note}</div>`:''}</div>`;}).join('');});
-$('#vt').innerHTML=m+'</div>';
-
-// ---- sizes
-$('#sz').innerHTML=['L','M','S','XS'].map(k=>`<div class="szd">${btn({v:'primary',t:'brand',size:k,icon:'check'})}<div class="lbl"><b>${k}</b> · ${SZ[k].height} dp</div></div>`).join('')
- +`<div class="szd">${btn({v:'secondary',t:'brand',size:'M',icon:null,trail:'caret',label:'Next'})}<div class="lbl">trailing = direction only</div></div>`;
-const USE={L:'Full-width bottom action — the default',M:'In-content, cards, sheets',S:'List rows, dense cards · 48 dp parent hit area',XS:'Tags with action · never primary'};
-$('#sztbl').innerHTML=['L','M','S','XS'].map(k=>{const s=SZ[k];return `<tr><td class="tk">${k}</td><td class="tk">${s.height}</td><td class="tk">${s.paddingX}</td><td class="tk">${s.radius}</td><td class="tk">${s.icon}</td><td class="tk">${GAP[k]}</td><td class="tk">${s.labelSize} sp ${s.labelWeightName}</td><td>${USE[k]}</td></tr>`}).join('');
-
-// ---- states matrix
-const ST=['default','pressed','focused','disabled','loading'];
-let sm=`<div style="display:contents"></div>`; sm=`<div></div>${ST.map(s=>`<div class="h">${s}</div>`).join('')}`;
-[['primary','brand'],['secondary','brand'],['tertiary','brand'],['ghost','neutral'],['secondary','danger']].forEach(([v,t])=>{
-  sm+=`<div class="r">${v}<small>${t}</small></div>`+ST.map(s=>`<div>${btn({v,t,size:'M',label:LBL[t],icon:IC[t],state:s})}</div>`).join('');
-});
-$('#st').innerHTML=sm; $('#st').style.gridTemplateColumns='120px repeat(5,1fr)';
-
-// ---- live demos
-$('#d-load').innerHTML=btn({v:'primary',t:'brand',size:'L',icon:'check',id:'b-load'});
-const bl=$('#b-load'); let busy=false;
-bl.addEventListener('click',()=>{ if(busy){$('#l-load').textContent='tap ignored — loading';return;} busy=true; bl.classList.add('loading'); bl.querySelector('svg').outerHTML='<span class="spin"></span>'; $('#l-load').textContent='loading… label stays visible';
-  setTimeout(()=>{busy=false;bl.classList.remove('loading');bl.querySelector('.spin').outerHTML=svg('check');$('#l-load').textContent='done — confirm sound plays here';},1600);});
-
-$('#d-hold').innerHTML=btn({v:'secondary',t:'danger',size:'L',icon:'x',label:'Decline job',hold:true,id:'b-hold'});
-const bh=$('#b-hold'); let ht=null;
-const start=e=>{e.preventDefault(); if(bh.dataset.done)return; bh.classList.add('holding'); $('#l-hold').textContent='holding… release to cancel'; ht=setTimeout(()=>{bh.dataset.done=1;bh.querySelector('.lb').textContent='Declined';bh.classList.remove('holding');$('#l-hold').textContent='committed — medium haptic, commit sound';setTimeout(()=>{delete bh.dataset.done;bh.querySelector('.lb').textContent='Decline job';$('#l-hold').textContent='';},1800);},600);};
-const stop=()=>{ if(ht){clearTimeout(ht);ht=null;} if(!bh.dataset.done){bh.classList.remove('holding'); if($('#l-hold').textContent.startsWith('holding'))$('#l-hold').textContent='released early — nothing happened';}};
-['pointerdown'].forEach(ev=>bh.addEventListener(ev,start)); ['pointerup','pointerleave','pointercancel'].forEach(ev=>bh.addEventListener(ev,stop));
-
-$('#d-guard').innerHTML=btn({v:'tertiary',t:'brand',size:'M',icon:'phone',label:'Call customer',id:'b-guard'});
-let last=0,n=0,ign=0; $('#b-guard').addEventListener('click',()=>{const now=Date.now(); if(now-last<300){ign++;} else {n++;last=now;} $('#l-guard').textContent=`${n} registered · ${ign} ignored`;});
-
-// ---- placement phones
-const phone=(title,body,foot,ok,why)=>`<div><div class="ph"><div class="bar"><b>${title}</b><span>360 dp</span></div><div class="body">${body}</div><div class="foot${foot.row?' row':''}">${foot.html}</div></div><span class="verdict ${ok?'ok':'bad'}">${ok?'Do':"Don't"}</span><div class="sub" style="font-size:13.5px">${why}</div></div>`;
-const jb=`<div class="hd">New job · 1.2 km</div><div class="tx">2 hours · Cleaning · ₹450</div>`;
-$('#phones').innerHTML=[
- phone('Job alert',jb,{html:btn({v:'ghost',t:'danger',size:'M',label:'Not now',icon:'x'})+btn({v:'primary',t:'brand',size:'L',icon:'check',full:1})},true,'One primary, L, full width, at the bottom. Decline is a quiet ghost <em>above</em> it, not beside it. (P2, P3)'),
- phone('Job alert',jb,{row:1,html:btn({v:'primary',t:'danger',size:'L',label:'Decline',icon:'x',full:1})+btn({v:'primary',t:'brand',size:'L',icon:'check',full:1})},false,'Two filled primaries side by side. A thumb on a moving e-bike hits the wrong one. Danger is only filled inside a confirmation sheet.'),
- phone('Job alert',jb,{html:btn({v:'primary',t:'accept',size:'L',label:'Accept job',icon:'check',full:1})+btn({v:'secondary',t:'danger',size:'L',label:'Deny',icon:'x',full:1})},true,'<b>accept</b> is filled green only because the decline is right there. Green against red is <em>take</em> against <em>decline</em>, read before either label is. (P6, P3)'),
- phone('Check in',`<div class="hd">Radhika S</div><div class="tx">HAL Old Airport Rd · 3.2 km</div>`,{html:btn({v:'primary',t:'accept',size:'L',label:'Check in',icon:'check',full:1})},false,'A green button standing alone. With nothing to contrast against, green stops meaning <em>take</em> and starts meaning <em>done</em> — this is <b>primary · brand</b>, pink.'),
- phone('Job done',`<div class="hd">Job complete</div><div class="tx">₹450 added to today’s earnings</div>`,{html:btn({v:'primary',t:'brand',size:'L',label:'Mark done',icon:'check',full:1})},true,'Verb label that names the outcome. Not <em>OK</em>, not <em>Submit</em>.'),
- phone('Job done',`<div class="hd">Job complete</div><div class="tx">₹450 added to today’s earnings</div>`,{html:`<button class="sbtn full" style="--h:56px;--px:24px;--r:12px;--fs:16px;--fw:600;--ic:24px;--gap:8px;--fill:${P.green['600']};--ink:#fff;--fill-p:${P.green['700']}">${svg('check')}<span class="lb">OK</span></button>`},false,'A green button says <em>result</em>, not <em>action</em> — and <em>OK</em> says nothing. Success is a status colour. (P6)')
-].join('');
-
-// ---- tokens table
-const rows=[['Primary · brand fill','interactiveDefault'],['Primary · brand pressed','interactivePressed'],['Primary label','textInverse'],['Primary · danger fill','borderError'],['Primary · danger pressed','textError'],['Primary · accept fill','interactiveAccept'],['Primary · accept pressed','interactiveAcceptPressed'],['Secondary · brand border','borderBrand'],['Secondary · neutral border','borderStrong'],['Secondary · danger border','borderError'],['Secondary fill','bgPrimary'],['Tertiary · brand fill','bgBrandSubtle'],['Tertiary · neutral fill','bgTertiary'],['Brand label / icon','textBrand'],['Neutral label / icon','textBody'],['Danger label / icon','textError'],['Pressed wash · brand','bgBrandSubtle'],['Pressed wash · neutral','bgSecondary'],['Pressed wash · danger','bgError'],['Disabled fill','bgTertiary'],['Disabled label','textTertiary'],['Focus ring','borderFocus']];
-$('#tokens-tbl').innerHTML=rows.map(([w,t])=>`<tr><td>${w}</td><td class="tk">${t}</td><td class="tk"><span class="sw" style="background:${sem[t]}"></span>${sem[t]}</td></tr>`).join('')
- +`<tr><td>Tertiary · brand pressed</td><td class="tk">bgBrandSubtlePressed <span style="color:#B45309;font-family:var(--sans);font-size:11px;font-weight:600">proposed</span></td><td class="tk"><span class="sw" style="background:${prop.bgBrandSubtlePressed}"></span>${prop.bgBrandSubtlePressed} (pink.100)</td></tr>`
- +`<tr><td>Tertiary · neutral pressed</td><td class="tk">bgTertiaryPressed <span style="color:#B45309;font-family:var(--sans);font-size:11px;font-weight:600">proposed</span></td><td class="tk"><span class="sw" style="background:${prop.bgTertiaryPressed}"></span>${prop.bgTertiaryPressed} (gray.200)</td></tr>`;
-
-// nav highlight
-const links=[...document.querySelectorAll('#nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});targets.forEach(t=>io.observe(t));}
 })();
 </script>

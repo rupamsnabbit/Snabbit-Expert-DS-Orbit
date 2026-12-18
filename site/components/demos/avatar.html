@@ -1,0 +1,44 @@
+<style>
+#demo-avatar .av{display:flex;align-items:center;justify-content:center;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);color:var(--color-text-brand-on-bg-fill);overflow:hidden;transition:width var(--dur) var(--ease),height var(--dur) var(--ease)}
+#demo-avatar{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-avatar .av.person{background:var(--color-bg-fill-secondary);color:var(--color-icon-secondary)}
+#demo-avatar .av.expert{background:var(--color-bg-surface-success);color:var(--color-icon-success)}
+#demo-avatar .av.s-XSmall{width:24px;height:24px}
+#demo-avatar .av.s-Small{width:36px;height:36px}
+#demo-avatar .av.s-Medium{width:48px;height:48px}
+#demo-avatar .av.s-Large{width:64px;height:64px}
+#demo-avatar .av.s-XLarge{width:80px;height:80px}
+#demo-avatar .av.s-XXLarge{width:116px;height:116px}
+#demo-avatar .s-XSmall .ini{font-size:var(--text-body-xs-semibold-size);line-height:var(--text-body-xs-semibold-line);font-weight:var(--text-body-xs-semibold-weight);letter-spacing:var(--text-body-xs-semibold-tracking)}
+#demo-avatar .s-Small .ini{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-avatar .s-Medium .ini{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking)}
+#demo-avatar .s-Large .ini{font-size:var(--text-heading-xl-size);line-height:var(--text-heading-xl-line);font-weight:var(--text-heading-xl-weight);letter-spacing:var(--text-heading-xl-tracking)}
+#demo-avatar .s-XLarge .ini{font-size:var(--text-heading-2xl-size);line-height:var(--text-heading-2xl-line);font-weight:var(--text-heading-2xl-weight);letter-spacing:var(--text-heading-2xl-tracking)}
+#demo-avatar .s-XXLarge .ini{font-size:var(--text-display-md-size);line-height:var(--text-display-md-line);font-weight:var(--text-display-md-weight);letter-spacing:var(--text-display-md-tracking)}
+/* the Profile icon: 14, 22, 29 and 38 in the four drawn sizes; the two larger sizes keep the same share of the circle */
+#demo-avatar .s-XSmall svg{width:14px;height:14px}
+#demo-avatar .s-Small svg{width:22px;height:22px}
+#demo-avatar .s-Medium svg{width:29px;height:29px}
+#demo-avatar .s-Large svg{width:38px;height:38px}
+#demo-avatar .s-XLarge svg{width:48px;height:48px}
+#demo-avatar .s-XXLarge svg{width:69px;height:69px}
+@media (prefers-reduced-motion:reduce){#demo-avatar .av{transition:none}}
+</style>
+<script>
+(function () {
+  const PROFILE = '<svg viewBox="13 13 38 38" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M22.5 23.8572C22.5 18.6105 26.7533 14.3572 32 14.3572C37.2467 14.3572 41.5 18.6105 41.5 23.8572C41.5 29.1039 37.2467 33.3572 32 33.3572C26.7533 33.3572 22.5 29.1039 22.5 23.8572ZM31.9997 36.0715C24.0937 36.0715 17.3186 40.8999 14.4564 47.7635C14.2817 48.1823 14.3279 48.6609 14.5796 49.0384C14.8313 49.416 15.2551 49.6429 15.709 49.6429H48.2903C48.7441 49.6429 49.1681 49.416 49.4197 49.0384C49.6713 48.6609 49.7177 48.1823 49.5429 47.7635C46.6807 40.8999 39.9056 36.0715 31.9997 36.0715Z"/></svg>';
+  OrbitDemo.mount('demo-avatar', {
+    props: [
+      { name: 'Artwork', values: ['Expert', 'Generic letters', 'Generic person'], default: 'Generic letters' },
+      { name: 'Size', values: ['XSmall', 'Small', 'Medium', 'Large', 'XLarge', 'XXLarge'], default: 'XSmall' },
+    ],
+    // XLarge and XXLarge are drawn for Generic letters only
+    drawn: s => s.Artwork === 'Generic letters' || !/^X+Large$/.test(s.Size),
+    render: s => {
+      const kind = s.Artwork === 'Generic letters' ? '' : s.Artwork === 'Generic person' ? ' person' : ' expert';
+      const label = s.Artwork === 'Generic letters' ? 'Avatar, initials AB' : 'Avatar';
+      return `<div class="av s-${s.Size}${kind}" role="img" aria-label="${label}">${s.Artwork === 'Generic letters' ? '<span class="ini">AB</span>' : PROFILE}</div>`;
+    },
+  });
+})();
+</script>

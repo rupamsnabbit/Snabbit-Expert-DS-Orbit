@@ -1,0 +1,38 @@
+<style>
+#demo-switch .sw{display:flex;align-items:center;width:52px;height:48px;padding:var(--space-200) var(--space-0)}
+#demo-switch .sw .track{position:relative;width:52px;height:32px;border-radius:var(--border-radius-full);padding:var(--space-050);background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease)}
+#demo-switch .sw .knob{position:absolute;top:2px;left:22px;width:28px;height:28px;border-radius:50%;background:var(--color-bg-surface);box-shadow:var(--shadow-lowest);transition:left var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-switch .sw[aria-checked="false"] .track{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-switch .sw[aria-checked="false"] .knob{left:3px}
+#demo-switch .sw:disabled .track{background:var(--color-bg-fill-brand-disabled)}
+#demo-switch .sw[aria-checked="false"]:disabled .track{background:var(--color-bg-fill-disabled)}
+/* Android + web */
+#demo-switch .sw.aw{width:36px;padding:var(--space-350) var(--space-0)}
+#demo-switch .sw.aw .track{width:36px;height:20px;padding:0;background:none;box-shadow:none;border-radius:0}
+#demo-switch .sw.aw .bar{position:absolute;left:1px;top:3px;width:34px;height:14px;border-radius:var(--border-radius-full);background:var(--color-bg-surface-brand);transition:background var(--dur) var(--ease)}
+#demo-switch .sw.aw .knob{top:0;left:16px;width:20px;height:20px;background:var(--color-bg-fill-brand)}
+#demo-switch .sw.aw[aria-checked="false"] .bar{background:var(--color-bg-fill-secondary);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border-selected)}
+#demo-switch .sw.aw[aria-checked="false"] .knob{left:0;background:var(--color-bg-surface)}
+#demo-switch .sw.aw:disabled .bar{background:var(--color-bg-fill-disabled)}
+#demo-switch .sw.aw:disabled .knob{background:var(--color-bg-fill-brand-disabled)}
+#demo-switch .sw.aw[aria-checked="false"]:disabled .knob{background:var(--color-bg-surface-disabled)}
+#demo-switch .sw:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px;border-radius:var(--border-radius-full)}
+#demo-switch{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+</style>
+<script>
+OrbitDemo.mount('demo-switch', {
+  props: [
+    { name: 'Platform', values: ['iOS', 'Android + web'], default: 'iOS' },
+    { name: 'Selected', values: ['On', 'Off'], default: 'On' },
+    { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+  ],
+  render: s => `<button type="button" class="sw${s.Platform === 'iOS' ? '' : ' aw'}" role="switch" aria-label="Switch" aria-checked="${s.Selected === 'On'}"${s.State === 'Disabled' ? ' disabled' : ''}><span class="track">${s.Platform === 'iOS' ? '' : '<span class="bar"></span>'}<span class="knob"></span></span></button>`,
+  after: (stage, s, api) => {
+    stage.querySelector('.sw').addEventListener('click', e => {
+      // flip in place so the knob travels, then sync the controls
+      const on = s.Selected !== 'On'; e.currentTarget.setAttribute('aria-checked', on);
+      setTimeout(() => api.set({ Selected: on ? 'On' : 'Off' }), 160);
+    });
+  },
+});
+</script>

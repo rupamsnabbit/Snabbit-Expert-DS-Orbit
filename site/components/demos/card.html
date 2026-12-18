@@ -1,0 +1,68 @@
+<style>
+#demo-card{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-card .card{width:375px;max-width:100%;display:flex;flex-direction:column;background:var(--color-bg-surface);overflow:hidden}
+#demo-card .card.iso{border-radius:var(--border-radius-card);border:var(--border-width-050) solid var(--color-border)}
+#demo-card .card.artbg:not(.load){background:var(--color-bg-surface-brand);border:0}
+#demo-card .card .conn{height:8px;flex:none;background:var(--color-bg-fill-secondary)}
+#demo-card .card .body{display:flex;flex-direction:column;gap:var(--space-card-gap);padding:var(--space-card-padding) var(--space-0)}
+#demo-card .card .cf{display:flex;align-items:flex-start}
+#demo-card .card .cl{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-300)}
+#demo-card .card .li{padding:var(--space-0) var(--space-400);display:flex}
+#demo-card .card .heading{margin:0;color:var(--color-text);font-size:var(--text-heading-xl-size);line-height:var(--text-heading-xl-line);font-weight:var(--text-heading-xl-weight);letter-spacing:var(--text-heading-xl-tracking)}
+#demo-card .card .para{margin:0;color:var(--color-text-secondary);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking)}
+#demo-card .card .af{flex:none;padding-right:var(--space-400)}
+#demo-card .card .at{width:56px;height:56px;border-radius:var(--border-radius-full);background:var(--color-bg-surface-brand);color:var(--color-icon-brand);display:flex;align-items:center;justify-content:center}
+#demo-card .card .at svg{width:24px;height:24px}
+#demo-card .card .bi{padding:var(--space-0) var(--space-400);display:flex}
+#demo-card .card .btn{display:flex;align-items:center;height:var(--size-control-lg);padding:var(--space-150) var(--space-0);border-radius:var(--border-radius-button-full)}
+#demo-card .card .btn .in{padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-card .card .btn:active .in{background:var(--color-bg-fill-secondary-selected)}
+#demo-card .card .btn:focus-visible,#demo-card .card .play:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-card .card .mi{padding:var(--space-0) var(--space-400)}
+#demo-card .card .crop{height:216px;border-radius:var(--border-radius-300);background:var(--color-bg-fill-secondary);color:var(--color-icon-secondary);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#demo-card .card .crop.small{height:142px}
+#demo-card .card .crop>svg{width:40px;height:40px}
+#demo-card .card .play{width:48px;height:48px;padding:var(--space-300);border-radius:var(--border-radius-full);background:var(--color-bg-overlay);color:var(--color-icon-inverse)}
+#demo-card .card .play svg{width:24px;height:24px}
+#demo-card .card .area{height:200px}
+#demo-card .card .sk{display:block;flex:none;max-width:100%;background:var(--color-bg-fill-secondary);border-radius:var(--border-radius-100)}
+#demo-card .card .sk.h{width:200px;height:32px}
+#demo-card .card .sk.p{width:280px;height:24px}
+#demo-card .card .skb{padding:var(--space-150) var(--space-0)}
+#demo-card .card .skb .sk{width:80px;height:36px;border-radius:var(--border-radius-full)}
+#demo-card .card.load .at{background:var(--color-bg-fill-secondary)}
+@media (prefers-reduced-motion:reduce){#demo-card .card .btn .in{transition:none}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-card').dataset.stage = 'bg';
+  const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M0.857178 3.42861C0.857178 2.00844 2.00844 0.857178 3.42861 0.857178H20.5715C21.9916 0.857178 23.1429 2.00844 23.1429 3.42861V8.01508C23.1429 14.8588 18.7636 20.9347 12.2711 23.0988C12.0951 23.1576 11.9049 23.1576 11.729 23.0988C5.23644 20.9347 0.857178 14.8588 0.857178 8.01508V3.42861ZM18.1039 7.71137C18.5755 7.18065 18.5279 6.36799 17.9971 5.89623C17.4664 5.42448 16.6537 5.47229 16.1819 6.00302L10.1108 12.8331L7.62861 10.9715C7.06054 10.5454 6.25466 10.6606 5.82861 11.2286C5.40255 11.7967 5.51769 12.6026 6.08575 13.0286L9.51432 15.6001C10.0493 16.0013 10.8025 15.9254 11.2467 15.4257L18.1039 7.71137Z"/></svg>';
+  const CAMERA = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12.3464 3.55075C12.6046 3.12046 13.0696 2.85718 13.5714 2.85718H26.4286C26.9304 2.85718 27.3954 3.12046 27.6536 3.55075L31.5231 10H35.7143C36.8509 10 37.9411 10.4516 38.7449 11.2553C39.5486 12.059 40 13.1491 40 14.2857V32.8572C40 33.9937 39.5486 35.084 38.7449 35.8877C37.9411 36.6915 36.8509 37.1429 35.7143 37.1429H4.28571C3.14906 37.1429 2.05898 36.6915 1.25526 35.8877C0.451529 35.084 0 33.9937 0 32.8572V14.2857C0 13.1491 0.451529 12.059 1.25526 11.2553C2.05898 10.4516 3.14906 10 4.28571 10H8.47686L12.3464 3.55075ZM12.1429 22.2322C12.1429 17.8928 15.6606 14.375 20 14.375C24.3394 14.375 27.8571 17.8928 27.8571 22.2322C27.8571 26.5715 24.3394 30.0892 20 30.0892C15.6606 30.0892 12.1429 26.5715 12.1429 22.2322Z"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M5.14768 0.857178C4.66835 0.857178 4.19704 0.979259 3.77814 1.21175C3.35118 1.42962 2.99079 1.75875 2.73515 2.16454C2.47561 2.5765 2.33396 3.0517 2.32556 3.53853L2.32544 20.4468L2.32556 20.4616C2.33396 20.9484 2.47561 21.4236 2.73515 21.8356C2.99079 22.2413 3.35118 22.5705 3.77814 22.7884C4.19704 23.0208 4.66835 23.1429 5.14768 23.1429C5.6342 23.1429 6.11245 23.0171 6.53603 22.7777C6.54589 22.7723 6.55563 22.7664 6.56524 22.7604L20.2388 14.3034C20.6631 14.0891 21.0212 13.7631 21.2743 13.3601C21.5362 12.9431 21.6752 12.4607 21.6752 11.9683C21.6752 11.4759 21.5362 10.9935 21.2743 10.5766C21.0209 10.1732 20.6623 9.84689 20.2375 9.63256L6.56279 1.23806C6.55398 1.23264 6.54505 1.22738 6.53603 1.22229C6.11245 0.98295 5.6342 0.857178 5.14768 0.857178Z"/></svg>';
+  OrbitDemo.mount('demo-card', {
+    // the templates have no component properties: the three parts of the component name are the axes
+    props: [
+      { name: 'Context', values: ['Isolated', 'Feed'], default: 'Isolated' },
+      { name: 'Layout', values: ['Artwork trailing', 'Media top', 'Media middle', 'Media bottom', 'Artwork background'], default: 'Artwork trailing' },
+      { name: 'State', values: ['Enabled', 'Loading'], default: 'Enabled' },
+    ],
+    variant: s => `Card / ${s.Context} / ${s.Layout} / ${s.State}`,
+    render: s => {
+      const load = s.State === 'Loading', feed = s.Context === 'Feed', L = s.Layout;
+      const content = `<div class="cf"><div class="cl">
+          <div class="li">${load ? '<span class="sk h"></span>' : '<p class="heading">Today\'s earnings</p>'}</div>
+          <div class="li">${load ? '<span class="sk p"></span>' : '<p class="para">3 jobs completed</p>'}</div>
+        </div><div class="af"><div class="at">${load ? '' : SHIELD}</div></div></div>`;
+      const button = `<div class="bi">${load ? '<span class="skb"><span class="sk"></span></span>' : '<button type="button" class="btn"><span class="in">View details</span></button>'}</div>`;
+      const media = (kind, small) => `<div class="mi"><div class="crop${small ? ' small' : ''}">${load ? '' : kind === 'Video' ? `<button type="button" class="play" aria-label="Play video">${PLAY}</button>` : CAMERA}</div></div>`;
+      const parts = L === 'Media top' ? media('Photo') + content + button
+        : L === 'Media middle' ? content + media('Video') + button
+        : L === 'Media bottom' ? content + button + media('Photo', true)
+        : L === 'Artwork background' ? content + '<div class="area"></div>' + button
+        : content + button;
+      const conn = feed ? '<div class="conn"></div>' : '';
+      return `<div class="card ${feed ? 'feed' : 'iso'}${L === 'Artwork background' ? ' artbg' : ''}${load ? ' load' : ''}"${load ? ' aria-busy="true"' : ''}>${conn}<div class="body">${parts}</div>${conn}</div>`;
+    },
+  });
+})();
+</script>

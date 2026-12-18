@@ -1,0 +1,35 @@
+<style>
+#demo-progress-pill-determinate{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-progress-pill-determinate .pp{position:relative;display:flex;align-items:center;justify-content:center}
+#demo-progress-pill-determinate .pp svg{position:absolute;inset:0}
+#demo-progress-pill-determinate .base{stroke:var(--color-icon-inverse-secondary)}
+#demo-progress-pill-determinate .prog{stroke:var(--color-icon-brand);transition:stroke-dashoffset var(--dur) var(--ease)}
+#demo-progress-pill-determinate .val{position:relative;color:var(--color-text);text-align:center;font-variant-numeric:tabular-nums;font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-progress-pill-determinate .pp.v2 .val{font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+#demo-progress-pill-determinate .pp.v3 .val{font-size:var(--text-body-sm-medium-size);line-height:var(--text-body-sm-medium-line);font-weight:var(--text-body-sm-medium-weight);letter-spacing:var(--text-body-sm-medium-tracking)}
+@media (prefers-reduced-motion:reduce){#demo-progress-pill-determinate .prog{transition:none}}
+</style>
+<script>
+(function () {
+  // box w, h, stroke weight, and the end-cap radii of the stroked outline, as drawn
+  const V = { Default: ['v1', 95, 48, 8, 19.447, 20], Variant2: ['v2', 78, 36, 4, 15.417, 16], Variant3: ['v3', 64, 26, 2, 11.373, 12] };
+  let prev = 100;
+  OrbitDemo.mount('demo-progress-pill-determinate', {
+    props: [
+      { name: 'Property 1', values: ['Default', 'Variant2', 'Variant3'], default: 'Default' },
+      // not a Figma property: the value text and the Progress path are edited by hand in Figma
+      { name: 'Progress', label: 'Progress (%)', type: 'number', min: 0, max: 100, step: 1, default: 100 },
+    ],
+    render: s => {
+      const [cls, w, h, sw, rx, ry] = V[s['Property 1']], o = sw / 2, W = w - sw, H = h - sw;
+      // the outline starts at the top centre and runs clockwise, as the Progress layer does
+      const d = `M${o + W / 2} ${o}H${o + W - rx}A${rx} ${ry} 0 0 1 ${o + W - rx} ${o + H}H${o + rx}A${rx} ${ry} 0 0 1 ${o + rx} ${o}Z`;
+      return `<div class="pp ${cls}" style="width:${w}px;height:${h}px" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.Progress}"><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true"><path class="base" d="${d}" stroke-width="${sw}"/><path class="prog" d="${d}" stroke-width="${sw}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - prev}"/></svg><span class="val">${s.Progress}%</span></div>`;
+    },
+    after: (stage, s) => {
+      const p = stage.querySelector('.prog'); p.getBoundingClientRect();
+      p.setAttribute('stroke-dashoffset', 100 - s.Progress); prev = s.Progress;
+    },
+  });
+})();
+</script>

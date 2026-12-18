@@ -1,0 +1,30 @@
+<style>
+#demo-radio{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-radio .rd{display:flex;width:24px;height:24px;padding:var(--space-050);border-radius:var(--border-radius-full)}
+#demo-radio .rd .outer{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:var(--border-radius-full);background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-selected);transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-radio .rd .dot{width:8px;height:8px;border-radius:50%;background:var(--color-icon-brand-on-bg-fill);transform:scale(0);transition:transform var(--dur) var(--ease)}
+#demo-radio .rd:disabled .outer{background:var(--color-bg-surface-disabled);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-disabled)}
+#demo-radio .rd[aria-checked="true"] .outer{background:var(--color-bg-fill-brand);box-shadow:none}
+#demo-radio .rd[aria-checked="true"] .dot{transform:scale(1)}
+#demo-radio .rd[aria-checked="true"]:disabled .outer{background:var(--color-bg-fill-brand-disabled);box-shadow:none}
+#demo-radio .rd[aria-checked="true"]:disabled .dot{background:var(--color-icon-brand-on-bg-fill-disabled)}
+#demo-radio .rd:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-radio .rd .outer,#demo-radio .rd .dot{transition:none}}
+</style>
+<script>
+OrbitDemo.mount('demo-radio', {
+  props: [
+    { name: 'Selected', values: ['True', 'False'], default: 'True' },
+    { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+  ],
+  render: s => `<button type="button" class="rd" role="radio" aria-label="Radio" aria-checked="${s.Selected === 'True'}"${s.State === 'Disabled' ? ' disabled' : ''}><span class="outer"><span class="dot"></span></span></button>`,
+  after: (stage, s, api) => {
+    // a radio selects and stays selected: only another radio in its set, or the Selected control here, clears it
+    stage.querySelector('.rd').addEventListener('click', e => {
+      if (s.Selected === 'True') return;
+      e.currentTarget.setAttribute('aria-checked', 'true');
+      setTimeout(() => api.set({ Selected: 'True' }), 160);
+    });
+  },
+});
+</script>

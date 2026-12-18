@@ -1,0 +1,526 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Colour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Colour</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="orbit.html">Orbit · getting started</a><a class="on" href="color.html">Colour</a><a href="typography.html">Typography</a><a href="spacing.html">Spacing</a><a href="sizing.html">Sizing</a><a href="border-radius.html">Border and radius</a><a href="elevation.html">Elevation</a><a href="grid-layout.html">Grid and layout</a><a href="index.html">Tokens</a><a href="icons.html">Icons</a><div class="grp">Expert app</div><a href="principles.html">Principles</a><a href="extending.html">Extending</a><a href="assets.html">Assets</a><a href="motion.html">Motion</a><a href="type.html">Type · four scripts</a><a href="accessibility.html">Accessibility</a><a href="content.html">Content</a><div class="grp">Components</div><a href="components/artwork.html">Artwork</a><a href="components/avatar.html">Avatar</a><a href="components/banner.html">Banner</a><a href="components/bottom-navigation.html">Bottom navigation</a><a href="components/button-group.html">Button group</a><a href="components/button.html">Button</a><a href="components/card.html">Card</a><a href="components/check.html">Check</a><a href="components/country-field.html">Country field</a><a href="components/dialog.html">Dialog</a><a href="components/divider.html">Divider</a><a href="components/empty-state.html">Empty state</a><a href="components/field-group.html">Field group</a><a href="components/file-drop.html">File drop</a><a href="components/grabber-list.html">Grabber - List</a><a href="components/hint-badge.html">Hint badge</a><a href="components/list-heading.html">List heading</a><a href="components/list-item-control.html">List item: control</a><a href="components/list-item-core.html">List item: core</a><a href="components/menu-item.html">Menu item</a><a href="components/menu.html">Menu</a><a href="components/message-card-carousel.html">Message card - Carousel</a><a href="components/message-card.html">Message card</a><a href="components/modal-full-screen.html">Modal full screen</a><a href="components/modal-overlay.html">Modal overlay</a><a href="components/modal-sheet.html">Modal sheet</a><a href="components/navigation-header.html">Navigation header</a><a href="components/notification-badge.html">Notification badge</a><a href="components/page-controls.html">Page controls</a><a href="components/password-field.html">Password field</a><a href="components/pin-code.html">PIN code</a><a href="components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="components/progress-circle.html">Progress circle</a><a href="components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="components/progress-steps.html">Progress steps</a><a href="components/radio.html">Radio</a><a href="components/search-field.html">Search field</a><a href="components/segmented-slider.html">Segmented slider (Beta)</a><a href="components/select.html">Select</a><a href="components/shared-parts.html">Shared parts</a><a href="components/sheet-header.html">Sheet header</a><a href="components/side-navigation-item.html">Side navigation item</a><a href="components/slider.html">Slider (Beta)</a><a href="components/snackbar.html">Snackbar</a><a href="components/star-rating.html">Star rating</a><a href="components/stepper-field.html">Stepper field</a><a href="components/stepper.html">Stepper</a><a href="components/switch.html">Switch</a><a href="components/system-banner.html">System banner</a><a href="components/tabs.html">Tabs</a><a href="components/tag.html">Tag</a><a href="components/text-area.html">Text area</a><a href="components/text-field.html">Text field</a><a href="components/tile.html">Tile</a><a href="components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="pattern-new-job-alert.html">New job arrives</a><a href="pattern-check-in-out.html">Check in · work · check out</a><a href="pattern-payout.html">Payout</a><a href="pattern-onboarding.html">Onboarding · go-live</a><a href="pattern-error-recovery.html">When something goes wrong</a><a href="pattern-permissions.html">Asking for permission</a><a href="pattern-first-run.html">First run</a><a href="pattern-earnings.html">Earnings</a><a href="pattern-after-sos.html">After SOS</a><a href="pattern-offline.html">Offline</a><a href="pattern-notification-centre.html">Notifications · stories</a><a href="pattern-referral.html">Referral</a><div class="grp">Research</div><a href="benchmark.html">Benchmark</a><a href="audit.html">Figma audit</a><a href="roadmap.html">Roadmap</a><a href="governance.html">Governance</a><a href="changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#rules">Rules</a><a href="#choosing-a-token">Choosing a token</a><a class="sub" href="#by-group">By group</a><a class="sub" href="#text-and-icons">Text and icons</a><a class="sub" href="#status">Status</a><a class="sub" href="#interactive-fills">Interactive fills</a><a class="sub" href="#borders-on-inputs">Borders on inputs</a><a class="sub" href="#gradients">Gradients</a><a href="#how-colour-tokens-are-structured">How colour tokens are structured</a><a class="sub" href="#what-expert-resolves-to">What Expert resolves to</a><a href="#examples">Examples</a><a class="sub" href="#semantic-colour-in-a-product-surface">Semantic colour in a product surface</a><a class="sub" href="#modes">Modes</a><a class="sub" href="#text-and-icon-hierarchy">Text and icon hierarchy</a><a class="sub" href="#status-colours">Status colours</a><a class="sub" href="#input-states">Input states</a><a class="sub" href="#overlay-and-brand-gradient">Overlay and brand gradient</a><a class="sub" href="#do-and-don-t">Do and don't</a><a href="#in-figma">In Figma</a><a href="#review-notes">Review notes</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from foundations/color.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Color</h1>
+      <p class="lede">Colour gives Snabbit products their identity, communicates status and builds hierarchy. Every colour comes from a 16-step primitive ramp and is applied through purpose-named semantic tokens.</p>
+      
+    </header>
+    
+    
+    <h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Design with semantic tokens.</strong> Primitive tokens hold the raw palette; semantic tokens alias them, and components and screens bind to semantic tokens only.</li>
+<li><strong>Apply a semantic token to every UI property.</strong> Each element names its purpose (<code>Color/bg/surface/surface</code>, <code>Color/text/text</code>, <code>Color/border/border</code>, <code>Color/bg/fill/fill-brand</code>), not its colour.</li>
+<li><strong>Do not bind to primitive ramps.</strong> Ramps such as <code>Color/Primary/10</code> or <code>Color/Neutral/13</code> are hidden from publishing for this reason; they exist only to feed semantic tokens.</li>
+<li><strong>Do not hardcode colour values.</strong> Do not create a new colour token either without raising it for review.</li>
+<li><strong>Use <code>Color/text/text</code> and <code>Color/text/text-secondary</code> for most content.</strong> Inverse tokens are for content placed on <code>Color/bg/bg-inverse</code> or <code>Color/bg/fill/fill-inverse</code>.</li>
+<li><strong>Pair status tokens by emphasis.</strong> Low emphasis sits on a <code>Color/bg/surface/surface-*</code> token with the matching <code>Color/text/text-*</code>; high emphasis sits on a <code>Color/bg/fill/fill-*</code> token with the matching <code>*-on-bg-fill</code> text and icon tokens.</li>
+<li><strong>On <code>Color/bg/fill/fill-warning</code> use dark text and icons.</strong> Use <code>Color/text/text</code> and <code>Color/icon/icon</code>; <code>Color/text/text-warning-on-bg-fill</code> does not meet contrast on <code>Color/Status/Warning/6</code>.</li>
+<li><strong>Put <code>Color/bg/overlay</code> behind sheets and modals.</strong> It is the scrim behind bottom sheets, modals and action sheets.</li>
+<li><strong>Check the design in each mode before handoff.</strong> Semantic names never change between modes; set explicit modes on the frame to preview Expert (see <code>foundations/orbit.md</code>).</li>
+</ul>
+<h2 id="choosing-a-token">Choosing a token</h2>
+<h3 id="by-group">By group</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Token group</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page-level backgrounds and the modal scrim</td>
+<td><code>Color/bg/bg</code>, <code>Color/bg/bg-inverse</code>, <code>Color/bg/overlay</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Containers that hold content: cards, sheets, banners and selected rows</td>
+<td><code>Color/bg/surface/*</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td>Solid fills for interactive elements: buttons, tags, toggles and high-emphasis status</td>
+<td><code>Color/bg/fill/*</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td>Text colours, including links and <code>*-on-bg-fill</code> text for use on solid fills</td>
+<td><code>Color/text/*</code> and <code>Color/text/link/*</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td>Icon colours, including <code>*-on-bg-fill</code> icons for status fills and the rating star</td>
+<td><code>Color/icon/*</code></td>
+<td>22</td>
+</tr>
+<tr>
+<td>Strokes and dividers. The <code>*-strong</code> tokens are visible outlines for input validation states</td>
+<td><code>Color/border/*</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td>Gradient stops used by the two brand gradient paint styles</td>
+<td><code>Color/gradient/*</code></td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="text-and-icons">Text and icons</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Most content</td>
+<td><code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Supporting content</td>
+<td><code>Color/text/text-secondary</code></td>
+</tr>
+<tr>
+<td>Disabled text</td>
+<td><code>Color/text/text-disabled</code></td>
+</tr>
+<tr>
+<td>Inline link</td>
+<td><code>Color/text/link/link</code></td>
+</tr>
+<tr>
+<td>Text on <code>Color/bg/bg-inverse</code> or <code>Color/bg/fill/fill-inverse</code></td>
+<td><code>Color/text/text-inverse</code></td>
+</tr>
+<tr>
+<td>Supporting text on an inverse background</td>
+<td><code>Color/text/text-inverse-secondary</code></td>
+</tr>
+<tr>
+<td>Link on an inverse background</td>
+<td><code>Color/text/link/link-inverse</code></td>
+</tr>
+<tr>
+<td>Icon on a brand fill (primary button, brand banners)</td>
+<td><code>Color/icon/icon-brand-on-bg-fill</code></td>
+</tr>
+<tr>
+<td>Icon on a disabled brand fill</td>
+<td><code>Color/icon/icon-brand-on-bg-fill-disabled</code></td>
+</tr>
+<tr>
+<td>Filled star in a rating</td>
+<td><code>Color/icon/icon-rating</code></td>
+</tr>
+<tr>
+<td>Icon on a status fill (high-emphasis banners, badges, tags)</td>
+<td><code>Color/icon/icon-&lt;status&gt;-on-bg-fill</code>, mirroring <code>Color/text/text-&lt;status&gt;-on-bg-fill</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="status">Status</h3>
+<p>The seven statuses are info, success, caution, warning, critical, emphasis and bonus.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Emphasis</th>
+<th>Background</th>
+<th>Text</th>
+<th>Icon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td><code>Color/bg/surface/surface-&lt;status&gt;</code></td>
+<td><code>Color/text/text-&lt;status&gt;</code></td>
+<td><code>Color/icon/icon-&lt;status&gt;</code></td>
+</tr>
+<tr>
+<td>High</td>
+<td><code>Color/bg/fill/fill-&lt;status&gt;</code></td>
+<td><code>Color/text/text-&lt;status&gt;-on-bg-fill</code></td>
+<td><code>Color/icon/icon-&lt;status&gt;-on-bg-fill</code></td>
+</tr>
+<tr>
+<td>High, warning only</td>
+<td><code>Color/bg/fill/fill-warning</code></td>
+<td><code>Color/text/text</code></td>
+<td><code>Color/icon/icon</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no <code>Color/icon/icon-warning-on-bg-fill</code> token.</p>
+<h3 id="interactive-fills">Interactive fills</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary button fill</td>
+<td><code>Color/bg/fill/fill-brand</code></td>
+</tr>
+<tr>
+<td>Pressed fill for destructive buttons</td>
+<td><code>Color/bg/fill/fill-critical-selected</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="borders-on-inputs">Borders on inputs</h3>
+<p>The foundation defines these border tokens for input states:</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard focus ring</td>
+<td><code>Color/border/border-focus</code>, with <code>Border/border-width-focus</code></td>
+</tr>
+<tr>
+<td>Visible outline for error or invalid inputs</td>
+<td><code>Color/border/border-critical-strong</code></td>
+</tr>
+<tr>
+<td>Visible outline for success or valid inputs</td>
+<td><code>Color/border/border-success-strong</code></td>
+</tr>
+<tr>
+<td>The remaining states</td>
+<td><code>Color/border/border-secondary</code>, <code>Color/border/border-selected</code>, <code>Color/border/border-disabled</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The page does not say which of the last three belongs to which state, and the Text field component does not bind any of these today; see Review notes.</p>
+<h3 id="gradients">Gradients</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Style</th>
+<th>Built from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brand gradient, horizontal</td>
+<td><code>Gradient/brand-horizontal</code></td>
+<td><code>Color/gradient/brand-horizontal/step-1</code>, <code>Color/gradient/brand-horizontal/step-2</code></td>
+</tr>
+<tr>
+<td>Brand gradient, vertical</td>
+<td><code>Gradient/brand-vertical</code></td>
+<td><code>Color/gradient/brand-vertical/step-1</code>, <code>Color/gradient/brand-vertical/step-2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every token, what it points at and its Expert value are in <code>tokens/DESIGN_TOKENS.md</code>.</p>
+<h2 id="how-colour-tokens-are-structured">How colour tokens are structured</h2>
+<p>Two variable collections, each with a value per mode. Semantic tokens alias primitives; components and screens bind to semantic tokens only.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Example</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primitive token</td>
+<td><code>Color/Primary/10</code></td>
+<td>Raw value. Hidden from publishing.</td>
+</tr>
+<tr>
+<td>Semantic token</td>
+<td><code>Color/bg/fill/fill-brand</code></td>
+<td>Purpose. Aliases <code>Color/Primary/10</code>.</td>
+</tr>
+<tr>
+<td>Applied in UI</td>
+<td>Primary button fill</td>
+<td>Components bind the semantic token.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Groups</th>
+<th>Tokens</th>
+<th>Published</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Primitive tokens</em>, Color</td>
+<td>Primary, Neutral, Black (alpha), White (alpha), and Status: Info, Success, Caution, Warning, Critical, Emphasis, Bonus</td>
+<td>176, in 11 ramps of 16 steps</td>
+<td>No, hidden</td>
+</tr>
+<tr>
+<td><em>Semantic tokens</em>, Color</td>
+<td>bg, surface, fill, overlay, text, link, icon, border, gradient</td>
+<td>102</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-expert-resolves-to">What Expert resolves to</h3>
+<ul>
+<li>Expert uses the cooler-grey Neutral ramp. Brand, status, Black and White ramps are the same in every mode.</li>
+<li><code>Color/text/text</code> points at <code>Color/Neutral/14</code> and <code>Color/text/text-secondary</code> at <code>Color/Neutral/12</code> in Expert. These two are the only semantic aliases that differ by mode.</li>
+<li>The Expert typeface is Outfit (see <code>foundations/typography.md</code>).</li>
+<li>Orbit also has a Snabbit Consumer mode with its own neutral values; it is not in this repository.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<h3 id="semantic-colour-in-a-product-surface">Semantic colour in a product surface</h3>
+<p>A booking card built only from semantic tokens. The card frame binds <code>Color/bg/bg</code>, <code>Color/bg/surface/surface</code>, <code>Color/border/border</code>, <code>Color/text/text</code>, <code>Color/text/text-secondary</code>, <code>Color/text/link/link</code> and <code>Border/border-radius-card</code>.</p>
+<p>Components: Button (Rect, Primary and Secondary, Medium) and Tag (Display, Secondary, Green). The tokens listed are the ones the card frame binds itself; the components carry their own brand fill, secondary fill and status tokens.</p>
+<h3 id="modes">Modes</h3>
+<p>The same booking card in two frames with explicit modes on both collections. The Button and Tag instances inherit the explicit mode set on each preview frame. Semantic names never change.</p>
+<h3 id="text-and-icon-hierarchy">Text and icon hierarchy</h3>
+<p>Two panels. On a surface: <code>Color/text/text</code>, <code>Color/text/text-secondary</code>, <code>Color/text/text-disabled</code> and <code>Color/text/link/link</code>. On an inverse background: <code>Color/text/text-inverse</code>, <code>Color/text/text-inverse-secondary</code> and <code>Color/text/link/link-inverse</code>.</p>
+<h3 id="status-colours">Status colours</h3>
+<p>One row per status, each with a low-emphasis and a high-emphasis Tag, then two Banners: a low-emphasis positive one ("Booking confirmed") and a high-emphasis negative one ("Payment failed"). The high-emphasis warning Tag carries dark text and icon. Bonus has no Tag colour, so its row stays a token sample: <code>Color/bg/surface/surface-bonus</code> with <code>Color/text/text-bonus</code>, and <code>Color/bg/fill/fill-bonus</code> with <code>Color/text/text-bonus-on-bg-fill</code>.</p>
+<p>Components: Tag (Display, Secondary and Primary, Small) and Banner (Low Positive, High Negative).</p>
+<h3 id="input-states">Input states</h3>
+<p>Text field (Medium; Label and Hint off) in each state, labelled with the colour tokens its field shell binds today.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What the component binds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Fill <code>Color/bg/fill/fill-secondary</code>, no stroke</td>
+</tr>
+<tr>
+<td>Hover or pressed</td>
+<td>Fill <code>Color/bg/fill/fill-selected</code>, no stroke</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Stroke <code>Color/bg/fill/fill-brand</code></td>
+</tr>
+<tr>
+<td>Error</td>
+<td>Stroke <code>Color/bg/fill/fill-critical</code></td>
+</tr>
+<tr>
+<td>Success</td>
+<td>Stroke <code>Color/bg/fill/fill-success</code></td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Fill <code>Color/bg/surface/surface-disabled</code>, no stroke</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="overlay-and-brand-gradient">Overlay and brand gradient</h3>
+<p>A Modal sheet (Artwork none) over a <code>Color/bg/overlay</code> scrim, and two swatches for <code>Gradient/brand-horizontal</code> and <code>Gradient/brand-vertical</code>.</p>
+<h3 id="do-and-don-t">Do and don't</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do</td>
+<td>Apply semantic tokens (surface, text, border, brand fill and so on) to every UI property.</td>
+</tr>
+<tr>
+<td>Do</td>
+<td>Check designs in each mode before handoff.</td>
+</tr>
+<tr>
+<td>Don't</td>
+<td>Bind components to primitive ramps such as <code>Color/Primary/10</code> or <code>Color/Neutral/13</code>. They are hidden from publishing for this reason.</td>
+</tr>
+<tr>
+<td>Don't</td>
+<td>Hardcode colour values or create a new colour token without raising it for review.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-figma">In Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>🌈 Color (<code>2989:2</code>)</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td><em>Primitive tokens</em>, <em>Semantic tokens</em></td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td>176 primitive, 102 semantic</td>
+</tr>
+<tr>
+<td>Styles</td>
+<td>2 gradient paint styles: <code>Gradient/brand-horizontal</code>, <code>Gradient/brand-vertical</code></td>
+</tr>
+<tr>
+<td>Modes</td>
+<td>Snabbit Expert (documented here) and Snabbit Consumer</td>
+</tr>
+<tr>
+<td>Last updated, as the page states</td>
+<td>18 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="review-notes">Review notes</h2>
+<ul>
+<li><strong>Text field outlines (marked Review on the page).</strong> The foundation defines <code>Color/border/border-secondary</code>, <code>Color/border/border-selected</code>, <code>Color/border/border-focus</code> (with <code>Border/border-width-focus</code>), <code>Color/border/border-critical-strong</code>, <code>Color/border/border-success-strong</code> and <code>Color/border/border-disabled</code> for input states. The Text field component outlines with <code>Color/bg/fill/fill-brand</code>, <code>Color/bg/fill/fill-critical</code> and <code>Color/bg/fill/fill-success</code> instead, and uses fills rather than borders for Enabled, Hover and Disabled.</li>
+<li><strong>Warning on a fill (GAP-07, pending a design decision).</strong> <code>Color/text/text-warning-on-bg-fill</code> does not meet contrast on <code>Color/Status/Warning/6</code>, the value of <code>Color/bg/fill/fill-warning</code>.</li>
+<li><strong>Gradient stops.</strong> The page's paint style table lists the stops of both styles as "gradient/brand-horizontal/step-2 → gradient/brand-horizontal/step-1", including for <code>Gradient/brand-vertical</code>. <code>tokens/DESIGN_TOKENS.md</code> records each style running from its own step-1 (<code>Color/Primary/6</code>) to step-2 (<code>Color/Primary/10</code>). All four steps resolve to the same two colours, so the result looks the same, but the page's stop names and order do not match.</li>
+<li><strong>Bonus has no Tag colour.</strong> The status example cannot show a Bonus Tag; its row is a hand-built token sample.</li>
+<li><strong>Code syntax for Bonus.</strong> Some bonus tokens carry a code syntax that still says "magic" (for example on <code>Color/bg/surface/surface-bonus</code>, <code>Color/bg/fill/fill-bonus</code>, <code>Color/text/text-bonus</code> and <code>Color/icon/icon-bonus</code>), while <code>Color/icon/icon-bonus-on-bg-fill</code> says "bonus". <code>Color/text/link/link-inverse</code> shows no code syntax, and <code>Color/bg/fill/fill-secondary-selected</code> reuses the code syntax of <code>Color/bg/fill/fill-secondary</code>.</li>
+<li><strong>Gap references.</strong> Several token descriptions on the page end with a gap id (GAP-03, 04, 05, 10, 11, 13, 14, 16). <code>tokens/DESIGN_TOKENS.md</code> carries the same descriptions without the ids.</li>
+<li><strong>Ramp table.</strong> The page's primitive ramp table shows Consumer values, with Expert shown only for Neutral. The Expert values for every ramp are in <code>tokens/DESIGN_TOKENS.md</code>.</li>
+</ul>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

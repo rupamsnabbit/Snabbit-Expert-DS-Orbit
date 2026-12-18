@@ -191,8 +191,8 @@ td .use{color:var(--text-2)}
 .empty-msg{color:var(--text-2);font-size:14px;padding:16px 0}
 
 @media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
   .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
   .nav .grp{display:none}
   .rail-foot{display:none}
@@ -202,13 +202,22 @@ td .use{color:var(--text-2)}
   .phone-wrap{grid-template-columns:1fr}
   .phone{width:100%;max-width:360px}
 }
-__NAVCSS__</style>
-
+__NAVCSS__
+.pal-steps.s16{grid-template-columns:repeat(16,minmax(0,1fr))}
+.pal-row.wide{grid-template-columns:96px 1fr}
+.step small{font-family:var(--mono);font-size:10px;padding:3px 4px;opacity:.85}
+.checker{background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,#fff 25%,#fff 75%,#ddd 75%);background-size:10px 10px;background-position:0 0,5px 5px}
+.sw i{display:block;width:100%;height:100%;border-radius:8px}
+.ref{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.shadow-demo{width:72px;height:44px;border-radius:12px;background:#fff;margin:14px 18px}
+.grad{height:44px;border-radius:12px;min-width:220px}
+h3{margin-top:36px}
+</style>
 <div class="shell">
   <aside class="rail">
     <div class="brand">
       <div class="brand-mark"><span></span></div>
-      <div><b>Snabbit Expert</b><small>Design tokens</small></div>
+      <div><b>Snabbit Expert</b><small>Orbit tokens</small></div>
     </div>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -218,157 +227,87 @@ __NAVCSS__</style>
     <nav class="nav" id="nav">
       <div class="grp">On this page</div>
       <a href="#overview">Overview</a>
-      <a href="#color">Color</a>
+      <a href="#color">Semantic colour</a>
+      <a href="#palette-sec">Primitive colour</a>
       <a href="#typography">Typography</a>
-      <a href="#spacing">Spacing</a>
-      <a href="#radius">Radius &amp; borders</a>
+      <a href="#spacing">Space and size</a>
+      <a href="#radius">Radius and border</a>
       <a href="#elevation">Elevation</a>
-      <a href="#motion">Motion &amp; timeouts</a>
-      <div class="grp">Sizing</div>
-      <a href="#icons">Icons &amp; touch targets</a>
-      <a href="#buttons">Button sizes</a>
-      <a href="#grid">Grid &amp; margins</a>
-      <div class="grp">Process</div>
-      <a href="#governance">Adding a token</a>
+      <a href="#gradient">Gradient</a>
+      <a href="#grid">Grid and layout</a>
+      <a href="#motion">Motion and timeouts</a>
     </nav>
     <div class="rail-foot" id="foot"></div>
   </aside>
 
   <main class="main">
     <header id="overview">
-      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <div class="eyebrow">Snabbit Expert · Orbit</div>
       <h1>Design tokens</h1>
-      <p class="lede">The named values every Expert-app screen is built from. Use the semantic name, never the raw hex or dp, so a change here reaches every screen at once.</p>
+      <p class="lede">The Orbit tokens in the Snabbit Expert theme, read from Figma. Names are Figma's names. Use the semantic token, never the raw value.</p>
       <div class="meta" id="meta"></div>
       <div class="note" id="note"></div>
     </header>
 
     <section id="color">
-      <header>
-        <div class="eyebrow">Color</div>
-        <h2>Semantic colors</h2>
-        <p>Pick by role — what the color <em>does</em> on screen — not by hue. Contrast is measured against <code>bgPrimary</code> (#FFFFFF) for text tokens.</p>
-      </header>
+      <header><div class="eyebrow">Semantic</div><h2>Semantic colour</h2><p>What a colour is for. Each token points at one primitive step.</p></header>
       <div id="semantic"></div>
+    </section>
 
-      <h3>Core palette</h3>
-      <p class="sub">Reference only. Palette steps are allowed while building a semantic token the package doesn't expose yet — the dot marks the brand step.</p>
-      <div class="palette" id="palette" style="margin-top:16px"></div>
+    <section id="palette-sec">
+      <header><div class="eyebrow">Primitive</div><h2>Primitive colour</h2><p>Reference only. Sixteen steps per ramp. Black and White are alpha ramps.</p></header>
+      <div class="palette" id="palette"></div>
     </section>
 
     <section id="typography">
-      <header>
-        <div class="eyebrow">Typography</div>
-        <h2>Type scale</h2>
-        <p id="type-rule"></p>
-      </header>
-      <div class="type-list" id="type"></div>
-      <h3 style="margin-top:20px">Same <code>Title</code> in four scripts — Indic lines are × 1.15</h3>
-      <div id="type-indic" style="max-width:520px"></div>
-      <ul class="rules" id="type-rules"></ul>
+      <header><div class="eyebrow">Type</div><h2>Text styles</h2><p id="type-rule"></p></header>
+      <div class="tbl-wrap" id="type"></div>
     </section>
 
     <section id="spacing">
-      <header>
-        <div class="eyebrow">Spacing</div>
-        <h2>Spacing scale</h2>
-        <p>Twelve steps in dp, drawn at 1 dp = 1 px. Names are the step index, so <code>spacing.5</code> is always 16 dp.</p>
-      </header>
-      <div class="space-list" id="space"></div>
-      <div class="alias-grid" id="aliases"></div>
-      <div class="forbid" id="forbid"></div>
+      <header><div class="eyebrow">Space</div><h2>Space and size</h2><p>The space scale, its semantic aliases, and control heights. Width and Height share the same steps.</p></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody id="space"></tbody></table></div>
+      <h3>Semantic space and size</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Points at</th><th>Value</th><th>Use</th></tr></thead><tbody id="space-sem"></tbody></table></div>
+      <h3>Width and Height</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Value</th></tr></thead><tbody id="dim"></tbody></table></div>
     </section>
 
     <section id="radius">
-      <header>
-        <div class="eyebrow">Shape</div>
-        <h2>Corner radius &amp; border width</h2>
-        <p>Radius grows with the surface's prominence. Border width is for meaning — selection, emphasis — not decoration.</p>
-      </header>
-      <div class="shape-grid" id="radii"></div>
+      <header><div class="eyebrow">Shape</div><h2>Radius and border</h2></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead><tbody id="radii"></tbody></table></div>
       <h3>Border width</h3>
-      <div class="bw-list" id="bw"></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th></tr></thead><tbody id="bw"></tbody></table></div>
+      <h3>Semantic radius and border</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Points at</th><th>Value</th><th>Use</th></tr></thead><tbody id="border-sem"></tbody></table></div>
     </section>
 
     <section id="elevation">
-      <header>
-        <div class="eyebrow">Depth</div>
-        <h2>Elevation</h2>
-        <p id="elev-rule"></p>
-      </header>
-      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="elev"></tbody></table></div>
+      <header><div class="eyebrow">Depth</div><h2>Elevation</h2><p id="elev-rule"></p></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Style</th><th></th><th>Key layer</th><th>Ambient layer</th><th>Use</th></tr></thead><tbody id="elev"></tbody></table></div>
     </section>
 
-    <section id="motion">
-      <header>
-        <div class="eyebrow">Time</div>
-        <h2>Motion &amp; timeouts</h2>
-        <p id="motion-rule"></p>
-      </header>
-      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th><th>Feel</th></tr></thead><tbody id="mo"></tbody></table></div>
-      <h3 style="margin-top:24px">Easing</h3>
-      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Curve</th><th>Use</th></tr></thead><tbody id="ea"></tbody></table></div>
-      <h3 style="margin-top:24px">Timeouts — behaviour, not animation</h3>
-      <p id="to-rule" class="sub"></p>
-      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="to"></tbody></table></div>
-      <p class="sub" id="rm-rule" style="margin-top:16px"></p>
-    </section>
-
-    <section id="icons">
-      <header>
-        <div class="eyebrow">Sizing</div>
-        <h2>Icons &amp; touch targets</h2>
-        <p id="icon-lib"></p><p>Visual size and hit area are different things. An icon can be 16 dp; the thing you tap can never be under 48 × 48 dp.</p>
-      </header>
-      <div class="icon-row" id="icons-row"></div>
-      <ul class="rules" id="icon-rules"></ul>
-    </section>
-
-    <section id="buttons">
-      <header>
-        <div class="eyebrow">Sizing</div>
-        <h2>Button sizes</h2>
-        <p>Rendered at true dp. Each size owns its height, padding, radius, icon and label — do not override them inside <code>SnabbitButton</code>.</p>
-      </header>
-      <div class="btn-stage" id="btns"></div>
-      <div class="tbl-wrap" style="margin-top:20px"><table><thead><tr><th>Size</th><th>Height</th><th>Padding X</th><th>Radius</th><th>Icon</th><th>Label</th></tr></thead><tbody id="btn-tbl"></tbody></table></div>
-      <ul class="rules" id="btn-rules"></ul>
+    <section id="gradient">
+      <header><div class="eyebrow">Brand</div><h2>Gradient</h2></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Style</th><th></th><th>Direction</th><th>Stops</th></tr></thead><tbody id="grad"></tbody></table></div>
     </section>
 
     <section id="grid">
-      <header>
-        <div class="eyebrow">Layout</div>
-        <h2>Grid, margins &amp; safe areas</h2>
-        <p>Baseline review viewport is 360 × 800 dp. The 16 dp margin is the default; 24 dp is a deliberate choice for a spacious task layout, never mixed on one screen.</p>
-      </header>
-      <div class="phone-wrap">
-        <div class="phone" aria-hidden="true">
-          <div class="m l"></div><div class="m r"></div>
-          <span class="lbl" style="left:22px;top:12px">16 dp</span>
-          <span class="lbl" style="right:22px;top:12px">16 dp</span>
-          <div class="card" style="top:40px;height:96px"></div>
-          <span class="lbl" style="left:24px;top:146px">24 dp section gap</span>
-          <div class="card" style="top:160px;height:120px"></div>
-          <div class="foot"><div class="b"></div></div>
-          <span class="lbl" style="left:24px;bottom:72px">16 dp + safe area</span>
-        </div>
-        <dl class="kv" id="grid-kv"></dl>
-      </div>
-      <ul class="rules" id="grid-rules"></ul>
+      <header><div class="eyebrow">Layout</div><h2>Grid and layout</h2><p>The Expert app is drawn on the mobile grid. The wider grids are Orbit's and are listed for completeness.</p></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Grid</th><th>Columns</th><th>Margin</th><th>Gutter</th></tr></thead><tbody id="grid-tbl"></tbody></table></div>
     </section>
 
-    <section id="governance">
-      <header>
-        <div class="eyebrow">Process</div>
-        <h2>Adding or changing a token</h2>
-        <p>Tokens change rarely and deliberately. The order matters: look for an existing token first, propose before you add, and update everything in one change.</p>
-      </header>
-      <ol class="steps" id="gov"></ol>
+    <section id="motion">
+      <header><div class="eyebrow">Not from Orbit</div><h2>Motion and timeouts</h2><p>Orbit has no motion tokens yet. These are carried over from the earlier token set and stay until Orbit defines its own.</p></header>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="mo"></tbody></table></div>
+      <h3>Easing</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="ea"></tbody></table></div>
+      <h3>Timeouts</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="to"></tbody></table></div>
     </section>
   </main>
 </div>
-<div class="toast" id="toast">Copied</div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script id="tokens" type="application/json">__TOKENS__</script>
 <script>
 (function(){
@@ -377,135 +316,58 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const tk = (name) => `<button class="tk" data-copy="${esc(name)}" type="button">${esc(name)}${copyIcon}</button>`;
-const hex = (v) => `<span class="hex" data-copy="${esc(v)}" role="button" tabindex="0">${esc(v)}</span>`;
+const val = (v) => `<span class="hex" data-copy="${esc(v)}" role="button" tabindex="0">${esc(v)}</span>`;
+const px = v => v === 99999 ? 'full' : v + ' px';
+const row = (f, cells) => `<tr class="f" data-f="${esc(f.toLowerCase())}">${cells.map(c=>`<td${c && c.n ? ' class="num"' : ''}>${c && c.n ? c.n : (c ?? '')}</td>`).join('')}</tr>`;
+const semRows = list => list.map(t => row(t.name+' '+t.ref, [tk(t.name), `<span class="ref">${esc(t.ref)}</span>`, {n: typeof t.value === 'number' ? px(t.value) : esc(t.value)}, `<span class="use">${esc(t.description||'')}</span>`])).join('');
 
-// ---- contrast (WCAG 2) ----
-function lum(h){const c=h.replace('#','');const r=parseInt(c.slice(0,2),16)/255,g=parseInt(c.slice(2,4),16)/255,b=parseInt(c.slice(4,6),16)/255;const f=x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);return .2126*f(r)+.7152*f(g)+.0722*f(b);}
-function ratio(a,b){const l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);}
-function badge(r){if(r>=7)return['aaa','AAA'];if(r>=4.5)return['aa','AA'];if(r>=3)return['lg','AA large'];return['fail','Fail'];}
+const m = T.meta;
+$('#meta').innerHTML = [`<span class="chip"><span class="dot"></span>${esc(m.system)}</span>`, `<span class="chip">Theme: ${esc(m.theme)}</span>`, `<span class="chip">${esc(m.platform)}</span>`, `<span class="chip mono">read ${esc(m.readOn)}</span>`, `<span class="chip">Modes: ${m.modes.join(', ')}</span>`].join('');
+$('#note').innerHTML = `<b>Source.</b> ${esc(m.notes[0])}<br><b>Figma first.</b> ${esc(m.notes[2])}`;
+$('#foot').textContent = `${m.name} · read ${m.readOn} · generated from tokens.json`;
 
-// ---- header ----
-const m=T.meta;
-$('#meta').innerHTML = [
-  `<span class="chip"><span class="dot"></span>${esc(m.package)}</span>`,
-  `<span class="chip mono">v${esc(m.version)}</span>`,
-  `<span class="chip">${esc(m.platform)}</span>`,
-  `<span class="chip mono">${esc(m.themeApi)}</span>`,
-  `<span class="chip">Modes: ${m.modes.join(', ')}</span>`
-].join('');
-$('#note').innerHTML = `<b>Contract.</b> ${esc(m.notes[0])} <br><b>Dark mode.</b> ${esc(m.notes[1])}`;
-$('#foot').textContent = `${m.name} · v${m.version} · generated from tokens.json`;
+// semantic colour
+const groups = [['text','Text'],['icon','Icon'],['border','Border'],['bg','Background'],['surface','Surface'],['fill','Fill'],['gradient','Gradient steps']];
+$('#semantic').innerHTML = groups.map(([k,label]) => `<h3>${label}</h3><div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Points at</th><th>Value</th><th>Use</th></tr></thead><tbody>` +
+  T.semantic.color[k].map(t => row(t.name+' '+t.ref+' '+t.value, [`<div class="sw-cell"><span class="sw checker"><i style="background:${t.value}"></i></span>${tk(t.name)}</div>`, `<span class="ref">${esc(t.ref)}</span>`, {n: val(t.value)}, `<span class="use">${esc(t.description||'')}</span>`])).join('') + `</tbody></table></div>`).join('');
 
-// ---- semantic colors ----
-const groups = [['text','Text'],['background','Background'],['border','Border'],['icon','Icon'],['interactive','Interactive']];
-$('#semantic').innerHTML = groups.map(([k,label])=>{
-  const rows = T.color.semantic[k].map(t=>{
-    let c='';
-    if(k==='text'){ if(t.name==='textInverse'){c='<td class="contrast"><span class="badge">on bgInverse</span></td>';}
-      else{const r=ratio(t.value,'#FFFFFF');const [cls,lbl]=badge(r);c=`<td><span class="contrast">${r.toFixed(2)}:1 <span class="badge ${cls}">${lbl}</span></span></td>`;}}
-    else c='<td></td>';
-    const swStyle = t.value==='#FFFFFF' ? 'background:#FFFFFF' : `background:${t.value}`;
-    return `<tr class="f" data-f="${esc(t.name+' '+t.value+' '+t.use+' '+t.ref).toLowerCase()}">
-      <td><div class="sw-cell"><span class="sw" style="${swStyle}"></span>${tk(t.name)}</div></td>
-      <td>${hex(t.value)}</td><td><span class="ref">${esc(t.ref)}</span></td>${c}<td class="use">${esc(t.use)}</td></tr>`;
-  }).join('');
-  const th = k==='text' ? '<th>Contrast on white</th>' : '<th></th>';
-  return `<h3>${label}</h3><div class="tbl-wrap"><table><thead><tr><th>Token</th><th>Value</th><th>Ref</th>${th}<th>Use</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}).join('');
+// primitive colour
+$('#palette').innerHTML = Object.entries(T.primitive.color).map(([fam,steps]) => `<div class="pal-row wide f" data-f="${esc(fam.toLowerCase())}"><div class="pal-name">${esc(fam.replace('Status/',''))}</div><div class="pal-steps s16">` +
+  Object.entries(steps).map(([k,v]) => `<div class="step checker" style="padding:0" data-copy="Color/${esc(fam)}/${esc(k)}" role="button" tabindex="0" title="Color/${esc(fam)}/${esc(k)} · ${esc(v)}"><i style="display:block;position:absolute;inset:0;border-radius:6px;background:${v}"></i><small style="position:relative;color:${/Black|White/.test(fam) ? '#111827' : (parseInt(k) > 8 ? '#fff' : '#111827')}">${esc(k.replace(/-.*/,''))}</small></div>`).join('') + `</div></div>`).join('');
 
-// ---- palette ----
-const steps=['50','100','200','300','400','500','600','700','800','900'];
-$('#palette').innerHTML = Object.entries(T.color.palette).map(([fam,vals])=>`
-  <div class="pal-row f" data-f="${fam} ${Object.values(vals).join(' ').toLowerCase()}"><div class="pal-name">${fam}</div><div class="pal-steps">${steps.map(s=>{
-    const v=vals[s]; if(!v) return '<div class="step empty" aria-hidden="true"></div>';
-    const dark = lum(v) < .35; const col = dark ? 'rgba(255,255,255,.92)' : 'rgba(17,24,39,.85)';
-    const brand = fam==='pink'&&s==='600';
-    return `<div class="step${brand?' brandstep':''}" style="background:${v};color:${col}" data-copy="${v}" title="${fam}${s} ${v}" role="button" tabindex="0"><small class="s">${s}</small><small>${v.slice(1)}</small></div>`;
-  }).join('')}</div></div>`).join('');
+// type
+$('#type-rule').textContent = `${T.typography.fontFamily}. ${T.typography.styles.length} text styles.`;
+$('#type').innerHTML = T.typography.styles.map(t => `<div class="type-row f" data-f="${esc(t.name.toLowerCase())} ${t.size}"><div>${tk(t.name)}</div><div class="spec" style="font-size:${Math.min(t.size,44)}px;line-height:1.2;font-weight:${t.weight};letter-spacing:${t.letterSpacing}px;${t.decoration?'text-decoration:underline':''}">Start your shift</div><div class="type-meta">${t.size} / ${t.lineHeight} · ${esc(t.weightName)}${t.letterSpacing ? ' · ' + t.letterSpacing : ''}${t.note ? `<div class="type-use">${esc(t.note)}</div>` : ''}</div></div>`).join('');
 
-// ---- typography ----
-$('#type-rule').textContent = T.typography.rule;
-$('#type').innerHTML = T.typography.scale.map(t=>`
-  <div class="type-row f" data-f="${esc(t.name+' '+t.size+' '+t.weightName+' '+t.use).toLowerCase()}">
-    <div>${tk(t.name)}<div class="type-use">${esc(t.use)}</div></div>
-    <div class="spec" style="font-size:${t.size}px;line-height:${t.lineHeight}px;font-weight:${t.weight}">Job starts in 20 minutes</div>
-    <div class="type-meta"><b>${t.size}</b> / ${t.lineHeight} sp<br>${esc(t.weightName)} ${t.weight}</div>
-  </div>`).join('');
-$('#type-rules').innerHTML = T.typography.rules.map(r=>`<li>${esc(r)}</li>`).join('') + `<li>Indic scripts: platform fallback face, line height × ${T.typography.indic.lineHeightMultiplier}, expansion ≈ ×${T.typography.indic.expansion.hi} Hindi · ×${T.typography.indic.expansion.mr} Marathi · ×${T.typography.indic.expansion.kn} Kannada, verified at font scale ${T.typography.indic.maxFontScale} — <a href="type.html">Type · four scripts</a>.</li>`;
-$('#type-indic').innerHTML = ['Job starts in 20 minutes','काम 20 मिनट में शुरू होगा','काम 20 मिनिटांत सुरू होईल','ಕೆಲಸ 20 ನಿಮಿಷಗಳಲ್ಲಿ ಶುರುವಾಗುತ್ತದೆ'].map((x,i)=>`<div class="spec" style="font-size:18px;line-height:${i?28:24}px;font-weight:500;padding:4px 0;border-bottom:1px dashed var(--border)">${x}</div>`).join('');
+// space
+const bar = v => `<div class="space-row"><div class="bar${v===0?' zero':''}" style="width:${Math.min(v,320)}px"></div></div>`;
+$('#space').innerHTML = Object.entries(T.primitive.space).map(([k,v]) => row('space '+k+' '+v, [tk('Space/'+k), {n: px(v)}, bar(v)])).join('');
+$('#space-sem').innerHTML = semRows(T.semantic.space.concat(T.semantic.size));
+$('#dim').innerHTML = Object.entries(T.primitive.width).map(([k,v]) => row('width height '+k+' '+v, [`${tk('Width/'+k)} ${tk('Height/'+k)}`, {n: px(v)}])).join('');
 
-// ---- spacing ----
-$('#space').innerHTML = T.spacing.scale.map(s=>`
-  <div class="space-row f" data-f="spacing ${s.name} ${s.value}dp ${esc(s.use).toLowerCase()}">
-    ${tk('spacing.'+s.name)}<span class="mono" style="color:var(--text);font-variant-numeric:tabular-nums">${s.value} dp</span>
-    <div style="display:flex;align-items:center"><div class="bar${s.value===0?' zero':''}" style="width:${s.value}px"></div><span class="u">${esc(s.use)}</span></div>
-  </div>`).join('');
-const al=T.spacing.aliases;
-const alNames={componentPadding:'Component padding',componentGap:'Component gap',layoutPadding:'Layout padding',layoutGap:'Layout gap'};
-$('#aliases').innerHTML = Object.entries(al).map(([k,v])=>`<div class="alias"><h4>${alNames[k]}</h4><div class="vals">${v.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
-$('#forbid').innerHTML = `Not layout values: ${T.spacing.forbidden.map(x=>`<span>${x} dp</span>`).join('')} <span style="all:unset;color:var(--text-2);font-size:13px">— valid only inside the component that owns them (6 dp tag gap, 10 dp M-button radius).</span>`;
+// radius, border
+$('#radii').innerHTML = Object.entries(T.primitive.borderRadius).map(([k,v]) => row('radius '+k+' '+v, [tk('Border/Radius/'+k), {n: px(v)}, `<div style="width:56px;height:36px;border:1.5px solid var(--brand);background:var(--brand-wash);border-radius:${Math.min(v,18)}px"></div>`])).join('');
+$('#bw').innerHTML = Object.entries(T.primitive.borderWidth).map(([k,v]) => row('border width '+k+' '+v, [tk('Border/Width/'+k), {n: px(v)}])).join('');
+$('#border-sem').innerHTML = semRows(T.semantic.border);
 
-// ---- radius / border ----
-$('#radii').innerHTML = T.radius.scale.map(r=>`
-  <div class="shape f" data-f="radius ${r.name} ${r.value} ${esc(r.use).toLowerCase()}">
-    <div class="box" style="border-radius:${Math.min(r.value,32)}px"></div>
-    <div><div class="nm">${esc(r.name)}</div><div class="v">${r.value===9999?'9999 (full)':r.value+' dp'}</div></div>
-    <div class="u">${esc(r.use)}</div>
-  </div>`).join('');
-$('#bw').innerHTML = T.borderWidth.scale.map(b=>`
-  <div class="bw-row f" data-f="border ${b.name} ${b.value}">${tk('border.'+b.name)}<div class="line" style="border-top-width:${b.value}px"></div><span class="mono" style="color:var(--text-2)">${b.value} dp</span></div>`).join('');
-
-// ---- elevation ----
+// elevation
 $('#elev-rule').textContent = T.elevation.rule;
-$('#elev').innerHTML = T.elevation.scale.map(e=>`<tr class="f" data-f="elevation ${e.name}"><td>${tk('elevation.'+e.name)}</td><td class="num">${e.value===null?'—':e.value+' dp'}</td><td class="use">${esc(e.use)}</td></tr>`).join('');
+const css = s => s.layers.map(l => `${l.x}px ${l.y}px ${l.blur}px ${l.spread}px ${l.color}`).join(', ');
+const lay = l => `y ${l.y} · blur ${l.blur}<br><span class="ref">${esc(l.colorRef)}</span>`;
+$('#elev').innerHTML = T.elevation.styles.map(s => row(s.name, [tk(s.name), `<div class="shadow-demo" style="box-shadow:${css(s)}"></div>`, {n: lay(s.layers[0])}, {n: lay(s.layers[1])}, `<span class="use">${esc(s.use)}</span>`])).join('');
 
-// ---- motion / timeout ----
-$('#motion-rule').textContent = T.motion.rule;
-$('#mo').innerHTML = T.motion.duration.map(d=>`<tr class="f" data-f="motion ${d.name} ${d.value}"><td>${tk('motion.'+d.name)}</td><td class="num">${d.value} ms</td><td class="use">${esc(d.use)}</td><td><button type="button" class="mo-play" data-ms="${d.value}" aria-label="Play ${d.name}"><span class="mo-dot"></span></button></td></tr>`).join('');
-$('#ea').innerHTML = T.motion.easing.map(e=>`<tr class="f" data-f="easing ${e.name}"><td>${tk('easing.'+e.name)}</td><td class="num">${esc(e.value)}</td><td class="use">${esc(e.use)}</td></tr>`).join('');
-$('#to-rule').textContent = T.timeout.rule; $('#rm-rule').textContent = 'Reduced motion: ' + T.motion.reducedMotion;
-$('#to').innerHTML = T.timeout.scale.map(e=>`<tr class="f" data-f="timeout ${e.name}"><td>${tk('timeout.'+e.name)}</td><td class="num">${e.value===null?'server':e.value.toLocaleString('en-IN')+' ms'}</td><td class="use">${esc(e.use)}</td></tr>`).join('');
-document.querySelectorAll('.mo-play').forEach(b=>{b.addEventListener('click',()=>{const d=b.querySelector('.mo-dot');const ms=+b.dataset.ms||1;d.style.transition='none';d.style.transform='translateX(0)';requestAnimationFrame(()=>{d.style.transition=`transform ${ms}ms cubic-bezier(0,0,0.2,1)`;d.style.transform='translateX(72px)';});});});
+// gradient
+$('#grad').innerHTML = T.gradient.map(g => row(g.name, [tk(g.name), `<div class="grad" style="background:linear-gradient(${g.direction==='left to right'?'to right':'to bottom'}, ${g.stops.map(s=>s.value).join(', ')})"></div>`, esc(g.direction), g.stops.map(s => `<span class="ref">${esc(s.ref)}</span>`).join('<br>')])).join('');
 
-// ---- icons ----
-const I=T.icon;
-const svgIcon = (s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>`;
-$('#icons-row').innerHTML = I.sizes.map(s=>`<div class="icon-demo"><div class="ic">${svgIcon(s)}</div>${s} dp</div>`).join('') +
-  `<div class="icon-demo target"><div class="ic">${svgIcon(I.defaultAction)}</div>${I.minTouchTarget}×${I.minTouchTarget} hit area</div>`;
-$('#icon-lib').innerHTML = `<b style="color:var(--text)">${esc(I.library)} only.</b> Weight <code>${esc(I.weights.default)}</code> by default, <code>${esc(I.weights.selected)}</code> for selected/active, <code>${esc(I.weights.emphasis)}</code> for emphasis; never ${I.weights.never.map(w=>'<code>'+esc(w)+'</code>').join(', ')}. One icon, one meaning — see <code>foundations/icons.md</code>.`;
-$('#icon-rules').innerHTML = [
-  `Use ${I.defaultAction} dp for normal navigation and action icons; ${I.mediumControl} dp inside medium controls.`,
-  `Interactive targets are at least ${I.minTouchTarget} × ${I.minTouchTarget} dp, even when the visual icon is smaller.`,
-  `Button-owned icon sizes are ${Object.entries(I.buttonOwned).map(([k,v])=>`${v} dp (${k})`).join(', ')} — do not override inside SnabbitButton.`
-].map(r=>`<li>${esc(r)}</li>`).join('');
+// grid
+$('#grid-tbl').innerHTML = T.grid.layouts.map(g => row(g.name, [esc(g.name), {n: g.columns}, {n: px(g.margin)}, {n: px(g.gutter)}])).join('') + T.grid.base.map(g => row(g.name, [esc(g.name), {n: '—'}, {n: '—'}, {n: px(g.size)}])).join('');
 
-// ---- buttons ----
-const chk = (s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`;
-$('#btns').innerHTML = T.button.sizes.map(b=>`
-  <div class="btn-demo">
-    <button class="sbtn" type="button" style="height:${b.height}px;padding:0 ${b.paddingX}px;border-radius:${b.radius}px;font-size:${b.labelSize}px;font-weight:${b.labelWeight}">${chk(b.icon)}Accept job</button>
-    <div class="lbl"><b>${b.name}</b> · ${b.height} dp</div>
-  </div>`).join('');
-$('#btn-tbl').innerHTML = T.button.sizes.map(b=>`<tr class="f" data-f="button ${b.name.toLowerCase()} ${b.height}"><td>${tk('SnabbitButton.'+b.name)}</td><td class="num">${b.height} dp</td><td class="num">${b.paddingX} dp</td><td class="num">${b.radius} dp</td><td class="num">${b.icon} dp</td><td class="num">${b.labelSize} sp ${esc(b.labelWeightName)}</td></tr>`).join('');
-$('#btn-rules').innerHTML = T.button.rules.map(r=>`<li>${esc(r)}</li>`).join('');
+// motion (carried over)
+$('#mo').innerHTML = T.motion.duration.map(d => row('motion '+d.name, [tk('motion.'+d.name), {n: d.value+' ms'}, `<span class="use">${esc(d.use)}</span>`])).join('');
+$('#ea').innerHTML = T.motion.easing.map(e => row('easing '+e.name, [tk('easing.'+e.name), {n: esc(e.value)}, `<span class="use">${esc(e.use)}</span>`])).join('');
+$('#to').innerHTML = T.timeout.scale.map(e => row('timeout '+e.name, [tk('timeout.'+e.name), {n: e.value===null?'server':e.value.toLocaleString('en-IN')+' ms'}, `<span class="use">${esc(e.use||'')}</span>`])).join('');
 
-// ---- grid ----
-const G=T.grid;
-$('#grid-kv').innerHTML = [
-  ['Baseline viewport',`${G.baselineViewport.width} × ${G.baselineViewport.height} dp`],
-  ['Also verify',G.verifyWidths.map(w=>w+' dp').join(' · ')],
-  ['Screen margin',`${G.screenMargin} dp`],
-  ['Spacious margin',`${G.spaciousMargin} dp`],
-  ['Nested padding',G.nestedPadding.join(' / ')+' dp'],
-  ['Section gap',G.sectionGap.join(' / ')+' dp'],
-  ['Bottom action padding',`${G.bottomActionPadding} dp + safe area`]
-].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
-$('#grid-rules').innerHTML = G.rules.map(r=>`<li>${esc(r)}</li>`).join('');
-
-// ---- governance ----
-$('#gov').innerHTML = T.governance.addingAToken.map(s=>`<li><span>${esc(s)}</span></li>`).join('');
-
-// ---- copy ----
+// copy
 let tt;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400);}
 document.addEventListener('click',e=>{
@@ -515,13 +377,13 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-copy]:not(button)')){e.preventDefault();e.target.click();}});
 
-// ---- filter ----
+// filter
 $('#q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   document.querySelectorAll('.f').forEach(el=>{el.classList.toggle('hidden', q && !el.dataset.f.includes(q));});
 });
 
-// ---- active nav ----
+// active nav
 const links=[...document.querySelectorAll('#nav a')];
 const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if('IntersectionObserver' in window){

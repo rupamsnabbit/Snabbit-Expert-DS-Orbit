@@ -1,0 +1,128 @@
+<style>
+#demo-tile{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-tile .tile{width:164px;display:flex;flex-direction:column;align-items:stretch;gap:var(--space-card-gap);padding:var(--space-400);border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);text-align:left;border:0 solid transparent;transition:border-color var(--dur) var(--ease)}
+#demo-tile .tile.sel{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary)}
+#demo-tile .tile.sel.on{border:3px solid var(--color-border-inverse)}
+#demo-tile .tile.focus,#demo-tile .tile:focus-visible{border:3px solid var(--color-bg-fill-brand);outline:none}
+#demo-tile .tile .top{display:flex;gap:var(--space-200);align-items:flex-start}
+#demo-tile .tile .lead{flex:none;display:flex;color:var(--color-icon)}
+#demo-tile .tile .lead svg.m{width:24px;height:24px}
+#demo-tile .tile .lead svg.l{width:36px;height:36px}
+#demo-tile .tile .lead .custom{width:48px;height:48px;border-radius:var(--border-radius-200);background:var(--color-bg-fill-secondary-selected)}
+#demo-tile .tile .trail{flex:1;min-width:0;display:flex;gap:var(--space-200);justify-content:flex-end;align-items:flex-start}
+#demo-tile .tile .lgroup{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-100);text-align:right;align-items:flex-end}
+#demo-tile .tile .bottom{display:flex;flex-direction:column;gap:var(--space-100)}
+#demo-tile .tile .lab{color:var(--color-text);font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking);overflow-wrap:anywhere;max-width:100%}
+#demo-tile .tile .par{color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);overflow-wrap:anywhere;max-width:100%}
+#demo-tile .tile .chev{flex:none;width:24px;height:24px;color:var(--color-icon);fill:none;stroke:currentColor;stroke-width:var(--border-width-040);stroke-linecap:round;stroke-linejoin:round}
+#demo-tile .tile .badge{flex:none;width:8px;height:8px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand)}
+/* check */
+#demo-tile .tile .check,#demo-tile .tile .radio{flex:none;width:24px;height:24px;position:relative}
+#demo-tile .tile .check .box{position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:var(--border-radius-100);border:var(--border-width-050) solid var(--color-border-inverse);display:flex;align-items:center;justify-content:center;color:var(--color-icon-inverse);transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+#demo-tile .tile .check .box svg{width:16px;height:16px;opacity:0}
+#demo-tile .tile.on .check .box{background:var(--color-bg-fill-brand);border-color:var(--color-bg-fill-brand)}
+#demo-tile .tile.on .check .box svg{opacity:1}
+/* radio */
+#demo-tile .tile .radio .ring{position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;border:var(--border-width-050) solid var(--color-border-inverse);transition:border-color var(--dur) var(--ease)}
+#demo-tile .tile .radio .dot{position:absolute;left:7px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--color-bg-fill-brand);transform:scale(0);transition:transform var(--dur) var(--ease)}
+#demo-tile .tile.on .radio .ring{border-color:var(--color-bg-fill-brand)}
+#demo-tile .tile.on .radio .dot{transform:scale(1)}
+/* switch, iOS */
+#demo-tile .tile .switch{flex:none;position:relative;width:52px;height:32px}
+#demo-tile .tile .switch .track{position:absolute;inset:0;border-radius:var(--border-radius-full);background:var(--color-bg-fill-selected);transition:background var(--dur) var(--ease)}
+#demo-tile .tile .switch .knob{position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary);transition:left var(--dur) var(--ease),background var(--dur) var(--ease)}
+#demo-tile .tile.on .switch .track{background:var(--color-bg-fill-brand)}
+#demo-tile .tile.on .switch .knob{left:22px}
+/* switch, Android + web */
+#demo-tile .tile .switch.aw{width:37px;height:20px}
+#demo-tile .tile .switch.aw .track{inset:auto;left:2px;top:3px;width:34px;height:14px}
+#demo-tile .tile .switch.aw .knob{left:0;top:0;width:20px;height:20px}
+#demo-tile .tile.on .switch.aw .track{background:var(--color-bg-surface-brand)}
+#demo-tile .tile.on .switch.aw .knob{left:17px;background:var(--color-bg-fill-brand);border-color:transparent}
+/* disabled */
+#demo-tile .tile.dis .lab,#demo-tile .tile.dis .par{color:var(--color-text-disabled)}
+#demo-tile .tile.dis .lead,#demo-tile .tile.dis .chev{color:var(--color-icon-disabled)}
+#demo-tile .tile.dis .lead .custom{background:var(--color-bg-fill-selected);border-radius:var(--border-radius-100)}
+#demo-tile .tile.dis .badge{background:var(--color-bg-fill-secondary-selected)}
+#demo-tile .tile.dis .check .box{background:none;border-color:var(--color-border-secondary)}
+#demo-tile .tile.dis .check .box svg{opacity:0}
+#demo-tile .tile.dis .radio .ring{border-color:var(--color-border-secondary)}
+#demo-tile .tile.dis .radio .dot{transform:scale(0)}
+#demo-tile .tile.dis .switch .track{background:var(--color-bg-fill-selected)}
+#demo-tile .tile.dis .switch .knob{background:var(--color-bg-fill-secondary-selected)}
+/* loading */
+#demo-tile .tile .sk{display:block;flex:none;background:var(--color-bg-fill-selected);border-radius:var(--border-radius-100);max-width:100%}
+#demo-tile .tile .sk.a{width:80px;height:16px}
+#demo-tile .tile .sk.b{width:100px;height:16px}
+#demo-tile .tile .sk.q{width:24px;height:24px}
+#demo-tile .tile .sk.q36{width:36px;height:36px}
+#demo-tile .tile .sk.q48{width:48px;height:48px}
+@media (prefers-reduced-motion:reduce){#demo-tile .tile,#demo-tile .tile *{transition:none!important}}
+</style>
+<script>
+(function () {
+  const HEART = c => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.86981 2.0164C8.55249 2.14071 10.3057 2.97246 11.9866 4.65183C13.669 2.97736 15.4264 2.15064 17.1129 2.02953C19.0168 1.89283 20.6988 2.66607 21.9122 3.88569C24.2992 6.28489 25.0265 10.6209 22.0158 13.5935L21.9959 13.6125L12.5678 22.3418C12.2392 22.646 11.7318 22.646 11.4032 22.3418L1.97508 13.6125C1.96643 13.6045 1.95796 13.5963 1.94964 13.5879C-1.01735 10.6045 -0.293066 6.26852 2.08405 3.86927C3.2931 2.64896 4.96951 1.87602 6.86981 2.0164Z"/></svg>`;
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.23071 6L14.9043 11.6736C15.0846 11.8539 15.0846 12.1461 14.9043 12.3264L9.23071 18"/></svg>';
+  const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M11.7904 4.7642C12.0347 4.96403 12.0707 5.32405 11.8708 5.5683L7.38771 11.0476C6.97864 11.5476 6.23679 11.6094 5.75062 11.184L4.19515 9.823C3.95764 9.61517 3.93357 9.25417 4.14139 9.01666C4.34921 8.77915 4.71021 8.75508 4.94772 8.9629L6.5032 10.324L10.9863 4.84461C11.1861 4.60035 11.5461 4.56435 11.7904 4.7642Z"/></svg>';
+  const ACTION = ['None', 'Label', 'Badge', 'Chevron', 'Chevron + Label'], SELECTION = ['None', 'Label', 'Badge', 'Check', 'Radio', 'Switch'];
+  const isSel = s => s.Behavior === 'Selection', on = s => isSel(s) && s.Selected === 'On';
+  const hasTL = s => s['Trailing content'] === 'Label' || s['Trailing content'] === 'Chevron + Label';
+  const loading = s => s.State === 'Loading';
+  OrbitDemo.mount('demo-tile', {
+    props: [
+      { name: 'Behavior', values: ['Action', 'Selection'], default: 'Action' },
+      { name: 'Leading content', values: ['None', 'Artwork medium', 'Artwork large', 'Artwork custom', 'Label'], default: 'None' },
+      { name: 'Trailing content', values: ['None', 'Label', 'Badge', 'Chevron', 'Chevron + Label', 'Check', 'Radio', 'Switch'], default: 'None' },
+      { name: 'Platform / Device', values: ['iOS', 'Android + web'], default: 'iOS', when: s => s['Trailing content'] === 'Switch' },
+      { name: 'State', values: ['Enabled', 'Disabled', 'Loading', 'Focus'], default: 'Enabled' },
+      { name: 'Selected', values: ['Off', 'On'], default: 'Off', when: isSel },
+      { name: 'Line 2', type: 'boolean', default: true },
+      { name: 'Line 3', type: 'boolean', default: false },
+      { name: 'Label', type: 'text', default: 'Label', when: s => !loading(s) },
+      { name: 'Paragraph', type: 'text', default: 'Paragraph', when: s => !loading(s) && s['Line 2'] },
+      { name: 'Paragraph line 3', type: 'text', default: 'Paragraph', when: s => !loading(s) && s['Line 3'] },
+      { name: 'Leading label', type: 'text', default: 'Label', when: s => !loading(s) && s['Leading content'] === 'Label' },
+      { name: 'Trailing label', type: 'text', default: 'Label', when: s => !loading(s) && hasTL(s) },
+      { name: 'Trailing paragraph', type: 'text', default: 'Paragraph', when: s => !loading(s) && hasTL(s) },
+    ],
+    variant: s => `Behavior=${s.Behavior}, Leading content=${s['Leading content']}, Trailing content=${s['Trailing content']}, Platform / Device=${s['Trailing content'] === 'Switch' ? s['Platform / Device'] : 'All'}, State=${s.State}, Selected=${on(s) ? 'On' : 'Off'}`,
+    // Chevron is Action only; Check, Radio and Switch are Selection only
+    drawn: s => (isSel(s) ? SELECTION : ACTION).includes(s['Trailing content']),
+    render: (s, api) => {
+      const L = s['Leading content'], T = s['Trailing content'], load = loading(s), e = api.esc;
+      let lead = '';
+      if (load && L !== 'None') lead = `<span class="lead"><span class="sk ${L === 'Artwork large' ? 'q36' : L === 'Artwork custom' ? 'q48' : 'q'}"></span></span>`;
+      else if (L === 'Artwork medium') lead = `<span class="lead">${HEART('m')}</span>`;
+      else if (L === 'Artwork large') lead = `<span class="lead">${HEART('l')}</span>`;
+      else if (L === 'Artwork custom') lead = '<span class="lead"><span class="custom"></span></span>';
+      else if (L === 'Label') lead = `<span class="lead"><span class="lab">${e(s['Leading label'])}</span></span>`;
+      let trail = '';
+      const lg = load ? '<span class="lgroup"><span class="sk a"></span><span class="sk b"></span></span>' : `<span class="lgroup"><span class="lab">${e(s['Trailing label'])}</span><span class="par">${e(s['Trailing paragraph'])}</span></span>`;
+      if (T === 'Label') trail = lg;
+      else if (T === 'Chevron + Label') trail = lg + (load ? '<span class="sk q"></span>' : CHEV);
+      else if (load && T !== 'None') trail = '<span class="sk q"></span>';
+      else if (T === 'Chevron') trail = CHEV;
+      else if (T === 'Badge') trail = '<span class="badge"></span>';
+      else if (T === 'Check') trail = `<span class="check"><span class="box">${TICK}</span></span>`;
+      else if (T === 'Radio') trail = '<span class="radio"><span class="ring"></span><span class="dot"></span></span>';
+      else if (T === 'Switch') trail = `<span class="switch${s['Platform / Device'] === 'iOS' ? '' : ' aw'}"><span class="track"></span><span class="knob"></span></span>`;
+      const top = lead || trail ? `<span class="top">${lead}<span class="trail">${trail}</span></span>` : '';
+      const bottom = load ? `<span class="bottom"><span class="sk a"></span>${s['Line 2'] ? '<span class="sk b"></span>' : ''}${s['Line 3'] ? '<span class="sk b"></span>' : ''}</span>`
+        : `<span class="bottom"><span class="lab">${e(s.Label)}</span>${s['Line 2'] ? `<span class="par">${e(s.Paragraph)}</span>` : ''}${s['Line 3'] ? `<span class="par">${e(s['Paragraph line 3'])}</span>` : ''}</span>`;
+      const role = !isSel(s) ? '' : T === 'Radio' ? ' role="radio"' : T === 'Switch' ? ' role="switch"' : ' role="checkbox"';
+      const cls = ['tile', isSel(s) ? 'sel' : '', on(s) ? 'on' : '', s.State === 'Disabled' ? 'dis' : '', s.State === 'Focus' ? 'focus' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}"${role}${isSel(s) ? ` aria-checked="${on(s)}"` : ''}${s.State === 'Disabled' ? ' disabled' : ''}${load ? ' aria-busy="true" aria-label="Loading"' : ''}>${top}${bottom}</button>`;
+    },
+    after: (stage, s, api) => {
+      const t = stage.querySelector('.tile');
+      t.addEventListener('click', () => {
+        if (!isSel(s) || loading(s)) return;
+        // flip in place so the control animates, then sync the controls. A radio tile only turns on.
+        const next = s['Trailing content'] === 'Radio' ? true : !on(s);
+        t.classList.toggle('on', next); t.setAttribute('aria-checked', next);
+        setTimeout(() => api.set({ Selected: next ? 'On' : 'Off' }), 160);
+      });
+    },
+  });
+})();
+</script>

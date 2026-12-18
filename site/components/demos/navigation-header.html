@@ -1,0 +1,83 @@
+<style>
+#demo-navigation-header{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-navigation-header .demo-phone{min-height:440px;height:440px}
+#demo-navigation-header .nh{position:relative;flex:none;display:flex;align-items:center;width:100%;height:48px;gap:var(--space-200);padding:var(--space-0) var(--space-200);z-index:1}
+#demo-navigation-header .nh.textr{gap:var(--space-0);padding:var(--space-0) var(--space-0) var(--space-0) var(--space-200)}
+#demo-navigation-header .nh.textlr{gap:var(--space-0);padding:var(--space-0)}
+#demo-navigation-header .nh.float{position:absolute;left:0;top:0;gap:var(--space-400);padding:var(--space-0) var(--space-200)}
+#demo-navigation-header .nhx{flex:none;display:flex;flex-direction:column;width:100%}
+#demo-navigation-header .nhx.exp .nh.textr,#demo-navigation-header .nhx.exp .nh.textlr{padding:var(--space-0)}
+#demo-navigation-header .nhx .big{height:48px;padding:var(--space-0) var(--space-400);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--text-heading-3xl-size);line-height:var(--text-heading-3xl-line);font-weight:var(--text-heading-3xl-weight);letter-spacing:var(--text-heading-3xl-tracking);color:var(--color-text)}
+#demo-navigation-header .nh .ib{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-navigation-header .nh .ib svg path{stroke-width:var(--border-width-040)}
+#demo-navigation-header .nh .ib:active,#demo-navigation-header .nh .tb:active{background:var(--color-bg-fill-secondary)}
+#demo-navigation-header .nh .tb{flex:none;height:48px;display:flex;align-items:center;padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button-full);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text);transition:background var(--dur) var(--ease)}
+#demo-navigation-header .nh.float .tb{background:var(--color-bg-surface)}
+#demo-navigation-header .nh .trail{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200)}
+#demo-navigation-header .nh .title{position:absolute;top:12px;max-width:calc(100% - 180px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);pointer-events:none}
+#demo-navigation-header .nh.android .title{left:64px}
+#demo-navigation-header .nh.ios .title{left:50%;transform:translateX(-50%);text-align:center}
+#demo-navigation-header .nh button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+/* sample screen under the header */
+#demo-navigation-header .scr{flex:1 1 0;min-height:0;overflow-y:auto;padding:var(--space-200) var(--space-400) var(--space-600);display:flex;flex-direction:column;gap:var(--space-300)}
+#demo-navigation-header .scr.under{padding-top:0}
+#demo-navigation-header .scr .hero{flex:none;height:200px;margin:0 calc(var(--space-400) * -1);background:var(--color-bg-surface-brand)}
+#demo-navigation-header .scr .row{flex:none;display:flex;flex-direction:column;gap:var(--space-050);padding:var(--space-card-padding);border-radius:var(--border-radius-card);background:var(--color-bg-surface)}
+#demo-navigation-header .scr .row b{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);color:var(--color-text)}
+#demo-navigation-header .scr .row span{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);color:var(--color-text-secondary)}
+@media (prefers-reduced-motion:reduce){#demo-navigation-header .nh *{transition:none!important}}
+</style>
+<script>
+(function () {
+  const root = document.getElementById('demo-navigation-header'); root.dataset.stage = 'flush';
+  const BACK = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M19.2857 10H0.714294" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.42858 4.28571L0.714294 9.99999L6.42858 15.7143" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const HEART = '<svg width="20" height="20" viewBox="-0.4 0 21 20" fill="none" aria-hidden="true"><path d="M10.1246 18.2143L2.26721 10.9393C-2.01506 6.63334 4.23156 -1.70337 10.1246 5.04071C16.0177 -1.68372 22.3231 6.653 17.982 10.9393L10.1246 18.2143Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const L_ICONS = 'Icon leading + actions', L_TEXT = 'Icon leading + text button trailing', L_BOTH = 'Text button leading + trailing';
+  const JOBS = [['Deep cleaning', '9:00 AM, HSR Layout'], ['Kitchen cleaning', '11:30 AM, Koramangala'], ['Bathroom cleaning', '2:00 PM, Indiranagar'], ['Utensil washing', '4:30 PM, BTM Layout'], ['Laundry and ironing', '6:00 PM, HSR Layout'], ['Dusting and mopping', '7:30 PM, Bellandur']];
+  let keepScroll = 0, auto = false;
+  OrbitDemo.mount('demo-navigation-header', {
+    props: [
+      { name: 'Behavior', values: ['Fixed', 'Floating'], default: 'Fixed' },
+      { name: 'Device', values: ['Android', 'iOS'], default: 'Android' },
+      { name: 'State', values: ['Collapsed', 'Expanded'], default: 'Collapsed' },
+      { name: 'Layout', values: [L_ICONS, L_TEXT, L_BOTH], default: L_ICONS },
+      { name: 'Action left', type: 'boolean', default: true, when: s => s.Layout !== L_BOTH },
+      { name: 'Action primary', type: 'boolean', default: false, when: s => s.Layout === L_ICONS },
+      { name: 'Action secondary', type: 'boolean', default: false, when: s => s.Layout === L_ICONS },
+      { name: 'Title', label: 'Title (text layer)', type: 'text', default: "Today's jobs" },
+      { name: 'Action', label: 'Action (text layer)', type: 'text', default: 'Help', when: s => s.Layout !== L_ICONS },
+    ],
+    // Text buttons on both sides are drawn for iOS only; Expanded is drawn for Fixed only
+    drawn: s => !(s.Layout === L_BOTH && s.Device === 'Android') && !(s.State === 'Expanded' && s.Behavior === 'Floating'),
+    render: (s, api) => {
+      const float = s.Behavior === 'Floating', exp = s.State === 'Expanded' && !float;
+      const cls = ['nh', s.Device === 'iOS' ? 'ios' : 'android', s.Layout === L_TEXT ? 'textr' : s.Layout === L_BOTH ? 'textlr' : '', float ? 'float' : ''].join(' ');
+      const ib = (label, svg) => `<button type="button" class="ib" aria-label="${label}">${svg}</button>`;
+      const tb = () => `<button type="button" class="tb">${api.esc(s.Action || 'Action')}</button>`;
+      const lead = s.Layout === L_BOTH ? tb() : s['Action left'] ? ib('Back', BACK) : '';
+      const trail = s.Layout === L_ICONS
+        ? (s['Action secondary'] ? ib('Action secondary', HEART) : '') + (s['Action primary'] ? ib('Action primary', HEART) : '')
+        : tb();
+      // Floating has no title; Expanded moves the title to its own row
+      const title = float || exp ? '' : `<span class="title">${api.esc(s.Title)}</span>`;
+      const bar = `<div class="${cls}">${lead}<div class="trail">${trail}</div>${title}</div>`;
+      const head = exp ? `<header class="nhx exp">${bar}<div class="big">${api.esc(s.Title)}</div></header>` : float ? bar : `<header class="nhx">${bar}</header>`;
+      const rows = JOBS.map(j => `<div class="row"><b>${j[0]}</b><span>${j[1]}</span></div>`).join('');
+      const scr = `<div class="scr${float ? ' under' : ''}" tabindex="0" aria-label="Sample screen">${float ? '<div class="hero"></div>' : ''}${rows}</div>`;
+      return `<div class="demo-phone" style="width:${s.Device === 'iOS' ? 375 : 360}px">${float ? scr + head : head + scr}</div>`;
+    },
+    after: (stage, s, api) => {
+      const scr = stage.querySelector('.scr');
+      if (s.Behavior !== 'Fixed') { keepScroll = 0; auto = false; return; }
+      if (s.State === 'Expanded') keepScroll = 0;
+      scr.scrollTop = keepScroll;
+      // scrolling the screen collapses an expanded header; back at the top it expands again
+      scr.addEventListener('scroll', () => {
+        keepScroll = scr.scrollTop;
+        if (s.State === 'Expanded' && scr.scrollTop > 24) { auto = true; api.set({ State: 'Collapsed' }); }
+        else if (s.State === 'Collapsed' && auto && scr.scrollTop <= 0) { auto = false; api.set({ State: 'Expanded' }); }
+      }, { passive: true });
+    },
+  });
+})();
+</script>

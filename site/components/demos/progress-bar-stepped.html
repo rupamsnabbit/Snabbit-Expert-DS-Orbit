@@ -1,0 +1,48 @@
+<style>
+#demo-progress-bar-stepped{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-progress-bar-stepped .pb{display:flex;flex-direction:column;align-items:center;width:375px;max-width:100%;gap:var(--space-150)}
+#demo-progress-bar-stepped .pb.lg{gap:var(--space-200)}
+#demo-progress-bar-stepped .bars{display:flex;align-self:stretch;gap:var(--space-100)}
+/* each bar is 4 or 8 high as drawn; the button around it only widens the pointer target */
+#demo-progress-bar-stepped .bar{flex:1 1 0;height:4px;position:relative;border-radius:var(--border-radius-full);background:var(--color-bg-fill-secondary);transition:background var(--dur) var(--ease)}
+#demo-progress-bar-stepped .pb.lg .bar{height:8px}
+#demo-progress-bar-stepped .bar::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
+#demo-progress-bar-stepped .bar.done{background:var(--color-bg-fill-brand)}
+#demo-progress-bar-stepped .bar.current{background:var(--color-bg-surface-brand)}
+#demo-progress-bar-stepped .bar:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+#demo-progress-bar-stepped .label{color:var(--color-text);font-size:var(--text-body-md-medium-size);line-height:var(--text-body-md-medium-line);font-weight:var(--text-body-md-medium-weight);letter-spacing:var(--text-body-md-medium-tracking)}
+#demo-progress-bar-stepped .pb.lg .label{font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);letter-spacing:var(--text-body-lg-medium-tracking)}
+@media (prefers-reduced-motion:reduce){#demo-progress-bar-stepped .bar{transition:none}}
+</style>
+<script>
+OrbitDemo.mount('demo-progress-bar-stepped', {
+  props: [
+    { name: 'Size', values: ['Medium', 'Large'], default: 'Medium' },
+    { name: 'Layout', values: ['Label none', 'Label'], default: 'Label none' },
+    { name: 'Label', type: 'text', default: '20% complete', when: s => s.Layout === 'Label' },
+    { name: 'Bar 3', type: 'boolean', default: true },
+    { name: 'Bar 4', type: 'boolean', default: true },
+    { name: 'Bar 5', type: 'boolean', default: true },
+    { name: 'Bar 6', type: 'boolean', default: false },
+    { name: 'Bar 7', type: 'boolean', default: false },
+    { name: 'Bar 8', type: 'boolean', default: false },
+    // not a Figma property: Figma fixes Bar 1 as completed and Bar 2 as current
+    { name: 'Completed', label: 'Completed steps', type: 'number', min: 0, max: 8, step: 1, default: 1 },
+  ],
+  render: (s, api) => {
+    const bars = [1, 2].concat([3, 4, 5, 6, 7, 8].filter(n => s['Bar ' + n]));
+    const done = Math.min(s.Completed, bars.length);
+    const html = bars.map((n, i) => `<button type="button" class="bar${i < done ? ' done' : i === done ? ' current' : ''}" data-i="${i}" aria-label="Step ${i + 1} of ${bars.length}${i < done ? ', completed' : i === done ? ', current' : ''}"></button>`).join('');
+    const label = s.Layout === 'Label' ? `<span class="label">${api.esc(s.Label)}</span>` : '';
+    return `<div class="pb ${s.Size === 'Large' ? 'lg' : 'md'}"><div class="bars" role="progressbar" aria-valuemin="0" aria-valuemax="${bars.length}" aria-valuenow="${done}">${html}</div>${label}</div>`;
+  },
+  after: (stage, s, api) => {
+    // press a bar to make it the current step; the label follows while it still reads as a percentage
+    stage.querySelectorAll('.bar').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i), n = stage.querySelectorAll('.bar').length, patch = { Completed: i };
+      if (/^\d+% complete$/.test(s.Label)) patch.Label = Math.round(i / n * 100) + '% complete';
+      api.set(patch);
+    }));
+  },
+});
+</script>

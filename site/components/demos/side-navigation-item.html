@@ -1,0 +1,73 @@
+<style>
+#demo-side-navigation-item{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-side-navigation-item .sni{position:relative;display:flex;align-items:center;width:224px;height:48px;gap:var(--space-400);padding:var(--space-0) var(--space-400) var(--space-0) var(--space-0);background:var(--color-bg-surface);text-align:left;transition:background var(--dur) var(--ease)}
+#demo-side-navigation-item .sni .ind{flex:none;align-self:stretch;width:4px;background:transparent;transition:background var(--dur) var(--ease)}
+#demo-side-navigation-item .sni .ic{flex:none;width:20px;height:20px;color:var(--color-icon)}
+#demo-side-navigation-item .sni .chev{flex:none;width:24px;height:24px;color:var(--color-icon);transition:transform var(--dur) var(--ease)}
+#demo-side-navigation-item .sni svg path{stroke-width:var(--border-width-040)}
+#demo-side-navigation-item .sni .txt,#demo-side-navigation-item .sni .cnt{padding:var(--space-300) var(--space-0);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking);color:var(--color-text-secondary);transition:color var(--dur) var(--ease)}
+#demo-side-navigation-item .sni .txt{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#demo-side-navigation-item .sni .cnt{flex:none;text-align:right}
+/* Secondary and Tertiary: no icon, the label starts at 56 and 92 */
+#demo-side-navigation-item .sni.h2,#demo-side-navigation-item .sni.h3{gap:var(--space-0)}
+#demo-side-navigation-item .sni.h2 .ind{margin-right:52px}
+#demo-side-navigation-item .sni.h3 .ind{margin-right:88px}
+#demo-side-navigation-item .sni.h2 .cnt,#demo-side-navigation-item .sni.h3 .cnt,#demo-side-navigation-item .sni.h2 .chev,#demo-side-navigation-item .sni.h3 .chev{margin-left:var(--space-400)}
+/* Icon only */
+#demo-side-navigation-item .sni.io{width:50px;gap:var(--space-0);padding:var(--space-350) var(--space-350) var(--space-350) var(--space-400);justify-content:center}
+#demo-side-navigation-item .sni.io.wide{width:52px;padding:var(--space-0)}
+#demo-side-navigation-item .sni.io .art{flex:none;width:48px;height:48px;display:flex;padding:var(--space-350);transition:background var(--dur) var(--ease)}
+/* Behavior */
+#demo-side-navigation-item .sni:not(.io)[data-b="Hover"],#demo-side-navigation-item .sni[data-b="Unselected"]:not(:disabled):hover{background:var(--color-bg-fill-secondary)}
+#demo-side-navigation-item .sni.io[data-b="Hover"] .art{background:var(--color-bg-fill-secondary)}
+#demo-side-navigation-item .sni[data-b="Selected"]{background:var(--color-bg-surface-brand)}
+#demo-side-navigation-item .sni[data-b="Selected"] .ind{background:var(--color-bg-fill-brand)}
+#demo-side-navigation-item .sni[data-b="Selected"] .txt,#demo-side-navigation-item .sni[data-b="Selected"] .cnt{color:var(--color-text)}
+#demo-side-navigation-item .sni[data-b="Selected"] .chev{transform:rotate(180deg)}
+#demo-side-navigation-item .sni:disabled .txt,#demo-side-navigation-item .sni:disabled .cnt{color:var(--color-text-disabled)}
+#demo-side-navigation-item .sni:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-side-navigation-item .sni,#demo-side-navigation-item .sni *{transition:none!important}}
+</style>
+<script>
+(function () {
+  document.getElementById('demo-side-navigation-item').dataset.stage = 'bg';
+  const HEART = '<svg class="ic" width="20" height="20" viewBox="-0.4 0 21 20" fill="none" aria-hidden="true"><path d="M10.1245 18.2143L2.26715 10.9393C-2.01512 6.63334 4.23149 -1.70337 10.1245 5.04071C16.0176 -1.68372 22.323 6.653 17.9819 10.9393L10.1245 18.2143Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CHEV = '<svg class="chev" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.23077L11.6736 14.9044C11.8539 15.0847 12.1461 15.0847 12.3264 14.9044L18 9.23077" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  OrbitDemo.mount('demo-side-navigation-item', {
+    props: [
+      { name: 'Layout', values: ['Icon trailing', 'Label trailing', 'Simple', 'Icon only'], default: 'Icon trailing' },
+      { name: 'Behavior', values: ['Unselected', 'Hover', 'Selected'], default: 'Unselected' },
+      { name: 'Hierarchy', values: ['Primary', 'Secondary', 'Tertiary'], default: 'Primary' },
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Icon leading', type: 'boolean', default: true, when: s => s.Hierarchy === 'Primary' && s.Layout !== 'Icon only' },
+      { name: 'Label', label: 'Label (text layer)', type: 'text', default: 'Earnings', when: s => s.Layout !== 'Icon only' },
+    ],
+    // Disabled is drawn for Unselected only; Icon only for Primary only; Icon trailing has no Tertiary
+    drawn: s => !(s.State === 'Disabled' && s.Behavior !== 'Unselected')
+      && !(s.Layout === 'Icon only' && s.Hierarchy !== 'Primary')
+      && !(s.Layout === 'Icon trailing' && s.Hierarchy === 'Tertiary'),
+    render: (s, api) => {
+      const dis = s.State === 'Disabled' ? ' disabled' : '', sel = s.Behavior === 'Selected';
+      if (s.Layout === 'Icon only') {
+        // Unselected is a 50 wide box; Hover and Selected are 52 wide with the 4 wide indicator in front of a 48 square
+        const wide = s.Behavior !== 'Unselected';
+        return `<button type="button" class="sni io${wide ? ' wide' : ''}" data-b="${s.Behavior}" aria-label="${api.esc(s.Label)}" aria-current="${sel ? 'page' : 'false'}"${dis}>${wide ? `<span class="ind"></span><span class="art">${HEART}</span>` : HEART}</button>`;
+      }
+      const h = s.Hierarchy === 'Primary' ? '' : s.Hierarchy === 'Secondary' ? ' h2' : ' h3';
+      const icon = !h && s['Icon leading'] ? HEART : '';
+      const trail = s.Layout === 'Icon trailing' ? CHEV : s.Layout === 'Label trailing' ? '<span class="cnt">2</span>' : '';
+      const exp = s.Layout === 'Icon trailing' ? ` aria-expanded="${sel}"` : ` aria-current="${sel ? 'page' : 'false'}"`;
+      return `<button type="button" class="sni${h}" data-b="${s.Behavior}"${exp}${dis}><span class="ind"></span>${icon}<span class="txt">${api.esc(s.Label)}</span>${trail}</button>`;
+    },
+    after: (stage, s, api) => {
+      const el = stage.querySelector('.sni');
+      el.addEventListener('click', () => {
+        // select in place so the fill and indicator fade in, then sync the controls
+        const next = s.Behavior === 'Selected' ? 'Unselected' : 'Selected';
+        if (!el.classList.contains('io')) el.dataset.b = next;
+        setTimeout(() => api.set({ Behavior: next }), el.classList.contains('io') ? 0 : 160);
+      });
+    },
+  });
+})();
+</script>

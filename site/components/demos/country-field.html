@@ -1,0 +1,101 @@
+<style>
+#demo-country-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-country-field .cf{width:375px;max-width:100%;padding:var(--space-0) var(--space-400);display:flex;flex-direction:column;gap:var(--space-200)}
+/* sizes: field height, radius, artwork slot, artwork, width of the dial-code select */
+#demo-country-field .cf.xs{--h:28px;--rad:var(--border-radius-200);--slot:28px;--art:8px;--cw:116px}
+#demo-country-field .cf.sm{--h:36px;--rad:var(--border-radius-card);--slot:32px;--art:11px;--cw:128px}
+#demo-country-field .cf.md{--h:48px;--rad:var(--border-radius-card);--slot:36px;--art:14px;--cw:140px}
+#demo-country-field .cf.lg{--h:56px;--rad:var(--border-radius-card);--slot:40px;--art:17px;--cw:148px}
+#demo-country-field .cf.open{padding-bottom:calc(var(--h) * 4 - var(--space-600))}
+#demo-country-field .t-sm{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-country-field .t-lg{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-country-field .t-lg-sb{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-country-field .t-xl-md{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-country-field .t-xl-sb{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-country-field .t-h-md{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-country-field .lab{color:var(--color-text)}
+#demo-country-field .hint{color:var(--color-text-secondary)}
+#demo-country-field .fields{display:flex;gap:var(--space-200)}
+#demo-country-field .cbox{position:relative;flex:none;width:var(--cw)}
+/* both fields are Input / Field shells */
+#demo-country-field .cf .fld{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-200);border-radius:var(--rad);background:var(--color-bg-fill-secondary);text-align:left;transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+#demo-country-field .cf .number{flex:1;min-width:0;cursor:text}
+#demo-country-field .fld .val{flex:1;min-width:0;padding:var(--space-0) var(--space-200);color:var(--color-text-secondary);white-space:nowrap}
+#demo-country-field .fld input.val{color:var(--color-text)}
+#demo-country-field .fld input.val::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-country-field .fld .slot{flex:none;width:var(--slot);display:flex;align-items:center;justify-content:center;color:var(--color-icon)}
+#demo-country-field .fld .slot svg{width:var(--art);height:var(--art)}
+/* the nested field's own states: Pressed on pointer down, Active while it has the caret or its menu is open */
+#demo-country-field .cf .country:active{background:var(--color-bg-fill-selected)}
+#demo-country-field .cf .number:focus-within,#demo-country-field .cf .country[aria-expanded="true"]{padding:calc(var(--space-200) + var(--border-width-050));background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-050) var(--color-border-inverse)}
+#demo-country-field .cf .country:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* the dial-code menu, as Select draws its menu */
+#demo-country-field .menu{position:absolute;left:0;right:0;top:100%;z-index:2;border-radius:var(--border-radius-card);background:var(--color-bg-surface);box-shadow:var(--shadow-mid);overflow:hidden;animation:demo-country-field-in var(--dur) var(--ease)}
+@keyframes demo-country-field-in{from{opacity:0;transform:translateY(-4px)}}
+#demo-country-field .menu .opt{display:flex;align-items:center;width:100%;height:var(--h);padding:var(--space-0) var(--space-400);color:var(--color-text);text-align:left}
+#demo-country-field .menu .opt:active{background:var(--color-bg-fill-selected)}
+#demo-country-field .menu .opt:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:calc(var(--border-width-focus) * -1);border-radius:var(--border-radius-card)}
+@media (prefers-reduced-motion:reduce){#demo-country-field .cf .fld{transition:none}#demo-country-field .menu{animation:none}}
+</style>
+<script>
+(function () {
+  const SIZE = {
+    'XSmall [Web]': { c: 'xs', lab: 't-sm', val: 't-sm', hint: 't-sm' },
+    'Small': { c: 'sm', lab: 't-lg-sb', val: 't-lg', hint: 't-lg' },
+    'Medium': { c: 'md', lab: 't-xl-sb', val: 't-xl-md', hint: 't-lg' },
+    'Large': { c: 'lg', lab: 't-h-md', val: 't-xl-md', hint: 't-lg' },
+  };
+  const CODES = [['+91', 'India'], ['+971', 'United Arab Emirates'], ['+65', 'Singapore'], ['+1', 'United States']];
+  const flag = '<svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M0.999983 0H7.14284C7.25107 0 7.34998 0.0611434 7.39838 0.157939C7.44678 0.254734 7.43633 0.370566 7.37141 0.457143L5.7857 2.57143L7.37141 4.68571C7.43633 4.77229 7.44678 4.88812 7.39838 4.98492C7.34998 5.08171 7.25107 5.14286 7.14284 5.14286H1.42855V7.57143C1.42855 7.80811 1.23667 8 0.999983 8C0.763291 8 0.571411 7.80811 0.571411 7.57143V0.428571C0.571411 0.191878 0.763291 0 0.999983 0Z"/></svg>';
+  const chev = '<svg viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M2.08368 3.08368C1.97211 3.19526 1.97211 3.37617 2.08368 3.48775L3.69696 5.10103C3.86433 5.26837 4.13568 5.26837 4.30305 5.10103L5.91632 3.48775C6.02789 3.37617 6.02789 3.19526 5.91632 3.08368C5.80475 2.97211 5.62383 2.97211 5.51226 3.08368L4 4.59594L2.48775 3.08368C2.37617 2.97211 2.19526 2.97211 2.08368 3.08368Z"/></svg>';
+  let dial = 0, number = '', open = false, focus = null;
+
+  OrbitDemo.mount('demo-country-field', {
+    props: [
+      { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+      { name: 'Label', type: 'boolean', default: true },
+      { name: 'Hint', type: 'boolean', default: true },
+    ],
+    render: (s, api) => {
+      const z = SIZE[s.Size];
+      const menu = open ? `<div class="menu" role="listbox" aria-label="Dial code">${CODES.map((c, i) => `<button type="button" class="opt ${z.val}" role="option" aria-selected="${i === dial}" aria-label="${c[1]} ${c[0]}" data-i="${i}">${c[0]}</button>`).join('')}</div>` : '';
+      return `<div class="cf ${z.c}${open ? ' open' : ''}">
+        ${s.Label ? `<label class="lab ${z.lab}" for="demo-country-field-in">Mobile number</label>` : ''}
+        <div class="fields">
+          <div class="cbox">
+            <button type="button" class="fld country" aria-haspopup="listbox" aria-expanded="${open}" aria-label="Dial code, ${CODES[dial][1]} ${CODES[dial][0]}">
+              <span class="slot">${flag}</span><span class="val ${z.val}">${CODES[dial][0]}</span><span class="slot">${chev}</span>
+            </button>${menu}
+          </div>
+          <label class="fld number"><input class="val ${z.val}" id="demo-country-field-in" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Mobile number" placeholder="98765 43210" value="${api.esc(number)}"></label>
+        </div>
+        ${s.Hint ? `<span class="hint ${z.hint}">We will send a code to this number</span>` : ''}
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      const btn = stage.querySelector('.country'), input = stage.querySelector('input.val'), opts = [...stage.querySelectorAll('.opt')];
+      const toggle = (to, f) => { open = to; focus = f; api.set({}, { keepControls: true }); };
+      btn.addEventListener('click', e => { e.stopPropagation(); toggle(!open, open ? 'btn' : dial); });
+      btn.addEventListener('keydown', e => { if (e.key === 'Escape' && open) toggle(false, 'btn'); });
+      opts.forEach((o, i) => {
+        o.addEventListener('click', e => { e.stopPropagation(); dial = i; toggle(false, 'btn'); });
+        o.addEventListener('keydown', e => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus(); }
+          if (e.key === 'Escape') toggle(false, 'btn');
+        });
+      });
+      stage.onclick = open ? () => toggle(false, null) : null;   // a press anywhere else closes the menu
+      input.addEventListener('click', e => e.stopPropagation());
+      input.addEventListener('focus', () => { if (open) { open = false; number = input.value; toggle(false, 'input'); } });
+      input.addEventListener('input', () => {
+        const d = input.value.replace(/\D/g, '').slice(0, 10);
+        input.value = number = d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5) : d;
+      });
+      if (focus === 'btn') btn.focus({ preventScroll: true });
+      else if (focus === 'input') input.focus({ preventScroll: true });
+      else if (focus !== null && opts[focus]) opts[focus].focus({ preventScroll: true });
+      focus = null;
+    },
+  });
+})();
+</script>

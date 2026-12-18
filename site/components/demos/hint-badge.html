@@ -1,0 +1,16 @@
+<style>
+#demo-hint-badge{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-hint-badge .hint{display:block;width:8px;height:8px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-brand);transition:background var(--dur) var(--ease)}
+#demo-hint-badge .hint.positive{background:var(--color-bg-fill-success)}
+#demo-hint-badge .hint.warning{background:var(--color-bg-fill-warning)}
+#demo-hint-badge .hint.negative{background:var(--color-bg-fill-critical)}
+@media (prefers-reduced-motion:reduce){#demo-hint-badge .hint{transition:none}}
+</style>
+<script>
+OrbitDemo.mount('demo-hint-badge', {
+  props: [
+    { name: 'Style', values: ['Accent', 'Positive', 'Warning', 'Negative'], default: 'Accent' },
+  ],
+  render: s => `<span class="hint ${s.Style.toLowerCase()}" role="status" aria-label="${s.Style} hint"></span>`,
+});
+</script>

@@ -1,0 +1,83 @@
+<style>
+#demo-message-card{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-message-card .mc{width:375px;max-width:100%;padding:var(--space-400);background:var(--color-bg-surface)}
+#demo-message-card .mc .card{position:relative;display:flex;overflow:hidden;border-radius:var(--border-radius-300);background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+#demo-message-card .mc[data-art="Artwork top"] .card{flex-direction:column}
+#demo-message-card .mc[data-art="Artwork trailing"] .card{min-height:104px}
+#demo-message-card .mc[data-style="Light"]:not([data-state="Loading"]) .card{background:var(--color-bg-surface-brand);border:0}
+#demo-message-card .mc[data-style="Dark"]:not([data-state="Loading"]) .card{background:var(--color-bg-surface-inverse);border:0}
+#demo-message-card .mc .card.gone{opacity:0;transform:scale(.98)}
+#demo-message-card .mc .content{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--space-100);padding:var(--space-card-padding)}
+#demo-message-card .mc[data-art="Artwork trailing"] .content{padding-right:var(--space-200)}
+#demo-message-card .mc[data-state="Loading"] .content{gap:var(--space-200)}
+#demo-message-card .mc .heading{margin:0;align-self:stretch;color:var(--color-text);font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);overflow-wrap:anywhere}
+#demo-message-card .mc .para{margin:0;align-self:stretch;color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);overflow-wrap:anywhere}
+#demo-message-card .mc[data-style="Dark"] .heading{color:var(--color-text-inverse)}
+#demo-message-card .mc[data-style="Dark"] .para{color:var(--color-text-inverse-secondary)}
+#demo-message-card .mc .action{padding-top:var(--space-200);display:flex}
+#demo-message-card .mc .btn{display:flex;align-items:center;padding:var(--space-150) var(--space-0);border-radius:var(--border-radius-button-full)}
+#demo-message-card .mc .btn .in{display:flex;align-items:center;gap:var(--space-200);padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight);letter-spacing:var(--text-heading-sm-tracking);transition:background var(--dur) var(--ease)}
+#demo-message-card .mc .btn:active .in{background:var(--color-bg-fill-secondary-selected)}
+#demo-message-card .mc[data-style="Dark"] .btn.pill .in{background:var(--color-bg-surface)}
+#demo-message-card .mc[data-style="Dark"] .btn.pill:active .in{background:var(--color-bg-surface-selected)}
+#demo-message-card .mc .btn.tert .in{background:none;padding-left:var(--space-0)}
+#demo-message-card .mc .btn.tert:active .in{background:none}
+#demo-message-card .mc .btn.tert svg{width:20px;height:20px;color:var(--color-icon)}
+#demo-message-card .mc[data-style="Dark"] .btn.tert .in{color:var(--color-text-inverse)}
+#demo-message-card .mc[data-style="Dark"] .btn.tert svg{color:var(--color-icon-inverse)}
+#demo-message-card .mc .btn:focus-visible,#demo-message-card .mc .dismiss:focus-visible,#demo-message-card .again:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-message-card .mc .art{flex:none;display:flex;align-items:center;justify-content:center;background:var(--color-bg-surface-brand);color:var(--color-icon-brand)}
+#demo-message-card .mc[data-art="Artwork trailing"] .art{width:112px}
+#demo-message-card .mc[data-art="Artwork top"] .art{height:132px}
+#demo-message-card .mc[data-style="Light"] .art{background:var(--color-bg-surface-brand-selected)}
+#demo-message-card .mc[data-style="Dark"] .art{background:var(--color-bg-fill-brand);color:var(--color-icon-brand-on-bg-fill)}
+#demo-message-card .mc[data-state="Loading"] .art{background:var(--color-bg-fill-secondary)}
+#demo-message-card .mc .art svg{width:40px;height:40px}
+#demo-message-card .mc .sk{background:var(--color-bg-fill-secondary);border-radius:var(--border-radius-100);max-width:100%;flex:none}
+#demo-message-card .mc .sk.h{width:160px;height:24px}
+#demo-message-card .mc .sk.p{width:220px;height:16px}
+#demo-message-card .mc .sk.b{width:80px;height:36px;border-radius:var(--border-radius-full)}
+#demo-message-card .mc .dismiss{position:absolute;top:0;right:0;width:var(--size-control-lg);height:var(--size-control-lg);display:flex;align-items:center;justify-content:center;border-radius:var(--border-radius-button-full);color:var(--color-icon)}
+#demo-message-card .mc .dismiss svg{width:20px;height:20px}
+#demo-message-card .again{padding:var(--space-250) var(--space-400);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-text);font-size:var(--text-heading-sm-size);line-height:var(--text-heading-sm-line);font-weight:var(--text-heading-sm-weight)}
+@media (prefers-reduced-motion:reduce){#demo-message-card .mc .card,#demo-message-card .mc .btn .in{transition:none}}
+</style>
+<script>
+(function () {
+  const GIFT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M4.28571 4.28577C1.85062 4.28577 0 6.34179 0 8.72185V18.2143H20.8981L18.4848 15.801C17.6479 14.9642 17.6479 13.6074 18.4848 12.7705C19.3216 11.9337 20.6784 11.9337 21.5152 12.7705L23.9286 15.1839V4.28577H4.28571ZM27.5 35.7143V24.8162L29.9134 27.2296C30.7503 28.0664 32.1069 28.0664 32.9437 27.2296C33.7806 26.3927 33.7806 25.0359 32.9437 24.1991L30.5306 21.7858H40V31.2783C40 33.6583 38.1494 35.7143 35.7143 35.7143H27.5ZM23.9286 24.8162V35.7143H4.28571C1.85062 35.7143 0 33.6583 0 31.2783V21.7858H20.8981L18.4848 24.1991C17.6479 25.0359 17.6479 26.3927 18.4848 27.2296C19.3216 28.0664 20.6784 28.0664 21.5152 27.2296L23.9286 24.8162ZM30.5306 18.2143L32.9437 15.801C33.7806 14.9642 33.7806 13.6074 32.9437 12.7705C32.1069 11.9337 30.7503 11.9337 29.9134 12.7705L27.5 15.1839V4.28577H35.7143C38.1494 4.28577 40 6.34179 40 8.72185V18.2143H30.5306Z"/></svg>';
+  const CHEV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.70921 5.20921C7.98816 4.93026 8.44042 4.93026 8.71937 5.20921L12.7526 9.24239C13.1709 9.66082 13.1709 10.3392 12.7526 10.7576L8.71937 14.7908C8.44042 15.0697 7.98816 15.0697 7.70921 14.7908C7.43026 14.5119 7.43026 14.0596 7.70921 13.7807L11.4899 10L7.70921 6.21937C7.43026 5.94042 7.43026 5.48816 7.70921 5.20921Z"/></svg>';
+  const CROSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  let dismissed = false;
+  OrbitDemo.mount('demo-message-card', {
+    props: [
+      { name: 'Layout', values: ['Headline', 'Headline + paragraph'], default: 'Headline' },
+      { name: 'Sub layout', values: ['Button tertiary', 'Button pill', 'Button none'], default: 'Button pill' },
+      { name: 'Style', values: ['White', 'Light', 'Dark'], default: 'Dark' },
+      { name: 'Artwork', values: ['Artwork trailing', 'Artwork top'], default: 'Artwork trailing' },
+      { name: 'State', values: ['Loading', 'Enabled'], default: 'Enabled' },
+      { name: 'Dismiss button', type: 'boolean', default: false },
+      { name: 'Heading text', type: 'text', default: 'Heading', when: s => s.State === 'Enabled' },
+      { name: 'Paragraph text', type: 'text', default: 'Short supporting copy that explains the offer in two lines.', when: s => s.State === 'Enabled' && s.Layout === 'Headline + paragraph' },
+    ],
+    // Button none is drawn with Headline + paragraph only
+    drawn: s => !(s.Layout === 'Headline' && s['Sub layout'] === 'Button none'),
+    render: (s, api) => {
+      if (dismissed) return '<button type="button" class="again">Show card again</button>';
+      const load = s.State === 'Loading', para = s.Layout === 'Headline + paragraph', sub = s['Sub layout'];
+      const btn = sub === 'Button pill' ? '<div class="action"><button type="button" class="btn pill"><span class="in">Label</span></button></div>'
+        : sub === 'Button tertiary' ? `<div class="action"><button type="button" class="btn tert"><span class="in">Label${CHEV}</span></button></div>` : '';
+      const content = load
+        ? `<span class="sk h"></span>${para ? '<span class="sk p"></span>' : ''}${sub !== 'Button none' ? '<span class="sk b"></span>' : ''}`
+        : `<p class="heading">${api.esc(s['Heading text'])}</p>${para ? `<p class="para">${api.esc(s['Paragraph text'])}</p>` : ''}${btn}`;
+      const art = `<div class="art">${load ? '' : GIFT}</div>`, body = `<div class="content"${load ? ' aria-busy="true"' : ''}>${content}</div>`;
+      return `<div class="mc" data-style="${s.Style}" data-art="${s.Artwork}" data-state="${s.State}"><div class="card">${s.Artwork === 'Artwork top' ? art + body : body + art}${s['Dismiss button'] ? `<button type="button" class="dismiss" aria-label="Dismiss">${CROSS}</button>` : ''}</div></div>`;
+    },
+    after: (stage, s, api) => {
+      const again = stage.querySelector('.again');
+      if (again) again.addEventListener('click', () => { dismissed = false; api.set({}); });
+      const d = stage.querySelector('.dismiss');
+      if (d) d.addEventListener('click', () => { stage.querySelector('.card').classList.add('gone'); setTimeout(() => { dismissed = true; api.set({}); }, 160); });
+    },
+  });
+})();
+</script>

@@ -1,0 +1,84 @@
+<style>
+#demo-file-drop{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-file-drop .fd{width:375px;max-width:100%;padding:var(--space-0) var(--space-400)}
+#demo-file-drop .zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-200);height:136px;padding:calc(var(--space-400) + var(--border-width-050));border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);color:var(--color-border-secondary);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+/* the dashed ring: 2 on, 8 off, drawn inside the edge */
+#demo-file-drop .zone .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#demo-file-drop .zone .ring rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:calc(var(--border-radius-card) - 1px);fill:none;stroke:currentColor;stroke-width:var(--border-width-050);stroke-dasharray:2 8}
+#demo-file-drop .zone[data-state="Hover"]{background:var(--color-bg-fill-selected);color:var(--color-bg-fill-brand)}
+#demo-file-drop .zone .ic{color:var(--color-icon-secondary)}
+#demo-file-drop .zone[data-state="Hover"] .ic{color:var(--color-icon)}
+#demo-file-drop .zone[data-state="Incomplete"] .ic{color:var(--color-icon-caution)}
+#demo-file-drop .zone[data-state="Complete"] .ic{color:var(--color-icon-success)}
+#demo-file-drop .zone .msg{align-self:stretch;text-align:center;color:var(--color-text);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);font-variant-numeric:tabular-nums}
+#demo-file-drop .zone[data-state="Enabled"] .msg{color:var(--color-text-secondary)}
+#demo-file-drop .zone .track{align-self:stretch;height:4px;border-radius:var(--border-radius-100);background:var(--color-bg-fill-selected);overflow:hidden}
+#demo-file-drop .zone .bar{display:block;height:100%;border-radius:var(--border-radius-100);background:var(--color-bg-fill-brand)}
+#demo-file-drop .zone[data-state="Incomplete"] .bar{background:var(--color-bg-fill-caution)}
+#demo-file-drop .zone[data-state="Complete"] .bar{background:var(--color-bg-fill-success)}
+#demo-file-drop .zone .btn{display:flex;align-items:center;justify-content:center;height:36px;padding:var(--space-0) var(--space-300);border-radius:var(--border-radius-button);background:var(--color-bg-fill-selected);color:var(--color-text);font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-file-drop .zone .btn:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#demo-file-drop .zone{transition:none}}
+</style>
+<script>
+(function () {
+  const ICON = {
+    upload: '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M2.46996 0.750008C2.70916 0.51153 2.99302 0.322541 3.30531 0.19385C3.6176 0.065159 3.95219 -0.00071055 4.28996 8.28111e-06H14.58C14.6931 -0.000488133 14.8052 0.0213384 14.9099 0.0642376C15.0145 0.107137 15.1097 0.170266 15.19 0.250008L22.05 7.11001C22.2049 7.2712 22.291 7.48641 22.29 7.71001V21.42C22.29 22.1016 22.0192 22.7553 21.5372 23.2373C21.0553 23.7192 20.4016 23.99 19.72 23.99H4.28996C3.95246 23.9913 3.61801 23.9262 3.3057 23.7982C2.99339 23.6703 2.70934 23.4821 2.46976 23.2443C2.23019 23.0066 2.03978 22.7241 1.90941 22.4127C1.77905 22.1014 1.71127 21.7675 1.70996 21.43V2.57001C1.70996 1.89001 1.97996 1.23001 2.45996 0.750008H2.46996ZM12.32 5.88001L12.5 6.06001C12.7 6.19001 12.87 6.36001 13 6.56001L16.18 9.74001C16.331 9.88967 16.434 10.0809 16.4759 10.2894C16.5177 10.4979 16.4965 10.7141 16.415 10.9104C16.3334 11.1068 16.1952 11.2744 16.018 11.3919C15.8408 11.5093 15.6326 11.5714 15.42 11.57H13.28V17.78C13.28 18.2349 13.0993 18.6711 12.7776 18.9927C12.456 19.3143 12.0198 19.495 11.565 19.495C11.1101 19.495 10.6739 19.3143 10.3523 18.9927C10.0306 18.6711 9.84996 18.2349 9.84996 17.78V11.57H7.70996C7.49734 11.5714 7.28915 11.5093 7.11193 11.3919C6.93471 11.2744 6.79651 11.1068 6.71496 10.9104C6.63341 10.7141 6.61221 10.4979 6.65407 10.2894C6.69592 10.0809 6.79894 9.88967 6.94996 9.74001L10.13 6.57001C10.26 6.37001 10.43 6.20001 10.63 6.07001L10.81 5.89001C10.9094 5.78963 11.0278 5.70995 11.1583 5.65557C11.2887 5.6012 11.4286 5.5732 11.57 5.5732C11.7113 5.5732 11.8512 5.6012 11.9817 5.65557C12.1121 5.70995 12.2305 5.78963 12.33 5.89001L12.32 5.88001Z"/></svg>',
+    warn: '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9.77894 2.96368C10.7712 1.26267 13.229 1.26268 14.2212 2.96368L23.2366 18.4186C24.2365 20.1329 23 22.2857 21.0155 22.2857H2.98473C1.00012 22.2857 -0.236405 20.1329 0.763579 18.4186L9.77894 2.96368ZM12.0001 7.07144C12.7102 7.07144 13.2858 7.64708 13.2858 8.35715V13.0714C13.2858 13.7815 12.7102 14.3572 12.0001 14.3572C11.29 14.3572 10.7144 13.7815 10.7144 13.0714V8.35715C10.7144 7.64708 11.29 7.07144 12.0001 7.07144ZM13.7144 17.7857C13.7144 18.7325 12.9469 19.5 12.0001 19.5C11.0533 19.5 10.2858 18.7325 10.2858 17.7857C10.2858 16.839 11.0533 16.0714 12.0001 16.0714C12.9469 16.0714 13.7144 16.839 13.7144 17.7857Z"/></svg>',
+    ok: '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M17.6856 7.14617C18.052 7.44593 18.106 7.98595 17.8062 8.35233L11.0816 16.5713C10.468 17.3213 9.35519 17.4141 8.62593 16.7759L6.29272 14.7344C5.93646 14.4226 5.90036 13.8811 6.21209 13.5249C6.52381 13.1686 7.06532 13.1325 7.42158 13.4442L9.75479 15.4858L16.4795 7.26679C16.7792 6.9004 17.3192 6.8464 17.6856 7.14617Z"/></svg>',
+  };
+  // each state as Figma draws it: icon, message, progress and the one button
+  const LOOK = {
+    Enabled: { icon: 'upload', msg: 'Drop files here to upload', btn: 'Browse files' },
+    Hover: { icon: 'upload', msg: 'Drop files here to upload' },
+    Processing: { msg: 'Uploading 60%', pct: 60, btn: 'Cancel' },
+    Incomplete: { icon: 'warn', msg: 'Upload incomplete', pct: 40, btn: 'Try again' },
+    Complete: { icon: 'ok', msg: 'Upload complete', pct: 100, btn: 'Browse files' },
+  };
+  let timer = null, pct = null, running = false, cut = null;   // a simulated upload: pct runs 0 to 100; cut is where Cancel stopped it. No file is read or sent
+  const stop = () => { clearInterval(timer); timer = null; };
+
+  OrbitDemo.mount('demo-file-drop', {
+    props: [
+      { name: 'State', values: ['Enabled', 'Hover', 'Processing', 'Incomplete', 'Complete'], default: 'Enabled' },
+    ],
+    render: (s, api) => {
+      const k = LOOK[s.State];
+      if (s.State !== 'Processing') { stop(); running = false; pct = null; } else if (!running) pct = null;
+      if (s.State !== 'Incomplete') cut = null;
+      const p = s.State === 'Incomplete' && cut !== null ? cut : pct === null ? k.pct : pct;
+      const msg = s.State === 'Processing' ? `Uploading ${p}%` : k.msg;
+      return `<div class="fd"><div class="zone" data-state="${s.State}">
+        <svg class="ring" aria-hidden="true"><rect x="1" y="1" width="341" height="134" rx="11"/></svg>
+        ${k.icon ? ICON[k.icon] : ''}
+        <span class="msg" role="status">${msg}</span>
+        ${k.pct ? `<span class="track" role="progressbar" aria-label="Upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><span class="bar" style="width:${p}%"></span></span>` : ''}
+        ${k.btn ? `<button type="button" class="btn">${k.btn}</button>` : ''}
+      </div></div>`;
+    },
+    after: (stage, s, api) => {
+      const zone = stage.querySelector('.zone'), btn = stage.querySelector('.btn');
+      const start = () => {
+        stop(); pct = 0; running = true; api.set({ State: 'Processing' });
+        timer = setInterval(() => {
+          pct = Math.min(100, pct + 2);
+          const z = stage.querySelector('.zone'); if (!z) return stop();
+          z.querySelector('.bar').style.width = pct + '%'; z.querySelector('.track').setAttribute('aria-valuenow', pct); z.querySelector('.msg').textContent = `Uploading ${pct}%`;
+          if (pct >= 100) api.set({ State: 'Complete' });
+        }, 60);
+        const b = stage.querySelector('.btn'); if (b) b.focus({ preventScroll: true });
+      };
+      if (btn) btn.addEventListener('click', () => {
+        if (s.State === 'Processing') { cut = pct; api.set({ State: 'Incomplete' }); const b = stage.querySelector('.btn'); if (b) b.focus({ preventScroll: true }); }
+        else start();   // Browse files and Try again both begin an upload
+      });
+      // dragging a file over the zone is the Hover state; dropping it begins the upload
+      if (s.State === 'Enabled' || s.State === 'Hover' || s.State === 'Complete') {
+        zone.addEventListener('dragover', e => { e.preventDefault(); if (api.state.State !== 'Hover') api.set({ State: 'Hover' }); });
+        zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget) && api.state.State === 'Hover') api.set({ State: 'Enabled' }); });
+        zone.addEventListener('drop', e => { e.preventDefault(); start(); });
+      }
+    },
+  });
+})();
+</script>

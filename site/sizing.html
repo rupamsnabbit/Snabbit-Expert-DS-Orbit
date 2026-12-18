@@ -1,0 +1,317 @@
+<meta charset="utf-8">
+<title>Snabbit Expert Sizing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
+
+.sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
+.sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
+.sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Sizing</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="orbit.html">Orbit · getting started</a><a href="color.html">Colour</a><a href="typography.html">Typography</a><a href="spacing.html">Spacing</a><a class="on" href="sizing.html">Sizing</a><a href="border-radius.html">Border and radius</a><a href="elevation.html">Elevation</a><a href="grid-layout.html">Grid and layout</a><a href="index.html">Tokens</a><a href="icons.html">Icons</a><div class="grp">Expert app</div><a href="principles.html">Principles</a><a href="extending.html">Extending</a><a href="assets.html">Assets</a><a href="motion.html">Motion</a><a href="type.html">Type · four scripts</a><a href="accessibility.html">Accessibility</a><a href="content.html">Content</a><div class="grp">Components</div><a href="components/artwork.html">Artwork</a><a href="components/avatar.html">Avatar</a><a href="components/banner.html">Banner</a><a href="components/bottom-navigation.html">Bottom navigation</a><a href="components/button-group.html">Button group</a><a href="components/button.html">Button</a><a href="components/card.html">Card</a><a href="components/check.html">Check</a><a href="components/country-field.html">Country field</a><a href="components/dialog.html">Dialog</a><a href="components/divider.html">Divider</a><a href="components/empty-state.html">Empty state</a><a href="components/field-group.html">Field group</a><a href="components/file-drop.html">File drop</a><a href="components/grabber-list.html">Grabber - List</a><a href="components/hint-badge.html">Hint badge</a><a href="components/list-heading.html">List heading</a><a href="components/list-item-control.html">List item: control</a><a href="components/list-item-core.html">List item: core</a><a href="components/menu-item.html">Menu item</a><a href="components/menu.html">Menu</a><a href="components/message-card-carousel.html">Message card - Carousel</a><a href="components/message-card.html">Message card</a><a href="components/modal-full-screen.html">Modal full screen</a><a href="components/modal-overlay.html">Modal overlay</a><a href="components/modal-sheet.html">Modal sheet</a><a href="components/navigation-header.html">Navigation header</a><a href="components/notification-badge.html">Notification badge</a><a href="components/page-controls.html">Page controls</a><a href="components/password-field.html">Password field</a><a href="components/pin-code.html">PIN code</a><a href="components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="components/progress-circle.html">Progress circle</a><a href="components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="components/progress-steps.html">Progress steps</a><a href="components/radio.html">Radio</a><a href="components/search-field.html">Search field</a><a href="components/segmented-slider.html">Segmented slider (Beta)</a><a href="components/select.html">Select</a><a href="components/shared-parts.html">Shared parts</a><a href="components/sheet-header.html">Sheet header</a><a href="components/side-navigation-item.html">Side navigation item</a><a href="components/slider.html">Slider (Beta)</a><a href="components/snackbar.html">Snackbar</a><a href="components/star-rating.html">Star rating</a><a href="components/stepper-field.html">Stepper field</a><a href="components/stepper.html">Stepper</a><a href="components/switch.html">Switch</a><a href="components/system-banner.html">System banner</a><a href="components/tabs.html">Tabs</a><a href="components/tag.html">Tag</a><a href="components/text-area.html">Text area</a><a href="components/text-field.html">Text field</a><a href="components/tile.html">Tile</a><a href="components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="pattern-new-job-alert.html">New job arrives</a><a href="pattern-check-in-out.html">Check in · work · check out</a><a href="pattern-payout.html">Payout</a><a href="pattern-onboarding.html">Onboarding · go-live</a><a href="pattern-error-recovery.html">When something goes wrong</a><a href="pattern-permissions.html">Asking for permission</a><a href="pattern-first-run.html">First run</a><a href="pattern-earnings.html">Earnings</a><a href="pattern-after-sos.html">After SOS</a><a href="pattern-offline.html">Offline</a><a href="pattern-notification-centre.html">Notifications · stories</a><a href="pattern-referral.html">Referral</a><div class="grp">Research</div><a href="benchmark.html">Benchmark</a><a href="audit.html">Figma audit</a><a href="roadmap.html">Roadmap</a><a href="governance.html">Governance</a><a href="changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#rules">Rules</a><a href="#choosing-a-token">Choosing a token</a><a class="sub" href="#control-heights">Control heights</a><a class="sub" href="#fixed-dimensions">Fixed dimensions</a><a href="#examples">Examples</a><a class="sub" href="#control-heights">Control heights</a><a class="sub" href="#control-heights-in-components">Control heights in components</a><a class="sub" href="#fixed-dimensions">Fixed dimensions</a><a class="sub" href="#aligning-controls-in-a-row">Aligning controls in a row</a><a class="sub" href="#do-and-don-t">Do and don't</a><a href="#in-figma">In Figma</a><a href="#review-notes">Review notes</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from foundations/sizing.md</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Sizing</h1>
+      <p class="lede">Sizing tokens set fixed widths and heights: control heights, avatars, thumbnails and icon containers. They share the same 4 px-based scale as spacing.</p>
+      
+    </header>
+    
+    
+    <h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Give every fixed dimension a token.</strong> <code>Width</code> and <code>Height</code> primitives cover fixed dimensions; semantic <code>Size</code> tokens name the four control heights.</li>
+<li><strong>Bind control heights to <code>Size/control-*</code>.</strong> Do not bind them to <code>Height</code> primitives; the semantic token keeps controls aligned across components.</li>
+<li><strong>Pick the control size for the context.</strong> The label style stays the same across sizes.</li>
+<li><strong>Use the same <code>Width</code> and <code>Height</code> step for square elements.</strong> Avatars, icon containers and thumbnails bind both dimensions to matching steps.</li>
+<li><strong>Do not use <code>Width</code> or <code>Height</code> tokens for padding or gaps.</strong> Use <code>Space</code> tokens instead.</li>
+<li><strong>Do not bind to the private <code>size/*</code> values.</strong> They feed the <code>Space</code>, <code>Width</code>, <code>Height</code> and <code>Border</code> tokens and are hidden from publishing.</li>
+</ul>
+<h2 id="choosing-a-token">Choosing a token</h2>
+<h3 id="control-heights">Control heights</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Token</th>
+<th>Points at</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large controls: primary actions, buttons, inputs, search</td>
+<td><code>Size/control-lg</code></td>
+<td><code>Height/1200</code></td>
+<td>48</td>
+</tr>
+<tr>
+<td>Medium controls</td>
+<td><code>Size/control-md</code></td>
+<td><code>Height/1000</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td>Small controls: compact buttons, chips</td>
+<td><code>Size/control-sm</code></td>
+<td><code>Height/800</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td>Extra-small controls: small chips</td>
+<td><code>Size/control-xs</code></td>
+<td><code>Height/600</code></td>
+<td>24</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fixed-dimensions">Fixed dimensions</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Tokens</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Icon container</td>
+<td><code>Width/600</code>, <code>Height/600</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td>Thumbnail</td>
+<td><code>Width/2000</code>, <code>Height/2000</code></td>
+<td>80</td>
+</tr>
+<tr>
+<td>Service image</td>
+<td><code>Width/2400</code>, <code>Height/2400</code></td>
+<td>96</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avatar sizes line up with the same steps: XSmall equals step 600 (24), Medium equals step 1200 (48) and Large equals step 1600 (64).</p>
+<p><code>Width/&lt;step&gt;</code> and <code>Height/&lt;step&gt;</code> share one scale of 18 steps, from 0 to 128. The full scale is in <code>tokens/DESIGN_TOKENS.md</code>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="control-heights">Control heights</h3>
+<p>Four rows, one per <code>Size/control-*</code> token, each with a hand-built button ("Book now") and field ("Search services") whose height is bound to the token.</p>
+<h3 id="control-heights-in-components">Control heights in components</h3>
+<p>Text field and Button from the component library at each size, with their measured heights.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Measured height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text field, Large</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Text field, Medium</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Text field, Small</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Button, Medium</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Button, Small</td>
+<td>36, inside a 48 frame</td>
+</tr>
+</tbody>
+</table></div>
+<p>Components: Text field (Large, Medium, Small) and Button (Rect, Primary, Medium and Small).</p>
+<h3 id="fixed-dimensions">Fixed dimensions</h3>
+<p>Icon containers, thumbnails and images bound to matching <code>Width</code> and <code>Height</code> tokens, next to three Avatars whose sizes land on the same steps. The icon container, thumbnail and service image are hand-built squares.</p>
+<p>Components: Avatar (Expert; XSmall, Medium, Large).</p>
+<h3 id="aligning-controls-in-a-row">Aligning controls in a row</h3>
+<p>Controls of the same height line up without manual nudging. A Search field and a Button, both Medium, sit in one row; both are 48 high, the value of <code>Size/control-lg</code>.</p>
+<p>Components: Search field (Medium; Label and Hint off) and Button (Rect, Primary, Medium).</p>
+<h3 id="do-and-don-t">Do and don't</h3>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do</td>
+<td>Bind control heights to <code>Size/control-*</code> rather than to <code>Height</code> primitives.</td>
+</tr>
+<tr>
+<td>Do</td>
+<td>Use the same <code>Width</code> and <code>Height</code> step for square elements such as avatars.</td>
+</tr>
+<tr>
+<td>Don't</td>
+<td>Use <code>Width</code> or <code>Height</code> tokens for padding or gaps. Use <code>Space</code> tokens instead.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-figma">In Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>📏 Sizing (<code>92123:32</code>)</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td><em>Primitive tokens</em> (<code>Width/*</code>, <code>Height/*</code>), <em>Semantic tokens</em> (<code>Size/*</code>)</td>
+</tr>
+<tr>
+<td>Tokens</td>
+<td>18 width, 18 height, 4 semantic</td>
+</tr>
+<tr>
+<td>Control heights</td>
+<td>48, 40, 32, 24</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>0 to 128 px</td>
+</tr>
+<tr>
+<td>Modes</td>
+<td>Same values in every mode</td>
+</tr>
+<tr>
+<td>Last updated, as the page states</td>
+<td>18 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Width/*</code> and <code>Height/*</code> alias the <em>Private primitives</em> <code>size/*</code> values (one mode, hidden from publishing), which also feed the <code>Space</code> and <code>Border</code> tokens. The private scale has 27 values, including steps with no <code>Width</code> or <code>Height</code> token (1.4, 1.7, 10, 11, 13, 14, 28, 30 and 36).</p>
+<h2 id="review-notes">Review notes</h2>
+<ul>
+<li><strong>Component heights do not match the Size tokens (marked Review on the page).</strong> The <code>Size</code> tokens are 48, 40, 32 and 24. Measured on the page: Text field Large 56, Medium 48, Small 36; Button Medium 48, Small 36 inside a 48 frame. Only the 48 sizes match a <code>Size</code> token. Raise with the design system team if these components should bind <code>Size/control-*</code>.</li>
+<li><strong>Component size names and token names do not line up.</strong> A Medium Search field and a Medium Button are 48 high, which is the value of <code>Size/control-lg</code>, not <code>Size/control-md</code>.</li>
+<li><strong>Malformed code syntax.</strong> The code syntax of <code>Height/2000</code> reads "Height/2000var(--p-height-200)". Observed in the file and left unchanged.</li>
+<li><strong>Missing steps.</strong> <code>Width</code> and <code>Height</code> have no 250 or 350 step, unlike <code>Space</code>.</li>
+<li><strong>Gap reference.</strong> The four <code>Size/control-*</code> descriptions on the page end with "GAP-08". <code>tokens/DESIGN_TOKENS.md</code> carries the same descriptions without the id.</li>
+</ul>
+<p>No disagreement was found between this page's values and <code>tokens/DESIGN_TOKENS.md</code>.</p>
+  </main>
+</div>
+<script>
+(function(){
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
+})();
+</script>

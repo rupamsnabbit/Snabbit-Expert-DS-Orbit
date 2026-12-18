@@ -1,0 +1,152 @@
+<style>
+#demo-search-field{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-search-field .tf{width:375px;max-width:100%;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-0) var(--space-400)}
+#demo-search-field .part{width:375px;max-width:100%}
+#demo-search-field .lab{display:flex;align-items:flex-end;gap:var(--space-400);color:var(--color-text);cursor:default}
+#demo-search-field .lab .t{flex:1;min-width:0}
+#demo-search-field .lab.xs .t{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-search-field .lab.sm .t{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)}
+#demo-search-field .lab.md .t{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)}
+#demo-search-field .lab.lg .t{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-search-field .lab .cnt{display:flex;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking);font-variant-numeric:tabular-nums}
+#demo-search-field .hint{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-secondary);font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)}
+#demo-search-field .hint.xs{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)}
+#demo-search-field .hint .ic{display:flex;padding:var(--space-050) var(--space-0);color:var(--color-icon)}
+#demo-search-field .hint .ic svg{width:16px;height:16px}
+#demo-search-field .hint.xs .ic svg{width:14px;height:14px}
+#demo-search-field .fld{position:relative;display:flex;align-items:center;gap:var(--space-0);width:100%;padding:var(--space-200);border:0 solid transparent;border-radius:var(--border-radius-card);background:var(--color-bg-fill-secondary);cursor:text;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+#demo-search-field .fld.xs{height:28px;border-radius:var(--border-radius-200)}
+#demo-search-field .fld.sm{height:36px}
+#demo-search-field .fld.md{height:48px}
+#demo-search-field .fld.lg{height:56px}
+#demo-search-field .fld.st-focus{border:var(--border-width-050) solid var(--color-bg-fill-brand)}
+#demo-search-field .fld.st-active,#demo-search-field .fld.st-active-typing{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-inverse)}
+#demo-search-field .fld.st-error{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-critical)}
+#demo-search-field .fld.st-success{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-bg-fill-success)}
+#demo-search-field .fld.st-read-only{background:var(--color-bg-surface);border:var(--border-width-050) solid var(--color-border-secondary)}
+#demo-search-field .fld.st-pressed,#demo-search-field .fld.is-pressed{background:var(--color-bg-fill-selected)}
+#demo-search-field .fld.st-disabled{background:var(--color-bg-surface-disabled);cursor:not-allowed}
+#demo-search-field .slot{display:flex;align-items:center;align-self:stretch;flex:none;padding:var(--space-0) var(--space-200)}
+#demo-search-field .slot.val{flex:1;min-width:0}
+#demo-search-field .slot.art{justify-content:center;color:var(--color-icon)}
+#demo-search-field .xs .slot.art{width:28px} #demo-search-field .sm .slot.art{width:32px} #demo-search-field .md .slot.art{width:36px} #demo-search-field .lg .slot.art{width:40px}
+#demo-search-field .xs .slot.art svg{width:8px;height:8px} #demo-search-field .sm .slot.art svg{width:11px;height:11px} #demo-search-field .md .slot.art svg{width:14px;height:14px} #demo-search-field .lg .slot.art svg{width:17px;height:17px}
+#demo-search-field .act{color:var(--color-icon-secondary)}
+#demo-search-field .act.ok{color:var(--color-icon-success)}
+#demo-search-field .act.warn{color:var(--color-icon-caution)}
+#demo-search-field .xs .act svg{width:12px;height:12px} #demo-search-field .sm .act svg{width:16px;height:16px} #demo-search-field .md .act svg{width:20px;height:20px} #demo-search-field .lg .act svg{width:24px;height:24px}
+#demo-search-field .slot.lbl{color:var(--color-text);white-space:nowrap}
+#demo-search-field .xs .slot.lbl{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-search-field .sm .slot.lbl{font-size:var(--text-body-lg-semibold-size);line-height:var(--text-body-lg-semibold-line);font-weight:var(--text-body-lg-semibold-weight);letter-spacing:var(--text-body-lg-semibold-tracking)} #demo-search-field .md .slot.lbl{font-size:var(--text-body-xl-semibold-size);line-height:var(--text-body-xl-semibold-line);font-weight:var(--text-body-xl-semibold-weight);letter-spacing:var(--text-body-xl-semibold-tracking)} #demo-search-field .lg .slot.lbl{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking)}
+#demo-search-field .st-disabled .slot.lbl{color:var(--color-text-disabled)}
+#demo-search-field [data-tail]{display:contents}
+#demo-search-field .fld input,#demo-search-field .fld textarea{display:block;width:100%;color:var(--color-text);caret-color:var(--color-text)}
+#demo-search-field .fld input::placeholder,#demo-search-field .fld textarea::placeholder{color:var(--color-text-secondary);opacity:1}
+#demo-search-field .st-loading input,#demo-search-field .st-loading textarea{color:var(--color-text-secondary)}
+#demo-search-field .st-disabled input,#demo-search-field .st-disabled textarea,#demo-search-field .st-disabled input::placeholder,#demo-search-field .st-disabled textarea::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
+#demo-search-field .xs input{font-size:var(--text-body-sm-default-size);line-height:var(--text-body-sm-default-line);font-weight:var(--text-body-sm-default-weight);letter-spacing:var(--text-body-sm-default-tracking)} #demo-search-field .sm input,#demo-search-field .sm textarea{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking)} #demo-search-field .md input,#demo-search-field .lg input,#demo-search-field .md textarea,#demo-search-field .lg textarea{font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);letter-spacing:var(--text-body-xl-medium-tracking)}
+#demo-search-field .fld button{border-radius:var(--border-radius-200)}
+#demo-search-field .fld button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-2px}
+#demo-search-field .spin svg{animation:orbit-fld-spin 900ms linear infinite}
+@keyframes orbit-fld-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#demo-search-field .spin svg{animation:none} #demo-search-field .fld{transition:none}}
+</style>
+<script>
+(function () {
+const IC = {
+  cross: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.756 6.42233C15.0813 6.09695 15.0813 5.56941 14.756 5.24403C14.4306 4.91866 13.9031 4.91866 13.5777 5.24403L10 8.82172L6.42233 5.24403C6.09695 4.91866 5.56941 4.91866 5.24403 5.24403C4.91866 5.56941 4.91866 6.09695 5.24403 6.42233L8.82172 10L5.24403 13.5777C4.91866 13.9031 4.91866 14.4306 5.24403 14.756C5.56941 15.0813 6.09695 15.0813 6.42233 14.756L10 11.1783L13.5777 14.756C13.9031 15.0813 14.4306 15.0813 14.756 14.756C15.0813 14.4306 15.0813 13.9031 14.756 13.5777L11.1783 10L14.756 6.42233Z"/></svg>',
+  check: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M14.738 5.95518C15.0433 6.20498 15.0883 6.655 14.8385 6.96031L9.23464 13.8095C8.7233 14.4345 7.79599 14.5117 7.18828 13.98L5.24393 12.2787C4.94705 12.0189 4.91697 11.5676 5.17674 11.2708C5.43651 10.9739 5.88777 10.9438 6.18465 11.2036L8.12899 12.9049L13.7329 6.0557C13.9827 5.75038 14.4327 5.70538 14.738 5.95518Z"/></svg>',
+  loader: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M10 2.14286C5.66061 2.14286 2.14286 5.66061 2.14286 10C2.14286 14.1273 5.32587 17.5121 9.37026 17.8323C9.96014 17.879 10.4005 18.395 10.3538 18.985C10.3071 19.5749 9.79106 20.0151 9.20117 19.9686C4.05127 19.5609 0 15.2541 0 10C0 4.47716 4.47716 0 10 0C15.2541 0 19.5609 4.05127 19.9686 9.20117C20.0151 9.79106 19.5749 10.3071 18.985 10.3538C18.395 10.4005 17.879 9.96014 17.8323 9.37026C17.5121 5.32587 14.1273 2.14286 10 2.14286ZM15.8871 16.7979C16.219 17.2877 16.0907 17.9539 15.6007 18.2857C14.8299 18.8077 13.9816 19.2253 13.0766 19.5177C12.5135 19.6996 11.9096 19.3906 11.7277 18.8276C11.5458 18.2644 11.8548 17.6604 12.4179 17.4786C13.1274 17.2494 13.7932 16.9217 14.3993 16.5114C14.8893 16.1796 15.5554 16.3079 15.8871 16.7979ZM19.5174 13.0766C19.6994 12.5136 19.3904 11.9096 18.8273 11.7277C18.2643 11.5458 17.6603 11.8548 17.4784 12.4179C17.2491 13.1274 16.9216 13.7932 16.5111 14.3993C16.1794 14.8893 16.3076 15.5554 16.7976 15.8871C17.2876 16.219 17.9537 16.0907 18.2856 15.6007C18.8076 14.8299 19.2251 13.9817 19.5174 13.0766Z"/></svg>',
+  search: '<svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M2.42857 7.28571C2.42857 4.60319 4.60319 2.42857 7.28571 2.42857C9.96824 2.42857 12.1429 4.60319 12.1429 7.28571C12.1429 9.96824 9.96824 12.1429 7.28571 12.1429C4.60319 12.1429 2.42857 9.96824 2.42857 7.28571ZM7.28571 0C3.26192 0 0 3.26192 0 7.28571C0 11.3095 3.26192 14.5714 7.28571 14.5714C8.85916 14.5714 10.3161 14.0726 11.5071 13.2245L14.9271 16.6446C15.4013 17.1188 16.1702 17.1188 16.6443 16.6446C17.1185 16.1704 17.1185 15.4015 16.6443 14.9273L13.2244 11.5074C14.0726 10.3163 14.5714 8.85928 14.5714 7.28571C14.5714 3.26192 11.3095 0 7.28571 0Z"/></svg>'
+};
+const SZ = { 'XSmall [Web]': 'xs', Small: 'sm', Medium: 'md', Large: 'lg' };
+const FILLED = ['Active - Typing', 'Error', 'Error - Char', 'Success', 'Success - Char', 'Incomplete', 'Complete', 'Read only'];
+const esc = OrbitDemo.esc;
+const cls = st => st.replace(' - Char', '').toLowerCase().replace(/[^a-z]+/g, '-');
+let val = '', live = null, ptr = false, kb = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') kb = true; }, true);
+document.addEventListener('pointerdown', () => { kb = false; }, true);
+// The clear, status and loader slots Input / Field shows by state.
+const tail = (st, f) => {
+  f = f || {};
+  if ((st === 'Active - Typing' || st === 'Error' || st === 'Error - Char') && f.clear !== false) return `<button type="button" class="slot act" data-clear aria-label="Clear">${IC.cross}</button>`;
+  if ((st === 'Success' || st === 'Success - Char' || st === 'Complete') && f.status !== false) return `<span class="slot act ok">${IC.check}</span>`;
+  if (st === 'Incomplete' && f.status !== false) return `<span class="slot act warn">${IC.warn}</span>`;
+  if (st === 'Loading' && f.loader !== false) return `<span class="slot act spin" role="status" aria-label="Loading">${IC.loader}</span>`;
+  return '';
+};
+const label = (size, text, id, count) => `<label class="lab ${SZ[size]}"${id ? ` for="${id}"` : ''}><span class="t">${esc(text)}</span>${count == null ? '' : `<span class="cnt"><span data-count>${esc(count)}</span></span>`}</label>`;
+const hint = (size, text, icon) => `<div class="hint${size === 'XSmall [Web]' ? ' xs' : ''}">${icon ? `<span class="ic">${icon}</span>` : ''}<span>${esc(text)}</span></div>`;
+const attrs = (st, o) => `id="${o.id}" placeholder="${esc(o.placeholder)}"${st === 'Disabled' ? ' disabled' : ''}${st === 'Read only' || st === 'Loading' ? ' readonly' : ''}${st === 'Error' || st === 'Error - Char' ? ' aria-invalid="true"' : ''} autocomplete="off" spellcheck="false"`;
+// Input / Field: leading artwork, leading label, value, trailing label, trailing artwork, then clear / status / loader.
+const field = o => {
+  const st = o.state;
+  return `<div class="fld ${SZ[o.size]} st-${cls(st)}" data-fld>${o.lead ? `<span class="slot art">${o.lead}</span>` : ''}${o.leadLabel ? `<span class="slot lbl">${esc(o.leadLabel)}</span>` : ''}`
+    + `<span class="slot val"><input type="${o.type || 'text'}" value="${esc(o.value)}" ${attrs(st, o)}></span>`
+    + `${o.trailLabel ? `<span class="slot lbl">${esc(o.trailLabel)}</span>` : ''}${o.trail || ''}<span data-tail>${tail(st, o)}</span></div>`;
+};
+// What the field holds in a state: a value where Figma draws one, the placeholder elsewhere.
+const shown = (st, sample, keep) => {
+  if (FILLED.includes(st)) { if (!val) val = sample; return val; }
+  if (!(keep && keep.includes(st))) val = '';
+  return val;
+};
+// Focus, typing, press and clear. o.prop names the State property; o.follow lists extra states that go back to Active once typed in.
+function wire(stage, s, api, o) {
+  const fld = stage.querySelector('[data-fld]'), inp = fld.querySelector('input,textarea'), P = o.prop || 'State';
+  if (live) { const l = live; live = null; inp.focus({ preventScroll: true }); try { inp.setSelectionRange(l.a, l.b); } catch (e) {} }
+  const follow = ['Enabled', 'Focus', 'Active', 'Pressed', 'Active - Typing'].concat(o.follow || []);
+  const active = () => inp.value ? 'Active - Typing' : 'Active';
+  const go = (st, patch) => { if (s[P] === st && !patch) return; live = { a: inp.selectionStart, b: inp.selectionEnd }; api.set(Object.assign({ [P]: st }, patch || {})); };
+  inp.addEventListener('focus', () => { if (ptr) return; if (s[P] === 'Enabled' || s[P] === 'Pressed') go(kb ? 'Focus' : active()); });
+  inp.addEventListener('input', () => {
+    val = inp.value; if (o.onInput) o.onInput(inp);
+    const next = o.next && o.next(s[P], inp);
+    if (next) go(next); else if (follow.includes(s[P])) go(active()); else if (!inp.value) go('Active');
+  });
+  inp.addEventListener('blur', () => setTimeout(() => {
+    if (!inp.isConnected || stage.contains(document.activeElement)) return;
+    if (s[P] === 'Focus' || s[P] === 'Active') api.set({ [P]: 'Enabled' });
+  }, 0));
+  fld.addEventListener('mousedown', e => { if (e.target !== inp) e.preventDefault(); });
+  fld.addEventListener('pointerdown', e => {
+    if (inp.disabled || e.target.closest('button,.grip')) return;
+    ptr = true; if (s[P] === 'Enabled' || s[P] === 'Focus') fld.classList.add('is-pressed');
+    const up = () => {
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      fld.classList.remove('is-pressed'); if (!fld.isConnected) { ptr = false; return; }
+      if (document.activeElement !== inp) inp.focus({ preventScroll: true }); ptr = false;
+      if (['Enabled', 'Focus', 'Pressed'].includes(s[P])) go(active());
+    };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+  const c = fld.querySelector('[data-clear]');
+  if (c) c.addEventListener('click', () => { val = ''; live = { a: 0, b: 0 }; api.set({ [P]: 'Active' }); });
+  return { fld, inp, go };
+}
+let timer = 0;
+OrbitDemo.mount('demo-search-field', {
+  props: [
+    { name: 'Size', values: ['XSmall [Web]', 'Small', 'Medium', 'Large'], default: 'XSmall [Web]' },
+    { name: 'State', values: ['Enabled', 'Focus', 'Active', 'Active - Typing', 'Pressed', 'Disabled', 'Loading', 'Complete'], default: 'Enabled' },
+    { name: 'Label', type: 'boolean', default: true },
+    { name: 'Hint', type: 'boolean', default: true },
+  ],
+  render: s => `<div class="tf" role="search">${s.Label ? label(s.Size, 'Find a booking', 'sf-in') : ''}`
+    + field({ size: s.Size, state: s.State, id: 'sf-in', type: 'search', lead: IC.search, placeholder: 'Search', value: shown(s.State, 'Deep cleaning', ['Loading']) })
+    + `${s.Hint ? hint(s.Size, 'Search by customer name or booking ID, then press Enter') : ''}</div>`,
+  after: (stage, s, api) => {
+    const w = wire(stage, s, api, { follow: ['Complete'] });
+    // Enter runs the search: Loading, then Complete.
+    w.inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !w.inp.value || s.State === 'Loading') return;
+      w.go('Loading'); clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (api.state.State !== 'Loading') return;
+        const i = stage.querySelector('input'); if (document.activeElement === i) live = { a: i.selectionStart, b: i.selectionEnd };
+        api.set({ State: 'Complete' });
+      }, 900);
+    });
+  },
+});
+})();
+</script>

@@ -1,0 +1,26 @@
+<style>
+#demo-divider .col{width:375px;max-width:100%;background:var(--color-bg-surface)}
+#demo-divider .row{padding:var(--space-400);display:flex;flex-direction:column;gap:var(--space-100)}
+#demo-divider .lab{font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);color:var(--color-text)}
+#demo-divider .par{font-size:var(--text-body-lg-default-size);line-height:var(--text-body-lg-default-line);font-weight:var(--text-body-lg-default-weight);letter-spacing:var(--text-body-lg-default-tracking);color:var(--color-text-secondary)}
+#demo-divider .dv{width:100%;height:0}
+#demo-divider .dv.cell{border-top:var(--border-width-025) solid var(--color-border)}
+#demo-divider .dv.section{border-top:var(--border-width-050) solid var(--color-border)}
+#demo-divider .dv.module{height:8px;background:var(--color-bg)}
+</style>
+<script>
+OrbitDemo.mount('demo-divider', {
+  props: [
+    { name: 'Class', values: ['Cell', 'Section', 'Module'], default: 'Cell' },
+  ],
+  render: s => {
+    const rows = {
+      Cell: [['Bank account', 'HDFC Bank, ending 4821'], ['UPI ID', 'Add a UPI ID for faster payouts']],
+      Section: [['Payout details', 'Bank account and UPI ID'], ['Documents', 'Aadhaar, PAN and training certificate']],
+      Module: [["Today's earnings", '3 jobs completed'], ['Upcoming jobs', '2 jobs booked for tomorrow']],
+    }[s.Class];
+    const row = r => `<div class="row"><div class="lab">${r[0]}</div><div class="par">${r[1]}</div></div>`;
+    return `<div class="col">${row(rows[0])}<div class="dv ${s.Class.toLowerCase()}" role="separator"></div>${row(rows[1])}</div>`;
+  },
+});
+</script>

@@ -3,228 +3,365 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#FFFFFF;--bg-2:#F9FAFB;--bg-3:#F3F4F6;--text:#111827;--text-body:#374151;--text-2:#6B7280;--text-3:#9CA3AF;--border:#E5E7EB;--border-subtle:#F3F4F6;--brand:#F70F79;--brand-wash:#FEF1F7;--brand-ink:#97094A;--focus:#3B82F6;--ok:#059669;--ok-wash:#ECFDF5;--bad:#DC2626;--bad-wash:#FEF2F2;
---sans:"Outfit",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}}
-:root[data-theme="dark"]{--bg:#111827;--bg-2:#1F2937;--bg-3:#374151;--text:#F9FAFB;--text-body:#E5E7EB;--text-2:#9CA3AF;--text-3:#6B7280;--border:#374151;--border-subtle:#1F2937;--brand:#F65CA1;--brand-wash:rgba(247,15,121,.14);--brand-ink:#FBC9DF;--ok:#34D399;--ok-wash:rgba(16,185,129,.14);--bad:#F87171;--bad-wash:rgba(239,68,68,.14)}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:24px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .sbtn,.sbtn *{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-code{font-family:var(--mono);font-size:.86em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
-button{font:inherit} :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
-.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+:root{
+  --bg:#FFFFFF; --bg-2:#F9FAFB; --bg-3:#F3F4F6;
+  --text:#111827; --text-body:#374151; --text-2:#6B7280; --text-3:#9CA3AF;
+  --border:#E5E7EB; --border-subtle:#F3F4F6;
+  --brand:#F70F79; --brand-wash:#FEF1F7; --brand-ink:#97094A;
+  --ok:#059669; --ok-wash:#ECFDF5; --focus:#3B82F6;
+  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+    --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+    --border:#374151; --border-subtle:#1F2937;
+    --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+    --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111827; --bg-2:#1F2937; --bg-3:#374151;
+  --text:#F9FAFB; --text-body:#E5E7EB; --text-2:#9CA3AF; --text-3:#6B7280;
+  --border:#374151; --border-subtle:#1F2937;
+  --brand:#F65CA1; --brand-wash:rgba(247,15,121,.14); --brand-ink:#FBC9DF;
+  --ok:#34D399; --ok-wash:rgba(16,185,129,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text-body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg-2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--text)}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px} pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55;white-space:pre}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:24px 16px 32px;background:var(--bg);display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
-.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}.brand small{color:var(--text-2);font-size:12px}
-.nav{display:flex;flex-direction:column;gap:2px}.nav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:12px 8px 4px;font-weight:500}
-.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px}.nav a:hover{background:var(--bg-2);color:var(--text)}.nav a.on{background:var(--brand-wash);color:var(--brand-ink);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-mark span{width:12px;height:12px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.brand b{font-weight:600;color:var(--text);font-size:15px;line-height:1.2;display:block}
+.brand small{color:var(--text-2);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:13.5px;font-weight:500}
+.nav a.sub{font-weight:400;color:var(--text-body);padding-left:14px;font-size:13px}
+.nav a.sub b{font-family:var(--mono);font-weight:500;color:var(--text-3);font-size:11.5px;margin-right:2px}
+.nav a:hover{background:var(--bg-2)}
+.nav a.on{background:var(--brand-wash);color:var(--brand-ink)}
 .rail-foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--text-3);line-height:1.5}
-.main{padding:40px 56px 96px;max-width:1080px;width:100%}
+.main{padding:40px 56px 96px;max-width:860px;width:100%}
 .eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:600}
-h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em}
-.lede{font-size:17px;color:var(--text-2);max-width:62ch;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-body)}
-.chip.status{background:#FEF3C7;color:#B45309;border-color:transparent;font-weight:600}
-section{padding-top:64px} section>header{margin-bottom:20px;max-width:68ch}
-h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:6px 0 8px;letter-spacing:-.01em} h3{font-size:16px;font-weight:600;color:var(--text);margin:32px 0 12px}
-section>header p,.sub{color:var(--text-2);margin:0;font-size:15px}
-.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:68ch}.rules li{padding-left:18px;position:relative;font-size:14px}.rules li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--brand)}
-
-/* stage */
-.stage{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:24px;color:#111827}
-.stage.dark{background:#F9FAFB}
-.matrix{display:grid;gap:14px 20px;align-items:center}
-.matrix .h{font-family:var(--mono);font-size:11.5px;color:#6B7280;text-transform:uppercase;letter-spacing:.06em}
-.matrix .r{font-family:var(--mono);font-size:12.5px;color:#111827;white-space:nowrap}
-.matrix .r small{display:block;color:#9CA3AF;font-size:11px;text-transform:none;letter-spacing:0}
-.na{width:24px;height:2px;background:#E5E7EB;border-radius:1px}
-.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
-.szd{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.szd .lbl{font-family:var(--mono);font-size:12px;color:var(--text-2)}.szd .lbl b{color:var(--text);font-weight:500}
-
-/* the button itself — everything from tokens via CSS vars set by JS */
-.sbtn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;white-space:nowrap;font-family:var(--sans);position:relative;overflow:hidden;
-  height:var(--h);padding:0 var(--px);border-radius:var(--r);font-size:var(--fs);font-weight:var(--fw);line-height:1;gap:var(--gap);
-  background:var(--fill,transparent);color:var(--ink);box-shadow:inset 0 0 0 var(--bw,0) var(--bc,transparent);transition:background .1s ease-out,box-shadow .1s}
-.sbtn.full{width:100%}
-.sbtn:active:not(.disabled):not(.loading){background:var(--fill-p)}
-.sbtn.pressed{background:var(--fill-p)}
-.sbtn.focused{outline:2px solid #3B82F6;outline-offset:2px}
-.sbtn.disabled{cursor:not-allowed}
-.sbtn svg{width:var(--ic);height:var(--ic);flex:none}
-.sbtn .spin{width:var(--ic);height:var(--ic);border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.sbtn .hf{position:absolute;inset:0;background:rgba(0,0,0,.18);transform-origin:left;transform:scaleX(0)}
-.sbtn.holding .hf{transform:scaleX(1);transition:transform .6s linear}
-.sbtn>*{position:relative}
-.demo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.demo .card{flex:1;min-width:260px;border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--bg)}
-.demo .card h4{margin:0 0 6px;font-size:14px;color:var(--text)}.demo .card p{margin:0 0 14px;font-size:13px;color:var(--text-2)}
-.demo .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;color:#111827}
-.logline{font-family:var(--mono);font-size:12px;color:var(--text-2);margin-top:10px;min-height:16px}
-
-/* phone mock */
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ph{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;color:#111827}
-.ph .bar{padding:10px 16px;border-bottom:1px solid #F3F4F6;font-size:12px;color:#6B7280;display:flex;justify-content:space-between}
-.ph .bar b{font-weight:600}
-.ph .body{padding:16px;min-height:220px;display:flex;flex-direction:column;gap:12px}
-.ph .body .hd{font-size:20px;font-weight:600;line-height:28px}.ph .body .tx{font-size:14px;color:#374151;line-height:20px}
-.ph .foot{padding:12px 16px 24px;border-top:1px solid #F3F4F6;display:flex;flex-direction:column;gap:12px}
-.ph .foot.row{flex-direction:row}
-.verdict{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:12px 0 6px}
-.verdict.ok{background:var(--ok-wash);color:var(--ok)}.verdict.bad{background:var(--bad-wash);color:var(--bad)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:13.5px}
+h1{font-size:40px;line-height:1.1;font-weight:600;color:var(--text);margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:18px;color:var(--text-2);max-width:60ch;margin:0 0 8px}
+.lede strong{color:var(--text);font-weight:500}
+h2{font-size:26px;line-height:1.2;font-weight:600;color:var(--text);margin:72px 0 16px;letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:1px solid var(--border)}
+h3{font-size:20px;font-weight:600;color:var(--text);margin:48px 0 8px;letter-spacing:-.005em}
+h3::before{content:"";display:block;width:32px;height:3px;background:var(--brand);border-radius:2px;margin-bottom:14px}
+p{margin:0 0 14px;max-width:66ch}
+h3 + p{font-size:17px;color:var(--text);font-weight:500}
+p.why{color:var(--text-2);font-size:15px;padding-left:14px;border-left:2px solid var(--border)}
+p.why::before{content:"Why · ";color:var(--text-3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+p.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:600;margin:22px 0 8px}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic}
+ul,ol{margin:0 0 14px;padding-left:0;list-style:none;max-width:68ch}
+ul li{position:relative;padding-left:20px;margin:6px 0;font-size:15.5px}
+ul li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--brand)}
+ul li.chk{padding-left:30px}
+ul li.chk::before{width:16px;height:16px;top:4px;background:var(--bg);border:1.5px solid var(--text-3);border-radius:4px}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;margin:10px 0;font-size:15.5px}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand-wash);color:var(--brand-ink);font-weight:600;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:8px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:9px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top}tr:last-child td{border-bottom:0}
-td.tk{font-family:var(--mono);font-size:12.5px;color:var(--text)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;font-family:var(--mono)}.toast.show{opacity:1;transform:translateX(-50%)}
-@media (max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}.nav{flex-direction:row;flex-wrap:wrap;gap:4px}.nav .grp,.rail-foot{display:none}.main{padding:32px 20px 80px}h1{font-size:32px}}
-
-.srail{display:flex;width:328px;font-family:var(--sans);color:#111827;position:relative;padding:4px 0}
-.srail .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;min-width:0}
-.srail .st .nd{width:32px;height:32px;border-radius:50%;background:#F3F4F6;color:#9CA3AF;display:grid;place-items:center;position:relative;z-index:1;transition:box-shadow .3s}.srail .st .nd svg{width:18px;height:18px}
-.srail .st.done .nd{background:#10B981;color:#fff}
-.srail .st.current .nd{background:#FEF1F7;color:#F70F79;box-shadow:0 0 0 2px #F70F79}
-.srail .st.attention .nd{background:#FFFBEB;color:#F59E0B;box-shadow:0 0 0 2px #F59E0B}
-.srail .st .lb{font-size:12px;line-height:16px;font-weight:500;color:#374151;text-align:center;max-width:100%;padding:0 2px}
-.srail .st.done .lb{color:#059669}.srail .st.upcoming .lb,.srail .st.locked .lb{color:#6B7280}
-.srail .st::before,.srail .st::after{content:"";position:absolute;top:19px;height:2px;background:#E5E7EB;width:50%}
-.srail .st::before{left:0}.srail .st::after{right:0}
-.srail .st:first-child::before,.srail .st:last-child::after{display:none}
-.srail .st.done::before,.srail .st.done::after,.srail .st.current::before,.srail .st.attention::before{background:#F70F79}
-.srail .st .lk{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#fff;color:#6B7280;display:grid;place-items:center;box-shadow:0 0 0 1px #E5E7EB}.srail .st .lk svg{width:9px;height:9px}
-.slist{width:328px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;font-family:var(--sans);color:#111827}
-.srow{display:flex;gap:12px;padding:14px 16px;min-height:72px;align-items:flex-start;cursor:pointer;position:relative}.srow+.srow{border-top:1px solid #F3F4F6}
-.srow .nd{width:40px;height:40px;border-radius:50%;background:#F3F4F6;color:#9CA3AF;display:grid;place-items:center;flex:none;position:relative}.srow .nd svg{width:20px;height:20px}
-.srow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.srow .eb{font-size:12px;line-height:16px;color:#6B7280}.srow .tt{font-size:18px;line-height:24px;font-weight:500;color:#111827}.srow .ds{font-size:14px;line-height:20px;color:#6B7280}
-.srow .cr{width:24px;height:24px;color:#9CA3AF;align-self:center}
-.srow.done .nd{background:transparent;color:#10B981}.srow.done .nd svg{width:40px;height:40px}.srow.done .eb{color:#059669;font-weight:500}
-.srow.current{background:#FEF1F7}.srow.current .nd{background:#fff;color:#F70F79;box-shadow:0 0 0 2px #F70F79}
-.srow.upcoming .tt,.srow.locked .tt{color:#6B7280}.srow.upcoming .eb,.srow.locked .eb{color:#9CA3AF}
-.srow.attention{background:#FFFBEB}.srow.attention .nd{background:#fff;color:#F59E0B;box-shadow:0 0 0 2px #F59E0B}.srow.attention .eb{color:#D97706;font-weight:500}
-.srow .lk{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#fff;color:#6B7280;display:grid;place-items:center;box-shadow:0 0 0 1px #E5E7EB}.srow .lk svg{width:10px;height:10px}
-.sbtn{margin-top:10px;height:48px;border-radius:10px;border:0;background:#F70F79;color:#fff;font:500 16px var(--sans);display:flex;align-items:center;justify-content:center;gap:6px;width:100%;cursor:pointer}.sbtn svg{width:18px;height:18px}
-.sbtn.warn{background:#F70F79}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(328px,1fr));gap:24px 32px;align-items:start}
-.stg{display:flex;flex-direction:column;gap:8px}.stg .cap{font-family:var(--mono);font-size:12px;color:var(--text-2)}.stg .cap b{color:var(--text);font-weight:500}
-.mx{display:grid;grid-template-columns:110px repeat(5,1fr);gap:14px 10px;align-items:center}
-.mx .h{font-family:var(--mono);font-size:11px;color:var(--text-2);text-transform:uppercase;letter-spacing:.05em;text-align:center}.mx .r{font-family:var(--mono);font-size:12.5px;color:var(--text)}
-.mx .c{display:flex;justify-content:center;align-items:center;background:#fff;border-radius:10px;border:1px solid #E5E7EB;padding:10px 4px;min-height:84px}
-.mx .c .srail{width:100%;padding:0}.mx .c .srail .st::before,.mx .c .srail .st::after{display:none}
-.scr{width:360px;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;background:#F9FAFB;color:#111827;font-family:var(--sans)}
-.scr .hn{height:56px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:18px;font-weight:500;gap:8px}
-.scr .body{padding:16px;display:flex;flex-direction:column;gap:16px}
-.toast{position:absolute;left:16px;right:16px;bottom:16px;background:#111827;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;opacity:0;transition:opacity .2s}.toast.on{opacity:1}
-.logline{font-family:var(--mono);font-size:12px;color:var(--text-2);min-height:16px;margin-top:8px}
-@media (prefers-reduced-motion:reduce){.srail .st .nd{transition:none}}
-.tline{font-size:14px;line-height:20px;color:#374151;margin-top:12px;max-width:320px}
+td{padding:10px 14px;border-bottom:1px solid var(--border-subtle);vertical-align:top;color:var(--text-body)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+hr{display:none}
+p.status{font-size:13.5px;color:var(--text-2);max-width:none;margin-top:12px}
+figure.render{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;text-align:center}
+figure.render img{max-width:100%;height:auto;border-radius:8px}
+figure.render figcaption{font-size:12.5px;color:#6B7280;margin-top:10px}
 
 .sitenav{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .sitenav .grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:10px 8px 4px;font-weight:500}
 .sitenav a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--text-body);font-size:13.5px;border:0}
 .sitenav a:hover{background:var(--bg-2);color:var(--text)} .sitenav a.on{color:var(--brand-ink);background:var(--brand-wash);font-weight:500}
-@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:wrap;gap:4px;border-bottom:0;padding-bottom:0}.sitenav .grp{display:none}}
-</style>
+@media (max-width:900px){.sitenav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:0;padding-bottom:4px;min-width:0;max-width:100%}.sitenav a{white-space:nowrap;flex:none}.sitenav .grp{flex:none;padding:6px 4px 0 12px}.sitenav .grp:first-child{padding-left:8px}}
 
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0;position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px} .nav a.sub{padding-left:8px} .rail-foot{display:none}
+  .main{padding:32px 20px 80px} h1{font-size:32px} h2{margin-top:56px}
+}
+</style>
+<link rel="stylesheet" href="../tokens.css"><style>/* Shared chrome for live component demos. The component itself is styled by its own demo file with Orbit variables. */
+.demo{margin:28px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.demo-stage{min-height:200px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:40px 24px;background:var(--color-bg-surface);font-family:"Outfit",system-ui,sans-serif;color:var(--color-text);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.demo[data-stage="bg"] .demo-stage{background:var(--color-bg)}
+.demo[data-stage="inverse"] .demo-stage{background:var(--color-bg-inverse)}
+.demo[data-stage="flush"] .demo-stage{padding:0;align-items:stretch}
+.demo-stage *{box-sizing:border-box}
+.demo-stage button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo-stage button:disabled{cursor:not-allowed}
+.demo-stage input,.demo-stage textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;margin:0;min-width:0}
+.demo-stage svg{display:block;flex:none}
+.demo-phone{width:375px;max-width:100%;min-height:420px;background:var(--color-bg);position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--border);background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.demo-bar code{background:none;border:0;padding:0;color:var(--text);font-size:12px;white-space:normal;word-break:break-word}
+.demo-bar .undrawn{color:#B45309;font-family:var(--sans);font-size:12px;white-space:nowrap}
+.demo-controls{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;align-items:center;padding:16px 14px;border-top:1px solid var(--border);background:var(--bg)}
+.demo-controls label,.demo-controls .lab{font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+.demo-seg{display:flex;flex-wrap:wrap;gap:4px}
+.demo-seg button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text-body);cursor:pointer}
+.demo-seg button:hover{border-color:var(--text-3)}
+.demo-seg button[aria-pressed="true"]{background:var(--brand-wash);border-color:var(--brand);color:var(--brand-ink);font-weight:500}
+.demo-controls select,.demo-controls input[type=text],.demo-controls input[type=number]{font:inherit;font-size:13px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:0 8px;max-width:280px}
+.demo-controls input[type=range]{max-width:280px;accent-color:var(--brand)}
+.demo-tog{width:36px;height:20px;border-radius:999px;border:0;background:var(--text-3);position:relative;cursor:pointer;padding:0}
+.demo-tog::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .12s}
+.demo-tog[aria-checked="true"]{background:var(--brand)} .demo-tog[aria-checked="true"]::after{transform:translateX(16px)}
+.demo-note{padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2);background:var(--bg)}
+details.render{margin:14px 0 0;font-size:13px;color:var(--text-2)} details.render summary{cursor:pointer;padding:4px 0}
+details.render img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#F9FAFB;padding:16px;margin-top:8px}
+@media (max-width:700px){.demo-controls{grid-template-columns:1fr;gap:4px 0}.demo-controls .lab{margin-top:8px}}
+</style>
 <div class="shell">
   <aside class="rail">
-    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Components · Stepper</small></div></div>
-    <nav class="sitenav" aria-label="Site"><div class="grp">Foundations</div><a href="../index.html">Tokens</a><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../icons.html">Icons</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/accordion.html">Accordion</a><a href="../components/amount.html">Amount</a><a href="../components/avatar.html">Avatar</a><a href="../components/badge.html">Badge</a><a href="../components/benefit-tile.html">BenefitTile</a><a href="../components/feedback.html">Banner · Toast · Snackbar</a><a href="../components/bottom-sheet.html">BottomSheet</a><a href="../components/bottom-tab-bar.html">BottomTabBar</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/selection-controls.html">Checkbox · Radio · Switch</a><a href="../components/chip.html">Chip</a><a href="../components/coachmark.html">Coachmark</a><a href="../components/date-picker.html">DatePicker</a><a href="../components/empty-state.html">EmptyState</a><a href="../components/header-nav.html">HeaderNav</a><a href="../components/hero-card.html">HeroCard</a><a href="../components/how-to-clip.html">HowToClip</a><a href="../components/icon-button.html">IconButton</a><a href="../components/job-alert.html">JobAlert</a><a href="../components/list-item.html">ListItem</a><a href="../components/map-marker.html">MapMarker · MapSnippet</a><a href="../components/media-capture.html">MediaCapture</a><a href="../components/nudge.html">Nudge</a><a href="../components/numeric-keypad.html">NumericKeypad</a><a href="../components/page-indicator.html">PageIndicator</a><a href="../components/popover.html">Popover</a><a href="../components/progress-bar.html">ProgressBar</a><a href="../components/progress-button.html">ProgressButton</a><a href="../components/promo-card.html">PromoCard</a><a href="../components/rate-table.html">RateTable</a><a href="../components/selection-card.html">SelectionCard</a><a href="../components/shield-card.html">ShieldCard</a><a href="../components/skeleton.html">Skeleton · Spinner</a><a href="../components/sos-control.html">SOSControl</a><a href="../components/stat-rating-divider.html">Stat · Rating · Divider</a><a href="../components/statement.html">Statement</a><a class="on" href="../components/stepper.html">Stepper</a><a href="../components/tabs.html">Tabs · Segmented</a><a href="../components/tag.html">Tag</a><a href="../components/text-field.html">TextField</a><a href="../components/timer.html">Timer</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/voice-prompt.html">VoicePrompt</a><a href="../components/week-strip.html">WeekStrip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav>
-    <nav class="nav" id="nav"><div class="grp">On this page</div><a href="#overview">Overview</a><a href="#layouts">Layouts</a><a href="#tracker">Tracker</a><a href="#states">States</a><a href="#live">Live</a><a href="#dont">Don't</a><a href="#figma">Figma changes</a></nav>
-    <div class="rail-foot">Rendered from tokens.json · spec in components/stepper.md</div>
+    <div class="brand"><div class="brand-mark"><span></span></div><div><b>Snabbit Expert</b><small>Orbit component</small></div></div>
+    <nav class="sitenav" aria-label="Site"><div class="grp">Orbit foundations</div><a href="../orbit.html">Orbit · getting started</a><a href="../color.html">Colour</a><a href="../typography.html">Typography</a><a href="../spacing.html">Spacing</a><a href="../sizing.html">Sizing</a><a href="../border-radius.html">Border and radius</a><a href="../elevation.html">Elevation</a><a href="../grid-layout.html">Grid and layout</a><a href="../index.html">Tokens</a><a href="../icons.html">Icons</a><div class="grp">Expert app</div><a href="../principles.html">Principles</a><a href="../extending.html">Extending</a><a href="../assets.html">Assets</a><a href="../motion.html">Motion</a><a href="../type.html">Type · four scripts</a><a href="../accessibility.html">Accessibility</a><a href="../content.html">Content</a><div class="grp">Components</div><a href="../components/artwork.html">Artwork</a><a href="../components/avatar.html">Avatar</a><a href="../components/banner.html">Banner</a><a href="../components/bottom-navigation.html">Bottom navigation</a><a href="../components/button-group.html">Button group</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/check.html">Check</a><a href="../components/country-field.html">Country field</a><a href="../components/dialog.html">Dialog</a><a href="../components/divider.html">Divider</a><a href="../components/empty-state.html">Empty state</a><a href="../components/field-group.html">Field group</a><a href="../components/file-drop.html">File drop</a><a href="../components/grabber-list.html">Grabber - List</a><a href="../components/hint-badge.html">Hint badge</a><a href="../components/list-heading.html">List heading</a><a href="../components/list-item-control.html">List item: control</a><a href="../components/list-item-core.html">List item: core</a><a href="../components/menu-item.html">Menu item</a><a href="../components/menu.html">Menu</a><a href="../components/message-card-carousel.html">Message card - Carousel</a><a href="../components/message-card.html">Message card</a><a href="../components/modal-full-screen.html">Modal full screen</a><a href="../components/modal-overlay.html">Modal overlay</a><a href="../components/modal-sheet.html">Modal sheet</a><a href="../components/navigation-header.html">Navigation header</a><a href="../components/notification-badge.html">Notification badge</a><a href="../components/page-controls.html">Page controls</a><a href="../components/password-field.html">Password field</a><a href="../components/pin-code.html">PIN code</a><a href="../components/progress-bar-determinate.html">Progress bar - Determinate</a><a href="../components/progress-bar-indeterminate.html">Progress bar - Indeterminate</a><a href="../components/progress-bar-stepped.html">Progress bar - Stepped</a><a href="../components/progress-circle.html">Progress circle</a><a href="../components/progress-pill-determinate.html">Progress pill - Determinate</a><a href="../components/progress-steps.html">Progress steps</a><a href="../components/radio.html">Radio</a><a href="../components/search-field.html">Search field</a><a href="../components/segmented-slider.html">Segmented slider (Beta)</a><a href="../components/select.html">Select</a><a href="../components/shared-parts.html">Shared parts</a><a href="../components/sheet-header.html">Sheet header</a><a href="../components/side-navigation-item.html">Side navigation item</a><a href="../components/slider.html">Slider (Beta)</a><a href="../components/snackbar.html">Snackbar</a><a href="../components/star-rating.html">Star rating</a><a href="../components/stepper-field.html">Stepper field</a><a class="on" href="../components/stepper.html">Stepper</a><a href="../components/switch.html">Switch</a><a href="../components/system-banner.html">System banner</a><a href="../components/tabs.html">Tabs</a><a href="../components/tag.html">Tag</a><a href="../components/text-area.html">Text area</a><a href="../components/text-field.html">Text field</a><a href="../components/tile.html">Tile</a><a href="../components/tooltip.html">Tooltip</a><div class="grp">Patterns</div><a href="../pattern-new-job-alert.html">New job arrives</a><a href="../pattern-check-in-out.html">Check in · work · check out</a><a href="../pattern-payout.html">Payout</a><a href="../pattern-onboarding.html">Onboarding · go-live</a><a href="../pattern-error-recovery.html">When something goes wrong</a><a href="../pattern-permissions.html">Asking for permission</a><a href="../pattern-first-run.html">First run</a><a href="../pattern-earnings.html">Earnings</a><a href="../pattern-after-sos.html">After SOS</a><a href="../pattern-offline.html">Offline</a><a href="../pattern-notification-centre.html">Notifications · stories</a><a href="../pattern-referral.html">Referral</a><div class="grp">Research</div><a href="../benchmark.html">Benchmark</a><a href="../audit.html">Figma audit</a><a href="../roadmap.html">Roadmap</a><a href="../governance.html">Governance</a><a href="../changelog.html">Changelog</a></nav><nav class="nav" id="nav"><a href="#figma">Figma</a><a href="#properties">Properties</a><a href="#rules">Rules</a><a href="#states">States</a><a href="#tokens">Tokens</a><a href="#notes-from-figma">Notes from Figma</a></nav>
+    <div class="rail-foot">Snabbit Expert Design System · generated from components/stepper.md</div>
   </aside>
   <main class="main">
-    <header id="overview">
-      <div class="eyebrow">Core component</div><h1>Stepper</h1>
-      <p class="lede">A short list of things to do, in order, with one of them lit. Onboarding, going live, a first check-in. It makes a multi-day process feel like a short list — and points at exactly one next step.</p>
-      <div class="meta"><span class="chip status">Proposed</span><span class="chip">Tier 1 · Core</span><span class="chip"><code>SnabbitStepper</code></span><span class="chip">rail · list</span><span class="chip">One Button, on the current step</span></div>
+    <header>
+      <div class="eyebrow">Snabbit Expert · Mobile</div>
+      <h1>Stepper</h1>
+      <p class="lede">Increases or decreases a value with minus and plus buttons around the current value. Enabled and Disabled.</p>
+      <p class="status">Status: <strong>Reconciled</strong> · Source: Orbit · Figma <code>197:6819</code> · Theme: Snabbit Expert · Orbit status: Stable (17 Dec 2026)</p>
     </header>
+    <div class="demo" id="demo-stepper"><div class="demo-stage"></div><div class="demo-bar"></div><div class="demo-controls"></div></div><script>/* OrbitDemo — the small runtime every live component demo uses.
+   OrbitDemo.mount(id, {
+     props:   [{name, values:[…], default}            // a Figma variant property → a row of chips (a select above 6 values)
+               {name, type:'boolean', default}         // a Figma boolean property → a switch
+               {name, type:'text', default}            // a Figma text property → a text input
+               {name, type:'number', min, max, step, default}],
+     drawn:   state => true | false,                   // optional: is this combination drawn in Figma?
+     variant: state => 'Size=Medium, State=Default',   // optional: the Figma variant name; default joins the variant props
+     render:  (state, api) => '<html string>',         // the component for this state, styled by the demo's own CSS
+     after:   (stage, state, api) => {},               // optional: wire the component's own interactions
+   })
+   api.set({Prop: value}) updates state, the controls and re-renders. api.state is the current state. */
+window.OrbitDemo = (function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function mount(id, cfg) {
+    const root = document.getElementById(id); if (!root) return;
+    const stage = root.querySelector('.demo-stage'), bar = root.querySelector('.demo-bar'), ctl = root.querySelector('.demo-controls');
+    const state = {}; (cfg.props || []).forEach(p => state[p.name] = p.default !== undefined ? p.default : (p.values ? p.values[0] : p.type === 'boolean' ? false : ''));
+    const api = { state, esc, set(patch, opts) { Object.assign(state, patch); if (!opts || !opts.keepControls) controls(); draw(); } };
+    const visible = p => !p.when || p.when(state);
+    function controls() {
+      ctl.innerHTML = (cfg.props || []).filter(visible).map(p => {
+        const lab = `<span class="lab">${esc(p.label || p.name)}</span>`;
+        if (p.values && p.values.length > 6) return lab + `<select data-p="${esc(p.name)}">${p.values.map(v => `<option${v === state[p.name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+        if (p.values) return lab + `<div class="demo-seg">${p.values.map(v => `<button type="button" data-p="${esc(p.name)}" data-v="${esc(v)}" aria-pressed="${v === state[p.name]}">${esc(v)}</button>`).join('')}</div>`;
+        if (p.type === 'boolean') return lab + `<button type="button" class="demo-tog" role="switch" data-p="${esc(p.name)}" aria-checked="${!!state[p.name]}" aria-label="${esc(p.name)}"></button>`;
+        if (p.type === 'number') return lab + `<input type="range" data-p="${esc(p.name)}" min="${p.min || 0}" max="${p.max || 100}" step="${p.step || 1}" value="${state[p.name]}">`;
+        return lab + `<input type="text" data-p="${esc(p.name)}" value="${esc(state[p.name])}">`;
+      }).join('');
+      ctl.style.display = ctl.innerHTML ? '' : 'none';
+    }
+    function draw() {
+      stage.innerHTML = cfg.render(state, api);
+      const name = cfg.variant ? cfg.variant(state) : (cfg.props || []).filter(p => p.values && visible(p)).map(p => `${p.name}=${state[p.name]}`).join(', ');
+      const ok = cfg.drawn ? cfg.drawn(state) : true;
+      bar.innerHTML = `<code>${esc(name)}</code>` + (ok ? '' : '<span class="undrawn">Not drawn in Figma</span>');
+      if (cfg.after) cfg.after(stage, state, api);
+    }
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = b.dataset.p; api.set({ [p]: b.classList.contains('demo-tog') ? !state[p] : b.dataset.v });
+    });
+    ctl.addEventListener('input', e => {
+      const el = e.target.closest('[data-p]'); if (!el || el.tagName === 'BUTTON') return;
+      const def = (cfg.props || []).find(p => p.name === el.dataset.p);
+      state[el.dataset.p] = def && def.type === 'number' ? Number(el.value) : el.value;
+      if (el.tagName === 'SELECT') controls(); draw();
+    });
+    controls(); draw();
+    return api;
+  }
+  return { mount, esc };
+})();
+</script><style>
+#demo-stepper{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-stepper .st{display:flex;align-items:center;gap:var(--space-100);height:48px}
+/* each button is a Secondary, Circle, Small Button: a 36 circle inside a 48 touch box */
+#demo-stepper .st .btn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:var(--space-150);border-radius:var(--border-radius-button-full)}
+#demo-stepper .st .btn .disc{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:var(--space-250);border-radius:var(--border-radius-button-full);background:var(--color-bg-fill-secondary);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-stepper .st .btn:active .disc{background:var(--color-bg-fill-secondary-selected)}
+#demo-stepper .st .btn:disabled .disc{background:var(--color-bg-fill-disabled);color:var(--color-icon-disabled)}
+#demo-stepper .st .btn:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:-4px}
+#demo-stepper .st .v{width:24px;text-align:center;color:var(--color-text);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);font-variant-numeric:tabular-nums}
+#demo-stepper .st.off .v{color:var(--color-text-disabled)}
+@media (prefers-reduced-motion:reduce){#demo-stepper .st .btn .disc{transition:none}}
+</style>
+<script>
+(function () {
+  const minus = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.67" y="7" width="10.67" height="2" fill="currentColor"/></svg>';
+  const plus = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9.14284 1.71427C9.14284 1.08309 8.63116 0.571411 7.99998 0.571411C7.36881 0.571411 6.85713 1.08309 6.85713 1.71427V6.85713H1.71427C1.08309 6.85713 0.571411 7.36881 0.571411 7.99998C0.571411 8.63116 1.08309 9.14284 1.71427 9.14284H6.85713V14.2857C6.85713 14.9169 7.36881 15.4286 7.99998 15.4286C8.63116 15.4286 9.14284 14.9169 9.14284 14.2857V9.14284H14.2857C14.9169 9.14284 15.4286 8.63116 15.4286 7.99998C15.4286 7.36881 14.9169 6.85713 14.2857 6.85713H9.14284V1.71427Z"/></svg>';
+  let refocus = null;
+  OrbitDemo.mount('demo-stepper', {
+    props: [
+      { name: 'State', values: ['Enabled', 'Disabled'], default: 'Enabled' },
+      { name: 'Value', type: 'text', default: '0' },
+    ],
+    render: (s, api) => {
+      const dis = s.State === 'Disabled' ? ' disabled' : '';
+      return `<div class="st${dis ? ' off' : ''}" role="group" aria-label="Jobs per day">
+        <button type="button" class="btn" data-d="-1" aria-label="Subtract"${dis}><span class="disc">${minus}</span></button>
+        <output class="v" aria-live="polite">${api.esc(s.Value)}</output>
+        <button type="button" class="btn" data-d="1" aria-label="Add"${dis}><span class="disc">${plus}</span></button>
+      </div>`;
+    },
+    after: (stage, s, api) => {
+      stage.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+        refocus = b.dataset.d;
+        api.set({ Value: String((parseInt(s.Value, 10) || 0) + Number(b.dataset.d)) });
+      }));
+      if (refocus) { stage.querySelector(`.btn[data-d="${refocus}"]`).focus({ preventScroll: true }); refocus = null; }
+    },
+  });
+})();
+</script>
 
-    <section id="layouts">
-      <header><div class="eyebrow">Two layouts</div><h2>Rail and list</h2><p>The <b>rail</b> says <em>where am I</em>: 2–5 nodes with icon and label, non-interactive, at the top of a flow. The <b>list</b> says <em>what do I do</em>: one row per step inside a Card; in <b>ordered</b> mode only the current row carries a Button; in <b>unordered</b> mode (independent steps, as on the shipped Training screen) every open row is tappable and the flow owns the one Button. More than five steps is always a list.</p></header>
-      <div class="stage"><div class="grid2" id="layouts-grid"></div></div>
-    </section>
-
-    <section id="tracker">
-      <header><div class="eyebrow">Third mode</div><h2>Tracker</h2><p>The same rail for a process that advances <em>without her</em> — a refill order, a payout in flight, a document under review. No step numbers, because these are events and not tasks; no Button inside, because the screen's action acts on the whole thing and not on a stage; and always a plain-language line underneath, because four two-word labels cannot carry a date or an instruction. A stalled shipment is a Banner above the tracker, never a poisoned node — the stage it stalled at is still true.</p></header>
-      <div class="stage"><div class="grid2" id="trk"></div></div>
-    </section>
-
-    <section id="states">
-      <header><div class="eyebrow">Five states</div><h2>States</h2><p><b>Done</b> is a green check and the word <em>Done</em>. <b>Current</b> is a brand ring, a brand wash and the Button. <b>Upcoming</b> and <b>locked</b> are grey <em>with a reason</em> — a grey thing with no reason is a broken thing (P5); the lock says her own action won't open it yet. <b>Attention</b> is a step that came back (ID photo rejected): amber ring, and it takes over as the one action.</p></header>
-      <div class="stage"><div class="mx" id="mx"></div></div>
-      <div class="stage" style="margin-top:16px"><div class="grid2" id="rows-grid"></div></div>
-    </section>
-
-    <section id="live">
-      <header><div class="eyebrow">Try it</div><h2>Live</h2><p>Complete the current step: the node turns to a check (300 ms), the connector fills, the next row lights and its Button appears; <em>success</em> sound and a medium haptic once. Tap an upcoming row to see the Toast.</p></header>
-      <div class="demo" style="align-items:flex-start;flex-wrap:wrap;gap:28px"><div class="scr" id="ph" style="position:relative"></div><div class="card" style="max-width:340px"><h4>Rules</h4><p>Steps complete in order; the Stepper is told each state, it never infers. The rail is never tappable — wanting to jump to a step is the list. Spoken on entry: "Step 2 of 4, ID proof".</p><div class="logline" id="log"></div></div></div>
-    </section>
-
-    <section id="dont">
-      <header><div class="eyebrow">Common mistakes</div><h2>Don't</h2></header>
-      <div class="stage"><div class="grid2" id="dont-grid"></div></div>
-    </section>
-
-    <section id="figma">
-      <header><div class="eyebrow">Reconciliation</div><h2>What changes in Figma</h2></header>
-      <ol class="rules"><li>"Step Indicatorss" → Stepper / Rail: Steps (2–5), per-step State (Done / Current / Upcoming / Locked / Attention). Phosphor instances; labels always on.</li><li>Onboarding Step Card → Stepper / List / Row: State (same five), booleans Description, Button. Remove the pink-border variant; current = ring + wash. Compose four rows into a Stepper / List example.</li><li>Bind node fills to bgBrandSubtle / bgTertiary / iconSuccess, rings to borderBrand / borderWarning.</li></ol>
-      <p class="sub" style="margin-top:14px">Result: ~14 variants replacing 3 + 4 frames — one component where there were two unrelated ones.</p>
-    </section>
+    <details class="render"><summary>Figma reference: Snabbit Expert examples</summary><img src="img/stepper.png" alt="stepper: Snabbit Expert examples from Figma"></details>
+    <h2 id="figma">Figma</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><em>Snabbit ODS Components</em> (<code>2lfSLV19sIL7wXsUTh2aU9</code>)</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>❖ Stepper (<code>2010:331</code>)</td>
+</tr>
+<tr>
+<td>Component set</td>
+<td><code>Stepper</code> (<code>197:6819</code>) · 2 variants</td>
+</tr>
+<tr>
+<td>Expert examples</td>
+<td><code>2016:1110</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="properties">Properties</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Values</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td>Variant</td>
+<td>Enabled · Disabled</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Text</td>
+<td>any text</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both variants are 128 × 48.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li><strong>Use it to raise or lower a value one step at a time.</strong> Minus on the left, plus on the right, the current value between them. For a number that is also typed, use Stepper field.</li>
+<li><strong>The buttons are Orbit Buttons.</strong> Each is a Secondary, Circle, Small Button with an icon only. Do not draw your own circles; pressed and disabled looks come from Button.</li>
+<li><strong>Each button keeps a 48 touch box.</strong> The visible circle is 36 inside a 48 box with <code>Space/150</code> padding, so the whole Stepper is 128 by 48. Do not crop it to the circles.</li>
+<li><strong>The value has a fixed 24 width and is centred.</strong> It is set in <code>Heading/heading-md</code>, so the buttons do not move as the number changes.</li>
+<li><strong>Disabled is the whole control.</strong> Both buttons take <code>Color/bg/fill/fill-disabled</code> with <code>Color/icon/icon-disabled</code>, and the value takes <code>Color/text/text-disabled</code>. The value stays shown.</li>
+<li><strong>The value is the only text.</strong> The Stepper has no label of its own; the row or card it sits in names what is counted.</li>
+</ul>
+<h2 id="states">States</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabled</td>
+<td>Buttons <code>Color/bg/fill/fill-secondary</code> with <code>Color/icon/icon</code>. Value <code>Color/text/text</code></td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Buttons <code>Color/bg/fill/fill-disabled</code> with <code>Color/icon/icon-disabled</code>. Value <code>Color/text/text-disabled</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tokens">Tokens</h2>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td><code>Space/100</code> · <code>Space/150</code></td>
+</tr>
+<tr>
+<td>Button</td>
+<td><code>Color/bg/fill/fill-secondary</code> · <code>Color/bg/fill/fill-disabled</code> · <code>Border/border-radius-button-full</code> · <code>Space/250</code></td>
+</tr>
+<tr>
+<td>Button icon</td>
+<td><code>Color/icon/icon</code> · <code>Color/icon/icon-disabled</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td><code>Color/text/text</code> · <code>Color/text/text-disabled</code> · <code>Heading/heading-md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes-from-figma">Notes from Figma</h2>
+<ul>
+<li>Two Secondary, Circle, Small Buttons (Minus and Plus) and a value.</li>
+<li>The buttons are named Subtract and Add. Each is a 48 box around a 36 circle with a 16 icon.</li>
+<li>The Minus icon is a plain 10.7 by 2 bar. Plus is the Solid, X Small icon.</li>
+<li>The set has no Pressed variant. A pressed button takes Button's Secondary, Pressed fill, <code>Color/bg/fill/fill-secondary-selected</code>.</li>
+<li>No variant disables one button alone, for a value at its lowest or highest.</li>
+</ul>
   </main>
 </div>
-
-<script id="tokens-json" type="application/json">{"$schema":"https://design-tokens.github.io/community-group/format/","meta":{"name":"Snabbit Expert Design Tokens","package":"com.snabbit:design-system","version":"0.20.0","platform":"Compose Multiplatform (Android + iOS)","source":"tokens/DESIGN_TOKENS.md","themeApi":"SnabbitTheme","modes":["light"],"notes":["The installed package is canonical. If this file and the package disagree, the package wins and this file must be updated in the same change.","Dark mode is not defined in 0.19.0. Semantic names are mode-ready; a dark mapping is the next token task.","Palette names (pink600, gray700) are allowed only while building a semantic token the package does not yet expose.","Decisions: Outfit only (Indic falls back to system face). Phosphor Icons only \u2014 regular by default, fill for selected/active."]},"color":{"palette":{"pink":{"50":"#FEF1F7","100":"#FDE4EF","200":"#FBC9DF","300":"#F9AECF","400":"#F65CA1","500":"#F4368D","600":"#F70F79","700":"#C70C61","800":"#97094A","900":"#670632"},"gray":{"50":"#F9FAFB","100":"#F3F4F6","200":"#E5E7EB","300":"#D1D5DB","400":"#9CA3AF","500":"#6B7280","600":"#4B5563","700":"#374151","800":"#1F2937","900":"#111827"},"green":{"50":"#ECFDF5","100":"#D1FAE5","200":"#A7F3D0","300":"#6EE7B7","400":"#34D399","500":"#10B981","600":"#059669","700":"#047857","800":"#065F46"},"red":{"50":"#FEF2F2","100":"#FEE2E2","200":"#FECACA","300":"#FCA5A5","400":"#F87171","500":"#EF4444","600":"#DC2626","700":"#B91C1C"},"yellow":{"50":"#FFFBEB","100":"#FEF3C7","200":"#FDE68A","300":"#FCD34D","400":"#FBBF24","500":"#F59E0B","600":"#D97706","700":"#B45309"},"blue":{"50":"#EFF6FF","100":"#DBEAFE","200":"#BFDBFE","300":"#93C5FD","400":"#60A5FA","500":"#3B82F6","600":"#2563EB","700":"#1D4ED8"}},"semantic":{"text":[{"name":"textPrimary","ref":"gray.900","value":"#111827","use":"Titles and highest-emphasis content"},{"name":"textBody","ref":"gray.700","value":"#374151","use":"Default readable content"},{"name":"textSecondary","ref":"gray.500","value":"#6B7280","use":"Supporting content and metadata"},{"name":"textTertiary","ref":"gray.400","value":"#9CA3AF","use":"Low-emphasis, non-essential metadata"},{"name":"textDisabled","ref":"gray.300","value":"#D1D5DB","use":"Disabled labels only"},{"name":"textInverse","ref":"white","value":"#FFFFFF","use":"Text on dark or brand fills"},{"name":"textBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored text and links"},{"name":"textSuccess","ref":"green.600","value":"#059669","use":"Success text and strong positive amount"},{"name":"textWarning","ref":"yellow.600","value":"#D97706","use":"Attention or waiting text"},{"name":"textError","ref":"red.600","value":"#DC2626","use":"Error or destructive message"},{"name":"textInfo","ref":"blue.600","value":"#2563EB","use":"Informational message and link-like status"}],"background":[{"name":"bgPrimary","ref":"white","value":"#FFFFFF","use":"Screen and card surfaces"},{"name":"bgSecondary","ref":"gray.50","value":"#F9FAFB","use":"Subtle grouped surface"},{"name":"bgTertiary","ref":"gray.100","value":"#F3F4F6","use":"Muted/header surface"},{"name":"bgInverse","ref":"gray.900","value":"#111827","use":"Dark high-contrast surface, scrim base"},{"name":"bgBrand","ref":"pink.600","value":"#F70F79","use":"Primary brand fill"},{"name":"bgBrandSubtle","ref":"pink.50","value":"#FEF1F7","use":"Soft brand callout or selected wash"},{"name":"bgSuccess","ref":"green.50","value":"#ECFDF5","use":"Success callout"},{"name":"bgSuccessSubtle","ref":"green.100","value":"#D1FAE5","use":"Success emphasis"},{"name":"bgWarning","ref":"yellow.50","value":"#FFFBEB","use":"Warning callout"},{"name":"bgWarningSubtle","ref":"yellow.100","value":"#FEF3C7","use":"Warning emphasis"},{"name":"bgError","ref":"red.50","value":"#FEF2F2","use":"Error callout"},{"name":"bgErrorSubtle","ref":"red.100","value":"#FEE2E2","use":"Error emphasis"},{"name":"bgInfo","ref":"blue.50","value":"#EFF6FF","use":"Informational callout"}],"border":[{"name":"borderDefault","ref":"gray.200","value":"#E5E7EB","use":"Standard structural border"},{"name":"borderSubtle","ref":"gray.100","value":"#F3F4F6","use":"Low-emphasis card boundary"},{"name":"borderStrong","ref":"gray.500","value":"#6B7280","use":"Strong neutral separation"},{"name":"borderBrand","ref":"pink.600","value":"#F70F79","use":"Selected or brand emphasis boundary"},{"name":"borderFocus","ref":"blue.500","value":"#3B82F6","use":"Keyboard/input focus"},{"name":"borderSuccess","ref":"green.500","value":"#10B981","use":"Success boundary"},{"name":"borderWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning boundary"},{"name":"borderError","ref":"red.500","value":"#EF4444","use":"Error boundary"}],"icon":[{"name":"iconBrand","ref":"pink.600","value":"#F70F79","use":"Brand-colored icon"},{"name":"iconSuccess","ref":"green.500","value":"#10B981","use":"Success icon"},{"name":"iconWarning","ref":"yellow.500","value":"#F59E0B","use":"Warning icon"},{"name":"iconError","ref":"red.500","value":"#EF4444","use":"Error icon"}],"interactive":[{"name":"interactiveDefault","ref":"pink.600","value":"#F70F79","use":"Primary brand action, resting"},{"name":"interactiveHover","ref":"pink.500","value":"#F4368D","use":"Hover / loading \u2014 package-controlled"},{"name":"interactivePressed","ref":"pink.700","value":"#C70C61","use":"Pressed \u2014 package-controlled"},{"name":"interactiveAccept","ref":"green.700","value":"#047857","use":"Accept a job \u2014 the only filled green action, used solely where an accept sits beside a decline"},{"name":"interactiveAcceptPressed","ref":"green.800","value":"#065F46","use":"Accept pressed \u2014 package-controlled"}]}},"typography":{"fontFamily":{"compose":"Outfit","legacyFlutter":"Metropolis","indicFallback":"system"},"rule":"Outfit is the only type family. It covers Latin and numerals; Devanagari and Kannada glyphs fall back to the platform system face. Do not add another family.","scale":[{"name":"Display","size":32,"lineHeight":40,"weight":600,"weightName":"SemiBold","use":"Rare hero result or safety state"},{"name":"Heading1","size":28,"lineHeight":37.3,"weight":600,"weightName":"SemiBold","use":"High-salience screen title"},{"name":"Heading2","size":24,"lineHeight":32,"weight":600,"weightName":"SemiBold","use":"Major section or result"},{"name":"Heading3","size":20,"lineHeight":28,"weight":600,"weightName":"SemiBold","use":"Card or section title"},{"name":"Title","size":18,"lineHeight":24,"weight":500,"weightName":"Medium","use":"Navigation title or prominent label"},{"name":"BodyLg","size":16,"lineHeight":24,"weight":400,"weightName":"Regular","use":"Primary explanation"},{"name":"BodyMd","size":14,"lineHeight":20,"weight":400,"weightName":"Regular","use":"Default supporting content"},{"name":"Caption","size":12,"lineHeight":16,"weight":400,"weightName":"Regular","use":"Metadata and helper content"},{"name":"Small","size":10,"lineHeight":14,"weight":400,"weightName":"Regular","use":"Compact, non-essential metadata only"},{"name":"ButtonLg","size":16,"lineHeight":16,"weight":600,"weightName":"SemiBold","use":"Large CTA"},{"name":"ButtonMd","size":14,"lineHeight":14,"weight":600,"weightName":"SemiBold","use":"Standard/compact CTA"}],"rules":["Use sentence case for UI text.","Use at most three hierarchy levels on one screen.","Do not use Small for actions, errors, payment status, safety guidance, or essential instructions.","Respect system font scaling and verify two-line labels and titles."],"indic":{"scripts":["Devanagari (Hindi, Marathi)","Kannada"],"fallbackFace":{"android":"Noto Sans Devanagari \u00b7 Noto Sans Kannada (system)","ios":"Devanagari Sangam MN \u00b7 Kannada Sangam MN (system)","rule":"Never bundle a second family; the platform face is the fallback and is not styled to imitate Outfit"},"lineHeightMultiplier":1.15,"weightMap":{"400":"Regular","500":"Medium where the face has it, else Regular","600":"SemiBold where the face has it, else Bold","rule":"Never synthesise bold or italic; the UI uses no italics"},"expansion":{"hi":1.2,"mr":1.25,"kn":1.35,"rule":"Approximate width of a translated string relative to English at the same size; character budgets in specs are English \u2014 the translation must fit the same box"},"maxFontScale":1.3,"truncationAllowed":["HeaderNav title","ListItem title that opens a detail","MapMarker label"],"note":"Indic ascenders/descenders exceed Outfit metrics. Multiply the scale's line height by 1.15 for text containers that may hold Hindi, Marathi or Kannada; text wraps, it is never truncated except in the three named places, and then it is read aloud in full. Numerals are Latin in every language."}},"spacing":{"unit":"dp","scale":[{"name":"0","value":0,"use":"Intentional flush alignment"},{"name":"1","value":2,"use":"Optical correction only"},{"name":"2","value":4,"use":"Tight icon/text or inline gap"},{"name":"3","value":8,"use":"Small internal gap"},{"name":"4","value":12,"use":"Standard internal gap"},{"name":"5","value":16,"use":"Default component padding and screen margin"},{"name":"6","value":20,"use":"Large component padding"},{"name":"7","value":24,"use":"Section gap or spacious screen margin"},{"name":"8","value":32,"use":"Large section separation"},{"name":"9","value":40,"use":"Major separation"},{"name":"10","value":48,"use":"Touch target or major separation"},{"name":"11","value":64,"use":"Rare hero separation"}],"aliases":{"componentPadding":[4,8,16,24,32],"componentGap":[4,8,12,16],"layoutPadding":[16,24,32],"layoutGap":[16,24,32]},"forbidden":[6,10,14,18,22],"rule":"Do not add arbitrary 6, 10, 14, 18, or 22 dp layout values. A value owned by a design-system component (6 dp tag gap, 10 dp medium-button radius) is valid only through that component."},"radius":{"unit":"dp","scale":[{"name":"none","value":0,"use":"Dividers and intentionally square joins"},{"name":"sm","value":4,"use":"Small controls and tags"},{"name":"md","value":8,"use":"Inputs and compact controls"},{"name":"lg","value":12,"use":"Default card and large control"},{"name":"xl","value":16,"use":"Selected card, sheet, prominent surface"},{"name":"xxl","value":24,"use":"Large hero surface only"},{"name":"full","value":9999,"use":"Pill, avatar, circle"}]},"borderWidth":{"unit":"dp","scale":[{"name":"thin","value":1,"use":"Default structural border"},{"name":"thick","value":1.5,"use":"Emphasised border"},{"name":"thicker","value":2,"use":"Selection or strong emphasis \u2014 not routine decoration"}]},"elevation":{"unit":"dp","rule":"The package exposes no global shadow scale in 0.19.0. Default is flat with border/background hierarchy.","scale":[{"name":"flat","value":0,"use":"Screens, cards, buttons, app bars"},{"name":"floating","value":4,"use":"Floating map/control surface already established in app code"},{"name":"modal","value":null,"use":"Component-owned \u2014 use SnabbitBottomSheet; do not recreate its scrim/elevation"}]},"motion":{"unit":"ms","rule":"Motion is information or acknowledgement, never decoration. Anything decorative finishes within 300 ms; gestures, timers and loops are exempt because they carry meaning. Animate transform and opacity only.","duration":[{"name":"instant","value":0,"use":"Content swaps: skeleton \u2192 content, tab content, list updates"},{"name":"xfast","value":80,"use":"Key press scale, OTP shake \u2014 feedback that must beat the finger"},{"name":"fast","value":100,"use":"Pressed washes, fade-outs, small things leaving"},{"name":"standard","value":200,"use":"Open / close, slide, expand, indicator moves \u2014 the default"},{"name":"slow","value":300,"use":"Sheet entering, progress fills, Stepper node completing, value changes"},{"name":"emphasis","value":400,"use":"One-shot emphasis: goal-reached bounce, pause / play glyph flash"},{"name":"gesture","value":600,"use":"Hold-to-confirm fill (danger Buttons, keypad clear); the gesture's own length"},{"name":"celebrate","value":800,"use":"Accept celebration, Spinner revolution"},{"name":"beat","value":1000,"use":"Pulses that mean live: record dot, urgent Timer digits"},{"name":"loop","value":1200,"use":"Skeleton shimmer, Coachmark spotlight pulse cycle"}],"easing":[{"name":"enter","value":"cubic-bezier(0, 0, 0.2, 1)","use":"Things arriving: sheets, keypad, toasts, expanding content (ease-out)"},{"name":"exit","value":"cubic-bezier(0.4, 0, 1, 1)","use":"Things leaving (ease-in)"},{"name":"move","value":"cubic-bezier(0.4, 0, 0.2, 1)","use":"Things moving while on screen: tab indicator, page pill, segment"},{"name":"linear","value":"linear","use":"Anything that measures time: hold fills, Timer ring, progress, shimmer, spin"}],"reducedMotion":"When the OS asks for reduced motion: decorative motion becomes a fade of the same duration or instant; motion that carries information (Timer ring draining, progress fill, level meter, the dashed-to-green camera guide) stays; hold gestures show a countdown label instead of a sweep; pulses stop and the state is carried by weight or words."},"timeout":{"unit":"ms","rule":"Timeouts are behaviour, not animation: how long the app waits before it acts or speaks. They are named so no spec hard-codes a wait.","scale":[{"name":"tapGuard","value":300,"use":"After a tap, further taps are ignored (Button, Card, ListItem)"},{"name":"loadingMin","value":400,"use":"A spinner or skeleton, once shown, stays at least this long so it never flickers"},{"name":"settle","value":300,"use":"After a component appears, before it speaks or plays (Coachmark voice, HowToClip autoplay); also the OTP auto-submit pause"},{"name":"screenSettle","value":500,"use":"After a screen appears, before its VoicePrompt bar autoplays"},{"name":"loading","value":3000,"use":"The three-second rule: after this, loading becomes an honest failure with a way out"},{"name":"toast","value":3000,"use":"Toast visible"},{"name":"snackbar","value":6000,"use":"Snackbar visible, or until acted on"},{"name":"autoAdvance","value":6000,"use":"Promotional carousel page dwell; pauses on touch, one loop only"},{"name":"autoContinue","value":800,"use":"MediaCapture success overlay before moving on"},{"name":"holdSOS","value":1500,"use":"SOS hold length \u2014 longer than the danger hold on purpose"},{"name":"sosCancel","value":5000,"use":"Window to cancel a triggered SOS before the call connects"},{"name":"expiredClose","value":2000,"use":"An expired job alert stays readable before it closes"},{"name":"safetyCheck","value":30000,"use":"No answer to Are you in danger? is treated as danger"},{"name":"jobAlert","value":null,"use":"Server-set window for a job alert (default 90 000); the Timer reads it"}]},"icon":{"library":"Phosphor Icons","rule":"Phosphor only. No other icon set, no custom glyphs. One Phosphor icon = one meaning in the app, recorded in foundations/icons.md.","weights":{"default":"regular","selected":"fill","emphasis":"bold","never":["thin","light","duotone"]},"unit":"dp","sizes":[16,20,24,32,40],"defaultAction":24,"mediumControl":20,"minTouchTarget":48,"buttonOwned":{"XS":16,"S":18,"M":20,"L":24}},"button":{"unit":"dp","sizes":[{"name":"XS","height":32,"paddingX":12,"radius":6,"icon":16,"labelSize":12,"labelWeight":500,"labelWeightName":"Medium"},{"name":"S","height":40,"paddingX":16,"radius":8,"icon":18,"labelSize":14,"labelWeight":500,"labelWeightName":"Medium"},{"name":"M","height":48,"paddingX":20,"radius":10,"icon":20,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"},{"name":"L","height":56,"paddingX":24,"radius":12,"icon":24,"labelSize":16,"labelWeight":600,"labelWeightName":"SemiBold"}],"rules":["Prefer M for standard actions and L for full-width bottom actions.","XS and S need a 48 dp parent hit area when interactive.","Loading keeps the label visible and adds a spinner.","Disabled and loading states must block duplicate taps."]},"grid":{"unit":"dp","baselineViewport":{"width":360,"height":800},"verifyWidths":[320,360,412],"screenMargin":16,"spaciousMargin":24,"nestedPadding":[12,16],"sectionGap":[24,32],"bottomActionPadding":16,"rules":["Use one horizontal margin consistently within a screen.","Cards align to the screen grid.","Bottom actions use 16 dp horizontal/top padding plus the system safe-area inset.","Keep scroll content clear of a persistent footer by the footer height plus safe area.","Do not center long form content in a fixed-width column on phone surfaces."]},"governance":{"addingAToken":["Confirm the package has no semantic token for the need.","Check this document and the closest existing pattern.","Record the proposed name, value, purpose, affected states, contrast, and migration plan in a component brief.","Prefer adding the token to the design-system package. If temporarily local, isolate it in the app design-system layer, not a feature file.","Update this file, the component library, and affected screenshots in the same change."]},"illustration":{"purple":null,"yellow":["yellow.300","yellow.400"],"note":"Accent hues used only inside illustration assets (foundations/assets.md). purple: hex to be read from the Snabbit Assets Figma file and locked; until then no new asset introduces a purple."}}</script>
 <script>
 (function(){
-const T=JSON.parse(document.getElementById("tokens-json").textContent); const $=s=>document.querySelector(s);
-const ICO={receipt:'M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z',package:'M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z',truck:'M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z',check:'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',checkc:'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z',lock:'M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96Z',id:'M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z',bank:'M24,104H48v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16H208V104h24a8,8,0,0,0,4.19-14.81l-104-64a8,8,0,0,0-8.38,0l-104,64A8,8,0,0,0,24,104Zm40,0H96v64H64Zm80,0v64H112V104Zm48,64H160V104h32ZM128,41.39,203.74,88H52.26ZM248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208Z',cap:'M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z',userplus:'M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z',caret:'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',camera:'M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z'};
-const svg=n=>`<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICO[n]}"/></svg>`;
-const STEPS=[{i:'userplus',t:'Register',d:'Your name, phone and area'},{i:'id',t:'ID proof',d:'Aadhaar card and a clear photo'},{i:'bank',t:'Bank account',d:'Where your payouts go'},{i:'cap',t:'Training',d:'One day at the Hub'}];
-const railNode=(s,st)=>`<div class="st ${st}"><span class="nd">${st==='done'?svg('check'):svg(s.i)}${st==='locked'?`<span class="lk">${svg('lock')}</span>`:''}</span><span class="lb">${s.t}</span></div>`;
-const rail=(states,steps)=>`<div class="srail" role="img" aria-label="${states.filter(s=>s==='done').length} of ${states.length} steps done">${(steps||STEPS).map((s,i)=>railNode(s,states[i])).join('')}</div>`;
-const EB={done:()=>'Done',current:(n)=>`Step ${n}`,upcoming:(n,r)=>`Step ${n} · ${r||'After the step before'}`,locked:(n,r)=>`Step ${n} · ${r||'Trainer will call'}`,attention:()=>'Needs a fix'};
-const low=t=>/^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
-const row=(s,st,n,o={})=>`<div class="srow ${st}" data-i="${n-1}" role="listitem"><span class="nd">${st==='done'?svg('checkc'):svg(s.i)}${st==='locked'?`<span class="lk">${svg('lock')}</span>`:''}</span><div class="tx"><span class="eb">${EB[st](n,o.reason)}</span><span class="tt">${s.t}</span>${o.desc&&(st==='current'||st==='attention')?`<span class="ds">${s.d}</span>`:''}${st==='current'?`<button class="sbtn">${o.verb||'Start'} ${low(s.t)}${svg('caret')}</button>`:st==='attention'?`<button class="sbtn">Fix ${low(s.t)}${svg('caret')}</button>`:''}</div>${st==='done'?`<span class="cr">${svg('caret')}</span>`:''}</div>`;
-const openrow=(s,n)=>`<div class="srow" role="listitem"><span class="nd" style="background:#FEF1F7;color:#F70F79">${svg(s.i)}</span><div class="tx"><span class="eb">Step ${n}</span><span class="tt">${s.t}</span></div><span class="cr">${svg('caret')}</span></div>`;
-const list=(states,o={})=>`<div class="slist" role="list">${STEPS.map((s,i)=>row(s,states[i],i+1,{desc:o.desc,reason:o.reasons&&o.reasons[i]})).join('')}</div>`;
-const W=(cap,html)=>`<div class="stg">${html}<div class="cap">${cap}</div></div>`;
-const TRACK=[{i:'receipt',t:'Placed'},{i:'package',t:'Packed'},{i:'truck',t:'On the way'},{i:'check',t:'Delivered'}];
-$('#trk').innerHTML=[
- W('<b>tracker</b> · stage 3 of 4 · no step numbers, no Button inside',rail(['done','done','current','upcoming'],TRACK)+'<div class="tline">Out for delivery · keep your phone reachable on 8 Feb</div>'),
- W('<b>tracker</b> · delivered only after she tapped <i>Mark received</i>',rail(['done','done','done','done'],TRACK)+'<div class="tline">Delivered on 8 Feb · 34 items added to your stock</div>')].join('');
-$('#layouts-grid').innerHTML=[
- W('<b>rail</b> · 4 steps · 1 done, current lit · labels always under the nodes',rail(['done','current','upcoming','upcoming'])),
- W('<b>rail</b> · 2 steps · the Figma indicator, with states',rail(['done','current'],[STEPS[0],STEPS[1]])),
- W('<b>list</b> · same four steps · only the current row has the Button and the description',list(['done','current','upcoming','locked'],{desc:1,reasons:[null,null,'After ID proof','Trainer will call']})),
- W('<b>list · unordered</b> · every open row tappable, no locks, no Button inside · the flow owns the one Button',`<div style="font-size:14px;color:#6B7280;margin-bottom:8px;width:328px">Finish your registration — complete them in any order</div><div class="slist">${row(STEPS[0],'done',1)}${openrow(STEPS[1],2)}${openrow(STEPS[2],3)}${openrow(STEPS[3],4)}</div>`),
- W('<b>list</b> · everything done · collapses to one summary row',`<div class="slist">${row({i:'check',t:'All 4 steps done'},'done',1)}</div>`)].join('');
-const ST=['done','current','upcoming','locked','attention'];
-$('#mx').innerHTML=`<div></div>${ST.map(h=>`<div class="h">${h}</div>`).join('')}<div class="r">rail node</div>${ST.map(st=>`<div class="c"><div class="srail">${railNode(STEPS[1],st)}</div></div>`).join('')}`;
-$('#rows-grid').innerHTML=[
- W('<b>done</b> · check-circle iconSuccess · "Done" textSuccess · tappable to review',`<div class="slist">${row(STEPS[0],'done',1)}</div>`),
- W('<b>current</b> · bgBrandSubtle wash · borderBrand ring · the one Button',`<div class="slist">${row(STEPS[1],'current',2,{desc:1})}</div>`),
- W('<b>upcoming</b> · grey with a reason · tap → Toast "Finish ID proof first"',`<div class="slist">${row(STEPS[2],'upcoming',3,{reason:'After ID proof'})}</div>`),
- W('<b>locked</b> · reason + lock-simple · time or someone else unlocks it',`<div class="slist">${row(STEPS[3],'locked',4,{reason:'Trainer will call'})}</div>`),
- W('<b>attention</b> · came back · amber ring and wash · takes over as the one action',`<div class="slist">${row(STEPS[1],'attention',2,{desc:1})}</div>`)].join('');
-// live
-let states=['done','current','upcoming','locked'];const reasons=[null,null,'After ID proof','Trainer will call'];
-function ph(){$('#ph').innerHTML=`<div class="hn">Get ready to work</div><div class="body">${rail(states)}${list(states,{desc:1,reasons})}</div><div class="toast" id="toast"></div>`;
- $('#ph').querySelectorAll('.srow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i,st=states[i];
-  if(st==='current'){states[i]='done';const nx=states.indexOf('upcoming');if(nx>-1)states[nx]='current';else{const lk=states.indexOf('locked');if(lk>-1)states[lk]='current';}ph();$('#log').textContent=`step ${i+1} done · node → check 300 ms · connector fills · row ${i+2} current · success sound · medium haptic`;if(states.every(s=>s==='done'))$('#log').textContent+=' · all done → summary row';return;}
-  if(st==='done'){$('#log').textContent=`step ${i+1} opened read-only`;return;}
-  toast(st==='locked'?`${STEPS[i].t}: ${reasons[i]||'not yet'}`:`Finish ${STEPS[states.indexOf('current')]?.t||'the current step'} first`);$('#log').textContent=`${st} row tapped → Toast, no navigation`;});
- $('#ph').querySelectorAll('.sbtn').forEach(b=>b.onclick=e=>{e.stopPropagation();b.closest('.srow').click();});}
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
-ph();
-// donts
-$('#dont-grid').innerHTML=[
- `<div class="stg"><div class="slist">${STEPS.slice(0,3).map((s,i)=>row(s,i===0?'done':'current',i+1)).join('')}</div><span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">Two current rows, two Buttons. A new expert who sees two things to do does neither (P2). One current step, one Button.</div></div>`,
- `<div class="stg"><div class="srail">${STEPS.map((s,i)=>`<div class="st ${i===0?'done':i===1?'current':'upcoming'}"><span class="nd">${i===0?svg('check'):svg(s.i)}</span></div>`).join('')}</div><span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">Rail without labels. A bank icon is not "Bank account" to someone in her first week; labels are always under the nodes.</div></div>`,
- `<div class="stg"><div class="slist">${row(STEPS[0],'done',1)}${row(STEPS[1],'current',2)}<div class="srow upcoming"><span class="nd">${svg('bank')}</span><div class="tx"><span class="eb">Step 3</span><span class="tt">Bank account</span></div></div><div class="srow upcoming"><span class="nd">${svg('cap')}</span><div class="tx"><span class="eb">Step 4</span><span class="tt">Training</span></div></div></div><span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">Grey steps with no reason. "Why can't I tap this?" is answered in the eyebrow — <em>After ID proof</em>, <em>Trainer will call</em> — never left to a lock or a shade of grey.</div></div>`,
- `<div class="stg"><div class="srail">${STEPS.map((s,i)=>`<div class="st ${i<2?'done':i===2?'current':'upcoming'}"><span class="nd" style="font:600 14px var(--sans)">${i+1}</span><span class="lb">${s.t}</span></div>`).join('')}</div><span class="verdict bad">Don't</span><div class="sub" style="font-size:13.5px">Numbered circles instead of icons. Digits are fine in the eyebrow (<em>Step 2</em>), but the node should carry the meaning — the ID card, the bank — so the rail reads without the words.</div></div>`].join('');
-const links=[...document.querySelectorAll('#nav a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});targets.forEach(t=>io.observe(t));}
+const links=[...document.querySelectorAll('#nav a')];
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
 })();
 </script>

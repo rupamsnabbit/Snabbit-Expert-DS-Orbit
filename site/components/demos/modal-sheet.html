@@ -1,0 +1,129 @@
+<style>
+#demo-modal-sheet{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-modal-sheet .demo-phone{height:640px;box-sizing:content-box}
+/* the screen behind */
+#demo-modal-sheet .scr{flex:1;display:flex;flex-direction:column;gap:var(--space-300);padding:var(--space-600) var(--space-400)}
+#demo-modal-sheet .scr-t{font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);margin-bottom:var(--space-100)}
+#demo-modal-sheet .card{display:flex;justify-content:space-between;align-items:center;gap:var(--space-400);padding:var(--space-400);background:var(--color-bg-surface);border:var(--border-width-025) solid var(--color-border);border-radius:var(--border-radius-300);font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);color:var(--color-text-secondary)}
+#demo-modal-sheet .card b{font-weight:var(--text-heading-md-weight);color:var(--color-text)}
+/* Button · Rect · Medium and Circle · Tertiary */
+#demo-modal-sheet .btn{display:flex;align-items:center;justify-content:center;width:100%;height:var(--size-control-lg);padding:var(--space-350) var(--space-400);border-radius:var(--border-radius-button);font-size:var(--text-heading-md-size);line-height:var(--text-heading-md-line);font-weight:var(--text-heading-md-weight);letter-spacing:var(--text-heading-md-tracking);transition:background var(--dur) var(--ease)}
+#demo-modal-sheet .btn.pri{background:var(--color-bg-fill-brand);color:var(--color-text-inverse)}
+#demo-modal-sheet .btn.pri:active{background:var(--color-bg-fill-brand-selected)}
+#demo-modal-sheet .btn.sec{background:var(--color-bg-fill-secondary);color:var(--color-text)}
+#demo-modal-sheet .btn.sec:active{background:var(--color-bg-fill-secondary-selected)}
+#demo-modal-sheet .ib{display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:var(--space-350);border-radius:var(--border-radius-button-full);color:var(--color-icon);transition:background var(--dur) var(--ease)}
+#demo-modal-sheet .ib:active{background:var(--color-bg-fill-selected)}
+#demo-modal-sheet button:focus-visible{outline:var(--border-width-focus) solid var(--color-border-focus);outline-offset:2px}
+/* scrim and the sliding layer */
+#demo-modal-sheet .scrim{position:absolute;inset:0;background:var(--color-bg-overlay);opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),visibility 0s linear var(--dur)}
+#demo-modal-sheet .is-open .scrim{opacity:1;visibility:visible;transition:opacity var(--dur) var(--ease)}
+#demo-modal-sheet .ov{position:absolute;left:0;right:0;bottom:0;transform:translateY(calc(100% + 48px));visibility:hidden;transition:transform var(--dur) var(--ease),visibility 0s linear var(--dur);outline:0}
+#demo-modal-sheet .is-open .ov{transform:none;visibility:visible;transition:transform var(--dur) var(--ease)}
+/* Modal sheet */
+#demo-modal-sheet .ms{display:flex;flex-direction:column;border-radius:var(--border-radius-400) var(--border-radius-400) 0 0;box-shadow:var(--shadow-high)}
+#demo-modal-sheet .sh{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--space-200);padding:var(--space-200) var(--space-0) var(--space-0);background:var(--color-bg-surface);border-radius:var(--border-radius-400) var(--border-radius-400) 0 0}
+#demo-modal-sheet .sh-c{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-height:var(--size-control-lg);padding:var(--space-0) var(--space-400)}
+#demo-modal-sheet .sh-t{width:100%;text-align:center;font-size:var(--text-heading-lg-size);line-height:var(--text-heading-lg-line);font-weight:var(--text-heading-lg-weight);letter-spacing:var(--text-heading-lg-tracking);color:var(--color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo-modal-sheet .sh-d{display:block;width:100%;height:0;box-shadow:0 0 0 calc(var(--border-width-050) / 2) var(--color-border)}
+#demo-modal-sheet .art-top{position:relative;height:200px;background:var(--color-bg-surface-brand)}
+#demo-modal-sheet .ct{position:relative;display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-600) var(--space-400);background:var(--color-bg-surface)}
+#demo-modal-sheet .ct.trail{flex-direction:row;align-items:center;gap:var(--space-400)}
+#demo-modal-sheet .ct.trail>:first-child{flex:1;min-width:0}
+#demo-modal-sheet .art-trail{flex:none;width:72px;height:72px;border-radius:var(--border-radius-300);background:var(--color-bg-surface-brand)}
+#demo-modal-sheet .dock{display:flex;flex-direction:column;background:var(--color-bg-surface)}
+#demo-modal-sheet .bc{padding:var(--space-0) var(--space-400)}
+#demo-modal-sheet .home{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:34px;padding-bottom:var(--space-200)}
+#demo-modal-sheet .home i{width:134px;height:5px;border-radius:var(--border-radius-full);background:var(--color-bg-fill-inverse)}
+/* content: slot placeholder, text example, chips example */
+#demo-modal-sheet .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-100);height:120px;padding:var(--space-400);background:var(--color-bg-surface-brand);border:var(--border-width-025) dashed var(--color-border-brand);border-radius:var(--border-radius-400);font-size:var(--text-body-lg-medium-size);line-height:var(--text-body-lg-medium-line);font-weight:var(--text-body-lg-medium-weight);color:var(--color-text-secondary);text-align:center}
+#demo-modal-sheet .tx{font-size:var(--text-body-xl-default-size);line-height:var(--text-body-xl-default-line);font-weight:var(--text-body-xl-default-weight);letter-spacing:var(--text-body-xl-default-tracking);color:var(--color-text)}
+#demo-modal-sheet .chips{display:flex;flex-wrap:wrap;gap:var(--space-200)}
+#demo-modal-sheet .chip{display:flex;align-items:center;gap:var(--space-150);height:38px;padding:var(--space-200) var(--space-400) var(--space-200) var(--space-300);border-radius:var(--border-radius-full);background:var(--color-bg-surface);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-border);color:var(--color-text);font-size:var(--text-body-xl-medium-size);line-height:var(--text-body-xl-medium-line);font-weight:var(--text-body-xl-medium-weight);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-modal-sheet .chip svg{color:var(--color-icon);stroke-width:var(--border-width-035)}
+#demo-modal-sheet .chip[aria-pressed="true"]{background:var(--color-bg-fill-inverse);box-shadow:inset 0 0 0 var(--border-width-025) var(--color-bg-fill-inverse);color:var(--color-text-inverse)}
+#demo-modal-sheet .chip[aria-pressed="true"] svg{color:var(--color-icon-inverse)}
+/* Modal sheet - Large title */
+#demo-modal-sheet .lt.floating{padding:var(--space-400)}
+#demo-modal-sheet .lt-sheet{position:relative;display:flex;flex-direction:column;gap:var(--space-600);padding:var(--space-800) var(--space-400) var(--space-400);background:var(--color-bg-surface);box-shadow:var(--shadow-high);border-radius:var(--border-radius-500)}
+#demo-modal-sheet .lt.docked .lt-sheet{padding-bottom:var(--space-0);border-radius:var(--border-radius-400) var(--border-radius-400) var(--border-radius-0) var(--border-radius-0)}
+#demo-modal-sheet .lt-h{display:flex;padding-right:var(--space-1200)}
+#demo-modal-sheet .lt-t{flex:1;min-width:0;font-size:var(--text-heading-2xl-size);line-height:var(--text-heading-2xl-line);font-weight:var(--text-heading-2xl-weight);letter-spacing:var(--text-heading-2xl-tracking);color:var(--color-text)}
+#demo-modal-sheet .lt-dock{display:flex;flex-direction:column;gap:var(--space-200)}
+#demo-modal-sheet .close{position:absolute;top:8px;right:8px;background:var(--color-bg-surface);border-radius:var(--border-radius-full);box-shadow:var(--shadow-low)}
+#demo-modal-sheet .close svg{stroke-width:var(--border-width-040)}
+@media (prefers-reduced-motion:reduce){#demo-modal-sheet *{transition:none!important}}
+</style>
+<script>
+(function () {
+  const TEXT = 'Sheet content - Text (example)', CHIPS = 'Sheet content - Chips (example)', SLOT = 'Slot - Sheet content (private)';
+  const P = 'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  const svg = d => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">${d}</svg>`;
+  const CHIP = [
+    ['My orders', svg(`<path d="M9.99995 9.9999C12.3669 9.9999 14.2857 8.08111 14.2857 5.71418C14.2857 3.34725 12.3669 1.42847 9.99995 1.42847C7.63302 1.42847 5.71423 3.34725 5.71423 5.71418C5.71423 8.08111 7.63302 9.9999 9.99995 9.9999Z" ${P}/><path d="M9.99983 12.8569C6.13704 12.8569 2.82516 15.2155 1.42578 18.5712H18.5739C17.1746 15.2155 13.8626 12.8569 9.99983 12.8569Z" ${P}/>`)],
+    ['Business', svg(`<path d="M3.57139 0.714355H16.4285C16.8074 0.714355 17.1708 0.864865 17.4387 1.13277C17.7065 1.40068 17.8571 1.76404 17.8571 2.14293V19.2858H2.14282V2.14293C2.14282 1.76404 2.29334 1.40068 2.56124 1.13277C2.82915 0.864865 3.19251 0.714355 3.57139 0.714355Z" ${P}/><path d="M5.71423 4.28589H7.85709M12.1428 4.28589H14.2857M5.71423 7.85718H7.85709M12.1428 7.85718H14.2857M5.71423 11.4287H7.85709M12.1428 11.4287H14.2857" ${P}/><path d="M11.7857 15H8.21423V19.2857H11.7857V15Z" ${P}/>`)],
+    ['Family', svg(`<path d="M7.14162 9.28327C9.11662 9.28327 10.7166 7.68327 10.7166 5.70827C10.7166 3.73327 9.11662 2.1416 7.14162 2.1416C5.16662 2.1416 3.57495 3.7416 3.57495 5.7166C3.57495 7.6916 5.16662 9.28327 7.14162 9.28327Z" ${P}/><path d="M0.716675 19.2833H13.575V18.5083C13.5667 17.4166 13.275 16.35 12.7417 15.4C12.2083 14.45 11.4417 13.6583 10.5083 13.0833C9.58334 12.5166 8.52501 12.1833 7.43334 12.1333C7.33334 12.1416 7.24167 12.1333 7.14167 12.1333C7.04167 12.1333 6.95001 12.1333 6.85001 12.1416C5.75834 12.1916 4.70834 12.5166 3.77501 13.0916C2.85001 13.6583 2.08334 14.4583 1.54167 15.4083C1.01667 16.35 0.725008 17.425 0.716675 18.5083V19.2833Z" ${P}/><path d="M12.8584 9.28327C14.8334 9.28327 16.4334 7.68327 16.4334 5.70827C16.4334 3.73327 14.8334 2.1416 12.8584 2.1416" ${P}/><path d="M16.425 19.2832H19.2833V18.5082C19.275 17.4165 18.9833 16.3498 18.45 15.3998C17.9167 14.4498 17.15 13.6582 16.2167 13.0832C15.6167 12.7165 14.9667 12.4498 14.2833 12.2915" ${P}/>`)],
+    ['Delegate', svg(`<path d="M16.7857 10.0001C15.7994 10.0001 15 9.20065 15 8.21442C15 7.2282 15.7994 6.42871 16.7857 6.42871C17.772 6.42871 18.5714 7.2282 18.5714 8.21442C18.5714 9.20065 17.772 10.0001 16.7857 10.0001Z" ${P}/><path d="M0.714233 17.1429V15.3572C0.714233 13.9765 1.83352 12.8572 3.21423 12.8572C4.08935 12.8572 4.85945 13.3068 5.30609 13.9877" ${P}/><path d="M10 7.85718C11.3807 7.85718 12.5 6.73789 12.5 5.35718C12.5 3.97646 11.3807 2.85718 10 2.85718C8.61929 2.85718 7.5 3.97646 7.5 5.35718C7.5 6.73789 8.61929 7.85718 10 7.85718Z" ${P}/><path d="M5 17.1429V15.7144C5 12.9529 7.23857 10.7144 10 10.7144C12.7614 10.7144 15 12.9529 15 15.7144V17.1429" ${P}/><path d="M3.21418 10.0001C4.20041 10.0001 4.9999 9.20065 4.9999 8.21442C4.9999 7.2282 4.20041 6.42871 3.21418 6.42871C2.22795 6.42871 1.42847 7.2282 1.42847 8.21442C1.42847 9.20065 2.22795 10.0001 3.21418 10.0001Z" ${P}/><path d="M19.2857 17.1429V15.3572C19.2857 13.9765 18.1664 12.8572 16.7857 12.8572C15.9106 12.8572 15.1406 13.3068 14.6938 13.9877" ${P}/>`)],
+  ];
+  const CROSS = svg(`<path d="M15 5L5 15" ${P}/><path d="M5 5L15 15" ${P}/>`);
+  let open = true, last = 'Modal sheet', picked = 0;
+  const isMs = s => s.Component === 'Modal sheet', isLt = s => !isMs(s);
+  OrbitDemo.mount('demo-modal-sheet', {
+    props: [
+      { name: 'Component', values: ['Modal sheet', 'Modal sheet - Large title'], default: 'Modal sheet' },
+      { name: 'Layout', values: ['Artwork none', 'Artwork top', 'Artwork trailing'], default: 'Artwork none', when: isMs },
+      { name: 'Presentation', values: ['Floating', 'Docked'], default: 'Floating', when: isLt },
+      { name: 'Content', values: [SLOT, TEXT, CHIPS], default: TEXT },
+      { name: 'Sheet header title', label: 'Sheet header · Title', type: 'text', default: 'Start your shift', when: isMs },
+      { name: 'Title', type: 'text', default: 'Account', when: isLt },
+      { name: 'Text', label: 'Content · Text', type: 'text', default: 'Your first job is at 9:00 AM in Koramangala. Check your kit and confirm to start the shift.', when: s => s.Content === TEXT },
+      { name: 'Close button', type: 'boolean', default: true, when: isLt },
+      { name: 'Action', type: 'boolean', default: true },
+    ],
+    variant: s => isMs(s) ? `Modal sheet / Layout=${s.Layout}` : `Modal sheet - Large title / Presentation=${s.Presentation}`,
+    render: (s, api) => {
+      const e = api.esc;
+      const content = s.Content === SLOT ? '<div class="slot">Slot · swap with your content</div>'
+        : s.Content === TEXT ? `<div class="tx">${e(s.Text)}</div>`
+        : `<div class="chips">${CHIP.map((c, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === picked}">${c[1]}<span>${c[0]}</span></button>`).join('')}</div>`;
+      const home = '<div class="home"><i></i></div>';
+      const sheet = isMs(s)
+        ? `<div class="ov ms" role="dialog" aria-modal="true" aria-labelledby="ms-title" tabindex="-1">
+            <div class="sh"><div class="sh-c"><div class="sh-t" id="ms-title">${e(s['Sheet header title'])}</div></div><i class="sh-d"></i></div>
+            ${s.Layout === 'Artwork top' ? '<div class="art-top"></div>' : ''}
+            <div class="ct${s.Layout === 'Artwork trailing' ? ' trail' : ''}">${content}${s.Layout === 'Artwork trailing' ? '<div class="art-trail"></div>' : ''}</div>
+            <div class="dock"><div class="bc">${s.Action ? '<button type="button" class="btn pri js-close">Done</button>' : ''}</div>${home}</div>
+          </div>`
+        : `<div class="ov lt ${s.Presentation === 'Floating' ? 'floating' : 'docked'}" role="dialog" aria-modal="true" aria-labelledby="ms-title" tabindex="-1">
+            <div class="lt-sheet">
+              <div class="lt-h"><div class="lt-t" id="ms-title">${e(s.Title)}</div></div>
+              ${content}
+              <div class="lt-dock">${s.Action ? '<button type="button" class="btn pri js-close">Apply</button>' : ''}${s.Presentation === 'Docked' ? home : ''}</div>
+              ${s['Close button'] ? `<button type="button" class="ib close js-close" aria-label="Close">${CROSS}</button>` : ''}
+            </div>
+          </div>`;
+      return `<div class="demo-phone${open ? ' is-open' : ''}">
+        <div class="scr"><div class="scr-t">Today's earnings</div>
+          <div class="card"><span>Jobs done</span><b>3</b></div><div class="card"><span>Next job</span><b>2:30 PM</b></div>
+          <button type="button" class="btn sec js-open">Open ${isMs(s) ? 'modal sheet' : 'large title sheet'}</button></div>
+        <div class="scrim"></div>${sheet}</div>`;
+    },
+    after: (stage, s, api) => {
+      if (s.Component !== last) { last = s.Component; api.set({ Content: isMs(s) ? TEXT : CHIPS }); return; }
+      const phone = stage.querySelector('.demo-phone'), scr = phone.querySelector('.scr'), ov = phone.querySelector('.ov'), opener = phone.querySelector('.js-open');
+      const setOpen = (v, focus) => {
+        open = v; phone.classList.toggle('is-open', v); scr.inert = v; ov.inert = !v;
+        if (focus) (v ? ov : opener).focus({ preventScroll: true });
+      };
+      setOpen(open, false);
+      opener.addEventListener('click', () => setOpen(true, true));
+      phone.querySelector('.scrim').addEventListener('click', () => setOpen(false, false));
+      ov.querySelectorAll('.js-close').forEach(b => b.addEventListener('click', () => setTimeout(() => setOpen(false, true), 120)));
+      phone.addEventListener('keydown', ev => { if (ev.key === 'Escape' && open) setOpen(false, true); });
+      ov.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+        picked = +c.dataset.i; ov.querySelectorAll('.chip').forEach(o => o.setAttribute('aria-pressed', o === c));
+      }));
+    },
+  });
+})();
+</script>

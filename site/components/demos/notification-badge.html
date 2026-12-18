@@ -1,0 +1,33 @@
+<style>
+#demo-notification-badge{--dur:150ms;--ease:cubic-bezier(.2,0,0,1)}
+#demo-notification-badge .nb{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--border-radius-full);white-space:nowrap;background:var(--color-bg-fill-brand);color:var(--color-text-inverse);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+#demo-notification-badge .nb svg{color:var(--color-icon-inverse)}
+/* sizes: the box is a minimum, a longer count grows it sideways */
+#demo-notification-badge .nb.medium{min-width:20px;height:20px;font-size:var(--text-body-sm-semibold-size);line-height:var(--text-body-sm-semibold-line);font-weight:var(--text-body-sm-semibold-weight);letter-spacing:var(--text-body-sm-semibold-tracking)}
+#demo-notification-badge .nb.small{min-width:16px;height:16px;font-size:var(--text-body-xs-semibold-size);line-height:var(--text-body-xs-semibold-line);font-weight:var(--text-body-xs-semibold-weight);letter-spacing:var(--text-body-xs-semibold-tracking)}
+#demo-notification-badge .nb.medium.label{padding:0 var(--space-100)}
+#demo-notification-badge .nb.small.label{padding:0 var(--space-050)}
+#demo-notification-badge .nb.medium svg{width:12px;height:12px}
+#demo-notification-badge .nb.small svg{width:10px;height:10px}
+/* styles */
+#demo-notification-badge .nb.positive{background:var(--color-bg-fill-success);color:var(--color-text-success-on-bg-fill)}
+#demo-notification-badge .nb.warning{background:var(--color-bg-fill-warning);color:var(--color-text)}
+#demo-notification-badge .nb.warning svg{color:var(--color-icon)}
+#demo-notification-badge .nb.negative{background:var(--color-bg-fill-critical);color:var(--color-text-critical-on-bg-fill)}
+@media (prefers-reduced-motion:reduce){#demo-notification-badge .nb{transition:none}}
+</style>
+<script>
+OrbitDemo.mount('demo-notification-badge', {
+  props: [
+    { name: 'Layout', values: ['Label only', 'Icon only'], default: 'Label only' },
+    { name: 'Style', values: ['Accent', 'Positive', 'Warning', 'Negative'], default: 'Accent' },
+    { name: 'Size', values: ['Medium', 'Small'], default: 'Medium' },
+    { name: 'Number', type: 'text', default: '2', when: s => s.Layout === 'Label only' },
+  ],
+  render: (s, api) => {
+    const label = s.Layout === 'Label only';
+    const heart = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.4349 0.758189C4.27625 0.820256 5.15286 1.23553 5.99328 2.07403C6.83451 1.23798 7.71318 0.825211 8.55645 0.764745C9.50842 0.69649 10.3494 1.08256 10.9561 1.6915C12.1496 2.88939 12.5132 5.05428 11.0079 6.53847L10.9979 6.54796L6.28389 10.9064C6.11961 11.0583 5.8659 11.0583 5.70161 10.9064L0.987541 6.54796C0.983213 6.54396 0.978979 6.53988 0.974822 6.53571C-0.508675 5.04612 -0.146533 2.88122 1.04203 1.6833C1.64655 1.07402 2.48475 0.688096 3.4349 0.758189Z" fill="currentColor"/></svg>';
+    return `<span class="nb ${s.Size.toLowerCase()} ${s.Style.toLowerCase()}${label ? ' label' : ''}" role="status"${label ? '' : ' aria-label="Notification"'}>${label ? api.esc(s.Number) : heart}</span>`;
+  },
+});
+</script>
