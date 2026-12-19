@@ -409,3 +409,22 @@ error.
 **Consequence.** `create_file` and cloning are no longer how a project starts in Paper; `CLAUDE.md` § *Designing on Paper* and the `prd` skill say *create a page named the slug*. Screens place Orbit component instances instead of redrawing controls, and bind to Orbit tokens only; a value Orbit lacks is an ask of core, not a local token. *Snabbit*, *Snabbit · Current library* and the per-project files made before this date are read-only history; `references/current/README.md` keeps the record of how their frames were imported. `references/paper-workspace.md` lists the workspace's pages and component ids.
 
 **Revisit if.** One file grows too large for Paper to open quickly; then split by year, not by project.
+
+## 2026-12-19 — The P1 guard on *Reuse first*
+
+**Context.** The design lead asked whether Orbit, whose components are mostly a heading and a paragraph, can carry an
+app whose current screens lead with pictures, shapes and numbers. The coverage audit (`audit/ORBIT_COVERAGE.md`, all
+201 Master screens, 980 regions) found Orbit draws 94 % of word regions as they are, 44 % of number regions, 37 % of
+shape regions and 5 % of picture regions.
+
+**Decision.** No step of the *Reuse first* ladder outranks P1. An Orbit component built on heading + paragraph is used
+for a picture, shape or number region only if its slot holds the visual at the size the screen needs; otherwise the
+region is an expert component on Orbit tokens (Composition or Local, promoted by the rule of three), and a slot that is
+too small is an ask of core. Orbit stays the system: it is the frame of the screen.
+
+**Consequence.** `CLAUDE.md` and `AGENTS.md` § *Reuse first* carry the guard; `principles/EXTENDING.md` Tier 1 points to
+it. The expert components the audit names (guide character, ring with a number, 3D reward, voice player, hero scene,
+story rings and the rest) are candidates for briefs, not yet specified.
+
+**Revisit if.** Orbit adds full-bleed artwork, large-number and status-colour options that close most B regions, or a
+re-read of the Master shows the share of visual regions has changed.

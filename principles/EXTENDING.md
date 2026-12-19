@@ -23,7 +23,7 @@ Every piece of UI is one of these. Name the tier in the brief and in the PR.
 ### Tier 1 — Core
 A system component: Button, Tag, Input, Checkbox, Bottom sheet, Toast, Avatar, Progress bar, Tier badge, and so on. Lives in `components/`, in the Figma **Components** page, and in the `design-system` package.
 
-Use as-is. Do not detach, restyle or fork. If a core component does not fit, that is information about the component — open a change request against it (see *Changing core* below), do not work around it.
+Use as-is. Do not detach, restyle or fork. If a core component does not fit, that is information about the component — open a change request against it (see *Changing core* below), do not work around it. A core component that would carry a picture, a shape or a number as words does not fit: that region is Tier 2 or 3 (the P1 guard, `CLAUDE.md` § *Reuse first*; `audit/ORBIT_COVERAGE.md` lists the expert components the current app needs).
 
 ### Tier 2 — Composition
 A new arrangement of core components and tokens. A new card is a container using `radius.lg`, `borderDefault` and `spacing.5`, holding a `Heading3`, a `Tag` and a `SnabbitButton`. Most "I need something new" is this.

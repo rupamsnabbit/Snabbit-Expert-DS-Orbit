@@ -24,6 +24,10 @@ One section per release, newest first; *Unreleased* on top. Sections inside: Tok
 - **Principles:** new `principles/CRAFT.md` — 23 rules from design review (start from the app, one hero per sheet, words, showing work, Figma builds) and the before-you-show checklist. Vocabulary: **Kavach** replaces *Shield* on screen; **Login / Logout** added (`PRINCIPLES.md`, `foundations/content.md`).
 - **Tools:** `tools/tokens_to_css.py` — `tokens/tokens.json` → CSS custom properties (`--color-text-primary`, `--text-body-lg`, `--spacing-5`, `--radius-lg`, `--button-lg-height`…), used by the hood-shift-change prototype; any page that needs the tokens as CSS generates them from the source, never hand-copies.
 
+### Rules
+
+- **The P1 guard on *Reuse first*.** An Orbit component built on heading + paragraph is not used for a picture, shape or number region unless its slot holds the visual at full size; otherwise the region is an expert component on Orbit tokens. From the coverage audit `audit/ORBIT_COVERAGE.md` (Orbit draws 94 % of word regions, 5 % of picture regions). `DECISIONS.md` 2026-12-19.
+
 ### Tokens
 - Add `motion` (10 durations, 4 easings, reduced-motion rule) and `timeout` (14 waits) groups to `tokens.json`; summarised in `DESIGN_TOKENS.md` § Motion and timeouts.
 - Extend `typography.indic`: fallback faces per platform, weight map, expansion factors (hi 1.2 · mr 1.25 · kn 1.35), `maxFontScale` 1.3, the three truncation sites.
