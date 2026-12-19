@@ -401,3 +401,11 @@ error.
 **Not changed by this entry.** The principles, the patterns, the briefs, the other foundations and the project folders. They were written against the withdrawn system and still name its tokens and components (Amount, Timer, HeaderNav, BottomSheet, Statement, SOSControl, VoicePrompt and others that Orbit does not have). They are read for behaviour and flow until each is brought across. Motion and timeout tokens are carried over because Orbit has none.
 
 **Revisit if.** Orbit adds motion tokens, Expert-only components, or a third theme.
+
+## 2026-12-19 — One Paper file: *Rupam's orbit workspace*
+
+**Decision.** The design lead: all Paper work happens in one file, *Rupam's orbit workspace* (`01MA6A9KF5GN69C077TWZD0K2G`). A new project is a new page in it, never a new file. The file holds the Orbit Expert tokens and primitives only, with no `--legacy-*` token, and every Orbit component as a Paper component on its page *Orbit components*.
+
+**Consequence.** `create_file` and cloning are no longer how a project starts in Paper; `CLAUDE.md` § *Designing on Paper* and the `prd` skill say *create a page named the slug*. Screens place Orbit component instances instead of redrawing controls, and bind to Orbit tokens only; a value Orbit lacks is an ask of core, not a local token. *Snabbit*, *Snabbit · Current library* and the per-project files made before this date are read-only history; `references/current/README.md` keeps the record of how their frames were imported. `references/paper-workspace.md` lists the workspace's pages and component ids.
+
+**Revisit if.** One file grows too large for Paper to open quickly; then split by year, not by project.

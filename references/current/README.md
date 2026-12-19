@@ -1,13 +1,12 @@
 # Current library — the app as it is drawn today
 
 The Paper file **Snabbit · Current library** (`01M7A6B8YGJRP5SDF6G92SYGX0`, team *Rupam's Team*) holds current Figma
-frames imported **exactly as drawn**. It is the starting point for every screen drawn in Paper (`CLAUDE.md` § The
-visual law): a project file is a **clone of this file**, and a new screen is a duplicate of the nearest artboard here
-with only the project's change made on it.
+frames imported **exactly as drawn**. **Read-only since 2026-12-19** (`DECISIONS.md`): new work is drawn only in *Rupam's orbit workspace*, one page per
+project, with Orbit tokens and components (`../paper-workspace.md`). This file keeps its frames on the withdrawn tokens,
+renamed `--legacy-*`; it is no longer cloned. Read it for how each frame below was imported, and import the same Figma
+frame afresh onto the project's page in the workspace (`IMPORT.md`), bound to Orbit tokens.
 
-- Start a project file: `create_file { cloneFileId: "01M7A6B8YGJRP5SDF6G92SYGX0", name: "<Project>" }` — it comes
-  with the tokens and every frame below. Delete the pages the project does not need.
-- Add a frame: follow `IMPORT.md` in this folder, add its row here, and move its Figma page to *read* in
+- Add a frame to the record: follow `IMPORT.md` in this folder, add its row here, and move its Figma page to *read* in
   `../SCREENS.md` in the same change.
 - Assets (icons, illustrations, flattened backdrops) live in `assets/<frame>/` on the machine that imported them and
   are **not committed** while the repository is public (`.gitignore`). Paper keeps its own copy of every placed

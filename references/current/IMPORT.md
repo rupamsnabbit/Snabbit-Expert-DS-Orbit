@@ -43,9 +43,10 @@ centre, add `dx = cx − (cx·cosθ − cy·sinθ)`, `dy = cy − (cx·sinθ + c
 (its content wrapped in `<g transform="matrix(-1 0 0 1 W 0)">`), and flip-plus-rotate needs the transform baked into
 the SVG. This was caught on the Home tab icon only by zooming in; check every flipped icon.
 
-**Colour and type.** Use the file's tokens where the value is exactly a token (`var(--color-gray-900)`,
-`var(--text-body-lg)`, `var(--leading-body-lg)`, `var(--font-weight-semibold)`); anything else stays the frame's
-literal value — never round to the nearest token. Literal hex inside gradients. **Every text node carries
+**Colour and type.** Use the file's Orbit tokens where the value is exactly a token (`var(--color-neutral-16)`,
+`var(--color-text)`, `var(--text-body-lg-semibold-size)`, `var(--text-body-lg-semibold-line)`); anything else stays
+the frame's literal value — never round to the nearest token — and is listed as an ask of core. Imports go onto the
+project's page in *Rupam's orbit workspace* (`../paper-workspace.md`), never into a new file. Literal hex inside gradients. **Every text node carries
 `font-family:var(--font-sans)`**; the status-bar clock is Roboto. Letter-spacing in `em`. Copy is kept character for
 character, spelling included.
 

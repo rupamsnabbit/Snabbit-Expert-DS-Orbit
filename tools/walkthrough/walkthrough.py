@@ -197,6 +197,18 @@ def screens(d):
 # ── Reading Paper's tree ────────────────────────────────────────────────────────────────────────────
 TOKENS = {}   # the Paper file's tokens, so a size written as var(--spacing-touch-min) reads as 48
 
+# Paper files carry the withdrawn tokens renamed --legacy-* (2026-12-19) beside the Orbit ones. A control is
+# recognised by either: tok() reads a legacy name as its old name, and the sets below add the Orbit names.
+def tok(v):
+    return str(v or "").replace("var(--legacy-", "var(--")
+
+
+RADIUS_CARD = {"var(--radius-lg)", "var(--radius-xl)", "var(--border-radius-300)", "var(--border-radius-400)",
+               "var(--border-radius-card)"}
+RADIUS_FULL = {"var(--radius-full)", "var(--border-radius-full)", "var(--border-radius-button-full)"}
+BRAND_SUBTLE = {"var(--color-brand-subtle)", "var(--color-bg-brand-subtle)", "var(--color-bg-surface-brand)"}
+INVERSE = {"var(--color-bg-inverse)", "var(--color-bg-surface-inverse)", "var(--color-bg-fill-inverse)"}
+
 
 def px(v):
     v = str(v or "").strip()
@@ -247,7 +259,7 @@ def tap_target(n, parents):
 def looks_tappable(n):
     s = n.style
     return ("backgroundColor" in s or "borderStyle" in s) and (px(s.get("height")) or 0) >= 40 or \
-        (s.get("color", "").startswith("var(--color-brand") and n.text())
+        (tok(s.get("color")).startswith("var(--color-brand") and n.text())
 
 
 # Icon drawings Paper files use for the controls below. Hand-drawn (the Beauty board) and Phosphor regular.
@@ -268,7 +280,7 @@ TIMER = re.compile(r"\d{1,2}:\d{2}(:\d{2})?")
 
 
 def is_card(n):
-    return "backgroundColor" in n.style and n.style.get("borderRadius") in ("var(--radius-xl)", "var(--radius-lg)") \
+    return "backgroundColor" in n.style and tok(n.style.get("borderRadius")) in RADIUS_CARD \
         and "padding" in n.style
 
 
@@ -442,13 +454,13 @@ def behave(root, bodies, swaps):
             for k in cards:
                 k.attrs["data-pick"] = "on" if radio_on(radio_of(k)) else ""; radio_of(k).attrs["data-radio"] = ""
         if any(svg_d(k) in SEARCH for k in ks) and n.style.get("borderRadius") and \
-                not str(n.style.get("backgroundColor", "")).startswith("var(--color-interactive"):
+                not tok(n.style.get("backgroundColor")).startswith(("var(--color-interactive", "var(--color-bg-fill-brand")):
             text = next((k for k in ks if is_leaf(k)), None)          # a drawn search field: she types into it
             if text is not None:
                 placeholder = "tertiary" in str(text.style.get("color", ""))     # drawn grey = empty field
                 text.attrs["data-input"] = "placeholder" if placeholder else "value"
                 text.attrs["data-drawn"] = text.text(); n.attrs["data-input-box"] = ""; add("text field")
-        if n.style.get("position") == "absolute" and n.style.get("backgroundColor") == "var(--color-bg-inverse)" \
+        if n.style.get("position") == "absolute" and tok(n.style.get("backgroundColor")) in INVERSE \
                 and n.style.get("borderRadius") and n.text():
             n.attrs["data-toast"] = str(4000 if len(n.text()) > 40 else 3000); add("toast")   # feedback.md: 3 s, 4 s on 2 lines
         cursor = [k for k in ks if px(k.style.get("width")) == 2 and (px(k.style.get("height")) or 0) >= 16]
@@ -464,8 +476,8 @@ def behave(root, bodies, swaps):
                 and all(k.style.get("borderStyle") for k in ks):
             n.attrs["data-code"] = ""; add("code boxes")
             for k in ks: k.attrs["data-box"] = ""
-        pills = [k for k in ks if k.style.get("borderRadius") == "var(--radius-full)" and 32 <= (px(k.style.get("height")) or 0) <= 48]
-        on = lambda k: k.style.get("backgroundColor") in ("var(--color-brand-subtle)", "var(--color-bg-brand-subtle)")
+        pills = [k for k in ks if tok(k.style.get("borderRadius")) in RADIUS_FULL and 32 <= (px(k.style.get("height")) or 0) <= 48]
+        on = lambda k: tok(k.style.get("backgroundColor")) in BRAND_SUBTLE
         if len(ks) >= 2 and len(pills) == len(ks) and sum(map(on, ks)) == 1:
             n.attrs["data-chips"] = ""; add("chip group")
             for k in ks: k.attrs["data-chip"] = "on" if on(k) else ""
@@ -490,7 +502,7 @@ def behave(root, bodies, swaps):
 
 def is_radio(n):
     s = n.style
-    return px(s.get("width")) == 24 and px(s.get("height")) == 24 and s.get("borderRadius") == "var(--radius-full)" \
+    return px(s.get("width")) == 24 and px(s.get("height")) == 24 and tok(s.get("borderRadius")) in RADIUS_FULL \
         and bool(s.get("borderStyle") or s.get("borderWidth"))
 
 
@@ -518,7 +530,7 @@ def is_clock(n):
 
 def is_radio_card(n):
     return bool(n.style.get("borderStyle") or n.style.get("borderWidth")) and \
-        n.style.get("borderRadius") in ("var(--radius-lg)", "var(--radius-xl)") and radio_of(n) is not None
+        tok(n.style.get("borderRadius")) in RADIUS_CARD and radio_of(n) is not None
 
 
 def fit(container, art_h, shift):

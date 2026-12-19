@@ -132,7 +132,8 @@ frame it starts from (`references/SCREENS.md` § *Current working files*) and wh
 region that is changed or new — *Built from · Source · Inherits · Tried first* — sources in the fixed order current
 Figma frame → shipped app → `patterns/` → `components/` → Mobbin → invention (`CLAUDE.md` § The visual law, § Before
 you draw a screen). A screen with no *From* line is Tier 0 and is redrawn; a Mobbin row without *Tried first* is
-rejected. Then draw in Paper: import each source frame at 393 × 852, check it against its Figma screenshot, and only
+rejected. Then draw in Paper — in *Rupam's orbit workspace*, on the project's own page (named the slug; create it with
+`create_page` if it is missing; never a new file): import each source frame at 393 × 852, check it against its Figma screenshot, and only
 then make the change (`CLAUDE.md` → *Designing on Paper*; `principles/CRAFT.md`). Screens that become evidence export to `references/<slug>-<screen>/` with a short `.md`.
 
 ## Step 6 — Publish and record

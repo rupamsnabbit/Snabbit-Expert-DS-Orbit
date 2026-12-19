@@ -19,7 +19,7 @@ Orbit replaced the system this file tracked (`DECISIONS.md` 2026-12-18). Everyth
 | 5 | Patterns, briefs and principles brought across: each withdrawn token and component named in them mapped to Orbit, or raised as a gap | To do |
 | 6 | Expert-only pieces Orbit does not have (Amount, Timer, SOS control, voice prompt, map marker, media capture, job alert, Kavach card and others): ask for them in Orbit, or decide they are local | To do — needs the design lead |
 | 7 | `foundations/type.md`, `accessibility.md`, `content.md`, `assets.md`, `motion.md` re-checked against Orbit names and values (contrast pairs re-measured) | To do |
-| 8 | Orbit tokens exported to the Paper file; the Paper library re-bound | To do |
+| 8 | Orbit tokens exported to Paper; one Paper file, *Rupam's orbit workspace*, with Orbit tokens only and every Orbit component as a Paper component (`references/paper-workspace.md`); the older files keep their screens on `--legacy-*` tokens | Done 2026-12-19 |
 | 9 | Motion and timeout tokens: defined in Orbit, or kept here as local | To do — needs the design lead |
 
 ---
